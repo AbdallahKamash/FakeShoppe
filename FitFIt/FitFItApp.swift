@@ -8,10 +8,13 @@
 import SwiftUI
 
 @main
-struct FitFItApp: App {
+struct FitFitApp: App {
+    @StateObject private var router = Router()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationRootView()
+                .environmentObject(router)
         }
     }
 }

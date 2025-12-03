@@ -33,29 +33,17 @@
 		151572452EE021C1001EAFC9 /* Exceptions for "FitFIt" folder in "FitFIt" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				FontsExtension.swift,
 				Info.plist,
 			);
 			target = 151572152EE017E4001EAFC9 /* FitFIt */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
-/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
-		151572502EE023CE001EAFC9 /* Exceptions for "FitFIt" folder in "Copy Bundle Resources" phase from "FitFIt" target */ = {
-			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
-			buildPhase = 151572142EE017E4001EAFC9 /* Resources */;
-			membershipExceptions = (
-				FontsExtension.swift,
-			);
-		};
-/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		151572182EE017E4001EAFC9 /* FitFIt */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				151572452EE021C1001EAFC9 /* Exceptions for "FitFIt" folder in "FitFIt" target */,
-				151572502EE023CE001EAFC9 /* Exceptions for "FitFIt" folder in "Copy Bundle Resources" phase from "FitFIt" target */,
 			);
 			path = FitFIt;
 			sourceTree = "<group>";

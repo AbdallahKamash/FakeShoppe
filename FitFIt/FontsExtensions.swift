@@ -1,10 +1,9 @@
 //
-//  FontsExtension.swift
+//  FontsExtensions.swift
 //  FitFIt
 //
 //  Created by Abdallah Kamash on 3/12/2025.
 //
-
 
 import SwiftUI
 
