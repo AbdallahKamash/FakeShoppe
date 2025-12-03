@@ -29,9 +29,34 @@
 		1515722D2EE017E5001EAFC9 /* FitFItUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FitFItUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		151572452EE021C1001EAFC9 /* Exceptions for "FitFIt" folder in "FitFIt" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				FontsExtension.swift,
+				Info.plist,
+			);
+			target = 151572152EE017E4001EAFC9 /* FitFIt */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		151572502EE023CE001EAFC9 /* Exceptions for "FitFIt" folder in "Copy Bundle Resources" phase from "FitFIt" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = 151572142EE017E4001EAFC9 /* Resources */;
+			membershipExceptions = (
+				FontsExtension.swift,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		151572182EE017E4001EAFC9 /* FitFIt */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				151572452EE021C1001EAFC9 /* Exceptions for "FitFIt" folder in "FitFIt" target */,
+				151572502EE023CE001EAFC9 /* Exceptions for "FitFIt" folder in "Copy Bundle Resources" phase from "FitFIt" target */,
+			);
 			path = FitFIt;
 			sourceTree = "<group>";
 		};
@@ -400,6 +425,7 @@
 				DEVELOPMENT_TEAM = J9VVK84L9D;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FitFIt/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -432,6 +458,7 @@
 				DEVELOPMENT_TEAM = J9VVK84L9D;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FitFIt/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
