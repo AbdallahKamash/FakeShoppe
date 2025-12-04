@@ -13,7 +13,7 @@ struct LoginView: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            if let ns = bgNamespace {
+            if let _ = bgNamespace {
                 Color.clear.overlay(alignment: .top) {
                     Image("island-1").renderingMode(.template).resizable().frame(
                         width: 300, height: 124 * 3

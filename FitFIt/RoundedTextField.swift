@@ -66,7 +66,7 @@ struct RoundedTextField: View {
         .padding(.horizontal)
         .background(
             RoundedRectangle(cornerRadius: 50)
-                .fill(Color.grayLight6).strokeBorder(Color.grayLight1, lineWidth: 2).frame(height: 51)
+                .fill(.white).strokeBorder(Color.grayLight6, lineWidth: 2).frame(height: 51)
         )
     }
 

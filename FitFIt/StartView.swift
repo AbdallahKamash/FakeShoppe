@@ -15,7 +15,7 @@ struct StartView: View {
                 Spacer()
                 Spacer()
                 Spacer()
-                Image(systemName: "bag.circle.fill").resizable().frame(width: 128, height: 128)
+                Image(systemName: "bag.circle.fill").resizable().frame(width: 128, height: 128).foregroundStyle(Color.bluePure)
                 Text("FShoppe")
                     .font(Font.raleway(52).bold())
                 Text("FakeApp - Made By\n Abdallah Kamash")
@@ -37,9 +37,7 @@ struct StartView: View {
                     HStack(alignment: .center) {
                         Text("I already have an account")
                             .font(Font.nunitoSans(15).weight(.light))
-                        Circle().frame(width: 30, height: 30).overlay {
-                            Image(systemName: "arrow.forward").foregroundStyle(.white)
-                        }
+                        Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.bluePure)
                     }
                 }
                 .buttonStyle(.plain) // Use .plain to remove the default link appearance

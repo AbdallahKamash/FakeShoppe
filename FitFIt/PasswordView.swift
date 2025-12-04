@@ -9,7 +9,7 @@ import SwiftUI
 struct PasswordView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var router: Router
-
+    
     var body: some View {
         ZStack(alignment: .top) {
             Color.clear.overlay(alignment: .top) {
@@ -21,51 +21,38 @@ struct PasswordView: View {
                 ).foregroundStyle(Color.bluePure).rotationEffect(.degrees(30)).offset(
                     x: -100, y: -190)
             }.ignoresSafeArea()
-            VStack(alignment: .center) {
-                Spacer()
-                Spacer()
-                Circle().frame(width: 105, height: 105).foregroundStyle(.white).shadow(radius: 2)
-                    .overlay {
-                        Image("artist21").resizable().frame(width: 91, height: 91).clipShape(
-                            Circle())
-
+            ScrollView {
+                VStack(alignment: .center) {
+                    Spacer()
+                    Spacer()
+                    Circle().frame(width: 105, height: 105).foregroundStyle(.white).shadow(radius: 2)
+                        .overlay {
+                            Image("artist21").resizable().frame(width: 91, height: 91).clipShape(
+                                Circle())
+                            
+                        }
+                    Text("Hello, Ramona!!").font(.raleway(28).weight(.bold)).padding(.top, 10)
+                    Text("Type your passcode").font(.nunitoSans(19).weight(.light)).padding(.top, 10)
+                    
+                    PasswordField(isPin: false, length: 8, rightAction: {
+                        router.replaceWith(.homepage)
+                    }).padding(.bottom)
+                    ProgressView()
+                    Button {
+                        router.push(.passwordRecoveryFlow)
+                    } label: {
+                        Text("Forgot your passcode?").font(.nunitoSans(15).weight(.light))
                     }
-                Text("Hello, Ramona!!").font(.raleway(28).weight(.bold)).padding(.top, 10)
-                Text("Type your password").font(.nunitoSans(19).weight(.light)).padding(.top, 10)
-                HStack {
-                    RoundedRectangle(cornerRadius: 10).frame(width: 49, height: 51)
-                    RoundedRectangle(cornerRadius: 10).frame(width: 49, height: 51)
-                    RoundedRectangle(cornerRadius: 10).frame(width: 49, height: 51)
-                    RoundedRectangle(cornerRadius: 10).frame(width: 49, height: 51)
-                }.foregroundStyle(Color.grayLight6)
-                HStack(spacing: 16) {
-                    Circle().frame(width: 17, height: 17)
-                    Circle().frame(width: 17, height: 17)
-                    Circle().frame(width: 17, height: 17)
-                    Circle().frame(width: 17, height: 17)
-                    Circle().frame(width: 17, height: 17)
-                    Circle().frame(width: 17, height: 17)
-                    Circle().frame(width: 17, height: 17)
-                    Circle().frame(width: 17, height: 17)
-                }.foregroundStyle(Color.grayLight6)
-                Button {
-                    router.push(.forgotPassword)
-                } label: {
-                    Text("Forgot your password?").font(.nunitoSans(15).weight(.light)).padding(
-                        .top, 50)
-                }
-                Spacer()
-                Spacer()
-                Spacer()
-                HStack(alignment: .center) {
-                    Text("Not you?  ")
-                        .font(Font.nunitoSans(15).weight(.light))
-                    Circle().frame(width: 30, height: 30).overlay {
-                        Image(systemName: "arrow.forward").foregroundStyle(.white)
+                    HStack(alignment: .center) {
+                        Image(systemName: "arrow.backward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.bluePure)
+                        Text("  Not you?")
+                            .font(Font.nunitoSans(15).weight(.light))
+                    }.padding(.bottom, 20).onTapGesture {
+                        router.pop()
                     }
-                }.padding(.top, 20)
-            }.padding(.horizontal)
-        }
+                }.padding(.horizontal)
+            }.defaultScrollAnchor(.bottom).scrollIndicators(.hidden)
+        }.frame(maxWidth: .infinity)
     }
 }
 

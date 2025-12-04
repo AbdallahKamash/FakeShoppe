@@ -10,17 +10,34 @@ import SwiftUI
 
 final class Router: ObservableObject {
     @Published var path = NavigationPath()
-
+    @Published var root: Route = .start
+    
     func push(_ route: Route) {
         path.append(route)
     }
-
+    
     func pop() {
         path.removeLast()
     }
-
+    
     func popToRoot() {
         path.removeLast(path.count)
+    }
+    
+    func reset() {
+        path = NavigationPath()
+    }
+
+    func replaceWith(_ route: Route) {
+        root = route
+        path = NavigationPath()
+    }
+    
+    func replaceLast(with route: Route) {
+        if !path.isEmpty {
+            path.removeLast()
+            path.append(route)
+        }
     }
 }
 
@@ -29,5 +46,6 @@ enum Route: Hashable {
     case login
     case createAccount
     case password
-    case forgotPassword
+    case passwordRecoveryFlow
+    case homepage
 }
