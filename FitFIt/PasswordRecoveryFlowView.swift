@@ -24,6 +24,10 @@ struct PasswordRecoveryFlowView: View {
     @State private var currentPage: Int? = 0
     @EnvironmentObject var router: Router
     
+    @State private var newPassword = ""
+    @State private var newPasswordRepeat = ""
+    @State private var errorText = ""
+    
     let buttonText:[String] = ["Next", "Send Again", "Save"]
     
     var body: some View {
@@ -35,14 +39,15 @@ struct PasswordRecoveryFlowView: View {
                         .resizable()
                         .frame(width: 400, height: 124*4)
                         .foregroundStyle(Color.blueIce)
-                        .offset(x: 100, y: -120)
+                        .rotationEffect(.degrees(currentPage == 0 ? 45 : 0))
+                        .offset(x: currentPage != 1 ? -300 : 100, y: currentPage != 1 ? -120 : -220)
                     
                     Image("island-1").renderingMode(.template)
                         .resizable()
                         .frame(width: 300, height: 124*4)
                         .foregroundStyle(Color.bluePure)
-                        .rotationEffect(.degrees(-45))
-                        .offset(x: 100, y: -190)
+                        .rotationEffect(.degrees(currentPage == 0 ? -45 : 0))
+                        .offset(x: currentPage != 1 ? -120 : -220, y: currentPage != 1 ? -300 : 100,)
                 }.ignoresSafeArea()
                 VStack {
                     Spacer()
@@ -101,8 +106,8 @@ struct PasswordRecoveryFlowView: View {
                             .id(1)
 
                             VStack(spacing: 20) {
-                                RoundedTextField(hintText: "New Password", type: .password)
-                                RoundedTextField(hintText: "Repeat Password", type: .password)
+                                RoundedTextField(fieldText: $newPassword, hintText: "New Password", type: .password, errorText: $errorText)
+                                RoundedTextField(fieldText: $newPasswordRepeat, hintText: "Repeat Password", type: .password, errorText: $errorText)
                             }.padding(.horizontal)
                                 .frame(width: gm.size.width)
                                 .id(2)
@@ -114,7 +119,7 @@ struct PasswordRecoveryFlowView: View {
                         .scrollPosition(id: $currentPage, anchor: .center)
                     Group {
                         LongButton(text: buttonText[currentPage!]) {
-                            withAnimation(.bouncy(duration: 0.3)) {
+                            withAnimation(.snappy) {
                                 if currentPage == 0 {
                                     currentPage = 1
                                 } else if currentPage == 1 {

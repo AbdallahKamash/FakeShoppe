@@ -10,6 +10,9 @@ struct LoginView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var router: Router
     @Environment(\.bgNamespace) private var bgNamespace
+    
+    @State private var email = ""
+    @State private var errorText = ""
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -35,7 +38,7 @@ struct LoginView: View {
                 Spacer()
                 Text("Login").font(.raleway(50).bold())
                 Text("Welcome Back!").font(.nunitoSans(19).weight(.light)).padding(.top, 10)
-                RoundedTextField(hintText: "Email").padding(.bottom)
+                RoundedTextField(fieldText: $email, hintText: "Email", errorText: $errorText).padding(.bottom)
                 LongButton(text: "Next", fill: true) {
                     withAnimation(.easeInOut(duration: 0.5)) {
                         router.push(.password)

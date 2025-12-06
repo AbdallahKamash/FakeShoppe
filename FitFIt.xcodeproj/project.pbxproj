@@ -6,6 +6,17 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		15B855E52EE1D8BF006D3463 /* Auth in Frameworks */ = {isa = PBXBuildFile; productRef = 15B855E42EE1D8BF006D3463 /* Auth */; };
+		15B855E72EE1D8BF006D3463 /* Functions in Frameworks */ = {isa = PBXBuildFile; productRef = 15B855E62EE1D8BF006D3463 /* Functions */; };
+		15B855E92EE1D8BF006D3463 /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 15B855E82EE1D8BF006D3463 /* PostgREST */; };
+		15B855EB2EE1D8BF006D3463 /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 15B855EA2EE1D8BF006D3463 /* Realtime */; };
+		15B855ED2EE1D8BF006D3463 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 15B855EC2EE1D8BF006D3463 /* Storage */; };
+		15B855EF2EE1D8BF006D3463 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 15B855EE2EE1D8BF006D3463 /* Supabase */; };
+		15B855FB2EE2DFCF006D3463 /* CropViewController in Frameworks */ = {isa = PBXBuildFile; productRef = 15B855FA2EE2DFCF006D3463 /* CropViewController */; };
+		15B855FD2EE2DFCF006D3463 /* TOCropViewController in Frameworks */ = {isa = PBXBuildFile; productRef = 15B855FC2EE2DFCF006D3463 /* TOCropViewController */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		151572242EE017E5001EAFC9 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -65,6 +76,14 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				15B855E92EE1D8BF006D3463 /* PostgREST in Frameworks */,
+				15B855E72EE1D8BF006D3463 /* Functions in Frameworks */,
+				15B855FD2EE2DFCF006D3463 /* TOCropViewController in Frameworks */,
+				15B855EF2EE1D8BF006D3463 /* Supabase in Frameworks */,
+				15B855E52EE1D8BF006D3463 /* Auth in Frameworks */,
+				15B855ED2EE1D8BF006D3463 /* Storage in Frameworks */,
+				15B855EB2EE1D8BF006D3463 /* Realtime in Frameworks */,
+				15B855FB2EE2DFCF006D3463 /* CropViewController in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -125,6 +144,14 @@
 			);
 			name = FitFIt;
 			packageProductDependencies = (
+				15B855E42EE1D8BF006D3463 /* Auth */,
+				15B855E62EE1D8BF006D3463 /* Functions */,
+				15B855E82EE1D8BF006D3463 /* PostgREST */,
+				15B855EA2EE1D8BF006D3463 /* Realtime */,
+				15B855EC2EE1D8BF006D3463 /* Storage */,
+				15B855EE2EE1D8BF006D3463 /* Supabase */,
+				15B855FA2EE2DFCF006D3463 /* CropViewController */,
+				15B855FC2EE2DFCF006D3463 /* TOCropViewController */,
 			);
 			productName = FitFIt;
 			productReference = 151572162EE017E4001EAFC9 /* FitFIt.app */;
@@ -208,6 +235,10 @@
 			);
 			mainGroup = 1515720D2EE017E4001EAFC9;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				15B855E32EE1D8BF006D3463 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				15B855F92EE2DFCF006D3463 /* XCRemoteSwiftPackageReference "TOCropViewController" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 151572172EE017E4001EAFC9 /* Products */;
 			projectDirPath = "";
@@ -593,6 +624,68 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		15B855E32EE1D8BF006D3463 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase-community/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+		15B855F92EE2DFCF006D3463 /* XCRemoteSwiftPackageReference "TOCropViewController" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/TimOliver/TOCropViewController.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		15B855E42EE1D8BF006D3463 /* Auth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 15B855E32EE1D8BF006D3463 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Auth;
+		};
+		15B855E62EE1D8BF006D3463 /* Functions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 15B855E32EE1D8BF006D3463 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Functions;
+		};
+		15B855E82EE1D8BF006D3463 /* PostgREST */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 15B855E32EE1D8BF006D3463 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = PostgREST;
+		};
+		15B855EA2EE1D8BF006D3463 /* Realtime */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 15B855E32EE1D8BF006D3463 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Realtime;
+		};
+		15B855EC2EE1D8BF006D3463 /* Storage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 15B855E32EE1D8BF006D3463 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Storage;
+		};
+		15B855EE2EE1D8BF006D3463 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 15B855E32EE1D8BF006D3463 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+		15B855FA2EE2DFCF006D3463 /* CropViewController */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 15B855F92EE2DFCF006D3463 /* XCRemoteSwiftPackageReference "TOCropViewController" */;
+			productName = CropViewController;
+		};
+		15B855FC2EE2DFCF006D3463 /* TOCropViewController */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 15B855F92EE2DFCF006D3463 /* XCRemoteSwiftPackageReference "TOCropViewController" */;
+			productName = TOCropViewController;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 1515720E2EE017E4001EAFC9 /* Project object */;
 }

@@ -15,51 +15,77 @@ enum TextFieldType {
 }
 
 struct RoundedTextField: View {
-    @State private var text: String = ""
     @State private var isSecure: Bool = true
+    @Binding var fieldText: String
     
     var hintText: String = ""
     var type: TextFieldType = .normal
     
-    // Example country code and flag
-    var countryFlag: String = "🇺🇸"
-    var countryCode: String = "+1"
+    @Binding var errorText: String
+    
+    private var isPasswordValid: Bool {
+        let password = fieldText
+        if password.isEmpty { return true }
+        let hasMinLength = password.count >= 8
+        let hasSpecial = password.range(of: "[^A-Za-z0-9]", options: .regularExpression) != nil
+        let hasNumber = password.range(of: "[0-9]", options: .regularExpression) != nil
+        let hasLetter = password.range(of: "[A-Za-z]", options: .regularExpression) != nil
+        let hasUpper = password.range(of: "[A-Z]", options: .regularExpression) != nil
+        return hasMinLength && hasSpecial && hasNumber && hasLetter && hasUpper
+    }
+    
+    private var isEmailValid: Bool {
+        let email = fieldText
+        if email.isEmpty { return true }
+        let emailRegex = "^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+        return NSPredicate(format: "SELF MATCHES %@", emailRegex).evaluate(with: email)
+    }
 
     var body: some View {
-        HStack {
-            // Country flag + code for phone
-            if type == .phone {
-                HStack(spacing: 4) {
-                    CountryFlag(code: "ly")
-                    Image(systemName: "chevron.down").resizable().frame(width: 12, height: 7).padding(.leading, 3)
-                    RoundedRectangle(cornerRadius: 2).frame(width: 1, height: 24).padding(.leading, 6)
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                if type == .phone {
+                    HStack(spacing: 4) {
+                        CountryFlag(code: "ly")
+                        Image(systemName: "chevron.down").resizable().frame(width: 12, height: 7).padding(.leading, 3)
+                        RoundedRectangle(cornerRadius: 2).frame(width: 1, height: 24).padding(.leading, 6)
+                    }
                 }
-            }
-            
-            // TextField / SecureField
-            ZStack {
-                if type == .password && isSecure {
-                    SecureField(hintText, text: $text)
-                        .keyboardType(keyboardType)
-                } else {
-                    TextField(hintText, text: $text)
-                        .keyboardType(keyboardType)
+                
+                ZStack {
+                    if type == .password && isSecure {
+                        SecureField(hintText, text: $fieldText)
+                            .keyboardType(keyboardType)
+                    } else {
+                        TextField(hintText, text: $fieldText)
+                            .keyboardType(keyboardType)
+                    }
                 }
-            }
-            .font(.poppinsMedium(14))
-            .autocapitalization(.none)
-            .disableAutocorrection(true)
-            .padding(.leading, 5)
-            
-            // Show/Hide button only for password
-            if type == .password {
-                Button(action: {
-                    isSecure.toggle()
-                }) {
-                    Image(systemName: isSecure ? "eye.slash" : "eye")
-                        .foregroundColor(.gray)
+                .font(.poppinsMedium(14))
+                .autocapitalization(.none)
+                .disableAutocorrection(true)
+                .padding(.leading, 5)
+                .onChange(of: fieldText) { _, _ in
+                    if type == .password {
+                        withAnimation(.snappy) {
+                            errorText = isPasswordValid ? "" : "Password must be 8+ characters, include upper/lowercase letters, a number, and a special character."
+                        }
+                    } else if type == .email {
+                        withAnimation(.snappy) {
+                            errorText = isEmailValid ? "" : "Please enter a valid email address."
+                        }
+                    }
                 }
-                .padding(.trailing, 8)
+                
+                if type == .password {
+                    Button(action: {
+                        isSecure.toggle()
+                    }) {
+                        Image(systemName: isSecure ? "eye.slash" : "eye")
+                            .foregroundColor(.gray)
+                    }
+                    .padding(.trailing, 8)
+                }
             }
         }
         .padding(.vertical, 12)
@@ -83,10 +109,7 @@ struct RoundedTextField: View {
 struct RoundedTextFieldView_Previews: PreviewProvider {
     static var previews: some View {
         VStack(spacing: 20) {
-            RoundedTextField(hintText: "Normal text", type: .normal)
-            RoundedTextField(hintText: "Email", type: .email)
-            RoundedTextField(hintText: "Password", type: .password)
-            RoundedTextField(hintText: "Phone number", type: .phone)
+           
         }
         .padding()
     }
