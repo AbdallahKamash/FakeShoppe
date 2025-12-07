@@ -9,14 +9,17 @@ import Combine
 import SwiftUI
 
 final class Router: ObservableObject {
+    
     @Published var path = NavigationPath()
     @Published var root: Route = .start
+    @Published var lastScreenPopped: Bool = false
     
     func push(_ route: Route) {
         path.append(route)
     }
     
     func pop() {
+        lastScreenPopped = true
         path.removeLast()
     }
     
@@ -41,11 +44,12 @@ final class Router: ObservableObject {
     }
 }
 
-enum Route: Hashable {
+enum Route: Hashable, Equatable {
     case start
     case login
     case createAccount
-    case password
+    case password(profile: Profile?)
     case passwordRecoveryFlow
     case homepage
+    case welcome
 }

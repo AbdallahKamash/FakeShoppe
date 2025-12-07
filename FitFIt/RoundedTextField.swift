@@ -15,6 +15,7 @@ enum TextFieldType {
 }
 
 struct RoundedTextField: View {
+    @EnvironmentObject var router: Router
     @State private var isSecure: Bool = true
     @Binding var fieldText: String
     
@@ -22,6 +23,8 @@ struct RoundedTextField: View {
     var type: TextFieldType = .normal
     
     @Binding var errorText: String
+    
+    @FocusState private var focus: Bool
     
     private var isPasswordValid: Bool {
         let password = fieldText
@@ -54,10 +57,10 @@ struct RoundedTextField: View {
                 
                 ZStack {
                     if type == .password && isSecure {
-                        SecureField(hintText, text: $fieldText)
+                        SecureField(hintText, text: $fieldText).focused($focus)
                             .keyboardType(keyboardType)
                     } else {
-                        TextField(hintText, text: $fieldText)
+                        TextField(hintText, text: $fieldText).focused($focus)
                             .keyboardType(keyboardType)
                     }
                 }
@@ -86,6 +89,12 @@ struct RoundedTextField: View {
                     }
                     .padding(.trailing, 8)
                 }
+            }
+        }
+        .onAppear {
+            if router.lastScreenPopped {
+                focus = false
+                router.lastScreenPopped = false
             }
         }
         .padding(.vertical, 12)

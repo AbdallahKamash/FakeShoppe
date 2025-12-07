@@ -5,15 +5,57 @@
 //  Created by Abdallah Kamash on 3/12/2025.
 //
 import SwiftUI
+import Combine
+
+@MainActor
+final class LoginViewModel: ObservableObject {
+    @Published var email: String = ""
+    @Published var errorText: String = ""
+    @Published var isLoading: Bool = false
+    
+    private static let emailRegex = #"^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#
+    private static let invalidEmailMessage = "Please enter a valid email address."
+    private static let emptyEmailMessage = "Email is required."
+    private static let notFoundMessage = "No account found with this email."
+    
+    func resetError() {
+        errorText = ""
+    }
+    
+    func validateEmail() -> Bool {
+        resetError()
+        
+        guard !email.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            errorText = Self.emptyEmailMessage
+            return false
+        }
+        
+        let isValid = NSPredicate(format: "SELF MATCHES %@", Self.emailRegex).evaluate(with: email)
+        guard isValid else {
+            errorText = Self.invalidEmailMessage
+            return false
+        }
+        
+        return true
+    }
+    
+    func setNotFoundError() {
+        errorText = Self.notFoundMessage
+    }
+}
+
+private enum LoginField: Hashable {
+    case email
+}
 
 struct LoginView: View {
-    @Environment(\.dismiss) var dismiss
     @EnvironmentObject var router: Router
+    @EnvironmentObject var authManager: AuthManager
     @Environment(\.bgNamespace) private var bgNamespace
     
-    @State private var email = ""
-    @State private var errorText = ""
-
+    @StateObject private var vm = LoginViewModel()
+    @FocusState private var focusedField: LoginField?
+    
     var body: some View {
         ZStack(alignment: .top) {
             if let _ = bgNamespace {
@@ -34,21 +76,85 @@ struct LoginView: View {
                     ).foregroundStyle(Color.blueIce).offset(x: 150, y: 300)
                 }.ignoresSafeArea()
             }
-            VStack(alignment: .leading) {
+            
+            VStack(alignment: .leading, spacing: 16) {
                 Spacer()
-                Text("Login").font(.raleway(50).bold())
-                Text("Welcome Back!").font(.nunitoSans(19).weight(.light)).padding(.top, 10)
-                RoundedTextField(fieldText: $email, hintText: "Email", errorText: $errorText).padding(.bottom)
-                LongButton(text: "Next", fill: true) {
-                    withAnimation(.easeInOut(duration: 0.5)) {
-                        router.push(.password)
-                    }
+                
+                Text("Login")
+                    .font(.raleway(50).bold())
+                Text("Welcome Back!")
+                    .font(.nunitoSans(19).weight(.light))
+                    .padding(.top, 4)
+                
+                RoundedTextField(
+                    fieldText: $vm.email,
+                    hintText: "Email",
+                    type: .email,
+                    errorText: .constant("")
+                )
+                .focused($focusedField, equals: .email)
+                .submitLabel(.go)
+                .onSubmit(handleSubmit)
+                .onChange(of: vm.email) { _, _ in vm.resetError() }
+                
+                if !vm.errorText.isEmpty {
+                    Text(vm.errorText)
+                        .foregroundColor(.red)
+                        .font(.caption)
+                        .transition(.opacity)
+                        .accessibilityIdentifier("login_error_text")
                 }
+                
+                LongButton(text: "Next", fill: true) { handleSubmit() }
+                    .disabled(vm.isLoading)
+                
                 LongButton(text: "Cancel", fill: false) {
-                    dismiss()
+                    dismissKeyboard()
+                    router.pop()
                 }
-            }.padding(.horizontal)
+                .disabled(vm.isLoading)
+            }
+            .padding(.horizontal)
+            .contentShape(Rectangle())
+            .onTapGesture { dismissKeyboard() }
+            
+            if vm.isLoading {
+                ProgressInWorkView(val: $vm.isLoading)
+            }
         }
+        .onAppear { focusedField = .email }
+    }
+    
+    private func handleSubmit() {
+        dismissKeyboard()
+        guard vm.validateEmail() else {
+            focusedField = .email
+            return
+        }
+        
+        Task { @MainActor in
+            vm.isLoading = true
+            let exists = await authManager.checkIfEmailExists(email: vm.email)
+            vm.isLoading = false
+            
+            if exists {
+                if let userId = await getUserIdByEmail(vm.email),
+                   let profile = await fetchProfile(userId: userId) {
+                    
+                    router.push(.password(profile: profile))
+                } else {
+                    vm.setNotFoundError()
+                    focusedField = .email
+                }
+            } else {
+                vm.setNotFoundError()
+                focusedField = .email
+            }
+        }
+    }
+    
+    private func dismissKeyboard() {
+        focusedField = nil
     }
 }
 

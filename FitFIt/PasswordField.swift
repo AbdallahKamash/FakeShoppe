@@ -1,3 +1,10 @@
+//
+// PasswordField.swift
+// FitFit
+//
+// Created by Abdallah Kamash on 5/12/2025
+//
+
 import SwiftUI
 
 struct PasswordField: View {
@@ -8,7 +15,6 @@ struct PasswordField: View {
     var rightAction: () -> Void = {}
     var wrongAction: () -> Void = {}
     
-    // Configuration
     let length: Int
     
     @State private var digits: [String]
@@ -36,7 +42,6 @@ struct PasswordField: View {
                         keyboardType: numbersOnly ? .numberPad : .asciiCapable,
                         textColor: isPin ? .label : .clear
                     ) {
-                        // This closure handles "Delete on EMPTY field"
                         if digits[i].isEmpty && i > 0 {
                             focusedIndex = i - 1
                         }
@@ -81,10 +86,8 @@ struct PasswordField: View {
         let filtered = numbersOnly ? new.filter { $0.isNumber } : new
         
         if filtered.isEmpty && old.isEmpty {
-            // Already empty, handled by BackspaceTextField closure
             digits[index] = ""
         } else if filtered.count > 1 {
-            // Paste or Fast Typing
             digits[index] = String(filtered.prefix(1))
             if index < length - 1 {
                 focusedIndex = index + 1
@@ -93,7 +96,6 @@ struct PasswordField: View {
                 print("Final: \(digits.joined())")
             }
         } else if filtered.count == 1 {
-            // Valid Entry
             digits[index] = filtered
             if index < length - 1 {
                 focusedIndex = index + 1
@@ -125,7 +127,6 @@ struct PasswordField: View {
     }
 }
 
-// MARK: - Visual Modifiers
 struct FieldStyleModifier: ViewModifier {
     let isPin: Bool
     let isFilled: Bool
@@ -133,7 +134,6 @@ struct FieldStyleModifier: ViewModifier {
     
     func body(content: Content) -> some View {
         if isPin {
-            // Original Square Look
             content
                 .font(.custom("Raleway", size: 24).bold())
                 .frame(width: 49, height: 52)
@@ -142,21 +142,17 @@ struct FieldStyleModifier: ViewModifier {
                 .multilineTextAlignment(.center)
                 .animation(.bouncy, value: isInvalid)
         } else {
-            // Circle Password Look
             ZStack {
-                content // The hidden text field logic sits here
-                
-                // The Visual Overlay
+                content
                 Circle()
                     .fill(isInvalid ? .red : isFilled ? Color.bluePure : Color.grayLight6)
                     .frame(width: 20, height: 20).animation(.bouncy, value: isFilled).animation(.none, value: isInvalid)
             }
-            .frame(width: 30, height: 40) // Touch target size
+            .frame(width: 30, height: 40)
         }
     }
 }
 
-// MARK: - UIKit Wrapper
 private struct BackspaceTextField: UIViewRepresentable {
     @Binding var text: String
     var isSecure: Bool
@@ -172,7 +168,7 @@ private struct BackspaceTextField: UIViewRepresentable {
         tf.textAlignment = .center
         tf.isSecureTextEntry = isSecure
         tf.textColor = textColor
-        tf.tintColor = textColor == .clear ? .clear : .systemBlue // Hide cursor if text is hidden
+        tf.tintColor = textColor == .clear ? .clear : .systemBlue
         
         if let descriptor = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body).withDesign(.default)?.withSymbolicTraits(.traitBold) {
             tf.font = UIFont(descriptor: descriptor, size: 24)
@@ -208,7 +204,6 @@ private struct BackspaceTextField: UIViewRepresentable {
             if (text ?? "").isEmpty { (delegate as? Coordinator)?.onBackspaceWhenEmpty() }
             super.deleteBackward()
         }
-        // Fix for cursor jumping or selection issues in some contexts
         override func closestPosition(to point: CGPoint) -> UITextPosition? {
             let beginning = self.beginningOfDocument
             let end = self.position(from: beginning, offset: self.text?.count ?? 0)
@@ -217,7 +212,6 @@ private struct BackspaceTextField: UIViewRepresentable {
     }
 }
 
-// MARK: - Previews
 #Preview("Pin Mode") {
     PasswordField(isPin: true, length: 4)
 }
