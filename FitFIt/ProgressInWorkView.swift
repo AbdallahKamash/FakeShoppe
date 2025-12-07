@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ProgressInWorkView<Value: Equatable>: View {
-    @Binding var val: Value
+    var val: Value
 
     var body: some View {
         ZStack {
@@ -19,8 +19,4 @@ struct ProgressInWorkView<Value: Equatable>: View {
                 .animation(.snappy, value: val)
         }
     }
-}
-
-#Preview {
-    ProgressInWorkView(val: .constant(true))
 }

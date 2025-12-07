@@ -136,7 +136,7 @@ struct CreateAccountView: View {
                 .defaultScrollAnchor(.bottom)
             }
             if vm.isSigningUp {
-                ProgressInWorkView(val: $vm.isSigningUp)
+                ProgressInWorkView(val: vm.isSigningUp)
             }
         }
     }
@@ -150,7 +150,7 @@ struct CreateAccountView: View {
             UIApplication.shared.closeKeyboard()
             vm.isSigningUp = true
             
-            if await authManager.checkIfEmailExists(email: vm.email) {
+            if await authManager.checkIfEmailExists(vm.email) {
                 vm.generalError = "Email already in use. Try logging in instead."
                 focusedField = .email
                 vm.isSigningUp = false

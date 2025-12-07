@@ -11,12 +11,23 @@ import SwiftUI
 struct FitFitApp: App {
     @StateObject private var router = Router()
     @StateObject private var authManager = AuthManager()
-
+    
     var body: some Scene {
         WindowGroup {
             NavigationRootView()
-                .environmentObject(router)
                 .environmentObject(authManager)
+                .environmentObject(router)
+                .onOpenURL { url in
+                    if url.scheme == "fitfit", url.host == "recovery" {
+                        Task {
+                            await authManager.handleRecoverySession()
+                            router.reset()
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                                router.push(.resetPassword)
+                            }
+                        }
+                    }
+                }
         }
     }
 }

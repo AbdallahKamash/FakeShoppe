@@ -1,5 +1,5 @@
 //
-//  PasswordRecoveryFlowView.swift
+//  ForgotPasswordView.swift
 //  FitFIt
 //
 //  Created by Abdallah Kamash on 4/12/2025.
@@ -8,30 +8,28 @@
 
 import SwiftUI
 
-enum RecoveryStep: Int {
-    case methodSelection = 0
-    case codeEntry = 1
-    case newPassword = 2
-}
-
 enum RecoveryMethod {
     case sms
     case email
 }
 
-struct PasswordRecoveryFlowView: View {
-    @State private var selectedMethod: RecoveryMethod = .sms
-    @State private var currentPage: Int? = 0
+struct ForgotPasswordView: View {
+    @State private var selectedMethod: RecoveryMethod = .email
+    @State var currentPage: Int? = 0
     @EnvironmentObject var router: Router
+    @EnvironmentObject var authManager: AuthManager
     
     @State private var newPassword = ""
     @State private var newPasswordRepeat = ""
     @State private var errorText = ""
+    @State private var passwordError = ""
+    @State private var digits: [String] = ["", "", "", "", "", ""]
+    @State private var isLoading = false
     
-    let buttonText:[String] = ["Next", "Send Again", "Save"]
+    let buttonText:[String] = ["Next", "Send Again"]
     
     var body: some View {
-        let tabText = ["How would you like to \nrestore your password?", "Enter 5-digits code we sent \nyou on your \(selectedMethod == .sms ? "phone number" : "Email address")", "Please, setup a new password\nfor your account"]
+        let tabText = ["How would you like to \nrestore your password?", "We sent you a recovery link\nto your email:"]
         GeometryReader { gm in
             ZStack(alignment: .top) {
                 Color.clear.overlay(alignment: .top) {
@@ -62,11 +60,9 @@ struct PasswordRecoveryFlowView: View {
                                 .clipShape(Circle())
                         }
                     
-                    Text(
-                        currentPage == 2 ? "Setup new Password" : "Password Recovery"
-                    )
-                    .font(.raleway(21).weight(.bold))
-                    .padding(.top, 10)
+                    Text( "Password Recovery")
+                        .font(.raleway(21).weight(.bold))
+                        .padding(.top, 10)
                     
                     Text(tabText[currentPage!])
                         .font(.nunitoSans(19).weight(.light))
@@ -80,7 +76,7 @@ struct PasswordRecoveryFlowView: View {
                                         text: "SMS",
                                         isSelected: selectedMethod == .sms,
                                         onTap: { selectedMethod = .sms }
-                                    )
+                                    ).disabled(true)
                                     
                                     RadioCapsule(
                                         text: "Email",
@@ -94,36 +90,34 @@ struct PasswordRecoveryFlowView: View {
                             
                             VStack(spacing: 12) {
                                 
-                                Text(selectedMethod == .sms ? "+21891*****63" : "abd**********h@******k.com").font(.nunitoSans(16).bold())
-                                
-                                PasswordField(isPin: true, length: 5, numbersOnly: true, rightAction: {
-                                    withAnimation(.bouncy) {
-                                        currentPage = 2
-                                    }
-                                })
+                                Text(selectedMethod == .sms ? "+21891*****63" : authManager.currentProfile.email).font(.nunitoSans(16).bold())
                             }
                             .frame(width: gm.size.width)
                             .id(1)
-
-                            VStack(spacing: 20) {
-                                RoundedTextField(fieldText: $newPassword, hintText: "New Password", type: .password, errorText: $errorText)
-                                RoundedTextField(fieldText: $newPasswordRepeat, hintText: "Repeat Password", type: .password, errorText: $errorText)
-                            }.padding(.horizontal)
-                                .frame(width: gm.size.width)
-                                .id(2)
+                            
                         }.scrollTargetLayout()
-                        .frame(height: 150)
+                            .frame(height: 150)
                     }.scrollIndicators(.never)
                         .scrollTargetBehavior(.paging)
                         .scrollDisabled(true)
                         .scrollPosition(id: $currentPage, anchor: .center)
                     Group {
                         LongButton(text: buttonText[currentPage!]) {
-                            withAnimation(.snappy) {
-                                if currentPage == 0 {
-                                    currentPage = 1
-                                } else if currentPage == 1 {
-                                    currentPage = 2
+                            Task {
+                                do {
+                                    isLoading = true
+                                    try await authManager.sendPasswordRecoveryEmail(email: authManager.currentProfile.email)
+                                    await MainActor.run {
+                                        withAnimation(.snappy) {
+                                            currentPage = 1
+                                        }
+                                        isLoading = false
+                                    }
+                                } catch {
+                                    await MainActor.run {
+                                        errorText = error.localizedDescription
+                                        isLoading = false
+                                    }
                                 }
                             }
                         }.padding(.horizontal, currentPage == 1 ? 50 : 50)
@@ -132,11 +126,15 @@ struct PasswordRecoveryFlowView: View {
                         }
                     }.padding(.horizontal)
                 }
+                if isLoading {
+                    ProgressInWorkView(val: isLoading)
+                }
             }
         }.navigationBarBackButtonHidden()
+            .onAppear() {
+                withAnimation(.snappy) {
+                    currentPage = currentPage
+                }
+            }
     }
-}
-
-#Preview {
-    PasswordRecoveryFlowView()
 }

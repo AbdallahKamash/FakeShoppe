@@ -119,7 +119,7 @@ struct LoginView: View {
             .onTapGesture { dismissKeyboard() }
             
             if vm.isLoading {
-                ProgressInWorkView(val: $vm.isLoading)
+                ProgressInWorkView(val: vm.isLoading)
             }
         }
         .onAppear { focusedField = .email }
@@ -134,14 +134,13 @@ struct LoginView: View {
         
         Task { @MainActor in
             vm.isLoading = true
-            let exists = await authManager.checkIfEmailExists(email: vm.email)
+            let exists = await authManager.checkIfEmailExists(vm.email)
             vm.isLoading = false
             
             if exists {
-                if let userId = await getUserIdByEmail(vm.email),
-                   let profile = await fetchProfile(userId: userId) {
-                    
-                    router.push(.password(profile: profile))
+                if let userId = await authManager.getUserIdByEmail(vm.email),
+                   let _ = await authManager.fetchProfile(userId: userId) {
+                    router.push(.password)
                 } else {
                     vm.setNotFoundError()
                     focusedField = .email

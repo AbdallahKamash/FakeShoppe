@@ -1,0 +1,139 @@
+//
+//  ResetPasswordView.swift
+//  FitFIt
+//
+//  Created by Abdallah Kamash on 7/12/2025.
+//
+
+
+//
+//  PasswordRecoveryFlowView.swift
+//  FitFIt
+//
+//  Created by Abdallah Kamash on 4/12/2025.
+//
+
+
+import SwiftUI
+
+struct ResetPasswordView: View {
+    @EnvironmentObject var router: Router
+    @EnvironmentObject var authManager: AuthManager
+    
+    @State private var newPassword = ""
+    @State private var newPasswordRepeat = ""
+    @State private var errorText = ""
+    @State private var passwordError = ""
+    @State private var isLoading = false
+    
+    var body: some View {
+        return GeometryReader { gm in
+            ZStack(alignment: .top) {
+                Color.clear.overlay(alignment: .top) {
+                    Image("island-1").renderingMode(.template)
+                        .resizable()
+                        .frame(width: 400, height: 124*4)
+                        .foregroundStyle(Color.blueIce)
+                        .rotationEffect(.degrees(0))
+                        .offset(x: 100, y: -220)
+                    
+                    Image("island-1").renderingMode(.template)
+                        .resizable()
+                        .frame(width: 300, height: 124*4)
+                        .foregroundStyle(Color.bluePure)
+                        .rotationEffect(.degrees(45))
+                        .offset(x: -220, y: 100,)
+                }.ignoresSafeArea()
+                VStack(spacing: 20) {
+                    Spacer()
+                    Circle()
+                        .frame(width: 105, height: 105)
+                        .foregroundStyle(.white)
+                        .shadow(radius: 2)
+                        .overlay {
+                            Image("artist21")
+                                .resizable()
+                                .frame(width: 91, height: 91)
+                                .clipShape(Circle())
+                        }
+                    
+                    Text("Password Recovery")
+                        .font(.raleway(21).weight(.bold))
+                        .padding(.top, 10)
+                    
+                    Text("Please, setup a new password\nfor your account")
+                        .font(.nunitoSans(19).weight(.light))
+                        .multilineTextAlignment(.center)
+                        .padding(.vertical, 20)
+                    
+                    RoundedTextField(
+                        fieldText: $newPassword,
+                        hintText: "New Password",
+                        type: .password,
+                        errorText: $passwordError
+                    )
+                    .onChange(of: newPassword) { _, _ in
+                        passwordError = ""
+                    }
+                    
+                    RoundedTextField(
+                        fieldText: $newPasswordRepeat,
+                        hintText: "Repeat Password",
+                        type: .password,
+                        errorText: .constant("")
+                    )
+                    .onChange(of: newPasswordRepeat) { _, _ in
+                        passwordError = ""
+                        errorText = ""
+                    }
+                    
+                    if !errorText.isEmpty {
+                        Text(errorText)
+                            .font(.nunitoSans(13))
+                            .foregroundStyle(.red)
+                            .padding(.top, 4)
+                    }
+                    
+                    Group {
+                        LongButton(text: "Save") {
+                            Task {
+                                isLoading = true
+                                errorText = ""
+                                
+                                if !passwordError.isEmpty {
+                                    errorText = passwordError
+                                    isLoading = false
+                                    return
+                                }
+                                
+                                // 2. Check passwords match
+                                guard newPassword == newPasswordRepeat else {
+                                    errorText = "Passwords do not match"
+                                    isLoading = false
+                                    return
+                                }
+                                
+                                do {
+                                    try await authManager.resetPasswordFromRecoveryLink(newPassword: newPassword)
+                                    router.reset()
+                                    isLoading = false
+                                } catch {
+                                    await MainActor.run {
+                                        errorText = error.localizedDescription
+                                        isLoading = false
+                                    }
+                                }
+                            }
+                        }.padding(.horizontal, 50)
+                        LongButton(text: "Cancel", fill: false) {
+                            router.pop()
+                        }
+                    }
+                }.padding(.horizontal)
+                if isLoading {
+                    ProgressInWorkView(val: isLoading)
+                }
+            }
+        }.navigationBarBackButtonHidden()
+    }
+}

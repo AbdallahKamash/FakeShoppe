@@ -9,8 +9,6 @@ import SwiftUI
 import Combine
 import Supabase
 
-// MARK: - Supabase Client
-
 let supabase = SupabaseClient(
     supabaseURL: URL(string: "https://vgzraiyoyblcfuzgutcc.supabase.co")!,
     supabaseKey: "sb_publishable_EBGW45MPXmEgF1gqODJw9Q_cCDPKKjO",
@@ -21,20 +19,17 @@ let supabase = SupabaseClient(
     )
 )
 
-// MARK: - Auth State
-
 enum AuthState {
     case loading
     case authenticated(User)
     case unauthenticated
 }
 
-// MARK: - Auth Manager
-
 @MainActor
 final class AuthManager: ObservableObject {
     
     @Published var authState: AuthState = .loading
+    @Published var currentProfile: Profile = Profile(id: "", name: "", email: "", image: nil)
     
     init() {
         Task {
@@ -42,8 +37,6 @@ final class AuthManager: ObservableObject {
             observeAuthChanges()
         }
     }
-    
-    // MARK: Initial Session
     
     private func loadInitialSession() async {
         do {
@@ -104,14 +97,109 @@ final class AuthManager: ObservableObject {
         )
         
         authState = .authenticated(response.user)
+        
+        // Fetch and store profile
+        if let userId = response.user.id.uuidString as String? {
+            _ = await fetchProfile(userId: userId)
+        }
     }
     
     func signOut() async {
         try? await supabase.auth.signOut()
         authState = .unauthenticated
     }
+    
+    func sendPasswordRecoveryEmail(email: String) async throws {
+        try await supabase.auth.resetPasswordForEmail(
+            email,
+            redirectTo: URL(string: "fitfit://recovery")
+        )
+    }
+
+    func handleRecoverySession() async {
+        do {
+            let session = try await supabase.auth.session
+            guard !session.isExpired else {
+                authState = .unauthenticated
+                return
+            }
+
+            authState = .authenticated(session.user)
+        } catch {
+            authState = .unauthenticated
+        }
+    }
+    
+    func resetPasswordFromRecoveryLink(newPassword: String) async throws {
+        try await supabase.auth.update(
+            user: UserAttributes(password: newPassword)
+        )
+    }
+    
+    func currentUser() -> User? {
+        supabase.auth.currentUser
+    }
+    
+    func fetchProfile(userId: String) async -> Profile? {
+        do {
+            let response = try await supabase
+                .from("profiles")
+                .select("*")
+                .eq("id", value: userId)
+                .single()
+                .execute()
+            
+            let profile = try JSONDecoder().decode(Profile.self, from: response.data)
+            // Store it globally in AuthManager
+            await MainActor.run {
+                self.currentProfile = profile
+            }
+            return profile
+        } catch {
+            print("Fetch profile error:", error)
+            return nil
+        }
+    }
+
+    func getUserIdByEmail(_ email: String) async -> String? {
+        do {
+            let response = try await supabase
+                .from("profiles")
+                .select("id")
+                .eq("email", value: email)
+                .single()
+                .execute()
+            
+            struct IdResult: Codable { let id: String }
+            let result = try JSONDecoder().decode(IdResult.self, from: response.data)
+            return result.id
+        } catch {
+            print("Error fetching userId for email:", error)
+            return nil
+        }
+    }
+
+    func updateProfile(userId: String, name: String?, image: String?) async {
+        var updates: [String: String?] = [:]
+        if let name { updates["name"] = name }
+        if let image { updates["image"] = image }
         
-    func checkIfEmailExists(email: String) async -> Bool {
+        _ = try? await supabase
+            .from("profiles")
+            .update(updates)
+            .eq("id", value: userId)
+            .execute()
+    }
+
+    func resetPassword(email: String) async {
+        do {
+            try await supabase.auth.resetPasswordForEmail(email)
+        } catch {
+            print("Reset password error:", error)
+        }
+    }
+    
+    func checkIfEmailExists(_ email: String) async -> Bool {
         do {
             let response = try await supabase
                 .from("profiles")
@@ -125,10 +213,6 @@ final class AuthManager: ObservableObject {
             return false
         }
     }
-    
-    func currentUser() -> User? {
-        supabase.auth.currentUser
-    }
 }
 
 struct Profile: Codable, Hashable, Equatable {
@@ -136,60 +220,6 @@ struct Profile: Codable, Hashable, Equatable {
     let name: String
     let email: String
     let image: String?
-}
-
-func fetchProfile(userId: String) async -> Profile? {
-    do {
-        let response = try await supabase
-            .from("profiles")
-            .select("*")
-            .eq("id", value: userId)
-            .single()
-            .execute()
-        
-        return try JSONDecoder().decode(Profile.self, from: response.data)
-    } catch {
-        print("Fetch profile error:", error)
-        return nil
-    }
-}
-
-func getUserIdByEmail(_ email: String) async -> String? {
-    do {
-        let response = try await supabase
-            .from("profiles")
-            .select("id")
-            .eq("email", value: email)
-            .single()
-            .execute()
-        
-        struct IdResult: Codable { let id: String }
-        let result = try JSONDecoder().decode(IdResult.self, from: response.data)
-        return result.id
-    } catch {
-        print("Error fetching userId for email:", error)
-        return nil
-    }
-}
-
-func updateProfile(userId: String, name: String?, image: String?) async {
-    var updates: [String: String?] = [:]
-    if let name { updates["name"] = name }
-    if let image { updates["image"] = image }
-    
-    _ = try? await supabase
-        .from("profiles")
-        .update(updates)
-        .eq("id", value: userId)
-        .execute()
-}
-
-func resetPassword(email: String) async {
-    do {
-        try await supabase.auth.resetPasswordForEmail(email)
-    } catch {
-        print("Reset password error:", error)
-    }
 }
 
 func imageToBase64String(_ img: UIImage?) -> String? {

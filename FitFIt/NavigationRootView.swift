@@ -17,10 +17,11 @@ struct NavigationRootView: View {
         case .start: StartView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
         case .login: LoginView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
         case .createAccount: CreateAccountView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-        case .password(let profile): PasswordView(pf: profile!).environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
+        case .password: PasswordView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
         case .homepage: HomePageView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-        case .passwordRecoveryFlow: PasswordRecoveryFlowView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
+        case .forgotPassword: ForgotPasswordView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
         case .welcome: WelcomeView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
+        case .resetPassword: ResetPasswordView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
         }
     }
     
@@ -33,10 +34,11 @@ struct NavigationRootView: View {
                     case .start: StartView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
                     case .login: LoginView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
                     case .createAccount: CreateAccountView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-                    case .password(let profile): PasswordView(pf: profile!).environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
+                    case .password: PasswordView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
                     case .homepage: HomePageView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-                    case .passwordRecoveryFlow: PasswordRecoveryFlowView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
+                    case .forgotPassword: ForgotPasswordView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
                     case .welcome: WelcomeView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
+                    case .resetPassword: ResetPasswordView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
                     }
                 }
         }

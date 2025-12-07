@@ -48,8 +48,9 @@ enum Route: Hashable, Equatable {
     case start
     case login
     case createAccount
-    case password(profile: Profile?)
-    case passwordRecoveryFlow
+    case password
+    case forgotPassword
+    case resetPassword
     case homepage
     case welcome
 }

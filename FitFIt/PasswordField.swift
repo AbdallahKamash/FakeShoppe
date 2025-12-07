@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct PasswordField: View {
+    @Binding var digits: [String]
     var isPin = false
     var obscured = false
     var isSecured: Bool = false
@@ -17,11 +18,10 @@ struct PasswordField: View {
     
     let length: Int
     
-    @State private var digits: [String]
     @FocusState private var focusedIndex: Int?
     @State private var isInvalid = false
     
-    init(isPin: Bool = false, obscured: Bool = true, length: Int, isSecured: Bool = false, numbersOnly: Bool = false, rightAction: @escaping () -> Void = {}, wrongAction: @escaping () -> Void = {}) {
+    init(digits: Binding<[String]>, isPin: Bool = false, obscured: Bool = true, length: Int, isSecured: Bool = false, numbersOnly: Bool = false, rightAction: @escaping () -> Void = {}, wrongAction: @escaping () -> Void = {}) {
         self.isPin = isPin
         self.obscured = obscured
         self.length = length
@@ -29,7 +29,7 @@ struct PasswordField: View {
         self.numbersOnly = numbersOnly
         self.rightAction = rightAction
         self.wrongAction = wrongAction
-        self._digits = State(initialValue: Array(repeating: "", count: length))
+        self._digits = digits
     }
     
     var body: some View {
@@ -210,12 +210,4 @@ private struct BackspaceTextField: UIViewRepresentable {
             return end
         }
     }
-}
-
-#Preview("Pin Mode") {
-    PasswordField(isPin: true, length: 4)
-}
-
-#Preview("Password Mode") {
-    PasswordField(isPin: false, length: 6)
 }

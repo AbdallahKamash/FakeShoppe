@@ -7,37 +7,14 @@
 import SwiftUI
 import Combine
 
-@MainActor
-final class PasswordViewModel: ObservableObject {
-    @Published var errorText = ""
-    @Published var passwordError = ""
-    @Published var password = ""
-    @Published var name = ""
-    @Published var email = ""
-    @Published var userID = ""
-    @Published var isLoading = false
-    @Published var img: UIImage?
-
-    let pf: Profile
-    private var router: Router!
-    private var authManager: AuthManager!
-
-    init(pf: Profile) {
-        self.pf = pf
-    }
-
-    func configure(router: Router, authManager: AuthManager) -> PasswordViewModel {
-        self.router = router
-        self.authManager = authManager
-        return self
-    }
+struct PasswordView: View {
+    @EnvironmentObject var router: Router
+    @EnvironmentObject var authManager: AuthManager
     
-    func setup() {
-        img = base64StringToImage(pf.image)
-        name = pf.name
-        email = pf.email
-        userID = pf.id
-    }
+    @State private var errorText = ""
+    @State private var passwordError = ""
+    @State private var password = ""
+    @State private var isLoading = false
     
     func attemptSignIn() {
         UIApplication.shared.closeKeyboard()
@@ -60,8 +37,7 @@ final class PasswordViewModel: ObservableObject {
                     }
                     return
                 }
-                let email = pf.email
-                try await authManager.signIn(email: email, password: password)
+                try await authManager.signIn(email: authManager.currentProfile.email, password: password)
                 await MainActor.run {
                     isLoading = false
                     router.replaceWith(.welcome)
@@ -74,23 +50,9 @@ final class PasswordViewModel: ObservableObject {
             }
         }
     }
-}
-
-struct PasswordView: View {
-    @EnvironmentObject var router: Router
-    @EnvironmentObject var authManager: AuthManager
-    let pf: Profile
-    
-    @StateObject private var vm: PasswordViewModel
-
-    init(pf: Profile) {
-        self.pf = pf
-        _vm = StateObject(wrappedValue: PasswordViewModel(pf: pf))
-    }
 
     var body: some View {
-        let _ = vm.configure(router: router, authManager: authManager)
-        return ZStack(alignment: .top) {
+        ZStack(alignment: .top) {
             Color.clear.overlay(alignment: .top) {
                 Image("island-1").renderingMode(.template).resizable().frame(
                     width: 400, height: 124 * 4
@@ -102,7 +64,7 @@ struct PasswordView: View {
             }.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .center) {
-                    if let i = vm.img {
+                    if let i = base64StringToImage(authManager.currentProfile.image) {
                         Image(uiImage: i).resizable().frame(width: 91, height: 91).clipShape(
                             Circle())
                     } else {
@@ -112,23 +74,26 @@ struct PasswordView: View {
                                     Circle())
                             }
                     }
-                    Text("Hello, \(firstName(pf.name))!!").font(.raleway(25).weight(.bold)).padding(.top, 10)
+                    Text("Hello, \(firstName(authManager.currentProfile.name))!!").font(.raleway(25).weight(.bold)).padding(.top, 10)
                     Text("Type your password").font(.nunitoSans(19).weight(.light)).padding(.top, 10)
                     
                     RoundedTextField(
-                        fieldText: $vm.password,
+                        fieldText: $password,
                         hintText: "Password",
                         type: .password,
-                        errorText: $vm.passwordError
+                        errorText: $passwordError
                     )
+                    .onChange(of: password) { _, _ in
+                        errorText = ""
+                    }
                     .submitLabel(.done)
                     .onSubmit {
-                        vm.attemptSignIn()
+                        attemptSignIn()
                     }
                     .padding(.bottom, 6)
                     
-                    if !vm.errorText.isEmpty {
-                        Text(vm.errorText)
+                    if !errorText.isEmpty {
+                        Text(errorText)
                             .font(.nunitoSans(13))
                             .foregroundStyle(.red)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -136,13 +101,13 @@ struct PasswordView: View {
                     }
                     
                     Button {
-                        router.push(.passwordRecoveryFlow)
+                        router.push(.forgotPassword)
                     } label: {
                         Text("Forgot your password?").font(.nunitoSans(15).weight(.light))
                     }
                     
                     LongButton(text: "Sign in") {
-                        vm.attemptSignIn()
+                        attemptSignIn()
                     }
                     
                     HStack(alignment: .center) {
@@ -155,12 +120,11 @@ struct PasswordView: View {
                     }
                 }.padding(.horizontal)
             }.defaultScrollAnchor(.bottom).scrollIndicators(.hidden)
-            if vm.isLoading {
-                ProgressInWorkView(val: $vm.isLoading)
+            if isLoading {
+                ProgressInWorkView(val: isLoading)
             }
         }.frame(maxWidth: .infinity).onAppear {
-            vm.setup()
+            
         }
     }
 }
-
