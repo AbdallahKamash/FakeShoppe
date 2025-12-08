@@ -72,15 +72,7 @@ struct PasswordView: View {
     
     var body: some View {
         ZStack(alignment: .top) {
-            Color.clear.overlay(alignment: .top) {
-                Image("island-1").renderingMode(.template).resizable().frame(
-                    width: 400, height: 124 * 4
-                ).foregroundStyle(Color.blueIce).offset(x: -100, y: -120)
-                Image("island-1").renderingMode(.template).resizable().frame(
-                    width: 300, height: 124 * 4
-                ).foregroundStyle(Color.bluePure).rotationEffect(.degrees(30)).offset(
-                    x: -100, y: -190)
-            }.ignoresSafeArea()
+            BackgroundIslands(count: 3)
             ScrollView {
                 VStack(alignment: .center) {
                     if let i = base64StringToImage(authManager.currentProfile.image) {

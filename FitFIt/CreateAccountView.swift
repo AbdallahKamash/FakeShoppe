@@ -61,21 +61,8 @@ struct CreateAccountView: View {
     }
     
     var body: some View {
-        ZStack {
             ZStack(alignment: .top) {
-                Image("island-1").renderingMode(.template)
-                    .resizable()
-                    .frame(width: 300, height: 372)
-                    .foregroundStyle(Color.blueIce)
-                    .offset(x: -100, y: -100)
-                
-                Image("island-1").renderingMode(.template)
-                    .resizable()
-                    .frame(width: 300, height: 372)
-                    .foregroundStyle(Color.bluePure)
-                    .rotationEffect(.degrees(90))
-                    .offset(x: 200, y: 20)
-                
+                BackgroundIslands(count: 3)
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         HStack {
@@ -144,7 +131,6 @@ struct CreateAccountView: View {
                 }
                 .scrollIndicators(.hidden)
                 .defaultScrollAnchor(.bottom)
-            }
             if vm.isLoading {
                 ProgressInWorkView(val: vm.isLoading)
             }

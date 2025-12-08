@@ -45,21 +45,7 @@ struct ResetPasswordView: View {
     var body: some View {
         return GeometryReader { gm in
             ZStack(alignment: .top) {
-                Color.clear.overlay(alignment: .top) {
-                    Image("island-1").renderingMode(.template)
-                        .resizable()
-                        .frame(width: 400, height: 124*4)
-                        .foregroundStyle(Color.blueIce)
-                        .rotationEffect(.degrees(0))
-                        .offset(x: 100, y: -220)
-                    
-                    Image("island-1").renderingMode(.template)
-                        .resizable()
-                        .frame(width: 300, height: 124*4)
-                        .foregroundStyle(Color.bluePure)
-                        .rotationEffect(.degrees(45))
-                        .offset(x: -220, y: 100)
-                }.ignoresSafeArea()
+                BackgroundIslands(count: 3)
                 VStack(spacing: 20) {
                     Spacer()
                     Circle()

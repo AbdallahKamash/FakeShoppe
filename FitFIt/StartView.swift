@@ -34,7 +34,7 @@ struct StartView: View {
                 } label: {
                     HStack(alignment: .center) {
                         Text("I already have an account")
-                            .font(Font.nunitoSans(15).weight(.light))
+                            .font(Font.nunitoSans(15).weight(.light)).foregroundStyle(.primary)
                         Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.bluePure)
                     }
                 }

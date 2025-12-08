@@ -52,21 +52,7 @@ struct ForgotPasswordView: View {
     var body: some View {
         GeometryReader { gm in
             ZStack(alignment: .top) {
-                Color.clear.overlay(alignment: .top) {
-                    Image("island-1").renderingMode(.template)
-                        .resizable()
-                        .frame(width: 400, height: 124*4)
-                        .foregroundStyle(Color.blueIce)
-                        .rotationEffect(.degrees(currentPage == 0 ? 45 : 0))
-                        .offset(x: currentPage != 1 ? -300 : 100, y: currentPage != 1 ? -120 : -220)
-                    
-                    Image("island-1").renderingMode(.template)
-                        .resizable()
-                        .frame(width: 300, height: 124*4)
-                        .foregroundStyle(Color.bluePure)
-                        .rotationEffect(.degrees(currentPage == 0 ? -45 : 0))
-                        .offset(x: currentPage != 1 ? -120 : -220, y: currentPage != 1 ? -300 : 100,)
-                }.ignoresSafeArea()
+                BackgroundIslands(count: 3)
                 VStack {
                     Spacer()
                     Group {

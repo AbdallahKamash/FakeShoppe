@@ -58,24 +58,7 @@ struct LoginView: View {
     
     var body: some View {
         ZStack(alignment: .top) {
-            if let _ = bgNamespace {
-                Color.clear.overlay(alignment: .top) {
-                    Image("island-1").renderingMode(.template).resizable().frame(
-                        width: 300, height: 124 * 3
-                    ).foregroundStyle(Color.blueIce).offset(x: -100, y: -100)
-                    Image("island-1").renderingMode(.template).resizable().frame(
-                        width: 300, height: 124 * 3
-                    ).foregroundStyle(Color.bluePure).rotationEffect(.degrees(30)).offset(
-                        x: -180, y: -200)
-                    Image("island-1").renderingMode(.template).resizable().frame(
-                        width: 300, height: 124 * 3
-                    ).foregroundStyle(Color.bluePure).rotationEffect(Angle(degrees: 90)).offset(
-                        x: 300, y: -50)
-                    Image("island-1").renderingMode(.template).resizable().frame(
-                        width: 400, height: 124 * 3
-                    ).foregroundStyle(Color.blueIce).offset(x: 150, y: 300)
-                }.ignoresSafeArea()
-            }
+            BackgroundIslands(count: 3)
             
             VStack(alignment: .leading, spacing: 16) {
                 Spacer()
