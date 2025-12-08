@@ -11,9 +11,9 @@ struct PasswordView: View {
     enum Field {
         case password
     }
-
+    
     @FocusState private var focusedField: Field?
-
+    
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
     
@@ -23,6 +23,7 @@ struct PasswordView: View {
     @State private var isLoading = false
     
     func attemptSignIn() {
+        errorText = ""
         UIApplication.shared.closeKeyboard()
         errorText = errorText.trimmingCharacters(in: .whitespacesAndNewlines)
         if !errorText.isEmpty {
@@ -43,20 +44,30 @@ struct PasswordView: View {
                     }
                     return
                 }
-                try await authManager.signIn(email: authManager.currentProfile.email, password: password)
-                await MainActor.run {
-                    isLoading = false
-                    router.replaceWith(.welcome)
+                let isVerified = await authManager.isEmailVerified(authManager.currentProfile.email)
+                
+                if isVerified {
+                    try await authManager.signIn(email: authManager.currentProfile.email, password: password)
+                    if authManager.currentProfile.firstTime {
+                        router.replaceWith(.welcome)
+                    } else {
+                        router.replaceWith(.homepage)
+                    }
+                } else {
+                    try await authManager.sendEmailVerification()
+                    router.backHomeThen(.verifyEmail)
                 }
+                
             } catch {
                 await MainActor.run {
                     isLoading = false
                     errorText = (error as NSError).localizedDescription
                 }
             }
+            self.isLoading = false
         }
     }
-
+    
     var body: some View {
         ZStack(alignment: .top) {
             Color.clear.overlay(alignment: .top) {
@@ -104,14 +115,28 @@ struct PasswordView: View {
                         Text(errorText)
                             .font(.nunitoSans(13))
                             .foregroundStyle(.red)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .frame(maxWidth: .infinity, alignment: .center)
                             .padding(.bottom, 8)
                     }
                     
                     Button {
-                        router.push(.forgotPassword)
+                        Task {
+                            isLoading = true
+                            
+                            let isVerified = await authManager.isEmailVerified(authManager.currentProfile.email)
+                            
+                                if isVerified {
+                                    router.push(.forgotPassword)
+                                } else {
+                                    errorText = "Email is not verified. We’ve sent you a verification email."
+                                    try? await authManager.sendEmailVerification()
+                                }
+                            
+                            isLoading = false
+                        }
                     } label: {
-                        Text("Forgot your password?").font(.nunitoSans(15).weight(.light))
+                        Text("Forgot your password?")
+                            .font(.nunitoSans(15).weight(.light))
                     }
                     
                     LongButton(text: "Sign in") {

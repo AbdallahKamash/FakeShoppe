@@ -27,6 +27,17 @@ struct FitFitApp: App {
                             }
                         }
                     }
+                    if url.scheme == "fitfit", url.host == "signup" {
+                        Task {
+                            await authManager.handleRecoverySession()
+                            await authManager.updateProfile(userId: authManager.currentProfile.id, name: nil, image: nil, verified: true, firstTime: true)
+                            if authManager.currentProfile.firstTime {
+                                router.replaceWith(.welcome)
+                            } else {
+                                router.replaceWith(.homepage)
+                            }
+                        }
+                    }
                 }
         }
     }

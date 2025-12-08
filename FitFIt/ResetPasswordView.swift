@@ -15,6 +15,7 @@
 
 
 import SwiftUI
+internal import Auth
 
 struct ResetPasswordView: View {
     enum Field {
@@ -64,7 +65,7 @@ struct ResetPasswordView: View {
                                 .clipShape(Circle())
                         }
                     
-                    Text("Password Recovery")
+                    Text(authManager.currentUser()?.id.uuidString ?? "HeeHee")
                         .font(.raleway(21).weight(.bold))
                         .padding(.top, 10)
                     

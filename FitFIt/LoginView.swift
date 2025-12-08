@@ -137,11 +137,9 @@ struct LoginView: View {
         Task { @MainActor in
             vm.isLoading = true
             let exists = await authManager.checkIfEmailExists(vm.email)
-            vm.isLoading = false
             
             if exists {
-                if let userId = await authManager.getUserIdByEmail(vm.email),
-                   let _ = await authManager.fetchProfile(userId: userId) {
+                if let _ = await authManager.fetchProfileByEmail(vm.email) {
                     router.push(.password)
                 } else {
                     vm.setNotFoundError()
@@ -151,6 +149,7 @@ struct LoginView: View {
                 vm.setNotFoundError()
                 focusedField = .email
             }
+            vm.isLoading = false
         }
     }
     

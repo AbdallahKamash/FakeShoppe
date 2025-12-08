@@ -29,7 +29,7 @@ enum AuthState {
 final class AuthManager: ObservableObject {
     
     @Published var authState: AuthState = .loading
-    @Published var currentProfile: Profile = Profile(id: "", name: "", email: "", image: nil)
+    @Published var currentProfile: Profile = Profile(id: "", name: "", email: "", image: nil, firstTime: true, verified: false)
     
     init() {
         Task {
@@ -50,12 +50,12 @@ final class AuthManager: ObservableObject {
             authState = .unauthenticated
         }
     }
-        
+    
     private func observeAuthChanges() {
         Task {
             await supabase.auth.onAuthStateChange { [weak self] (event: AuthChangeEvent, session: Session?) in
                 guard let self else { return }
-
+                
                 Task { @MainActor in
                     if let session {
                         if session.isExpired {
@@ -70,11 +70,12 @@ final class AuthManager: ObservableObject {
             }
         }
     }
-        
+    
     func signUp(email: String, password: String, name: String, image: String? = nil) async throws {
         let response = try await supabase.auth.signUp(
             email: email,
-            password: password
+            password: password,
+            redirectTo: URL(string: "fitfit://signup")
         )
         
         let userId = response.user.id.uuidString
@@ -85,9 +86,17 @@ final class AuthManager: ObservableObject {
                 "id": userId,
                 "name": name,
                 "email": email,
-                "image": image
+                "image": image,
+                "firstTime": "true",
+                "verified": "false"
             ])
             .execute()
+        
+        authState = .authenticated(response.user)
+        
+        if let userId = response.user.id.uuidString as String? {
+            _ = await fetchProfileByID(userId)
+        }
     }
     
     func signIn(email: String, password: String) async throws {
@@ -97,10 +106,8 @@ final class AuthManager: ObservableObject {
         )
         
         authState = .authenticated(response.user)
-        
-        // Fetch and store profile
         if let userId = response.user.id.uuidString as String? {
-            _ = await fetchProfile(userId: userId)
+            _ = await fetchProfileByID(userId)
         }
     }
     
@@ -108,14 +115,8 @@ final class AuthManager: ObservableObject {
         try? await supabase.auth.signOut()
         authState = .unauthenticated
     }
-    
-    func sendPasswordRecoveryEmail(email: String) async throws {
-        try await supabase.auth.resetPasswordForEmail(
-            email,
-            redirectTo: URL(string: "fitfit://recovery")
-        )
-    }
 
+    
     func handleRecoverySession() async {
         do {
             let session = try await supabase.auth.session
@@ -123,7 +124,7 @@ final class AuthManager: ObservableObject {
                 authState = .unauthenticated
                 return
             }
-
+            
             authState = .authenticated(session.user)
         } catch {
             authState = .unauthenticated
@@ -140,7 +141,33 @@ final class AuthManager: ObservableObject {
         supabase.auth.currentUser
     }
     
-    func fetchProfile(userId: String) async -> Profile? {
+    func isEmailVerified(_ email: String) async -> Bool {
+        if let i = await fetchProfileByEmail(email) {
+            return i.verified == true
+        }
+        return false
+    }
+    
+    func sendEmailVerification() async throws {
+        do {
+            try await supabase.auth.resend(
+                email: currentProfile.email,
+                type: .signup,
+                emailRedirectTo: URL(string: "fitfit://signup")
+            )
+        } catch {
+            print("ERRORRRROROROROROR")
+        }
+    }
+    
+    func sendPasswordRecoveryEmail(email: String) async throws {
+        try await supabase.auth.resetPasswordForEmail(
+            email,
+            redirectTo: URL(string: "fitfit://recovery")
+        )
+    }
+    
+    func fetchProfileByID(_ userId: String) async -> Profile? {
         do {
             let response = try await supabase
                 .from("profiles")
@@ -150,7 +177,6 @@ final class AuthManager: ObservableObject {
                 .execute()
             
             let profile = try JSONDecoder().decode(Profile.self, from: response.data)
-            // Store it globally in AuthManager
             await MainActor.run {
                 self.currentProfile = profile
             }
@@ -160,7 +186,27 @@ final class AuthManager: ObservableObject {
             return nil
         }
     }
-
+    
+    func fetchProfileByEmail(_ email: String) async -> Profile? {
+        do {
+            let response = try await supabase
+                .from("profiles")
+                .select("*")
+                .eq("email", value: email)
+                .single()
+                .execute()
+            
+            let profile = try JSONDecoder().decode(Profile.self, from: response.data)
+            await MainActor.run {
+                self.currentProfile = profile
+            }
+            return profile
+        } catch {
+            print("Fetch profile error:", error)
+            return nil
+        }
+    }
+    
     func getUserIdByEmail(_ email: String) async -> String? {
         do {
             let response = try await supabase
@@ -178,19 +224,23 @@ final class AuthManager: ObservableObject {
             return nil
         }
     }
-
-    func updateProfile(userId: String, name: String?, image: String?) async {
+    
+    func updateProfile(userId: String, name: String?, image: String?, verified: Bool?, firstTime: Bool?) async {
         var updates: [String: String?] = [:]
         if let name { updates["name"] = name }
         if let image { updates["image"] = image }
+        if let verified { updates["verified"] = verified ? "true" : "false" }
+        if let firstTime { updates["firstTime"] = firstTime ? "true" : "false" }
         
         _ = try? await supabase
             .from("profiles")
             .update(updates)
             .eq("id", value: userId)
             .execute()
+        
+        _ = await fetchProfileByID(userId)
     }
-
+    
     func resetPassword(email: String) async {
         do {
             try await supabase.auth.resetPasswordForEmail(email)
@@ -213,6 +263,18 @@ final class AuthManager: ObservableObject {
             return false
         }
     }
+    
+    func isEmailConfirmed() async -> Bool {
+        do {
+            guard let user = supabase.auth.currentUser else {
+                return false
+            }
+            return user.confirmedAt != nil
+        } catch {
+            print("Error checking email confirmation:", error)
+            return false
+        }
+    }
 }
 
 struct Profile: Codable, Hashable, Equatable {
@@ -220,6 +282,8 @@ struct Profile: Codable, Hashable, Equatable {
     let name: String
     let email: String
     let image: String?
+    let firstTime: Bool
+    let verified: Bool
 }
 
 func imageToBase64String(_ img: UIImage?) -> String? {
@@ -246,3 +310,4 @@ func lastName(_ sentence: String) -> String {
     let words = sentence.split(separator: " ")
     return words.last.map { String($0) } ?? ""
 }
+

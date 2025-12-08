@@ -9,6 +9,7 @@ import SwiftUI
 
 struct StartView: View {
     @EnvironmentObject var router: Router
+    @EnvironmentObject var authManager: AuthManager
 
     var body: some View {
             VStack {
@@ -44,7 +45,10 @@ struct StartView: View {
                 .padding(.top, 20)
             }
             .padding(.horizontal)
-        }
+            .onAppear {
+                print(authManager.currentProfile)
+            }
+    }
 }
 
 #Preview {

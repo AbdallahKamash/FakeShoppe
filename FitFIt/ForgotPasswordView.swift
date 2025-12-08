@@ -26,10 +26,30 @@ struct ForgotPasswordView: View {
     @State private var digits: [String] = ["", "", "", "", "", ""]
     @State private var isLoading = false
     
+    @State private var canResend: Bool = false
+    @State private var remainingSeconds: Int = 120
+    
+    private func startResendTimer() {
+        canResend = false
+        remainingSeconds = 120
+
+        Task {
+            while remainingSeconds > 0 {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                await MainActor.run {
+                    remainingSeconds -= 1
+                }
+            }
+            await MainActor.run {
+                canResend = true
+            }
+        }
+    }
+    
     let buttonText:[String] = ["Next", "Send Again"]
+    let tabText:[String] = ["How would you like to \nrestore your password?", "We sent you a recovery link\nto your email:"]
     
     var body: some View {
-        let tabText = ["How would you like to \nrestore your password?", "We sent you a recovery link\nto your email:"]
         GeometryReader { gm in
             ZStack(alignment: .top) {
                 Color.clear.overlay(alignment: .top) {
@@ -49,16 +69,22 @@ struct ForgotPasswordView: View {
                 }.ignoresSafeArea()
                 VStack {
                     Spacer()
-                    Circle()
-                        .frame(width: 105, height: 105)
-                        .foregroundStyle(.white)
-                        .shadow(radius: 2)
-                        .overlay {
-                            Image("artist21")
-                                .resizable()
-                                .frame(width: 91, height: 91)
-                                .clipShape(Circle())
+                    Group {
+                        if let img = base64StringToImage(authManager.currentProfile.image) {
+                            Image(uiImage: img).resizable()
+                                .foregroundStyle(Color.bluePure)
+                                .frame(width: 105, height: 105).clipShape(Circle())
+                            
+                        } else {
+                            Circle()
+                                .foregroundStyle(.thinMaterial)
+                                .frame(width: 105, height: 105).overlay{
+                                    Image(systemName: "camera.fill").resizable()
+                                        .foregroundStyle(Color.bluePure)
+                                        .frame(width: 34*1.2, height: 28*1.2)
+                                }
                         }
+                    }
                     
                     Text( "Password Recovery")
                         .font(.raleway(21).weight(.bold))
@@ -101,40 +127,61 @@ struct ForgotPasswordView: View {
                         .scrollTargetBehavior(.paging)
                         .scrollDisabled(true)
                         .scrollPosition(id: $currentPage, anchor: .center)
-                    Group {
-                        LongButton(text: buttonText[currentPage!]) {
-                            Task {
-                                do {
-                                    isLoading = true
-                                    try await authManager.sendPasswordRecoveryEmail(email: authManager.currentProfile.email)
-                                    await MainActor.run {
-                                        withAnimation(.snappy) {
-                                            currentPage = 1
+                    VStack(spacing: 16) {
+                        if currentPage == 1 {
+                            if canResend {
+                                LongButton(text: "Send Again") {
+                                    Task {
+                                        do {
+                                            isLoading = true
+                                            try await authManager.sendPasswordRecoveryEmail(email: authManager.currentProfile.email)
+                                            isLoading = false
+                                            startResendTimer()
+                                        } catch {
+                                            isLoading = false
                                         }
-                                        isLoading = false
                                     }
-                                } catch {
-                                    await MainActor.run {
-                                        errorText = error.localizedDescription
-                                        isLoading = false
+                                }
+                            } else {
+                                ProgressView("Resend available in \(remainingSeconds)s")
+                                    .progressViewStyle(CircularProgressViewStyle())
+                            }
+                        } else {
+                            LongButton(text: "Next") {
+                                Task {
+                                    do {
+                                        isLoading = true
+                                        try await authManager.sendPasswordRecoveryEmail(email: authManager.currentProfile.email)
+                                        await MainActor.run {
+                                            withAnimation(.snappy) {
+                                                currentPage = 1
+                                            }
+                                            isLoading = false
+                                            startResendTimer()
+                                        }
+                                    } catch {
+                                        await MainActor.run {
+                                            errorText = error.localizedDescription
+                                            isLoading = false
+                                        }
                                     }
                                 }
                             }
-                        }.padding(.horizontal, currentPage == 1 ? 50 : 50)
-                        LongButton(text: "Cancel", fill: false) {
+                        }
+
+                        LongButton(text: currentPage == 0 ? "Cancel" : "Go to mainpage", fill: false) {
                             router.pop()
                         }
-                    }.padding(.horizontal)
+                    }
+                    .padding(.horizontal)
                 }
                 if isLoading {
                     ProgressInWorkView(val: isLoading)
                 }
             }
         }.navigationBarBackButtonHidden()
-            .onAppear() {
-                withAnimation(.snappy) {
-                    currentPage = currentPage
-                }
+            .onAppear {
+                canResend = false
             }
     }
 }

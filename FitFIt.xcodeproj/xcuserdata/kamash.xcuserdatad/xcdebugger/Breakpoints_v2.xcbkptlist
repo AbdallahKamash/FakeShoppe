@@ -18,36 +18,6 @@
             endingLineNumber = "35"
             landmarkName = "fetchByEmail(_:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "D35634C5-D5F6-4713-8BC9-757B07C3535B - 54f9f161c0a0947d"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for FitFIt.ProfileStore.fetchByEmail(Swift.String) async -&gt; FitFIt.Profile"
-                  moduleName = "FitFIt.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kamash/Desktop/PortfolioProjects/FitFIt/SwiftUI/FitFIt/FitFIt/ProfileStore.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "35"
-                  endingLineNumber = "35">
-               </Location>
-               <Location
-                  uuid = "D35634C5-D5F6-4713-8BC9-757B07C3535B - 54f9f161c0a0947d"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "(1) suspend resume partial function for FitFIt.ProfileStore.fetchByEmail(Swift.String) async -&gt; FitFIt.Profile"
-                  moduleName = "FitFIt.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kamash/Desktop/PortfolioProjects/FitFIt/SwiftUI/FitFIt/FitFIt/ProfileStore.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "35"
-                  endingLineNumber = "35">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -64,106 +34,6 @@
             endingLineNumber = "15"
             landmarkName = "ProfileStore"
             landmarkType = "3">
-            <Locations>
-               <Location
-                  uuid = "12C6BE63-751A-4321-A1EA-F19A84957324 - ca19e712f6682197"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "property wrapper backing initializer of FitFIt.ProfileStore.current : FitFIt.Profile"
-                  moduleName = "FitFIt.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kamash/Desktop/PortfolioProjects/FitFIt/SwiftUI/FitFIt/FitFIt/ProfileStore.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "0"
-                  endingLineNumber = "0">
-               </Location>
-               <Location
-                  uuid = "12C6BE63-751A-4321-A1EA-F19A84957324 - 79dd340ff8bf1bbd"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "FitFIt.ProfileStore.current.getter : FitFIt.Profile"
-                  moduleName = "FitFIt.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kamash/Desktop/PortfolioProjects/FitFIt/SwiftUI/FitFIt/FitFIt/ProfileStore.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "0"
-                  endingLineNumber = "0">
-               </Location>
-               <Location
-                  uuid = "12C6BE63-751A-4321-A1EA-F19A84957324 - 475f6a6b746a13a9"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "FitFIt.ProfileStore.current.setter : FitFIt.Profile"
-                  moduleName = "FitFIt.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kamash/Desktop/PortfolioProjects/FitFIt/SwiftUI/FitFIt/FitFIt/ProfileStore.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "0"
-                  endingLineNumber = "0">
-               </Location>
-               <Location
-                  uuid = "12C6BE63-751A-4321-A1EA-F19A84957324 - 98789e6858ddd5b8"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "FitFIt.ProfileStore.current.modify : FitFIt.Profile"
-                  moduleName = "FitFIt.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kamash/Desktop/PortfolioProjects/FitFIt/SwiftUI/FitFIt/FitFIt/ProfileStore.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "0"
-                  endingLineNumber = "0">
-               </Location>
-               <Location
-                  uuid = "12C6BE63-751A-4321-A1EA-F19A84957324 - 7887661b13576542"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "FitFIt.ProfileStore.$current.getter : Combine.Published&lt;FitFIt.Profile&gt;.Publisher"
-                  moduleName = "FitFIt.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kamash/Desktop/PortfolioProjects/FitFIt/SwiftUI/FitFIt/FitFIt/ProfileStore.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "0"
-                  endingLineNumber = "0">
-               </Location>
-               <Location
-                  uuid = "12C6BE63-751A-4321-A1EA-F19A84957324 - ee1e349c5bffbf88"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "FitFIt.ProfileStore.$current.setter : Combine.Published&lt;FitFIt.Profile&gt;.Publisher"
-                  moduleName = "FitFIt.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kamash/Desktop/PortfolioProjects/FitFIt/SwiftUI/FitFIt/%3Cstdin%3E"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "0"
-                  endingLineNumber = "0">
-               </Location>
-               <Location
-                  uuid = "12C6BE63-751A-4321-A1EA-F19A84957324 - a5d4dd31c013ee5d"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "FitFIt.ProfileStore.$current.modify : Combine.Published&lt;FitFIt.Profile&gt;.Publisher"
-                  moduleName = "FitFIt.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/kamash/Desktop/PortfolioProjects/FitFIt/SwiftUI/FitFIt/FitFIt/ProfileStore.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "0"
-                  endingLineNumber = "0">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -179,6 +49,70 @@
             startingLineNumber = "73"
             endingLineNumber = "73"
             landmarkName = "getCurrent()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "58137315-FC99-498D-BBFD-9DDD6202A99C"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "FitFIt/CreateAccountView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "33"
+            endingLineNumber = "33"
+            landmarkName = "validateFields()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "75D82D1E-1785-4026-A18A-772FEE68FBAE"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "FitFIt/ForgotPasswordView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "153"
+            endingLineNumber = "153"
+            landmarkName = "body"
+            landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "3C4F2353-A605-4C8C-8EED-DCB8D5F4EE94"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "FitFIt/ForgotPasswordView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "164"
+            endingLineNumber = "164"
+            landmarkName = "body"
+            landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "5824694A-4E57-403B-A047-836CDE748B7E"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "FitFIt/Supabase.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "272"
+            endingLineNumber = "272"
+            landmarkName = "isEmailConfirmed()"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

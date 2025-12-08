@@ -18,6 +18,13 @@ final class Router: ObservableObject {
         path.append(route)
     }
     
+    func backHomeThen(_ route: Route) {
+        self.reset()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+            self.push(route)
+        }
+    }
+    
     func pop() {
         lastScreenPopped = true
         path.removeLast()
@@ -30,13 +37,13 @@ final class Router: ObservableObject {
     func reset() {
         path = NavigationPath()
     }
-
+    
     func replaceWith(_ route: Route) {
         root = route
         path = NavigationPath()
     }
     
-    func replaceLast(with route: Route) {
+    func replaceLastWith(_ route: Route) {
         if !path.isEmpty {
             path.removeLast()
             path.append(route)
@@ -48,6 +55,7 @@ enum Route: Hashable, Equatable {
     case start
     case login
     case createAccount
+    case verifyEmail
     case password
     case forgotPassword
     case resetPassword

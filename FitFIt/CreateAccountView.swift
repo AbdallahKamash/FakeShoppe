@@ -17,10 +17,9 @@ final class CreateAccountViewModel: ObservableObject {
     @Published var generalError = ""
     @Published var emailError = ""
     @Published var passwordError = ""
-
-    @Published var isSigningUp = false
-
+    @Published var isLoading = false
     @Published var profileImage: UIImage?
+    @Published var showLogin = false
 
     func resetErrors() {
         generalError = ""
@@ -118,25 +117,37 @@ struct CreateAccountView: View {
                             .onSubmit { submit() }
                             
                             if let generalError = firstNonEmptyError() {
-                                Text(generalError)
-                                    .foregroundColor(.red)
-                                    .font(.caption)
+                                HStack {
+                                    Text(generalError)
+                                        .foregroundColor(.red)
+                                        .font(.caption)
+                                    if vm.showLogin {
+                                        Button {
+                                            router.backHomeThen(.login)
+                                        } label: {
+                                            Text("Try logging in instead.")
+                                                .foregroundColor(Color.bluePure)
+                                                .font(.caption)
+                                        }
+                                    }
+                                    
+                                }
                             }
                         }
                         LongButton(text: "Done", fill: true, action: submit)
-                            .disabled(vm.isSigningUp)
+                            .disabled(vm.isLoading)
                         LongButton(text: "Cancel", fill: false) {
                             router.pop()
                         }
-                        .disabled(vm.isSigningUp)
+                        .disabled(vm.isLoading)
                     }
                     .padding(.horizontal)
                 }
                 .scrollIndicators(.hidden)
                 .defaultScrollAnchor(.bottom)
             }
-            if vm.isSigningUp {
-                ProgressInWorkView(val: vm.isSigningUp)
+            if vm.isLoading {
+                ProgressInWorkView(val: vm.isLoading)
             }
         }
     }
@@ -148,12 +159,14 @@ struct CreateAccountView: View {
             if vm.password.isEmpty || !vm.passwordError.isEmpty { focusedField = .password; return }
             
             UIApplication.shared.closeKeyboard()
-            vm.isSigningUp = true
+            vm.isLoading = true
+            vm.showLogin = false
             
             if await authManager.checkIfEmailExists(vm.email) {
-                vm.generalError = "Email already in use. Try logging in instead."
+                vm.generalError = "Email already in use."
+                vm.showLogin = true
                 focusedField = .email
-                vm.isSigningUp = false
+                vm.isLoading = false
                 return
             }
             
@@ -166,15 +179,15 @@ struct CreateAccountView: View {
                 )
             } catch {
                 vm.generalError = error.localizedDescription
-                vm.isSigningUp = false
+                vm.isLoading = false
                 return
             }
             
             if case .authenticated = authManager.authState {
-                router.replaceWith(.welcome)
+                router.backHomeThen(.verifyEmail)
             }
             
-            vm.isSigningUp = false
+            vm.isLoading = false
         }
     }
     
