@@ -103,7 +103,7 @@ struct ImagePickerWithCrop: View {
                     }
                     showEditSheet = false
                 } label: {
-                    RoundedRectangle(cornerRadius: 20) .fill(Color.redMid1).overlay {
+                    RoundedRectangle(cornerRadius: 20) .fill(Color.red).overlay {
                         Text("Delete").font(.nunitoSans(16).bold()).foregroundStyle(.white)
                     }.frame(height: 51)
                 }.padding(.horizontal)

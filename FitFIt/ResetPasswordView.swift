@@ -5,16 +5,8 @@
 //  Created by Abdallah Kamash on 7/12/2025.
 //
 
-
-//
-//  PasswordRecoveryFlowView.swift
-//  FitFIt
-//
-//  Created by Abdallah Kamash on 4/12/2025.
-//
-
-
 import SwiftUI
+import Supabase
 
 struct ResetPasswordView: View {
     enum Field {
@@ -33,6 +25,23 @@ struct ResetPasswordView: View {
     @State private var passwordError = ""
     @State private var isLoading = false
     
+    private func validatePasswords() -> String? {
+        if !passwordError.isEmpty { return passwordError }
+        if newPassword.isEmpty { return "Password can't be empty" }
+        if newPassword != newPasswordRepeat { return "Passwords do not match" }
+        return nil
+    }
+    
+    private func submitNext(from field: Field) {
+        switch field {
+        case .newPassword:
+            focusedField = .repeatPassword
+        case .repeatPassword:
+            focusedField = nil
+            UIApplication.shared.closeKeyboard()
+        }
+    }
+    
     var body: some View {
         return GeometryReader { gm in
             ZStack(alignment: .top) {
@@ -49,7 +58,7 @@ struct ResetPasswordView: View {
                         .frame(width: 300, height: 124*4)
                         .foregroundStyle(Color.bluePure)
                         .rotationEffect(.degrees(45))
-                        .offset(x: -220, y: 100,)
+                        .offset(x: -220, y: 100)
                 }.ignoresSafeArea()
                 VStack(spacing: 20) {
                     Spacer()
@@ -64,7 +73,7 @@ struct ResetPasswordView: View {
                                 .clipShape(Circle())
                         }
                     
-                    Text(authManager.currentProfile.email)
+                    Text(authManager.currentUser()!.email!)
                         .font(.raleway(21).weight(.bold))
                         .padding(.top, 10)
                     
@@ -85,7 +94,7 @@ struct ResetPasswordView: View {
                     .focused($focusedField, equals: .newPassword)
                     .submitLabel(.next)
                     .onSubmit {
-                        focusedField = .repeatPassword
+                        submitNext(from: .newPassword)
                     }
                     
                     RoundedTextField(
@@ -101,8 +110,7 @@ struct ResetPasswordView: View {
                     .focused($focusedField, equals: .repeatPassword)
                     .submitLabel(.done)
                     .onSubmit {
-                        focusedField = nil
-                        UIApplication.shared.closeKeyboard()
+                        submitNext(from: .repeatPassword)
                     }
                     
                     if !errorText.isEmpty {
@@ -118,21 +126,16 @@ struct ResetPasswordView: View {
                                 isLoading = true
                                 errorText = ""
                                 
-                                if !passwordError.isEmpty {
-                                    errorText = passwordError
+                                if let validationError = validatePasswords() {
+                                    errorText = validationError
                                     isLoading = false
-                                    return
-                                }
-                                
-                                // 2. Check passwords match
-                                guard newPassword == newPasswordRepeat else {
-                                    errorText = "Passwords do not match"
-                                    isLoading = false
+                                    ToastManager.shared.showToast(message: errorText, type: .error)
                                     return
                                 }
                                 
                                 do {
                                     try await authManager.resetPasswordFromRecoveryLink(newPassword: newPassword)
+                                    ToastManager.shared.showToast(message: "Password reset successfully", type: .success)
                                     router.reset()
                                     await authManager.signOut()
                                     authManager.clearProfile()
@@ -140,6 +143,7 @@ struct ResetPasswordView: View {
                                 } catch {
                                     await MainActor.run {
                                         errorText = error.localizedDescription
+                                        ToastManager.shared.showToast(message: errorText, type: .error)
                                         isLoading = false
                                     }
                                 }

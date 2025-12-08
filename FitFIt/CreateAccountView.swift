@@ -153,9 +153,9 @@ struct CreateAccountView: View {
         private func submit() {
         Task {
             vm.resetErrors()
-            if vm.name.isEmpty { focusedField = .name; return }
-            if vm.email.isEmpty || !vm.emailError.isEmpty { focusedField = .email; return }
-            if vm.password.isEmpty || !vm.passwordError.isEmpty { focusedField = .password; return }
+            if vm.name.isEmpty { focusedField = .name; ToastManager.shared.showToast(message: "Name is required", type: .error); return }
+            if vm.email.isEmpty || !vm.emailError.isEmpty { focusedField = .email; ToastManager.shared.showToast(message: vm.email.isEmpty ? "Email is required" : vm.emailError, type: .error); return }
+            if vm.password.isEmpty || !vm.passwordError.isEmpty { focusedField = .password; ToastManager.shared.showToast(message: vm.password.isEmpty ? "Password is required" : vm.passwordError, type: .error); return }
             
             UIApplication.shared.closeKeyboard()
             vm.isLoading = true
@@ -166,6 +166,7 @@ struct CreateAccountView: View {
                 vm.showLogin = true
                 focusedField = .email
                 vm.isLoading = false
+                ToastManager.shared.showToast(message: vm.generalError, type: .error)
                 return
             }
             
@@ -179,10 +180,12 @@ struct CreateAccountView: View {
             } catch {
                 vm.generalError = error.localizedDescription
                 vm.isLoading = false
+                ToastManager.shared.showToast(message: vm.generalError, type: .error)
                 return
             }
             
             if case .authenticated = authManager.authState {
+                ToastManager.shared.showToast(message: "Account created successfully", type: .success)
                 router.backHomeThen(.verifyEmail)
             }
             
@@ -190,7 +193,6 @@ struct CreateAccountView: View {
         }
     }
     
-    // Returns the first non-empty error among all fields
     private func firstNonEmptyError() -> String? {
         [vm.generalError, vm.emailError, vm.passwordError].first(where: { !$0.isEmpty })
     }

@@ -26,11 +26,9 @@ struct PasswordView: View {
         errorText = ""
         UIApplication.shared.closeKeyboard()
         errorText = errorText.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !errorText.isEmpty {
-            return
-        }
         guard !password.isEmpty else {
             errorText = "Password can't be empty."
+            ToastManager.shared.showToast(message: errorText, type: .error)
             return
         }
         isLoading = true
@@ -42,12 +40,14 @@ struct PasswordView: View {
                     await MainActor.run {
                         self.isLoading = false
                     }
+                    ToastManager.shared.showToast(message: errorText, type: .error)
                     return
                 }
                 let isVerified = await authManager.isEmailVerified(authManager.currentProfile.email)
                 
                 if isVerified {
                     try await authManager.signIn(email: authManager.currentProfile.email, password: password)
+                    ToastManager.shared.showToast(message: "Signed in successfully", type: .success)
                     if authManager.currentProfile.firstTime {
                         router.replaceWith(.welcome)
                     } else {
@@ -55,6 +55,7 @@ struct PasswordView: View {
                     }
                 } else {
                     try await authManager.sendEmailVerification()
+                    ToastManager.shared.showToast(message: "Verification email sent. Please verify to continue.", type: .info)
                     router.backHomeThen(.verifyEmail)
                 }
                 
@@ -62,6 +63,7 @@ struct PasswordView: View {
                 await MainActor.run {
                     isLoading = false
                     errorText = (error as NSError).localizedDescription
+                    ToastManager.shared.showToast(message: errorText, type: .error)
                 }
             }
             self.isLoading = false
@@ -130,6 +132,7 @@ struct PasswordView: View {
                                 } else {
                                     errorText = "Email is not verified. We’ve sent you a verification email."
                                     try? await authManager.sendEmailVerification()
+                                    ToastManager.shared.showToast(message: "Verification email sent. Please verify your email.", type: .info)
                                 }
                             
                             isLoading = false
@@ -167,3 +170,4 @@ struct PasswordView: View {
         }
     }
 }
+

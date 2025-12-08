@@ -105,7 +105,6 @@ struct RoundedTextField: View {
         )
     }
 
-    // Keyboard type based on field type
     private var keyboardType: UIKeyboardType {
         switch type {
         case .email: return .emailAddress

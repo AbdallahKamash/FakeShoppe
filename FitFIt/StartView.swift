@@ -28,10 +28,7 @@ struct StartView: View {
                 LongButton(text: "Let's Get Started") {
                     router.push(.createAccount)
                 }
-                
-                .buttonStyle(.plain) // Use .plain to remove the default link appearance
-                
-                // 3. Use NavigationLink for "I already have an account"
+       
                 Button{
                     router.push(.login)
                 } label: {
@@ -41,12 +38,13 @@ struct StartView: View {
                         Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.bluePure)
                     }
                 }
-                .buttonStyle(.plain) // Use .plain to remove the default link appearance
                 .padding(.top, 20)
             }
             .padding(.horizontal)
             .onAppear {
                 print(authManager.currentProfile)
+                ToastManager.shared.showToast(message: "Hi How Are you???", type: .info)
+                ToastManager.shared.showToast(message: "Hi How Are you???", type: .info)
             }
     }
 }

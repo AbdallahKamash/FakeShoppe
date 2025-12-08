@@ -18,6 +18,7 @@ struct FitFitApp: App {
             NavigationRootView()
                 .environmentObject(authManager)
                 .environmentObject(router)
+                .addGlobalToastSupport()
                 .onOpenURL { url in
                     Task {
                         if let _ = try? await supabase.auth.session(from: url) {
