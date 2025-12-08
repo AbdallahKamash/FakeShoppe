@@ -17,6 +17,13 @@
 import SwiftUI
 
 struct ResetPasswordView: View {
+    enum Field {
+        case newPassword
+        case repeatPassword
+    }
+
+    @FocusState private var focusedField: Field?
+
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
     
@@ -75,6 +82,11 @@ struct ResetPasswordView: View {
                     .onChange(of: newPassword) { _, _ in
                         passwordError = ""
                     }
+                    .focused($focusedField, equals: .newPassword)
+                    .submitLabel(.next)
+                    .onSubmit {
+                        focusedField = .repeatPassword
+                    }
                     
                     RoundedTextField(
                         fieldText: $newPasswordRepeat,
@@ -85,6 +97,12 @@ struct ResetPasswordView: View {
                     .onChange(of: newPasswordRepeat) { _, _ in
                         passwordError = ""
                         errorText = ""
+                    }
+                    .focused($focusedField, equals: .repeatPassword)
+                    .submitLabel(.done)
+                    .onSubmit {
+                        focusedField = nil
+                        UIApplication.shared.closeKeyboard()
                     }
                     
                     if !errorText.isEmpty {
@@ -134,6 +152,14 @@ struct ResetPasswordView: View {
                     ProgressInWorkView(val: isLoading)
                 }
             }
-        }.navigationBarBackButtonHidden()
+            .contentShape(Rectangle())
+            .onTapGesture {
+                focusedField = nil
+                UIApplication.shared.closeKeyboard()
+            }
+        }.onAppear {
+            focusedField = .newPassword
+        }
+        .navigationBarBackButtonHidden()
     }
 }

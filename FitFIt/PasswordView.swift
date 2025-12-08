@@ -8,6 +8,12 @@ import SwiftUI
 import Combine
 
 struct PasswordView: View {
+    enum Field {
+        case password
+    }
+
+    @FocusState private var focusedField: Field?
+
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
     
@@ -88,9 +94,11 @@ struct PasswordView: View {
                     }
                     .submitLabel(.done)
                     .onSubmit {
+                        focusedField = nil
                         attemptSignIn()
                     }
                     .padding(.bottom, 6)
+                    .focused($focusedField, equals: .password)
                     
                     if !errorText.isEmpty {
                         Text(errorText)
@@ -123,8 +131,14 @@ struct PasswordView: View {
             if isLoading {
                 ProgressInWorkView(val: isLoading)
             }
-        }.frame(maxWidth: .infinity).onAppear {
-            
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            focusedField = nil
+            UIApplication.shared.closeKeyboard()
+        }
+        .frame(maxWidth: .infinity).onAppear {
+            focusedField = .password
         }
     }
 }

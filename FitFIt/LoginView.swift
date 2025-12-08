@@ -115,12 +115,14 @@ struct LoginView: View {
                 .disabled(vm.isLoading)
             }
             .padding(.horizontal)
-            .contentShape(Rectangle())
-            .onTapGesture { dismissKeyboard() }
             
             if vm.isLoading {
                 ProgressInWorkView(val: vm.isLoading)
             }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            dismissKeyboard()
         }
         .onAppear { focusedField = .email }
     }
