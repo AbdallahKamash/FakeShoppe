@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Supabase
 
 @main
 struct FitFitApp: App {
@@ -18,25 +19,31 @@ struct FitFitApp: App {
                 .environmentObject(authManager)
                 .environmentObject(router)
                 .onOpenURL { url in
-                    if url.scheme == "fitfit", url.host == "recovery" {
-                        Task {
-                            await authManager.handleRecoverySession()
-                            router.reset()
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                                router.push(.resetPassword)
+                    Task {
+                        if let _ = try? await supabase.auth.session(from: url) {
+                            if url.scheme == "fitfit", url.host == "recovery" {
+                                
+                                await authManager.handleRecoverySession()
+                                router.reset()
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                                    router.push(.resetPassword)
+                                }
+                                
                             }
-                        }
-                    }
-                    if url.scheme == "fitfit", url.host == "signup" {
-                        Task {
-                            await authManager.handleRecoverySession()
-                            await authManager.updateProfile(userId: authManager.currentProfile.id, name: nil, image: nil, verified: true, firstTime: true)
-                            if authManager.currentProfile.firstTime {
-                                router.replaceWith(.welcome)
-                            } else {
-                                router.replaceWith(.homepage)
+                            if url.scheme == "fitfit", url.host == "signup" {
+                                
+                                await authManager.handleRecoverySession()
+                                await authManager.updateProfile(userId: authManager.currentProfile.id, name: nil, image: nil, verified: true, firstTime: true)
+                                if authManager.currentProfile.firstTime {
+                                    router.replaceWith(.welcome)
+                                } else {
+                                    router.replaceWith(.homepage)
+                                }
                             }
+                        } else {
+                            
                         }
+                        
                     }
                 }
         }

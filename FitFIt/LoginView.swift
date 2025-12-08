@@ -139,6 +139,8 @@ struct LoginView: View {
             let exists = await authManager.checkIfEmailExists(vm.email)
             
             if exists {
+                await authManager.signOut()
+                authManager.clearProfile()
                 if let _ = await authManager.fetchProfileByEmail(vm.email) {
                     router.push(.password)
                 } else {

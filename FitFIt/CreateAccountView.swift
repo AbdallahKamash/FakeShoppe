@@ -5,7 +5,6 @@
 //  Created by Abdallah Kamash on 3/12/2025.
 //
 import SwiftUI
-internal import Auth
 import Combine
 
 @MainActor

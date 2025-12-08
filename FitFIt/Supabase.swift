@@ -115,6 +115,10 @@ final class AuthManager: ObservableObject {
         try? await supabase.auth.signOut()
         authState = .unauthenticated
     }
+    
+    func clearProfile() {
+        currentProfile = Profile(id: "", name: "", email: "", image: "", firstTime: true, verified: false)
+    }
 
     
     func handleRecoverySession() async {
@@ -265,15 +269,10 @@ final class AuthManager: ObservableObject {
     }
     
     func isEmailConfirmed() async -> Bool {
-        do {
             guard let user = supabase.auth.currentUser else {
                 return false
             }
             return user.confirmedAt != nil
-        } catch {
-            print("Error checking email confirmation:", error)
-            return false
-        }
     }
 }
 

@@ -32,17 +32,6 @@ struct VerifyEmailView: View {
         }
     }
     
-    private func startEmailConfirmationListener() {
-        Task {
-            while true {
-                try? await Task.sleep(nanoseconds: 1_000_000_000)
-                if await authManager.isEmailVerified(authManager.currentProfile.email) {
-                    //router.pop()
-                }
-            }
-        }
-    }
-    
     var body: some View {
         GeometryReader { gm in
             ZStack(alignment: .top) {
@@ -129,7 +118,6 @@ struct VerifyEmailView: View {
         }
         .onAppear {
             startResendTimer()
-            startEmailConfirmationListener()
         }
         .navigationBarBackButtonHidden()
     }

@@ -15,16 +15,15 @@
 
 
 import SwiftUI
-internal import Auth
 
 struct ResetPasswordView: View {
     enum Field {
         case newPassword
         case repeatPassword
     }
-
+    
     @FocusState private var focusedField: Field?
-
+    
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
     
@@ -65,7 +64,7 @@ struct ResetPasswordView: View {
                                 .clipShape(Circle())
                         }
                     
-                    Text(authManager.currentUser()?.id.uuidString ?? "HeeHee")
+                    Text(authManager.currentProfile.email)
                         .font(.raleway(21).weight(.bold))
                         .padding(.top, 10)
                     
@@ -135,6 +134,8 @@ struct ResetPasswordView: View {
                                 do {
                                     try await authManager.resetPasswordFromRecoveryLink(newPassword: newPassword)
                                     router.reset()
+                                    await authManager.signOut()
+                                    authManager.clearProfile()
                                     isLoading = false
                                 } catch {
                                     await MainActor.run {
