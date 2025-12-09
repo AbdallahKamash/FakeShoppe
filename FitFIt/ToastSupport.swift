@@ -84,18 +84,20 @@ struct CustomToastView: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .glassEffect(.regular.tint(Color.asb.opacity(0.1)), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .shadow(color: Color.primary.opacity(0.1), radius: 10, x: 0, y: 5)
+        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
 
 struct GlobalToastModifier: ViewModifier {
     @ObservedObject var manager = ToastManager.shared
+    @State private var dragOffset: CGSize = .zero
 
     private var customSlide: AnyTransition {
         let insertion = AnyTransition.move(edge: .top)
             .combined(with: .opacity)
-        let removal = AnyTransition.move(edge: .bottom)
+        let removal = AnyTransition.move(edge: .top)
             .combined(with: .opacity)
         
         return AnyTransition.asymmetric(insertion: insertion, removal: removal)
@@ -103,20 +105,37 @@ struct GlobalToastModifier: ViewModifier {
     
     func body(content: Content) -> some View {
         content
-            .overlay(
-                Group {
+            .overlay(alignment: .top) {
+                ZStack {
                     if let toast = manager.currentToast {
-                        VStack {
-                            CustomToastView(data: toast)
-                                .transition(customSlide)
-                                
-                            Spacer()
-                        }
-                        .padding(.top, 0)
+                        CustomToastView(data: toast)
+                            .offset(y: dragOffset.height)
+                            .gesture(
+                                DragGesture()
+                                    .onChanged { value in
+                                        // Only allow upward dragging
+                                        if value.translation.height < 0 {
+                                            dragOffset = value.translation
+                                        }
+                                    }
+                                    .onEnded { value in
+                                        let dismissThreshold: CGFloat = -60
+                                        if value.translation.height < dismissThreshold {
+                                            withAnimation(.easeInOut) {
+                                                manager.currentToast = nil
+                                            }
+                                        }
+                                        dragOffset = .zero
+                                    }
+                            )
+                            .transition(customSlide)
+                            .padding(.top, 20)
+                            .padding(.horizontal, 8)
                     }
                 }
                 .animation(.spring(), value: manager.currentToast?.id)
-            )
+                
+            }
     }
 }
 
@@ -131,6 +150,12 @@ extension View {
         BackgroundIslands(count: 10)
         
         VStack {
+            Button("HEE") {
+                ToastManager.shared.showToast(
+                    message: "This is a new, stylish, full-width notification with a Liquid Glass background and leading text alignment.",
+                    type: .info
+                )
+            }
         }
         
     }
