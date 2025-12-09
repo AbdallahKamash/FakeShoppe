@@ -93,7 +93,6 @@ struct PasswordField: View {
                 focusedIndex = index + 1
             } else {
                 focusedIndex = nil
-                print("Final: \(digits.joined())")
             }
         } else if filtered.count == 1 {
             digits[index] = filtered
@@ -101,7 +100,6 @@ struct PasswordField: View {
                 focusedIndex = index + 1
             } else {
                 if digits.joined() == "12345" {
-                    print("Final: \(digits.joined())")
                     focusedIndex = nil
                     rightAction()
                 } else {
@@ -137,7 +135,7 @@ struct FieldStyleModifier: ViewModifier {
             content
                 .font(.custom("Raleway", size: 24).bold())
                 .frame(width: 49, height: 52)
-                .background(isInvalid ? .red : Color.grayLight6)
+                .background(isInvalid ? .red : Color.asg)
                 .clipShape(RoundedRectangle(cornerRadius: 11))
                 .multilineTextAlignment(.center)
                 .animation(.bouncy, value: isInvalid)
@@ -145,7 +143,7 @@ struct FieldStyleModifier: ViewModifier {
             ZStack {
                 content
                 Circle()
-                    .fill(isInvalid ? .red : isFilled ? Color.bluePure : Color.grayLight6)
+                    .fill(isInvalid ? .red : isFilled ? Color.apb : Color.asg)
                     .frame(width: 20, height: 20).animation(.bouncy, value: isFilled).animation(.none, value: isInvalid)
             }
             .frame(width: 30, height: 40)
@@ -168,7 +166,7 @@ private struct BackspaceTextField: UIViewRepresentable {
         tf.textAlignment = .center
         tf.isSecureTextEntry = isSecure
         tf.textColor = textColor
-        tf.tintColor = textColor == .clear ? .clear : .systemBlue
+        tf.tintColor = textColor == .clear ? .clear : UIColor(Color.apb)
         
         if let descriptor = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body).withDesign(.default)?.withSymbolicTraits(.traitBold) {
             tf.font = UIFont(descriptor: descriptor, size: 24)

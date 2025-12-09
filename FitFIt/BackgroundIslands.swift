@@ -43,7 +43,7 @@ struct BackgroundIslands: View {
                     width: .random(in: 300...400),
                     height: .random(in: 300...400),
                 ),
-                color: Bool.random() ? .blueIce.opacity(0.75) : .bluePure.opacity(0.6)
+                color: Bool.random() ? .asb.opacity(0.3) : .apb.opacity(0.3)
             )
         })
     }

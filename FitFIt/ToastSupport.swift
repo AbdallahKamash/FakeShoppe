@@ -67,28 +67,25 @@ struct CustomToastView: View {
     let data: ToastData
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .center, spacing: 15) {
             Image(systemName: data.type.iconName)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 20, height: 20)
+                .frame(width: 24, height: 24)
                 .foregroundColor(data.type.tintColor)
             
             Text(data.message)
-                .font(.subheadline)
+                .font(.nunitoSans(15))
                 .multilineTextAlignment(.leading)
                 .foregroundColor(.primary)
                 .lineLimit(nil)
             
-            Spacer()
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .background(.ultraThinMaterial)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
-        .padding(.horizontal, 10)
-        .shadow(color: .black.opacity(0.1), radius: 10, x: 0, y: 5)
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .shadow(color: Color.primary.opacity(0.1), radius: 10, x: 0, y: 5)
     }
 }
 
@@ -131,8 +128,7 @@ extension View {
 
 #Preview {
     ZStack {
-        Color.gray.opacity(0.2)
-            .ignoresSafeArea()
+        BackgroundIslands(count: 10)
         
         VStack {
         }

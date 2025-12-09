@@ -19,7 +19,7 @@ let supabase = SupabaseClient(
     )
 )
 
-enum AuthState {
+enum AuthState: Equatable {
     case loading
     case authenticated(User)
     case unauthenticated
@@ -30,6 +30,12 @@ final class AuthManager: ObservableObject {
     
     @Published var authState: AuthState = .loading
     @Published var currentProfile: Profile = Profile(id: "", name: "", email: "", image: nil, firstTime: true, verified: false)
+    @AppStorage("storedProfileId") var storedProfileId: String = ""
+    @AppStorage("storedProfileName") var storedProfileName: String = ""
+    @AppStorage("storedProfileEmail") var storedProfileEmail: String = ""
+    @AppStorage("storedProfileImage") var storedProfileImage: String = ""
+    @AppStorage("storedProfileFirstTime") var storedProfileFirstTime: Bool = true
+    @AppStorage("storedProfileVerified") var storedProfileVerified: Bool = false
     
     init() {
         Task {
@@ -107,7 +113,10 @@ final class AuthManager: ObservableObject {
         
         authState = .authenticated(response.user)
         if let userId = response.user.id.uuidString as String? {
-            _ = await fetchProfileByID(userId)
+            if currentProfile.id != userId {
+                _ = await fetchProfileByID(userId)
+                _ = await fetchProfileImage(userId: userId)
+            }
         }
     }
     
@@ -117,9 +126,14 @@ final class AuthManager: ObservableObject {
     }
     
     func clearProfile() {
-        currentProfile = Profile(id: "", name: "", email: "", image: "", firstTime: true, verified: false)
+        currentProfile = Profile(id: "", name: "", email: "", image: nil, firstTime: true, verified: false)
+        storedProfileId = ""
+        storedProfileName = ""
+        storedProfileEmail = ""
+        storedProfileImage = ""
+        storedProfileFirstTime = true
+        storedProfileVerified = false
     }
-
     
     func handleRecoverySession() async {
         do {
@@ -153,15 +167,11 @@ final class AuthManager: ObservableObject {
     }
     
     func sendEmailVerification() async throws {
-        do {
-            try await supabase.auth.resend(
-                email: currentProfile.email,
-                type: .signup,
-                emailRedirectTo: URL(string: "fitfit://signup")
-            )
-        } catch {
-            print("ERRORRRROROROROROR")
-        }
+        try? await supabase.auth.resend(
+            email: currentProfile.email,
+            type: .signup,
+            emailRedirectTo: URL(string: "fitfit://signup")
+        )
     }
     
     func sendPasswordRecoveryEmail(email: String) async throws {
@@ -175,18 +185,64 @@ final class AuthManager: ObservableObject {
         do {
             let response = try await supabase
                 .from("profiles")
-                .select("*")
+                .select("id, name, email, firstTime, verified")
                 .eq("id", value: userId)
                 .single()
                 .execute()
             
-            let profile = try JSONDecoder().decode(Profile.self, from: response.data)
+            var profile = try JSONDecoder().decode(Profile.self, from: response.data)
+            profile = Profile(
+                id: profile.id,
+                name: profile.name,
+                email: profile.email,
+                image: nil,
+                firstTime: profile.firstTime,
+                verified: profile.verified
+            )
             await MainActor.run {
                 self.currentProfile = profile
+                self.storedProfileId = profile.id
+                self.storedProfileName = profile.name
+                self.storedProfileEmail = profile.email
+                self.storedProfileImage = ""
+                self.storedProfileFirstTime = profile.firstTime
+                self.storedProfileVerified = profile.verified
             }
             return profile
         } catch {
-            print("Fetch profile error:", error)
+            return nil
+        }
+    }
+
+    func fetchProfileImage(userId: String) async -> String? {
+        do {
+            let response = try await supabase
+                .from("profiles")
+                .select("image")
+                .eq("id", value: userId)
+                .single()
+                .execute()
+            
+            struct ImageResult: Codable {
+                let image: String?
+            }
+            
+            let result = try JSONDecoder().decode(ImageResult.self, from: response.data)
+            
+            await MainActor.run {
+                self.currentProfile = Profile(
+                    id: self.currentProfile.id,
+                    name: self.currentProfile.name,
+                    email: self.currentProfile.email,
+                    image: result.image,
+                    firstTime: self.currentProfile.firstTime,
+                    verified: self.currentProfile.verified
+                )
+                self.storedProfileImage = result.image ?? ""
+            }
+            
+            return result.image
+        } catch {
             return nil
         }
     }
@@ -200,13 +256,26 @@ final class AuthManager: ObservableObject {
                 .single()
                 .execute()
             
-            let profile = try JSONDecoder().decode(Profile.self, from: response.data)
+            var profile = try JSONDecoder().decode(Profile.self, from: response.data)
+            profile = Profile(
+                id: profile.id,
+                name: profile.name,
+                email: profile.email,
+                image: profile.image,
+                firstTime: profile.firstTime,
+                verified: profile.verified
+            )
             await MainActor.run {
                 self.currentProfile = profile
+                self.storedProfileId = profile.id
+                self.storedProfileName = profile.name
+                self.storedProfileEmail = profile.email
+                self.storedProfileImage = profile.image ?? ""
+                self.storedProfileFirstTime = profile.firstTime
+                self.storedProfileVerified = profile.verified
             }
             return profile
         } catch {
-            print("Fetch profile error:", error)
             return nil
         }
     }
@@ -224,7 +293,6 @@ final class AuthManager: ObservableObject {
             let result = try JSONDecoder().decode(IdResult.self, from: response.data)
             return result.id
         } catch {
-            print("Error fetching userId for email:", error)
             return nil
         }
     }
@@ -246,11 +314,7 @@ final class AuthManager: ObservableObject {
     }
     
     func resetPassword(email: String) async {
-        do {
-            try await supabase.auth.resetPasswordForEmail(email)
-        } catch {
-            print("Reset password error:", error)
-        }
+        try? await supabase.auth.resetPasswordForEmail(email)
     }
     
     func checkIfEmailExists(_ email: String) async -> Bool {
@@ -269,10 +333,10 @@ final class AuthManager: ObservableObject {
     }
     
     func isEmailConfirmed() async -> Bool {
-            guard let user = supabase.auth.currentUser else {
-                return false
-            }
-            return user.confirmedAt != nil
+        guard let user = supabase.auth.currentUser else {
+            return false
+        }
+        return user.confirmedAt != nil
     }
 }
 
@@ -302,11 +366,12 @@ func base64StringToImage(_ base64: String?) -> UIImage? {
 
 func firstName(_ sentence: String) -> String {
     let words = sentence.split(separator: " ")
-    return words.first.map { String($0) } ?? ""
+    guard let first = words.first else { return "" }
+    return first.prefix(1).uppercased() + first.dropFirst()
 }
 
 func lastName(_ sentence: String) -> String {
     let words = sentence.split(separator: " ")
-    return words.last.map { String($0) } ?? ""
+    guard let last = words.last else { return "" }
+    return last.prefix(1).uppercased() + last.dropFirst()
 }
-

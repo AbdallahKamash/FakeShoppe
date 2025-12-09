@@ -18,8 +18,8 @@ struct LongButton: View {
         } label: {
             RoundedRectangle(cornerRadius: 16).frame(height: 61).overlay {
                 Text(text)
-                    .font(Font.nunitoSans(fill ? 22 : 15).weight(.regular)).foregroundStyle(fill ? .white : .black)
-            }.foregroundStyle(fill ? Color.bluePure : .clear)
+                    .font(Font.nunitoSans(fill ? 22 : 15).weight(.regular)).foregroundStyle(fill ? .invertedPrimary : Color.primary)
+            }.foregroundStyle(fill ? Color.apb : .clear)
         }
     }
 }

@@ -27,12 +27,14 @@ final class LoginViewModel: ObservableObject {
         
         guard !email.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             errorText = Self.emptyEmailMessage
+            ToastManager.shared.showToast(message: errorText, type: .error)
             return false
         }
         
         let isValid = NSPredicate(format: "SELF MATCHES %@", Self.emailRegex).evaluate(with: email)
         guard isValid else {
             errorText = Self.invalidEmailMessage
+            ToastManager.shared.showToast(message: errorText, type: .error)
             return false
         }
         
@@ -41,6 +43,7 @@ final class LoginViewModel: ObservableObject {
     
     func setNotFoundError() {
         errorText = Self.notFoundMessage
+        ToastManager.shared.showToast(message: errorText, type: .error)
     }
 }
 
@@ -79,15 +82,7 @@ struct LoginView: View {
                 .submitLabel(.go)
                 .onSubmit(handleSubmit)
                 .onChange(of: vm.email) { _, _ in vm.resetError() }
-                
-                if !vm.errorText.isEmpty {
-                    Text(vm.errorText)
-                        .foregroundColor(.red)
-                        .font(.caption)
-                        .transition(.opacity)
-                        .accessibilityIdentifier("login_error_text")
-                }
-                
+                                
                 LongButton(text: "Next", fill: true) { handleSubmit() }
                     .disabled(vm.isLoading)
                 
@@ -114,6 +109,7 @@ struct LoginView: View {
         dismissKeyboard()
         guard vm.validateEmail() else {
             focusedField = .email
+            ToastManager.shared.showToast(message: vm.errorText, type: .error)
             return
         }
         
@@ -129,10 +125,12 @@ struct LoginView: View {
                 } else {
                     vm.setNotFoundError()
                     focusedField = .email
+                    ToastManager.shared.showToast(message: vm.errorText, type: .error)
                 }
             } else {
                 vm.setNotFoundError()
                 focusedField = .email
+                ToastManager.shared.showToast(message: vm.errorText, type: .error)
             }
             vm.isLoading = false
         }

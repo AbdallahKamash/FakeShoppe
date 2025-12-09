@@ -12,9 +12,9 @@ struct ProgressInWorkView<Value: Equatable>: View {
 
     var body: some View {
         ZStack {
-            Color.black.opacity(0.4).ignoresSafeArea()
+            Color.primary.opacity(0.4).ignoresSafeArea()
             ProgressView()
-                .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                .progressViewStyle(CircularProgressViewStyle(tint: Color.invertedPrimary))
                 .scaleEffect(2)
                 .animation(.snappy, value: val)
         }

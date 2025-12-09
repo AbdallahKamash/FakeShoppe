@@ -14,6 +14,14 @@ final class Router: ObservableObject {
     @Published var root: Route = .start
     @Published var lastScreenPopped: Bool = false
     
+    func preload(_ route: Route) {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            path.append(route)
+        }
+    }
+    
     func push(_ route: Route) {
         path.append(route)
     }

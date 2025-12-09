@@ -43,9 +43,9 @@ struct CropViewControllerWrapper: UIViewControllerRepresentable {
         let vc = TOCropViewController(croppingStyle: .circular, image: imageToCrop)
         vc.delegate = context.coordinator
         vc.resetButtonHidden = true
-        vc.doneButtonColor = UIColor(Color.bluePure)
-        vc.cropView.backgroundColor = .white
-        vc.cropView.foregroundContainerView.backgroundColor = .white
+        vc.doneButtonColor = .white
+        vc.cropView.backgroundColor = UIColor(Color.invertedPrimary)
+        vc.cropView.foregroundContainerView.backgroundColor = UIColor(Color.invertedPrimary)
         return vc
     }
     
@@ -64,16 +64,15 @@ struct ImagePickerWithCrop: View {
         Group {
             if let img = finalImage {
                 Image(uiImage: img).resizable()
-                    .foregroundStyle(Color.bluePure)
+                    .foregroundStyle(Color.apb)
                     .frame(width: 100, height: 100).clipShape(Circle())
                 
             } else {
                 Circle()
                     .foregroundStyle(.thinMaterial)
                     .frame(width: 100, height: 100).overlay{
-                        Image(systemName: "camera.fill").resizable()
-                            .foregroundStyle(Color.bluePure)
-                            .frame(width: 34*1.2, height: 28*1.2)
+                        Image(systemName: "camera.fill").font(.system(size: 30))
+                            .foregroundStyle(Color.primary)
                     }
             }
         }.onTapGesture {
@@ -91,8 +90,8 @@ struct ImagePickerWithCrop: View {
                     showPhotosPicker = true
                     showEditSheet = false
                 } label: {
-                    RoundedRectangle(cornerRadius: 20) .fill(Color.bluePure).overlay {
-                        Text("Pick from Gallery").font(.nunitoSans(16).bold()).foregroundStyle(.white)
+                    RoundedRectangle(cornerRadius: 20) .fill(Color.apb).overlay {
+                        Text("Pick from Gallery").font(.nunitoSans(16).bold()).foregroundStyle(Color.invertedPrimary)
                     }.frame(height: 51)
                 }.padding(.horizontal)
                 Spacer()
@@ -104,7 +103,7 @@ struct ImagePickerWithCrop: View {
                     showEditSheet = false
                 } label: {
                     RoundedRectangle(cornerRadius: 20) .fill(Color.red).overlay {
-                        Text("Delete").font(.nunitoSans(16).bold()).foregroundStyle(.white)
+                        Text("Delete").font(.nunitoSans(16).bold()).foregroundStyle(Color.invertedPrimary)
                     }.frame(height: 51)
                 }.padding(.horizontal)
                 Spacer()

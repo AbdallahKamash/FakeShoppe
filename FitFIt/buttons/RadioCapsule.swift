@@ -15,21 +15,21 @@ struct RadioCapsule: View {
     var body: some View {
         Capsule()
             .frame(width: 200, height: 40)
-            .foregroundStyle(isSelected ? Color.blueIce : Color.grayLight6)
+            .foregroundStyle(isSelected ? Color.asb : Color.asg)
             .overlay {
                 Text(text)
                     .font(.raleway(15).weight(.medium))
-                    .foregroundStyle(isSelected ? Color.bluePure : .black)
+                    .foregroundStyle(isSelected ? Color.apb : Color.primary)
             }
             .overlay(alignment: .trailing) {
                 Circle()
                     .frame(width: 24, height: 24)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.invertedPrimary)
                     .overlay {
                         Image(systemName: isSelected ? "checkmark.circle.fill" : "circle.fill")
                             .resizable()
                             .frame(width: 20, height: 20)
-                            .foregroundStyle(isSelected ? Color.bluePure : Color.grayMedium3)
+                            .foregroundStyle(isSelected ? Color.apb : Color.apg)
                     }
                     .padding(.trailing, 9)
             }

@@ -41,16 +41,14 @@ struct VerifyEmailView: View {
                     Group {
                         if let img = base64StringToImage(authManager.currentProfile.image) {
                             Image(uiImage: img).resizable()
-                                .foregroundStyle(Color.bluePure)
+                                .foregroundStyle(Color.apb)
                                 .frame(width: 105, height: 105).clipShape(Circle())
                             
                         } else {
                             Circle()
                                 .foregroundStyle(.thinMaterial)
                                 .frame(width: 105, height: 105).overlay{
-                                    Image(systemName: "camera.fill").resizable()
-                                        .foregroundStyle(Color.bluePure)
-                                        .frame(width: 34*1.2, height: 28*1.2)
+                                    Image(systemName: "camera.fill").font(.system(size: 30))                                        .foregroundStyle(Color.primary)
                                 }
                         }
                     }

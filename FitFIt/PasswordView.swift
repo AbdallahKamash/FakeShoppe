@@ -79,7 +79,7 @@ struct PasswordView: View {
                         Image(uiImage: i).resizable().frame(width: 91, height: 91).clipShape(
                             Circle())
                     } else {
-                        Circle().frame(width: 105, height: 105).foregroundStyle(.white).shadow(radius: 2)
+                        Circle().frame(width: 105, height: 105).foregroundStyle(Color.invertedPrimary).shadow(radius: 2)
                             .overlay {
                                 Image("artist21").resizable().frame(width: 91, height: 91).clipShape(
                                     Circle())
@@ -139,7 +139,7 @@ struct PasswordView: View {
                     }
                     
                     HStack(alignment: .center) {
-                        Image(systemName: "arrow.backward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.bluePure)
+                        Image(systemName: "arrow.backward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.apb)
                         Text("  Not you?")
                             .font(Font.nunitoSans(15).weight(.light))
                     }.padding(.bottom, 20).onTapGesture {
@@ -150,6 +150,10 @@ struct PasswordView: View {
             }.defaultScrollAnchor(.bottom).scrollIndicators(.hidden)
             if isLoading {
                 ProgressInWorkView(val: isLoading)
+            }
+        }.onAppear() {
+            Task {
+               _ = await authManager.fetchProfileImage(userId: authManager.currentProfile.id)
             }
         }
         .contentShape(Rectangle())

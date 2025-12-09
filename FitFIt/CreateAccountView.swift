@@ -90,6 +90,9 @@ struct CreateAccountView: View {
                             )
                             .focused($focusedField, equals: .email)
                             .submitLabel(.next)
+                            .onChange(of: vm.email) { _, _ in
+                                vm.resetErrors()
+                            }
                             .onSubmit { focusedField = .password }
                             
                             RoundedTextField(
@@ -101,24 +104,6 @@ struct CreateAccountView: View {
                             .focused($focusedField, equals: .password)
                             .submitLabel(.done)
                             .onSubmit { submit() }
-                            
-                            if let generalError = firstNonEmptyError() {
-                                HStack {
-                                    Text(generalError)
-                                        .foregroundColor(.red)
-                                        .font(.caption)
-                                    if vm.showLogin {
-                                        Button {
-                                            router.backHomeThen(.login)
-                                        } label: {
-                                            Text("Try logging in instead.")
-                                                .foregroundColor(Color.bluePure)
-                                                .font(.caption)
-                                        }
-                                    }
-                                    
-                                }
-                            }
                         }
                         LongButton(text: "Done", fill: true, action: submit)
                             .disabled(vm.isLoading)
@@ -165,6 +150,10 @@ struct CreateAccountView: View {
                 )
             } catch {
                 vm.generalError = error.localizedDescription
+                if vm.generalError == "Password should be at least 8 characters. Password should contain at least one character of each: abcdefghijklmnopqrstuvwxyz, ABCDEFGHIJKLMNOPQRSTUVWXYZ, 0123456789, !@#$%^&*()_+-=[]{};':\"|<>?,./`~."
+                {
+                    vm.generalError = "Password must be 8+ characters, include upper/lowercase letters, a number, and a special character."
+                }
                 vm.isLoading = false
                 ToastManager.shared.showToast(message: vm.generalError, type: .error)
                 return

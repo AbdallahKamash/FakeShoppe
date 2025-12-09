@@ -50,7 +50,7 @@ struct ResetPasswordView: View {
                     Spacer()
                     Circle()
                         .frame(width: 105, height: 105)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.invertedPrimary)
                         .shadow(radius: 2)
                         .overlay {
                             Image("artist21")

@@ -16,7 +16,7 @@ struct StartView: View {
                 Spacer()
                 Spacer()
                 Spacer()
-                Image(systemName: "bag.circle.fill").resizable().frame(width: 128, height: 128).foregroundStyle(Color.bluePure)
+                Image(systemName: "bag.circle.fill").resizable().frame(width: 128, height: 128).foregroundStyle(Color.apb)
                 Text("FShoppe")
                     .font(Font.raleway(52).bold())
                 Text("FakeApp - Made By\n Abdallah Kamash")
@@ -34,18 +34,13 @@ struct StartView: View {
                 } label: {
                     HStack(alignment: .center) {
                         Text("I already have an account")
-                            .font(Font.nunitoSans(15).weight(.light)).foregroundStyle(.primary)
-                        Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.bluePure)
+                            .font(Font.nunitoSans(15).weight(.light)).foregroundStyle(Color.primary)
+                        Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.apb)
                     }
                 }
                 .padding(.top, 20)
             }
             .padding(.horizontal)
-            .onAppear {
-                print(authManager.currentProfile)
-                ToastManager.shared.showToast(message: "Hi How Are you???", type: .info)
-                ToastManager.shared.showToast(message: "Hi How Are you???", type: .info)
-            }
     }
 }
 
