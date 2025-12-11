@@ -67,6 +67,7 @@ enum Route: Hashable, Equatable {
     case password
     case forgotPassword
     case resetPassword
+    case profile
     case homepage
     case welcome
 }

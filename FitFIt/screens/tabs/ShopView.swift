@@ -1,0 +1,184 @@
+//
+//  ShopView.swift
+//  FitFIt
+//
+//  Created by Abdallah Kamash on 10/12/2025.
+//
+
+import SwiftUI
+import Combine
+
+struct ShopView: View {
+    var body: some View {
+        ScrollView {
+            LazyVStack {
+                HStack {
+                    SideTitle(title: "Shop", size: 28)
+                    SearchField()
+                }
+                BannerSlide()
+                HStack {
+                    SideTitle(title: "Categories", size: 21)
+                    Spacer()
+                    SideButton(title: "See All", size: 15)
+                }
+                CategoriesGrid()
+                HStack {
+                    SideTitle(title: "Top Products", size: 21)
+                    Spacer()
+                }
+                RVScroller()
+                HStack {
+                    SideTitle(title: "New Items", size: 21)
+                    Spacer()
+                    SideButton(title: "See All", size: 15)
+                }
+                NamePriceHScroller()
+                HStack {
+                    SideTitle(title: "Flash Sale", size: 21)
+                    Spacer()
+                    CTimer(showIcon: true)
+                }
+                FlashSaleGird()
+                HStack {
+                    SideTitle(title: "Most Popular", size: 21)
+                    Spacer()
+                    SideButton(title: "See All", size: 15)
+                }
+                RVScroller()
+                HStack(spacing: 5) {
+                    SideTitle(title: "Just For You", size: 21)
+                    Image(systemName: "star.fill").foregroundStyle(Color.apb)
+                    Spacer()
+                }
+                RVScroller()
+                
+            }
+        }.scrollIndicators(.hidden)
+    }
+}
+
+struct CategoriesGrid: View {
+    var body: some View {
+        VStack {
+            ForEach(0..<3) { i in
+                HStack {
+                    ForEach(0..<2) { j in
+                        RoundedRectangle(cornerRadius: 9).frame(height: 192).foregroundStyle(Color.invertedPrimary).shadow(color: Color.asg, radius: 10)
+                            .overlay {
+                                VStack(spacing: 6) {
+                                    HStack(spacing: 6) {
+                                        RoundedRectangle(cornerRadius: 6)
+                                        RoundedRectangle(cornerRadius: 6)
+                                    }.foregroundStyle(Color.apg)
+                                    HStack(spacing: 6) {
+                                        RoundedRectangle(cornerRadius: 6)
+                                        RoundedRectangle(cornerRadius: 6)
+                                    }.foregroundStyle(Color.apg)
+                                    HStack {
+                                        Text("Clothing").font(.raleway(17).bold())
+                                        Spacer()
+                                        Text("109").font(.raleway(12).bold()).padding(.horizontal, 10).background(
+                                            RoundedRectangle(cornerRadius: 6).frame(height: 20).foregroundStyle(Color.asb.opacity(0.5))
+                                        )
+                                    }.padding(0)
+                                }.padding(6)
+                            }
+                    }
+                }
+            }
+        }.padding(.horizontal)
+    }
+}
+
+struct BannerSlide: View {
+    @State private var currentIndex: Int = 0
+    @State private var showPrevious: Bool = false
+    
+    @State private var timer = Timer.publish(every: 3, on: .main, in: .common).autoconnect()
+    
+    private func restartTimer() {
+        timer.upstream.connect().cancel()
+        timer = Timer.publish(every: 3, on: .main, in: .common).autoconnect()
+    }
+    
+    var body: some View {
+        VStack {
+            ZStack {
+                ForEach(0..<5) { i in
+                    if i == currentIndex {
+                        RoundedRectangle(cornerRadius: 20)
+                            .transition(.asymmetric(insertion: .move(edge: showPrevious ? .leading : .trailing), removal: .move(edge: showPrevious ? .trailing : .leading))).padding(.horizontal).frame(maxWidth: .infinity).frame(height: 130).foregroundStyle(Color.apg).overlay {
+                                Text(i.description)
+                            }
+                    }
+                }
+            }.onReceive(timer) { _ in
+                showPrevious = false
+                withAnimation(.snappy) {
+                    currentIndex = (currentIndex + 1) % 5
+                }
+            }
+            .gesture(
+                DragGesture()
+                    .onChanged { _ in
+                        // Pause timer when dragging starts
+                        timer.upstream.connect().cancel()
+                    }
+                    .onEnded { v in
+                        let threshold = 100.0
+                        if v.translation.width > threshold {
+                            showPrevious = true
+                            withAnimation(.snappy) {
+                                currentIndex = (currentIndex - 1 + 5) % 5
+                            }
+                            restartTimer()
+                        }
+                        if v.translation.width < -threshold {
+                            showPrevious = false
+                            withAnimation(.bouncy) {
+                                currentIndex = (currentIndex + 1) % 5
+                            }
+                            restartTimer()
+                        }
+                    }
+            )
+            
+            HStack {
+                ForEach(0..<5) { i in
+                    Capsule().frame(width: i == currentIndex ? 40 : 10, height: 10).foregroundStyle(i == currentIndex ? Color.apb : Color.asb).onTapGesture {
+                        withAnimation(.bouncy) {
+                            currentIndex = i
+                        }
+                        restartTimer()
+                    }.transition(.scale)
+                }
+            }
+        }
+    }
+}
+
+struct SearchField: View {
+    var body: some View {
+        HStack {
+            TextField("Search", text: .constant("")).font(.raleway(16).weight(.medium))
+                .padding(.vertical, 8)
+                .padding(.horizontal, 15)
+            
+            Button(action: {}) {
+                Image(systemName: "camera")
+                    .padding(.trailing, 12)
+            }
+        }
+        .background(
+            RoundedRectangle(cornerRadius: 20)
+                .fill(Color.asg)
+        )
+        .frame(maxWidth: .infinity)
+        .padding(.trailing)
+    }
+}
+
+#Preview {
+    ShopView()
+}

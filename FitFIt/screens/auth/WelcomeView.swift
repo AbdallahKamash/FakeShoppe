@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-// MARK: - Reusable Card View
 struct WelcomeCardView: View {
     let text: String
     let i: Int

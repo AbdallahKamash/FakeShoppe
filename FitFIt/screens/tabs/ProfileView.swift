@@ -1,5 +1,5 @@
 //
-//  HomePageView.swift
+//  ProfileView.swift
 //  FitFIt
 //
 //  Created by Abdallah Kamash on 4/12/2025.
@@ -7,17 +7,26 @@
 
 import SwiftUI
 
-struct HomePageView: View {
+struct ProfileView: View {
     @EnvironmentObject var authManager: AuthManager
     var body: some View {
         ScrollView {
             VStack {
                 TopBar()
-                SideTitle(title: "Hello, " + firstName(authManager.currentProfile.name), size: 28)
+                HStack {
+                    SideTitle(title: "Hello, " + firstName(authManager.currentProfile.name), size: 28)
+                    Spacer()
+                }
                 AnnouncementBanner()
-                SideTitle(title: "Recently Viewed", size: 21)
+                HStack {
+                    SideTitle(title: "Recently Viewed", size: 21)
+                    Spacer()
+                }
                 RVScroller()
-                SideTitle(title: "My Orders", size: 21)
+                HStack {
+                    SideTitle(title: "My Orders", size: 21)
+                    Spacer()
+                }
                 MyOrdersButtons()
             }
         }
@@ -149,8 +158,47 @@ struct SideTitle: View {
     var body: some View {
         Text(title)
             .font(.raleway(size).bold())
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
+            .frame(alignment: .leading)
+            .padding(.leading)
+            .padding(.vertical)
+    }
+}
+
+struct SideButton: View {
+    let title: String
+    let size: CGFloat
+    
+    var body: some View {
+        HStack {
+            Text(title)
+                .font(.raleway(size).bold())
+            Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.apb)
+        }.padding(.trailing)
+    }
+}
+
+struct CTimer: View {
+    var showIcon = false
+    
+    var body: some View {
+        HStack(spacing: 10) {
+            if showIcon {
+                Image(systemName: "stopwatch").font(Font.system(size: 20, weight: .bold, design: .default)).foregroundStyle(Color.apb)
+            }
+            HStack(spacing: 2) {
+                RoundedRectangle(cornerRadius: 7).frame(width: 30, height: 27).overlay {
+                    Text("00").foregroundStyle(Color.primary)
+                }
+                RoundedRectangle(cornerRadius: 7).frame(width: 30, height: 27).overlay {
+                    Text("59").foregroundStyle(Color.primary)
+                }
+                RoundedRectangle(cornerRadius: 7).frame(width: 30, height: 27).overlay {
+                    Text("58").foregroundStyle(Color.primary)
+                }
+                
+               
+            }.foregroundStyle(Color.asg).font(.nunitoSans(15).weight(.black))
+        }.padding(.trailing)
     }
 }
 
@@ -166,4 +214,8 @@ struct MyOrdersButtons: View {
             Spacer()
         }.padding(.horizontal)
     }
+}
+
+#Preview {
+    CTimer()
 }
