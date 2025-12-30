@@ -53,8 +53,9 @@ struct ShopView: View {
                 }
                 RVScroller()
                 
-            }
-        }.scrollIndicators(.hidden)
+            }.padding(.bottom, 50)
+        }
+        .scrollIndicators(.hidden)
     }
 }
 

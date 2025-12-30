@@ -23,50 +23,50 @@
 			containerPortal = 1515720E2EE017E4001EAFC9 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 151572152EE017E4001EAFC9;
-			remoteInfo = FitFIt;
+			remoteInfo = FakeShoppe;
 		};
 		1515722E2EE017E5001EAFC9 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 1515720E2EE017E4001EAFC9 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 151572152EE017E4001EAFC9;
-			remoteInfo = FitFIt;
+			remoteInfo = FakeShoppe;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		151572162EE017E4001EAFC9 /* FitFIt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FitFIt.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		151572232EE017E5001EAFC9 /* FitFItTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FitFItTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		1515722D2EE017E5001EAFC9 /* FitFItUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FitFItUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		151572162EE017E4001EAFC9 /* FakeShoppe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FakeShoppe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		151572232EE017E5001EAFC9 /* FakeShoppeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FakeShoppeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1515722D2EE017E5001EAFC9 /* FakeShoppeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FakeShoppeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		151572452EE021C1001EAFC9 /* Exceptions for "FitFIt" folder in "FitFIt" target */ = {
+		151572452EE021C1001EAFC9 /* Exceptions for "FakeShoppe" folder in "FakeShoppe" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = 151572152EE017E4001EAFC9 /* FitFIt */;
+			target = 151572152EE017E4001EAFC9 /* FakeShoppe */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		151572182EE017E4001EAFC9 /* FitFIt */ = {
+		151572182EE017E4001EAFC9 /* FakeShoppe */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				151572452EE021C1001EAFC9 /* Exceptions for "FitFIt" folder in "FitFIt" target */,
+				151572452EE021C1001EAFC9 /* Exceptions for "FakeShoppe" folder in "FakeShoppe" target */,
 			);
-			path = FitFIt;
+			path = FakeShoppe;
 			sourceTree = "<group>";
 		};
-		151572262EE017E5001EAFC9 /* FitFItTests */ = {
+		151572262EE017E5001EAFC9 /* FakeShoppeTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = FitFItTests;
+			path = FakeShoppeTests;
 			sourceTree = "<group>";
 		};
-		151572302EE017E5001EAFC9 /* FitFItUITests */ = {
+		151572302EE017E5001EAFC9 /* FakeShoppeUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = FitFItUITests;
+			path = FakeShoppeUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -107,9 +107,9 @@
 		1515720D2EE017E4001EAFC9 = {
 			isa = PBXGroup;
 			children = (
-				151572182EE017E4001EAFC9 /* FitFIt */,
-				151572262EE017E5001EAFC9 /* FitFItTests */,
-				151572302EE017E5001EAFC9 /* FitFItUITests */,
+				151572182EE017E4001EAFC9 /* FakeShoppe */,
+				151572262EE017E5001EAFC9 /* FakeShoppeTests */,
+				151572302EE017E5001EAFC9 /* FakeShoppeUITests */,
 				151572172EE017E4001EAFC9 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -117,9 +117,9 @@
 		151572172EE017E4001EAFC9 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				151572162EE017E4001EAFC9 /* FitFIt.app */,
-				151572232EE017E5001EAFC9 /* FitFItTests.xctest */,
-				1515722D2EE017E5001EAFC9 /* FitFItUITests.xctest */,
+				151572162EE017E4001EAFC9 /* FakeShoppe.app */,
+				151572232EE017E5001EAFC9 /* FakeShoppeTests.xctest */,
+				1515722D2EE017E5001EAFC9 /* FakeShoppeUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -127,9 +127,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		151572152EE017E4001EAFC9 /* FitFIt */ = {
+		151572152EE017E4001EAFC9 /* FakeShoppe */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 151572372EE017E5001EAFC9 /* Build configuration list for PBXNativeTarget "FitFIt" */;
+			buildConfigurationList = 151572372EE017E5001EAFC9 /* Build configuration list for PBXNativeTarget "FakeShoppe" */;
 			buildPhases = (
 				151572122EE017E4001EAFC9 /* Sources */,
 				151572132EE017E4001EAFC9 /* Frameworks */,
@@ -140,9 +140,9 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				151572182EE017E4001EAFC9 /* FitFIt */,
+				151572182EE017E4001EAFC9 /* FakeShoppe */,
 			);
-			name = FitFIt;
+			name = FakeShoppe;
 			packageProductDependencies = (
 				15B855E42EE1D8BF006D3463 /* Auth */,
 				15B855E62EE1D8BF006D3463 /* Functions */,
@@ -153,13 +153,13 @@
 				15B855FA2EE2DFCF006D3463 /* CropViewController */,
 				15B855FC2EE2DFCF006D3463 /* TOCropViewController */,
 			);
-			productName = FitFIt;
-			productReference = 151572162EE017E4001EAFC9 /* FitFIt.app */;
+			productName = FakeShoppe;
+			productReference = 151572162EE017E4001EAFC9 /* FakeShoppe.app */;
 			productType = "com.apple.product-type.application";
 		};
-		151572222EE017E5001EAFC9 /* FitFItTests */ = {
+		151572222EE017E5001EAFC9 /* FakeShoppeTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1515723A2EE017E5001EAFC9 /* Build configuration list for PBXNativeTarget "FitFItTests" */;
+			buildConfigurationList = 1515723A2EE017E5001EAFC9 /* Build configuration list for PBXNativeTarget "FakeShoppeTests" */;
 			buildPhases = (
 				1515721F2EE017E5001EAFC9 /* Sources */,
 				151572202EE017E5001EAFC9 /* Frameworks */,
@@ -171,18 +171,18 @@
 				151572252EE017E5001EAFC9 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				151572262EE017E5001EAFC9 /* FitFItTests */,
+				151572262EE017E5001EAFC9 /* FakeShoppeTests */,
 			);
-			name = FitFItTests;
+			name = FakeShoppeTests;
 			packageProductDependencies = (
 			);
-			productName = FitFItTests;
-			productReference = 151572232EE017E5001EAFC9 /* FitFItTests.xctest */;
+			productName = FakeShoppeTests;
+			productReference = 151572232EE017E5001EAFC9 /* FakeShoppeTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		1515722C2EE017E5001EAFC9 /* FitFItUITests */ = {
+		1515722C2EE017E5001EAFC9 /* FakeShoppeUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1515723D2EE017E5001EAFC9 /* Build configuration list for PBXNativeTarget "FitFItUITests" */;
+			buildConfigurationList = 1515723D2EE017E5001EAFC9 /* Build configuration list for PBXNativeTarget "FakeShoppeUITests" */;
 			buildPhases = (
 				151572292EE017E5001EAFC9 /* Sources */,
 				1515722A2EE017E5001EAFC9 /* Frameworks */,
@@ -194,13 +194,13 @@
 				1515722F2EE017E5001EAFC9 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				151572302EE017E5001EAFC9 /* FitFItUITests */,
+				151572302EE017E5001EAFC9 /* FakeShoppeUITests */,
 			);
-			name = FitFItUITests;
+			name = FakeShoppeUITests;
 			packageProductDependencies = (
 			);
-			productName = FitFItUITests;
-			productReference = 1515722D2EE017E5001EAFC9 /* FitFItUITests.xctest */;
+			productName = FakeShoppeUITests;
+			productReference = 1515722D2EE017E5001EAFC9 /* FakeShoppeUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -226,7 +226,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 151572112EE017E4001EAFC9 /* Build configuration list for PBXProject "FitFIt" */;
+			buildConfigurationList = 151572112EE017E4001EAFC9 /* Build configuration list for PBXProject "FakeShoppe" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -244,9 +244,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				151572152EE017E4001EAFC9 /* FitFIt */,
-				151572222EE017E5001EAFC9 /* FitFItTests */,
-				1515722C2EE017E5001EAFC9 /* FitFItUITests */,
+				151572152EE017E4001EAFC9 /* FakeShoppe */,
+				151572222EE017E5001EAFC9 /* FakeShoppeTests */,
+				1515722C2EE017E5001EAFC9 /* FakeShoppeUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -302,12 +302,12 @@
 /* Begin PBXTargetDependency section */
 		151572252EE017E5001EAFC9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 151572152EE017E4001EAFC9 /* FitFIt */;
+			target = 151572152EE017E4001EAFC9 /* FakeShoppe */;
 			targetProxy = 151572242EE017E5001EAFC9 /* PBXContainerItemProxy */;
 		};
 		1515722F2EE017E5001EAFC9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 151572152EE017E4001EAFC9 /* FitFIt */;
+			target = 151572152EE017E4001EAFC9 /* FakeShoppe */;
 			targetProxy = 1515722E2EE017E5001EAFC9 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -444,7 +444,7 @@
 				DEVELOPMENT_TEAM = J9VVK84L9D;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = FitFIt/Info.plist;
+				INFOPLIST_FILE = FakeShoppe/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -455,7 +455,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FitFIt;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FakeShoppe;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -477,7 +477,7 @@
 				DEVELOPMENT_TEAM = J9VVK84L9D;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = FitFIt/Info.plist;
+				INFOPLIST_FILE = FakeShoppe/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -488,7 +488,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FitFIt;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FakeShoppe;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -510,7 +510,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FitFItTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FakeShoppeTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -518,7 +518,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitFIt.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FitFIt";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FakeShoppe.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FakeShoppe";
 			};
 			name = Debug;
 		};
@@ -532,7 +532,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FitFItTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FakeShoppeTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -540,7 +540,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitFIt.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FitFIt";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FakeShoppe.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FakeShoppe";
 			};
 			name = Release;
 		};
@@ -552,7 +552,7 @@
 				DEVELOPMENT_TEAM = J9VVK84L9D;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FitFItUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FakeShoppeUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -560,7 +560,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = FitFIt;
+				TEST_TARGET_NAME = FakeShoppe;
 			};
 			name = Debug;
 		};
@@ -572,7 +572,7 @@
 				DEVELOPMENT_TEAM = J9VVK84L9D;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FitFItUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FakeShoppeUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -580,14 +580,14 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = FitFIt;
+				TEST_TARGET_NAME = FakeShoppe;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		151572112EE017E4001EAFC9 /* Build configuration list for PBXProject "FitFIt" */ = {
+		151572112EE017E4001EAFC9 /* Build configuration list for PBXProject "FakeShoppe" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				151572352EE017E5001EAFC9 /* Debug */,
@@ -596,7 +596,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		151572372EE017E5001EAFC9 /* Build configuration list for PBXNativeTarget "FitFIt" */ = {
+		151572372EE017E5001EAFC9 /* Build configuration list for PBXNativeTarget "FakeShoppe" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				151572382EE017E5001EAFC9 /* Debug */,
@@ -605,7 +605,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		1515723A2EE017E5001EAFC9 /* Build configuration list for PBXNativeTarget "FitFItTests" */ = {
+		1515723A2EE017E5001EAFC9 /* Build configuration list for PBXNativeTarget "FakeShoppeTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1515723B2EE017E5001EAFC9 /* Debug */,
@@ -614,7 +614,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		1515723D2EE017E5001EAFC9 /* Build configuration list for PBXNativeTarget "FitFItUITests" */ = {
+		1515723D2EE017E5001EAFC9 /* Build configuration list for PBXNativeTarget "FakeShoppeUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1515723E2EE017E5001EAFC9 /* Debug */,
