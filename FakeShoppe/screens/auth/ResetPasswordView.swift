@@ -1,0 +1,157 @@
+//
+//  ResetPasswordView.swift
+//  FakeShoppe
+//
+//  Created by Abdallah Kamash on 7/12/2025.
+//
+
+import SwiftUI
+import Supabase
+
+struct ResetPasswordView: View {
+    enum Field {
+        case newPassword
+        case repeatPassword
+    }
+    
+    @FocusState private var focusedField: Field?
+    
+    @EnvironmentObject var router: Router
+    @EnvironmentObject var authManager: AuthManager
+    
+    @State private var newPassword = ""
+    @State private var newPasswordRepeat = ""
+    @State private var errorText = ""
+    @State private var passwordError = ""
+    @State private var isLoading = false
+    
+    private func validatePasswords() -> String? {
+        if !passwordError.isEmpty { return passwordError }
+        if newPassword.isEmpty { return "Password can't be empty" }
+        if newPassword != newPasswordRepeat { return "Passwords do not match" }
+        return nil
+    }
+    
+    private func submitNext(from field: Field) {
+        switch field {
+        case .newPassword:
+            focusedField = .repeatPassword
+        case .repeatPassword:
+            focusedField = nil
+            UIApplication.shared.closeKeyboard()
+        }
+    }
+    
+    var body: some View {
+        return GeometryReader { gm in
+            ZStack(alignment: .top) {
+                BackgroundIslands(count: 3)
+                VStack(spacing: 20) {
+                    Spacer()
+                    Circle()
+                        .frame(width: 105, height: 105)
+                        .foregroundStyle(Color.invertedPrimary)
+                        .shadow(radius: 2)
+                        .overlay {
+                            Image("artist21")
+                                .resizable()
+                                .frame(width: 91, height: 91)
+                                .clipShape(Circle())
+                        }
+                    
+                    Text(authManager.currentUser()!.email!)
+                        .font(.raleway(21).weight(.bold))
+                        .padding(.top, 10)
+                    
+                    Text("Please, setup a new password\nfor your account")
+                        .font(.nunitoSans(19).weight(.light))
+                        .multilineTextAlignment(.center)
+                        .padding(.vertical, 20)
+                    
+                    RoundedTextField(
+                        fieldText: $newPassword,
+                        hintText: "New Password",
+                        type: .password,
+                        errorText: $passwordError
+                    )
+                    .onChange(of: newPassword) { _, _ in
+                        passwordError = ""
+                    }
+                    .focused($focusedField, equals: .newPassword)
+                    .submitLabel(.next)
+                    .onSubmit {
+                        submitNext(from: .newPassword)
+                    }
+                    
+                    RoundedTextField(
+                        fieldText: $newPasswordRepeat,
+                        hintText: "Repeat Password",
+                        type: .password,
+                        errorText: .constant("")
+                    )
+                    .onChange(of: newPasswordRepeat) { _, _ in
+                        passwordError = ""
+                        errorText = ""
+                    }
+                    .focused($focusedField, equals: .repeatPassword)
+                    .submitLabel(.done)
+                    .onSubmit {
+                        submitNext(from: .repeatPassword)
+                    }
+                    
+                    if !errorText.isEmpty {
+                        Text(errorText)
+                            .font(.nunitoSans(13))
+                            .foregroundStyle(.red)
+                            .padding(.top, 4)
+                    }
+                    
+                    Group {
+                        LongButton(text: "Save") {
+                            Task {
+                                isLoading = true
+                                errorText = ""
+                                
+                                if let validationError = validatePasswords() {
+                                    errorText = validationError
+                                    isLoading = false
+                                    ToastManager.shared.showToast(message: errorText, type: .error)
+                                    return
+                                }
+                                
+                                do {
+                                    try await authManager.resetPasswordFromRecoveryLink(newPassword: newPassword)
+                                    ToastManager.shared.showToast(message: "Password reset successfully", type: .success)
+                                    router.reset()
+                                    await authManager.signOut()
+                                    authManager.clearProfile()
+                                    isLoading = false
+                                } catch {
+                                    await MainActor.run {
+                                        errorText = error.localizedDescription
+                                        ToastManager.shared.showToast(message: errorText, type: .error)
+                                        isLoading = false
+                                    }
+                                }
+                            }
+                        }.padding(.horizontal, 50)
+                        LongButton(text: "Cancel", fill: false) {
+                            router.pop()
+                        }
+                    }
+                }.padding(.horizontal)
+                if isLoading {
+                    ProgressInWorkView(val: isLoading)
+                }
+            }
+            .contentShape(Rectangle())
+            .onTapGesture {
+                focusedField = nil
+                UIApplication.shared.closeKeyboard()
+            }
+        }.onAppear {
+            focusedField = .newPassword
+        }
+        .navigationBarBackButtonHidden()
+    }
+}
