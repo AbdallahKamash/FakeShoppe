@@ -22,7 +22,7 @@ struct FakeShoppeApp: App {
                 .onOpenURL { url in
                     Task {
                         if let _ = try? await supabase.auth.session(from: url) {
-                            if url.scheme == "FakeShoppe", url.host == "recovery" {
+                            if url.scheme == "fakeshoppe", url.host == "recovery" {
                                 
                                 await authManager.handleRecoverySession()
                                 router.reset()
@@ -31,7 +31,7 @@ struct FakeShoppeApp: App {
                                 }
                                 
                             }
-                            if url.scheme == "FakeShoppe", url.host == "signup" {
+                            if url.scheme == "fakeshoppe", url.host == "signup" {
                                 
                                 await authManager.handleRecoverySession()
                                 await authManager.updateProfile(userId: authManager.currentProfile.id, name: nil, image: nil, verified: true, firstTime: true)

@@ -41,9 +41,6 @@ struct StartView: View {
                 .padding(.top, 20)
             }
             .padding(.horizontal)
-            .onAppear {
-                router.replaceWith(.start)
-            }
     }
 }
 

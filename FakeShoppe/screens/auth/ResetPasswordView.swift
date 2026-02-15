@@ -59,7 +59,7 @@ struct ResetPasswordView: View {
                                 .clipShape(Circle())
                         }
                     
-                    Text(authManager.currentUser()!.email!)
+                    Text(authManager.storedProfileEmail)
                         .font(.raleway(21).weight(.bold))
                         .padding(.top, 10)
                     

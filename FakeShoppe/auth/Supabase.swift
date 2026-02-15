@@ -102,6 +102,7 @@ final class AuthManager: ObservableObject {
         
         if let userId = response.user.id.uuidString as String? {
             _ = await fetchProfileByID(userId)
+            _ = await fetchProfileImage(userId: userId)
         }
     }
     
@@ -204,7 +205,7 @@ final class AuthManager: ObservableObject {
                 self.storedProfileId = profile.id
                 self.storedProfileName = profile.name
                 self.storedProfileEmail = profile.email
-                self.storedProfileImage = ""
+                self.storedProfileImage = profile.image ?? ""
                 self.storedProfileFirstTime = profile.firstTime
                 self.storedProfileVerified = profile.verified
             }

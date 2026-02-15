@@ -60,6 +60,8 @@ struct NavigationRootView: View {
 
             switch authManager.authState {
             case .authenticated:
+                if await authManager.checkIfEmailExists(authManager.storedProfileEmail) {
+                    
                 let restoredProfile = Profile(
                     id: authManager.storedProfileId,
                     name: authManager.storedProfileName,
@@ -76,6 +78,11 @@ struct NavigationRootView: View {
                 }
 
                 router.replaceWith(.homepage)
+                } else {
+                    await authManager.signOut()
+                    authManager.clearProfile()
+                    break
+                }
             default:
                 break
             }

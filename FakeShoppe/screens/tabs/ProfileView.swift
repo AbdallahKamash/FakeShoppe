@@ -89,10 +89,10 @@ struct PFP: View {
                 }
             }
         }.onTapGesture {
+            router.replaceWith(.start)
             Task {
-                await authManager.signOut()
-                authManager.clearProfile()
-                router.push(.start)
+                //await authManager.signOut()
+                //authManager.clearProfile()
             }
         }.onAppear {
             Task {

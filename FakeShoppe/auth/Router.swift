@@ -14,16 +14,12 @@ final class Router: ObservableObject {
     @Published var root: Route = .start
     @Published var lastScreenPopped: Bool = false
     
-    func preload(_ route: Route) {
-        var transaction = Transaction()
-        transaction.disablesAnimations = true
-        withTransaction(transaction) {
-            path.append(route)
-        }
-    }
-    
     func push(_ route: Route) {
         path.append(route)
+    }
+    
+    func reset() {
+        path = NavigationPath()
     }
     
     func backHomeThen(_ route: Route) {
@@ -36,14 +32,6 @@ final class Router: ObservableObject {
     func pop() {
         lastScreenPopped = true
         path.removeLast()
-    }
-    
-    func popToRoot() {
-        path.removeLast(path.count)
-    }
-    
-    func reset() {
-        path = NavigationPath()
     }
     
     func replaceWith(_ route: Route) {
