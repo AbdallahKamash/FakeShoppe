@@ -39,7 +39,7 @@ struct ShopView: View {
                     Spacer()
                     CTimer(showIcon: true)
                 }
-                FlashSaleGird()
+                FlashSaleGrid()
                 HStack {
                     SideTitle(title: "Most Popular", size: 21)
                     Spacer()

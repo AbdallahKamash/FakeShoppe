@@ -1,5 +1,5 @@
 //
-//  FlashSaleGird.swift
+//  FlashSaleGrid.swift
 //  FakeShoppe
 //
 //  Created by Abdallah Kamash on 11/12/2025.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct FlashSaleGird: View {
+struct FlashSaleGrid: View {
     var body: some View {
         VStack {
             let items = Array(45..<59)
@@ -54,5 +54,5 @@ struct FlashSaleGird: View {
 
 
 #Preview {
-    FlashSaleGird()
+    FlashSaleGrid()
 }
