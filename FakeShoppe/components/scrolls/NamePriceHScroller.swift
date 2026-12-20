@@ -18,9 +18,7 @@ struct NamePriceHScroller: View {
 
     var body: some View {
         ScrollView(.horizontal) {
-            HStack {
-                Spacer()
-                Spacer()
+            LazyHStack {
                 ForEach(items) { item in
                     VStack(alignment: .leading) {
                         RoundedRectangle(cornerRadius: 9).foregroundStyle(Color.invertedPrimary).shadow(color: Color.asg, radius: 6).frame(height: 140).overlay {
@@ -35,8 +33,10 @@ struct NamePriceHScroller: View {
                                                 .frame(width: 130, height: 130)
                                                 .clipShape(RoundedRectangle(cornerRadius: 6))
                                         case .failure:
-                                            Image(systemName: "photo.stack")
-                                                .foregroundColor(.red)
+                                            Image(systemName: "photo")
+                                                .font(.system(size: 30))
+                                                .foregroundStyle(.secondary)
+                                                .accessibilityHidden(true)
                                         @unknown default:
                                             EmptyView()
                                         }
@@ -52,9 +52,9 @@ struct NamePriceHScroller: View {
                         }
                     }.frame(width: 140)
                 }
-                Spacer()
-                Spacer()
-            }.padding(.vertical)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical)
         }.scrollIndicators(.hidden)
     }
 }

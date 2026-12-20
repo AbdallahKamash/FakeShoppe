@@ -125,22 +125,17 @@ struct AnnouncementBanner: View {
 }
 
 struct RVScroller: View {
+    /// Placeholder count until recently viewed items are tracked.
+    var count: Int = 10
+
     var body: some View {
         ScrollView(.horizontal) {
-            HStack {
-                Spacer()
-                SmallItemCardView()
-                SmallItemCardView()
-                SmallItemCardView()
-                SmallItemCardView()
-                SmallItemCardView()
-                SmallItemCardView()
-                SmallItemCardView()
-                SmallItemCardView()
-                SmallItemCardView()
-                SmallItemCardView()
-                Spacer()
+            LazyHStack {
+                ForEach(0..<count, id: \.self) { _ in
+                    SmallItemCardView()
+                }
             }
+            .padding(.horizontal, 8)
         }.scrollIndicators(.hidden)
     }
 }
