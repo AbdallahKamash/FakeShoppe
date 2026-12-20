@@ -76,6 +76,7 @@ struct CreateAccountView: View {
                                 fieldText: $vm.name,
                                 hintText: "Name",
                                 type: .normal,
+                                contentType: .name,
                                 errorText: $vm.generalError,
                                 focusedField: $focusedField,
                                 field: .name

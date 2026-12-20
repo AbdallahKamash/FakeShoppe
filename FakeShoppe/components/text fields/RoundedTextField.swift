@@ -25,6 +25,8 @@ struct RoundedTextField<Field: Hashable>: View {
     /// Turn this off where the user types an existing password (sign-in),
     /// so passwords created under an older rule are not blocked.
     var validatesStrength: Bool = true
+    /// Overrides the AutoFill content type derived from `type` (e.g. `.name`).
+    var contentType: UITextContentType? = nil
     
     @Binding var errorText: String
     
@@ -66,9 +68,11 @@ struct RoundedTextField<Field: Hashable>: View {
                     if type == .password && isSecure {
                         SecureField(hintText, text: $fieldText).focused(focusedField, equals: field)
                             .keyboardType(keyboardType)
+                            .textContentType(resolvedContentType)
                     } else {
                         TextField(hintText, text: $fieldText).focused(focusedField, equals: field)
                             .keyboardType(keyboardType)
+                            .textContentType(resolvedContentType)
                     }
                 }
                 .font(.poppinsMedium(14))
@@ -117,6 +121,19 @@ struct RoundedTextField<Field: Hashable>: View {
             RoundedRectangle(cornerRadius: 50)
                 .fill(Color.invertedPrimary).strokeBorder(Color.asg, lineWidth: 2)
         )
+    }
+
+    /// Lets AutoFill and the Passwords app recognise the field. Email fields are
+    /// `.username` because they are the account's login; a strength-checked
+    /// password is a new password, so iOS can suggest a strong one.
+    private var resolvedContentType: UITextContentType? {
+        if let contentType { return contentType }
+        switch type {
+        case .email: return .username
+        case .password: return validatesStrength ? .newPassword : .password
+        case .phone: return .telephoneNumber
+        case .normal: return nil
+        }
     }
 
     private var keyboardType: UIKeyboardType {
