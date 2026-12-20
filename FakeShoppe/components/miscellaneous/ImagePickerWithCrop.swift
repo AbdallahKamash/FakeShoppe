@@ -61,28 +61,32 @@ struct ImagePickerWithCrop: View {
     
     var body: some View {
         
-        Group {
-            if let img = finalImage {
-                Image(uiImage: img).resizable()
-                    .foregroundStyle(Color.apb)
-                    .frame(width: 100, height: 100).clipShape(Circle())
-                
-            } else {
-                Circle()
-                    .foregroundStyle(.thinMaterial)
-                    .frame(width: 100, height: 100).overlay{
-                        Image(systemName: "camera.fill").font(.system(size: 30))
-                            .foregroundStyle(Color.primary)
-                    }
-            }
-        }.onTapGesture {
-            showPhotosPicker = true
-        }
-        .onLongPressGesture {
+        Button {
+            // With a photo set, offer replace/delete; otherwise go straight to the picker.
             if finalImage != nil {
                 showEditSheet = true
+            } else {
+                showPhotosPicker = true
+            }
+        } label: {
+            Group {
+                if let img = finalImage {
+                    Image(uiImage: img).resizable()
+                        .foregroundStyle(Color.apb)
+                        .frame(width: 100, height: 100).clipShape(Circle())
+                
+                } else {
+                    Circle()
+                        .foregroundStyle(.thinMaterial)
+                        .frame(width: 100, height: 100).overlay{
+                            Image(systemName: "camera.fill").font(.system(size: 30))
+                                .foregroundStyle(Color.primary)
+                        }
+                }
             }
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(finalImage == nil ? "Add profile photo" : "Change or remove profile photo")
         .sheet(isPresented: $showEditSheet) {
             VStack {
                 Spacer()

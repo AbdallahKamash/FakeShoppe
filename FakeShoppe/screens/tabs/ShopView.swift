@@ -145,11 +145,17 @@ struct BannerSlide: View {
             
             HStack {
                 ForEach(0..<5) { i in
-                    Capsule().frame(width: i == currentIndex ? 40 : 10, height: 10).foregroundStyle(i == currentIndex ? Color.apb : Color.asb).onTapGesture {
+                    Button {
                         withAnimation(.bouncy) {
                             currentIndex = i
                         }
-                    }.transition(.scale)
+                    } label: {
+                        Capsule().frame(width: i == currentIndex ? 40 : 10, height: 10).foregroundStyle(i == currentIndex ? Color.apb : Color.asb)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Slide \(i + 1) of 5")
+                    .accessibilityAddTraits(i == currentIndex ? .isSelected : [])
+                    .transition(.scale)
                 }
             }
         }

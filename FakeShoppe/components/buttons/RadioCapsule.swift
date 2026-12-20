@@ -13,6 +13,15 @@ struct RadioCapsule: View {
     var onTap: () -> Void
     
     var body: some View {
+        Button(action: onTap) {
+            capsule
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(text)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    private var capsule: some View {
         Capsule()
             .frame(width: 200, height: 40)
             .foregroundStyle(isSelected ? Color.asb : Color.asg)
@@ -33,7 +42,6 @@ struct RadioCapsule: View {
                     }
                     .padding(.trailing, 9)
             }
-            .onTapGesture { onTap() }
             .animation(.bouncy, value: isSelected)
     }
 }

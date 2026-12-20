@@ -135,14 +135,19 @@ struct PasswordView: View {
                         attemptSignIn()
                     }
                     
-                    HStack(alignment: .center) {
-                        Image(systemName: "arrow.backward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.apb)
-                        Text("  Not you?")
-                            .font(Font.nunitoSans(15).weight(.light))
-                    }.padding(.bottom, 20).onTapGesture {
+                    Button {
                         UIApplication.shared.closeKeyboard()
                         router.pop()
+                    } label: {
+                        HStack(alignment: .center) {
+                            Image(systemName: "arrow.backward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.apb)
+                                .accessibilityHidden(true)
+                            Text("  Not you?")
+                                .font(Font.nunitoSans(15).weight(.light))
+                        }
                     }
+                    .buttonStyle(.plain)
+                    .padding(.bottom, 20)
                 }.padding(.horizontal)
             }.defaultScrollAnchor(.bottom).scrollIndicators(.hidden)
             if isLoading {

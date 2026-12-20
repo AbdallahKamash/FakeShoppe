@@ -73,22 +73,7 @@ struct PFP: View {
     @EnvironmentObject var router: Router
     @State private var isLoading: Bool = true
     var body: some View {
-        Group {
-            if isLoading {
-                ProgressView().frame(width: 40, height: 40)
-            } else {
-                if let img = authManager.profileImage {
-                    Image(uiImage: img).resizable()
-                        .foregroundStyle(Color.apb)
-                        .frame(width: 40, height: 40).clipShape(Circle())
-                    
-                } else {
-                    Image("artist21").resizable()
-                        .foregroundStyle(Color.apb)
-                        .frame(width: 40, height: 40).clipShape(Circle())
-                }
-            }
-        }.onTapGesture {
+        Button {
             // Tapping the avatar signs out. Sign out before leaving, or the next
             // launch restores the session and goes straight back to the homepage.
             Task {
@@ -96,7 +81,27 @@ struct PFP: View {
                 authManager.clearProfile()
                 router.replaceWith(.start)
             }
-        }.onAppear {
+        } label: {
+            Group {
+                if isLoading {
+                    ProgressView().frame(width: 40, height: 40)
+                } else {
+                    if let img = authManager.profileImage {
+                        Image(uiImage: img).resizable()
+                            .foregroundStyle(Color.apb)
+                            .frame(width: 40, height: 40).clipShape(Circle())
+                        
+                    } else {
+                        Image("artist21").resizable()
+                            .foregroundStyle(Color.apb)
+                            .frame(width: 40, height: 40).clipShape(Circle())
+                    }
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Sign out")
+        .onAppear {
             Task {
                 isLoading = true
                 if authManager.currentProfile.image == nil {
