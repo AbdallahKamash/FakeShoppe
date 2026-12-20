@@ -95,8 +95,14 @@ struct ProductRow: View {
     /// Shown on the right instead of the unit price, e.g. a cart line's total.
     var price: String? = nil
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
-        HStack(spacing: 12) {
+        // At accessibility text sizes a single row has no room, so stack picture, name and price.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 12))
+        layout {
             ProductImage(item: item, cornerRadius: 8)
                 .frame(width: 56, height: 56)
             VStack(alignment: .leading, spacing: 2) {
@@ -108,7 +114,9 @@ struct ProductRow: View {
                     // Color.secondary, not .secondary: inside a button the latter picks up the tint.
                     .foregroundStyle(Color.secondary)
             }
-            Spacer(minLength: 8)
+            if !dynamicTypeSize.isAccessibilitySize {
+                Spacer(minLength: 8)
+            }
             Text(price ?? item.priceText)
                 .font(.raleway(16).bold())
                 .foregroundStyle(Color.primary)
