@@ -238,12 +238,14 @@ struct CTimer: View {
         }
     }
 
+    /// Grows with the text, so the digits stay inside their box at large text sizes.
     private func digitBox(_ value: Int) -> some View {
-        RoundedRectangle(cornerRadius: 7).frame(width: 30, height: 27).overlay {
-            Text(String(format: "%02d", value))
-                .monospacedDigit()
-                .foregroundStyle(Color.primary)
-        }
+        Text(String(format: "%02d", value))
+            .monospacedDigit()
+            .foregroundStyle(Color.primary)
+            .padding(.horizontal, 4)
+            .frame(minWidth: 30, minHeight: 27)
+            .background(RoundedRectangle(cornerRadius: 7).fill(Color.neutralSubtle))
     }
 
     private static func nextHour(after date: Date) -> Date {
