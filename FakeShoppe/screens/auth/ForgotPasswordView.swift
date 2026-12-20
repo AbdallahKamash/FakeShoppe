@@ -155,7 +155,12 @@ struct ForgotPasswordView: View {
                         }
 
                         LongButton(text: currentPage == 0 ? "Cancel" : "Go to mainpage", fill: false) {
-                            router.pop()
+                            if currentPage == 0 {
+                                // Cancel: back to the password screen this was pushed from.
+                                router.pop()
+                            } else {
+                                router.replaceWith(.start)
+                            }
                         }
                     }
                     .padding(.horizontal)

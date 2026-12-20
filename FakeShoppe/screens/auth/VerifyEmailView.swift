@@ -90,7 +90,7 @@ struct VerifyEmailView: View {
                         }
                         
                         LongButton(text: "Go to Mainpage", fill: false) {
-                            router.pop()
+                            router.replaceWith(.start)
                         }
                     }
                     .padding(.horizontal)

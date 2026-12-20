@@ -122,9 +122,9 @@ struct ResetPasswordView: View {
                                 do {
                                     try await authManager.resetPasswordFromRecoveryLink(newPassword: newPassword)
                                     ToastManager.shared.showToast(message: "Password reset successfully", type: .success)
-                                    router.reset()
                                     await authManager.signOut()
                                     authManager.clearProfile()
+                                    router.replaceWith(.start)
                                     isLoading = false
                                 } catch {
                                     await MainActor.run {
@@ -136,7 +136,13 @@ struct ResetPasswordView: View {
                             }
                         }.padding(.horizontal, 50)
                         LongButton(text: "Cancel", fill: false) {
-                            router.pop()
+                            // The recovery link signed the user in; end that session so
+                            // the next launch doesn't skip straight to the homepage.
+                            Task {
+                                await authManager.signOut()
+                                authManager.clearProfile()
+                                router.replaceWith(.start)
+                            }
                         }
                     }
                 }.padding(.horizontal)
