@@ -52,7 +52,7 @@ struct NavigationRootView: View {
                         }
                 }
             } else {
-                
+                LaunchView()
             }
         }
         .task {
@@ -90,5 +90,22 @@ struct NavigationRootView: View {
                 didFinishAuthCheck = true
             }
         }
+    }
+}
+
+/// Shown while the launch auth check runs, instead of a blank screen.
+private struct LaunchView: View {
+    var body: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "bag.circle.fill")
+                .resizable()
+                .frame(width: 128, height: 128)
+                .foregroundStyle(Color.apb)
+                .accessibilityHidden(true)
+            ProgressView()
+                .accessibilityLabel("Loading")
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.invertedPrimary)
     }
 }
