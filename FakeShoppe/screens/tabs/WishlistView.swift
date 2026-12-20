@@ -50,6 +50,7 @@ struct WishlistView: View {
                                 .tint(Color.brandPrimary)
                             }
                         }
+                        .listRowBackground(Color.neutralSubtle)
                     } footer: {
                         Text("Swipe right to move an item to your cart, or left to remove it.")
                     }

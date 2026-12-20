@@ -39,6 +39,7 @@ struct SearchView: View {
                                 ProductRow(item: item)
                             }
                         }
+                        .listRowBackground(Color.neutralSubtle)
                     } header: {
                         Text("\(results.count) \(results.count == 1 ? "result" : "results")")
                     }
@@ -103,6 +104,7 @@ struct SearchView: View {
                     }
                     .accessibilityLabel("\(category), \(Catalog.items(in: category).count) items")
                 }
+                .listRowBackground(Color.neutralSubtle)
             }
         }
         .listStyle(.insetGrouped)

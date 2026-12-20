@@ -48,6 +48,7 @@ struct CartView: View {
                                 CartRow(item: item, quantity: line.quantity)
                             }
                         }
+                        .listRowBackground(Color.neutralSubtle)
                     } footer: {
                         Text("Swipe left on an item to remove it or save it for later.")
                     }
