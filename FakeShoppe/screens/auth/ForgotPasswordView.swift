@@ -28,21 +28,29 @@ struct ForgotPasswordView: View {
     
     @State private var canResend: Bool = false
     @State private var remainingSeconds: Int = 120
+    /// When "Send Again" becomes available. A deadline (rather than a counter)
+    /// keeps the countdown right after backgrounding or leaving the screen.
+    @State private var resendDeadline: Date?
     
     private func startResendTimer() {
         canResend = false
         remainingSeconds = 120
-
-        Task {
-            while remainingSeconds > 0 {
-                try? await Task.sleep(nanoseconds: 1_000_000_000)
-                await MainActor.run {
-                    remainingSeconds -= 1
-                }
-            }
-            await MainActor.run {
+        resendDeadline = .now.addingTimeInterval(120)
+    }
+    
+    /// Ticks the countdown. Run from `.task(id: resendDeadline)`, so starting a new
+    /// countdown cancels the old loop, and leaving the screen cancels it too.
+    private func runResendCountdown() async {
+        guard let deadline = resendDeadline else { return }
+        while !Task.isCancelled {
+            let remaining = Int(deadline.timeIntervalSinceNow.rounded(.up))
+            if remaining <= 0 {
+                remainingSeconds = 0
                 canResend = true
+                return
             }
+            remainingSeconds = remaining
+            try? await Task.sleep(for: .seconds(1))
         }
     }
     
@@ -170,8 +178,8 @@ struct ForgotPasswordView: View {
                 }
             }
         }.navigationBarBackButtonHidden()
-            .onAppear {
-                canResend = false
+            .task(id: resendDeadline) {
+                await runResendCountdown()
             }
     }
 }
