@@ -94,10 +94,10 @@ struct SearchView: View {
                             Spacer()
                             Text("\(Catalog.items(in: category).count)")
                                 .font(.nunitoSans(14))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.secondary)
                             Image(systemName: "chevron.right")
                                 .font(.footnote.weight(.semibold))
-                                .foregroundStyle(.tertiary)
+                                .foregroundStyle(Color(uiColor: .tertiaryLabel))
                                 .accessibilityHidden(true)
                         }
                     }

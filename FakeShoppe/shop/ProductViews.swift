@@ -105,7 +105,8 @@ struct ProductRow: View {
                     .foregroundStyle(Color.primary)
                 Text(detail ?? item.category)
                     .font(.nunitoSans(13))
-                    .foregroundStyle(.secondary)
+                    // Color.secondary, not .secondary: inside a button the latter picks up the tint.
+                    .foregroundStyle(Color.secondary)
             }
             Spacer(minLength: 8)
             Text(price ?? item.priceText)
