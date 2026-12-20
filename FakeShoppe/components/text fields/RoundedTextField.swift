@@ -91,6 +91,7 @@ struct RoundedTextField: View {
                         Image(systemName: isSecure ? "eye.slash" : "eye")
                             .foregroundColor(Color.primary)
                     }
+                    .accessibilityLabel(isSecure ? "Show password" : "Hide password")
                     .padding(.trailing, 8)
                 }
             }
