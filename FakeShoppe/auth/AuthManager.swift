@@ -151,22 +151,48 @@ final class AuthManager: ObservableObject {
             let name = user.userMetadata["name"]?.stringValue
                 ?? (currentProfile.id == userId ? currentProfile.name : "")
             let verified = user.emailConfirmedAt != nil
+            // Does nothing if the row appeared meanwhile (the launch check and the email link
+            // can both get here on a cold launch from the link).
             try await supabase
                 .from("profiles")
-                .insert([
+                .upsert([
                     "id": userId,
                     "name": name,
                     "email": user.email ?? "",
                     "image": pendingImage,
                     "firstTime": "true",
                     "verified": verified ? "true" : "false"
-                ])
+                ], onConflict: "id", ignoreDuplicates: true)
                 .execute()
             currentProfile = Profile(id: userId, name: name, email: user.email ?? "", image: pendingImage, firstTime: true, verified: verified)
         }
         setPendingImage(nil, for: userId)
         if currentProfile.image == nil {
             _ = await fetchProfileImage(userId: userId)
+        }
+    }
+
+    /// Confirms the email with the code from the confirmation email. A correct code
+    /// also signs the user in.
+    /// - Throws: an `AuthFailure` (`.invalidCode` for a wrong or expired code).
+    func confirmEmail(code: String) async throws {
+        let response: AuthResponse
+        do {
+            // `.email` is Supabase's type for emailed codes; for an unconfirmed user it confirms the sign-up.
+            response = try await supabase.auth.verifyOTP(email: currentProfile.email, token: code, type: .email)
+        } catch {
+            throw AuthFailure(error)
+        }
+        authState = .authenticated(response.user)
+        try await finishEmailConfirmation(for: response.user)
+    }
+
+    /// Runs after the email is confirmed, by code or by the link: creates the profile row
+    /// (and uploads the sign-up photo), then marks the profile as verified.
+    func finishEmailConfirmation(for user: User) async throws {
+        try await loadProfile(for: user)
+        if !currentProfile.verified {
+            try await updateProfile(userId: user.id.uuidString, name: nil, image: nil, verified: true, firstTime: nil)
         }
     }
 
@@ -427,6 +453,8 @@ enum AuthFailure: Error, Equatable, LocalizedError {
     case wrongCredentials
     case emailNotConfirmed
     case emailInUse
+    /// A confirmation code that is wrong or has expired (Supabase reports both as expired).
+    case invalidCode
     case weakPassword
     case tooManyRequests
     case other(String)
@@ -441,6 +469,7 @@ enum AuthFailure: Error, Equatable, LocalizedError {
         case .invalidCredentials: self = .wrongCredentials
         case .emailNotConfirmed: self = .emailNotConfirmed
         case .userAlreadyExists, .emailExists: self = .emailInUse
+        case .otpExpired: self = .invalidCode
         case .weakPassword: self = .weakPassword
         case .overEmailSendRateLimit, .overRequestRateLimit: self = .tooManyRequests
         default: self = .other(authError.message)
@@ -452,6 +481,7 @@ enum AuthFailure: Error, Equatable, LocalizedError {
         case .wrongCredentials: "Incorrect email or password."
         case .emailNotConfirmed: "Please verify your email to continue."
         case .emailInUse: "Email already in use."
+        case .invalidCode: "That code is wrong or has expired. Check the latest email, or send a new code."
         case .weakPassword: Validation.weakPasswordMessage
         case .tooManyRequests: "Too many attempts. Please wait a minute and try again."
         case .other(let message): message

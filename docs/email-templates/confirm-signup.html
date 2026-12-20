@@ -1,0 +1,74 @@
+<!--
+  FakeShoppe "Confirm signup" email.
+
+  Paste this into Supabase → Authentication → Emails → Confirm signup (the "Source" tab).
+  Subject: Your FakeShoppe code: {{ .Token }}
+
+  {{ .Token }} is the code typed on the app's Verify Email screen.
+  {{ .ConfirmationURL }} is an https link to Supabase: it confirms the email, then opens
+  the app through FakeShoppe://signup. That address must be listed under
+  Authentication → URL Configuration → Redirect URLs, or the button lands on the Site URL.
+  The link is https on purpose: Gmail and some other mail apps strip FakeShoppe:// links.
+
+  Built with tables and inline styles because many mail apps ignore <style> and flexbox.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Confirm your FakeShoppe account</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f0f0f0;">
+  <!-- Preview text shown next to the subject in the inbox. -->
+  <div style="display:none; max-height:0; overflow:hidden;">Your code is {{ .Token }}. Enter it in the app to finish creating your account.</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f0f0f0;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px; background-color:#ffffff; border-radius:24px;">
+          <tr>
+            <td style="padding:40px 32px 8px 32px; font-family:Raleway, -apple-system, 'Helvetica Neue', Arial, sans-serif;">
+              <p style="margin:0 0 24px 0; font-size:20px; font-weight:700; color:#0052ff;">FakeShoppe</p>
+              <h1 style="margin:0 0 12px 0; font-size:26px; line-height:32px; font-weight:700; color:#202020;">Confirm your email</h1>
+              <p style="margin:0; font-size:16px; line-height:24px; color:#505050;">Enter this code in the FakeShoppe app to finish creating your account.</p>
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center" style="padding:24px 32px;">
+              <div style="display:inline-block; padding:16px 24px; background-color:#dee8ff; border-radius:16px; font-family:'SF Mono', Menlo, Consolas, monospace; font-size:34px; line-height:40px; font-weight:700; letter-spacing:8px; color:#202020;">{{ .Token }}</div>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 32px; font-family:Raleway, -apple-system, 'Helvetica Neue', Arial, sans-serif;">
+              <p style="margin:0 0 16px 0; font-size:15px; line-height:22px; color:#505050;">Reading this on the phone you signed up on? Tap the button instead.</p>
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center" style="padding:0 32px 32px 32px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" style="border-radius:16px; background-color:#0052ff;">
+                    <a href="{{ .ConfirmationURL }}" style="display:inline-block; padding:16px 32px; font-family:Raleway, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size:17px; font-weight:700; color:#ffffff; text-decoration:none; border-radius:16px;">Confirm and open the app</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 32px 40px 32px; border-top:1px solid #f0f0f0; font-family:Raleway, -apple-system, 'Helvetica Neue', Arial, sans-serif;">
+              <p style="margin:24px 0 0 0; font-size:13px; line-height:20px; color:#666666;">The code expires soon, and only the newest one works. If you didn't create a FakeShoppe account, you can ignore this email.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

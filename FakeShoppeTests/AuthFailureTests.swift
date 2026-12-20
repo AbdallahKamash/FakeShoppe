@@ -25,6 +25,7 @@ struct AuthFailureTests {
         #expect(AuthFailure(apiError(.emailNotConfirmed)) == .emailNotConfirmed)
         #expect(AuthFailure(apiError(.userAlreadyExists)) == .emailInUse)
         #expect(AuthFailure(apiError(.emailExists)) == .emailInUse)
+        #expect(AuthFailure(apiError(.otpExpired)) == .invalidCode)
         #expect(AuthFailure(apiError(.weakPassword)) == .weakPassword)
         #expect(AuthFailure(apiError(.overEmailSendRateLimit)) == .tooManyRequests)
         #expect(AuthFailure(apiError(.overRequestRateLimit)) == .tooManyRequests)

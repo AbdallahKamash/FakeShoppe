@@ -33,7 +33,12 @@ struct FakeShoppeApp: App {
         guard let link = DeepLink(url: url) else { return }
 
         guard (try? await supabase.auth.session(from: url)) != nil else {
-            ToastManager.shared.showToast(message: "This link is invalid or has expired. Please request a new one.", type: .error)
+            // A confirmation link only signs in on the device that signed up, since it needs a
+            // key saved there. Opened elsewhere it may still have confirmed the email.
+            let message = link == .signupConfirmation
+                ? "Couldn't finish signing in from this link. Enter the code from the email, or log in."
+                : "This link is invalid or has expired. Please request a new one."
+            ToastManager.shared.showToast(message: message, type: .error)
             return
         }
 
@@ -46,11 +51,8 @@ struct FakeShoppeApp: App {
         case .signupConfirmation:
             await authManager.refreshSession()
             do {
-                // The first session after sign-up: this creates the profile row (and uploads the
-                // photo chosen on Create Account), then marks the email as verified.
                 guard let user = authManager.currentUser() else { throw AuthError.sessionMissing }
-                try await authManager.loadProfile(for: user)
-                try await authManager.updateProfile(userId: user.id.uuidString, name: nil, image: nil, verified: true, firstTime: nil)
+                try await authManager.finishEmailConfirmation(for: user)
             } catch {
                 ToastManager.shared.showToast(message: "Your email is confirmed, but we couldn't update your profile. Please try again.", type: .error)
             }
