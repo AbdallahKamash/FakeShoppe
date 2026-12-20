@@ -20,26 +20,21 @@ enum AuthState: Equatable {
 final class AuthManager: ObservableObject {
     
     @Published var authState: AuthState = .loading
-    @Published var currentProfile: Profile = Profile(id: "", name: "", email: "", image: nil, firstTime: true, verified: false) {
+    @Published var currentProfile: Profile = .empty {
         didSet {
             if currentProfile.image != oldValue.image {
                 profileImage = base64StringToImage(currentProfile.image)
             }
+            persistProfile()
         }
     }
     /// The decoded profile photo. Decoded once when the base64 string changes,
     /// so views don't decode a multi-MB string on every render.
     @Published private(set) var profileImage: UIImage?
-    @AppStorage("storedProfileId") var storedProfileId: String = ""
-    @AppStorage("storedProfileName") var storedProfileName: String = ""
-    @AppStorage("storedProfileEmail") var storedProfileEmail: String = ""
-    @AppStorage("storedProfileImage") var storedProfileImage: String = ""
-    @AppStorage("storedProfileFirstTime") var storedProfileFirstTime: Bool = true
-    @AppStorage("storedProfileVerified") var storedProfileVerified: Bool = false
-    
     private var startupTask: Task<Void, Never>?
 
     init() {
+        Self.migrateLegacyStoredProfile()
         startupTask = Task { [weak self] in
             await self?.loadInitialSession()
             self?.observeAuthChanges()
@@ -133,13 +128,64 @@ final class AuthManager: ObservableObject {
     }
     
     func clearProfile() {
-        currentProfile = Profile(id: "", name: "", email: "", image: nil, firstTime: true, verified: false)
-        storedProfileId = ""
-        storedProfileName = ""
-        storedProfileEmail = ""
-        storedProfileImage = ""
-        storedProfileFirstTime = true
-        storedProfileVerified = false
+        currentProfile = .empty
+    }
+
+    // MARK: - Saved profile
+
+    private static let storedProfileKey = "storedProfile"
+
+    /// The profile saved on this device by the last session, without the photo
+    /// (photos are large and are fetched again when shown).
+    var storedProfile: Profile? {
+        guard let data = UserDefaults.standard.data(forKey: Self.storedProfileKey) else { return nil }
+        return try? JSONDecoder().decode(Profile.self, from: data)
+    }
+
+    /// Loads the saved profile into `currentProfile`, e.g. when a stored session is restored
+    /// at launch. Skipped if it belongs to a different user than the current session.
+    func restoreStoredProfile() {
+        guard let storedProfile else { return }
+        if let sessionUserID = currentUser()?.id.uuidString,
+           storedProfile.id.lowercased() != sessionUserID.lowercased() {
+            return
+        }
+        currentProfile = storedProfile
+    }
+
+    /// Saves `currentProfile` as one Codable value whenever it changes, and removes it when cleared.
+    private func persistProfile() {
+        guard !currentProfile.id.isEmpty else {
+            UserDefaults.standard.removeObject(forKey: Self.storedProfileKey)
+            return
+        }
+        if let data = try? JSONEncoder().encode(currentProfile.withoutImage) {
+            UserDefaults.standard.set(data, forKey: Self.storedProfileKey)
+        }
+    }
+
+    /// Moves a profile saved under the old one-key-per-field scheme to the single
+    /// stored value, so existing installs keep their signed-in profile.
+    private static func migrateLegacyStoredProfile() {
+        let defaults = UserDefaults.standard
+        let legacyKeys = ["storedProfileId", "storedProfileName", "storedProfileEmail",
+                          "storedProfileImage", "storedProfileFirstTime", "storedProfileVerified"]
+        guard defaults.object(forKey: "storedProfileId") != nil else { return }
+        if defaults.data(forKey: storedProfileKey) == nil,
+           let id = defaults.string(forKey: "storedProfileId"), !id.isEmpty {
+            let legacy = Profile(
+                id: id,
+                name: defaults.string(forKey: "storedProfileName") ?? "",
+                email: defaults.string(forKey: "storedProfileEmail") ?? "",
+                image: nil,
+                firstTime: defaults.object(forKey: "storedProfileFirstTime") as? Bool ?? true,
+                verified: defaults.bool(forKey: "storedProfileVerified")
+            )
+            if let data = try? JSONEncoder().encode(legacy) {
+                defaults.set(data, forKey: storedProfileKey)
+            }
+        }
+        legacyKeys.forEach(defaults.removeObject(forKey:))
     }
     
     func handleRecoverySession() async {
@@ -207,12 +253,6 @@ final class AuthManager: ObservableObject {
                 verified: profile.verified
             )
             self.currentProfile = profile
-            self.storedProfileId = profile.id
-            self.storedProfileName = profile.name
-            self.storedProfileEmail = profile.email
-            self.storedProfileImage = profile.image ?? ""
-            self.storedProfileFirstTime = profile.firstTime
-            self.storedProfileVerified = profile.verified
             return profile
         } catch {
             // A decoding error here usually means the column types don't match Profile (audit 0.1).
@@ -244,7 +284,6 @@ final class AuthManager: ObservableObject {
                 firstTime: self.currentProfile.firstTime,
                 verified: self.currentProfile.verified
             )
-            self.storedProfileImage = result.image ?? ""
             
             return result.image
         } catch {
@@ -273,12 +312,6 @@ final class AuthManager: ObservableObject {
                 verified: profile.verified
             )
             self.currentProfile = profile
-            self.storedProfileId = profile.id
-            self.storedProfileName = profile.name
-            self.storedProfileEmail = profile.email
-            self.storedProfileImage = profile.image ?? ""
-            self.storedProfileFirstTime = profile.firstTime
-            self.storedProfileVerified = profile.verified
             return profile
         } catch {
             // A decoding error here usually means the column types don't match Profile (audit 0.1).

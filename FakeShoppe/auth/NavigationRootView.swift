@@ -65,22 +65,15 @@ struct NavigationRootView: View {
             await authManager.handleRecoverySession()
 
             if case .authenticated = authManager.authState {
-                switch await authManager.checkIfEmailExists(authManager.storedProfileEmail) {
+                // The session's email is the source of truth; the saved profile is a fallback.
+                let email = authManager.currentUser()?.email ?? authManager.storedProfile?.email ?? ""
+                switch await authManager.checkIfEmailExists(email) {
                 case .exists, .failed:
                     // On .failed (offline, weak network) trust the stored session and the
                     // cached profile rather than signing the user out.
-                    let restoredProfile = Profile(
-                        id: authManager.storedProfileId,
-                        name: authManager.storedProfileName,
-                        email: authManager.storedProfileEmail,
-                        image: authManager.storedProfileImage.isEmpty ? nil : authManager.storedProfileImage,
-                        firstTime: authManager.storedProfileFirstTime,
-                        verified: authManager.storedProfileVerified
-                    )
+                    authManager.restoreStoredProfile()
 
-                    authManager.currentProfile = restoredProfile
-
-                    if restoredProfile.id.isEmpty, let userID = authManager.currentUser()?.id.uuidString {
+                    if authManager.currentProfile.id.isEmpty, let userID = authManager.currentUser()?.id.uuidString {
                         _ = await authManager.fetchProfileByID(userID)
                     }
 
