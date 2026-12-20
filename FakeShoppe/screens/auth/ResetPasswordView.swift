@@ -74,12 +74,13 @@ struct ResetPasswordView: View {
                             fieldText: $newPassword,
                             hintText: "New Password",
                             type: .password,
-                            errorText: $passwordError
+                            errorText: $passwordError,
+                            focusedField: $focusedField,
+                            field: .newPassword
                         )
                         .onChange(of: newPassword) { _, _ in
                             passwordError = ""
                         }
-                        .focused($focusedField, equals: .newPassword)
                         .submitLabel(.next)
                         .onSubmit {
                             submitNext(from: .newPassword)
@@ -89,13 +90,14 @@ struct ResetPasswordView: View {
                             fieldText: $newPasswordRepeat,
                             hintText: "Repeat Password",
                             type: .password,
-                            errorText: .constant("")
+                            errorText: .constant(""),
+                            focusedField: $focusedField,
+                            field: .repeatPassword
                         )
                         .onChange(of: newPasswordRepeat) { _, _ in
                             passwordError = ""
                             errorText = ""
                         }
-                        .focused($focusedField, equals: .repeatPassword)
                         .submitLabel(.done)
                         .onSubmit {
                             submitNext(from: .repeatPassword)

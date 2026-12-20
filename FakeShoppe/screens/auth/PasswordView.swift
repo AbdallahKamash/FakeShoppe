@@ -89,7 +89,9 @@ struct PasswordView: View {
                         hintText: "Password",
                         type: .password,
                         validatesStrength: false,
-                        errorText: $passwordError
+                        errorText: $passwordError,
+                        focusedField: $focusedField,
+                        field: .password
                     )
                     .onChange(of: password) { _, _ in
                         errorText = ""
@@ -100,7 +102,6 @@ struct PasswordView: View {
                         attemptSignIn()
                     }
                     .padding(.bottom, 6)
-                    .focused($focusedField, equals: .password)
                     
                     if !errorText.isEmpty {
                         Text(errorText)

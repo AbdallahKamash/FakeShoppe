@@ -74,9 +74,10 @@ struct LoginView: View {
                         fieldText: $vm.email,
                         hintText: "Email",
                         type: .email,
-                        errorText: .constant("")
+                        errorText: .constant(""),
+                        focusedField: $focusedField,
+                        field: .email
                     )
-                    .focused($focusedField, equals: .email)
                     .submitLabel(.go)
                     .onSubmit(handleSubmit)
                     .onChange(of: vm.email) { _, _ in vm.resetError() }

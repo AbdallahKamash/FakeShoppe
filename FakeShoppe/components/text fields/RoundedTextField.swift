@@ -14,7 +14,7 @@ enum TextFieldType {
     case phone
 }
 
-struct RoundedTextField: View {
+struct RoundedTextField<Field: Hashable>: View {
     @EnvironmentObject var router: Router
     @State private var isSecure: Bool = true
     @Binding var fieldText: String
@@ -28,7 +28,10 @@ struct RoundedTextField: View {
     
     @Binding var errorText: String
     
-    @FocusState private var focus: Bool
+    /// The screen's focus state and this field's value in it. Focus is applied to the
+    /// inner TextField/SecureField, so moving focus from the screen reaches the field.
+    var focusedField: FocusState<Field?>.Binding
+    var field: Field
     
     private var isPasswordValid: Bool {
         let password = fieldText
@@ -61,10 +64,10 @@ struct RoundedTextField: View {
                 
                 ZStack {
                     if type == .password && isSecure {
-                        SecureField(hintText, text: $fieldText).focused($focus)
+                        SecureField(hintText, text: $fieldText).focused(focusedField, equals: field)
                             .keyboardType(keyboardType)
                     } else {
-                        TextField(hintText, text: $fieldText).focused($focus)
+                        TextField(hintText, text: $fieldText).focused(focusedField, equals: field)
                             .keyboardType(keyboardType)
                     }
                 }
@@ -100,7 +103,9 @@ struct RoundedTextField: View {
         }
         .onAppear {
             if router.lastScreenPopped {
-                focus = false
+                if focusedField.wrappedValue == field {
+                    focusedField.wrappedValue = nil
+                }
                 router.lastScreenPopped = false
             }
         }

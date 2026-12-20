@@ -76,9 +76,10 @@ struct CreateAccountView: View {
                                 fieldText: $vm.name,
                                 hintText: "Name",
                                 type: .normal,
-                                errorText: $vm.generalError
+                                errorText: $vm.generalError,
+                                focusedField: $focusedField,
+                                field: .name
                             )
-                            .focused($focusedField, equals: .name)
                             .submitLabel(.next)
                             .onSubmit { focusedField = .email }
                             
@@ -86,9 +87,10 @@ struct CreateAccountView: View {
                                 fieldText: $vm.email,
                                 hintText: "Email",
                                 type: .email,
-                                errorText: $vm.emailError
+                                errorText: $vm.emailError,
+                                focusedField: $focusedField,
+                                field: .email
                             )
-                            .focused($focusedField, equals: .email)
                             .submitLabel(.next)
                             .onChange(of: vm.email) { _, _ in
                                 vm.resetErrors()
@@ -99,9 +101,10 @@ struct CreateAccountView: View {
                                 fieldText: $vm.password,
                                 hintText: "Password",
                                 type: .password,
-                                errorText: $vm.passwordError
+                                errorText: $vm.passwordError,
+                                focusedField: $focusedField,
+                                field: .password
                             )
-                            .focused($focusedField, equals: .password)
                             .submitLabel(.done)
                             .onSubmit { submit() }
                         }
