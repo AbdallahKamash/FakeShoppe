@@ -57,21 +57,20 @@ final class AuthManager: ObservableObject {
         }
     }
     
+    /// Keeps the auth listener alive for the lifetime of the manager.
+    /// The registration returned by `onAuthStateChange` cancels itself when it is deallocated,
+    /// so the listener has to be held somewhere; a stored task over `authStateChanges` does that.
+    private var authChangesTask: Task<Void, Never>?
+
     private func observeAuthChanges() {
-        Task {
-            await supabase.auth.onAuthStateChange { [weak self] (event: AuthChangeEvent, session: Session?) in
-                guard let self else { return }
-                
-                Task { @MainActor in
-                    if let session {
-                        if session.isExpired {
-                            self.authState = .unauthenticated
-                        } else {
-                            self.authState = .authenticated(session.user)
-                        }
-                    } else {
-                        self.authState = .unauthenticated
-                    }
+        authChangesTask?.cancel()
+        authChangesTask = Task { [weak self] in
+            for await (_, session) in supabase.auth.authStateChanges {
+                guard let self, !Task.isCancelled else { return }
+                if let session, !session.isExpired {
+                    self.authState = .authenticated(session.user)
+                } else {
+                    self.authState = .unauthenticated
                 }
             }
         }
