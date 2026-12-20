@@ -21,6 +21,10 @@ struct CartView: View {
                     Button("Clear", role: .destructive) { confirmClear = true }
                         .font(.nunitoSans(16).weight(.semibold))
                         .frame(minHeight: 44)
+                        // Attached to the button so the popover points at it.
+                        .confirmationDialog("Remove everything from your cart?", isPresented: $confirmClear, titleVisibility: .visible) {
+                            Button("Clear Cart", role: .destructive) { shop.clearCart() }
+                        }
                         .padding(.trailing)
                 }
             }
@@ -55,19 +59,32 @@ struct CartView: View {
                 }
             }
         }
-        .confirmationDialog("Remove everything from your cart?", isPresented: $confirmClear, titleVisibility: .visible) {
-            Button("Clear Cart", role: .destructive) { shop.clearCart() }
-        }
+    }
+
+    private var totalLabel: some View {
+        Text("Total (\(shop.cartCount) \(shop.cartCount == 1 ? "item" : "items"))")
+            .font(.nunitoSans(16))
+    }
+
+    private var totalAmount: some View {
+        Text(shop.cartTotal.formatted(.currency(code: "USD")))
+            .font(.raleway(20).bold())
     }
 
     private var checkoutBar: some View {
         VStack(spacing: 8) {
-            HStack {
-                Text("Total (\(shop.cartCount) \(shop.cartCount == 1 ? "item" : "items"))")
-                    .font(.nunitoSans(16))
-                Spacer()
-                Text(shop.cartTotal.formatted(.currency(code: "USD")))
-                    .font(.raleway(20).bold())
+            // Side by side when it fits; stacked at large text sizes so neither part breaks mid-word.
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    totalLabel.fixedSize()
+                    Spacer()
+                    totalAmount.fixedSize()
+                }
+                VStack(alignment: .leading) {
+                    totalLabel
+                    totalAmount
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             .accessibilityElement(children: .combine)
             LongButton(text: "Checkout") {
