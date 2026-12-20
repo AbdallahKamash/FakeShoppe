@@ -1,5 +1,5 @@
 //
-//  Supabase.swift
+//  AuthManager.swift
 //  FakeShoppe
 //
 //  Created by Abdallah Kamash on 4/12/2025.
@@ -8,16 +8,6 @@
 import SwiftUI
 import Combine
 import Supabase
-
-let supabase = SupabaseClient(
-    supabaseURL: URL(string: "https://bpsowhqurvvshfifqmat.supabase.co")!,
-    supabaseKey: "sb_publishable_SKXfpcEhQJsh1160322XEQ_W3vvKXBo",
-    options: SupabaseClientOptions(
-        auth: .init(
-            emitLocalSessionAsInitialSession: true
-        )
-    )
-)
 
 enum AuthState: Equatable {
     case loading
@@ -334,40 +324,4 @@ enum EmailLookupResult: Equatable {
     case notFound
     /// The lookup itself failed (offline, timeout, server error).
     case failed
-}
-
-struct Profile: Codable, Hashable, Equatable {
-    let id: String
-    let name: String
-    let email: String
-    let image: String?
-    let firstTime: Bool
-    let verified: Bool
-}
-
-func imageToBase64String(_ img: UIImage?) -> String? {
-    guard let image = img,
-          let data = image.jpegData(compressionQuality: 0.8)
-    else { return nil }
-    return data.base64EncodedString()
-}
-
-func base64StringToImage(_ base64: String?) -> UIImage? {
-    guard let base64 = base64,
-          let data = Data(base64Encoded: base64)
-    else { return nil }
-    
-    return UIImage(data: data)
-}
-
-func firstName(_ sentence: String) -> String {
-    let words = sentence.split(separator: " ")
-    guard let first = words.first else { return "" }
-    return first.prefix(1).uppercased() + first.dropFirst()
-}
-
-func lastName(_ sentence: String) -> String {
-    let words = sentence.split(separator: " ")
-    guard let last = words.last else { return "" }
-    return last.prefix(1).uppercased() + last.dropFirst()
 }
