@@ -97,7 +97,7 @@ struct VerifyEmailView: View {
                                 .progressViewStyle(CircularProgressViewStyle())
                         }
                         
-                        LongButton(text: "Go to Mainpage", fill: false) {
+                        LongButton(text: "Back to start", fill: false) {
                             router.replaceWith(.start)
                         }
                     }

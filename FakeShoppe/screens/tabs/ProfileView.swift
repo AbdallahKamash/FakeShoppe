@@ -266,7 +266,7 @@ struct MyOrdersButtons: View {
             Spacer()
             CapsuleButton(title: "To Pay")
             Spacer()
-            CapsuleButton(title: "To Recieve", notif: true)
+            CapsuleButton(title: "To Receive", notif: true)
             Spacer()
             CapsuleButton(title: "To Review")
             Spacer()

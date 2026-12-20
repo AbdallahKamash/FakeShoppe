@@ -55,7 +55,7 @@ struct ForgotPasswordView: View {
     }
     
     let buttonText:[String] = ["Next", "Send Again"]
-    let tabText:[String] = ["How would you like to \nrestore your password?", "We sent you a recovery link\nto your email:"]
+    let tabText:[String] = ["How would you like to\nreset your password?", "We sent you a recovery link\nto your email:"]
     
     var body: some View {
         GeometryReader { gm in
@@ -158,7 +158,7 @@ struct ForgotPasswordView: View {
                             }
                         }
 
-                        LongButton(text: currentPage == 0 ? "Cancel" : "Go to mainpage", fill: false) {
+                        LongButton(text: currentPage == 0 ? "Cancel" : "Back to start", fill: false) {
                             if currentPage == 0 {
                                 // Cancel: back to the password screen this was pushed from.
                                 router.pop()

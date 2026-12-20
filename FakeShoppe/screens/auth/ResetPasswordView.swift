@@ -65,7 +65,7 @@ struct ResetPasswordView: View {
                             .font(.raleway(21).weight(.bold))
                             .padding(.top, 10)
                     
-                        Text("Please, setup a new password\nfor your account")
+                        Text("Please set up a new password\nfor your account")
                             .font(.nunitoSans(19).weight(.light))
                             .multilineTextAlignment(.center)
                             .padding(.vertical, 20)

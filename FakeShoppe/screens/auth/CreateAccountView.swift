@@ -66,7 +66,7 @@ struct CreateAccountView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         HStack {
-                            Text("Create \nAccount")
+                            Text("Create\nAccount")
                                 .font(.raleway(50).bold())
                             Spacer()
                             ImagePickerWithCrop(finalImage: $vm.profileImage)

@@ -81,7 +81,7 @@ struct PasswordView: View {
                                     Circle())
                             }
                     }
-                    Text("Hello, \(firstName(authManager.currentProfile.name))!!").font(.raleway(25).weight(.bold)).padding(.top, 10)
+                    Text("Hello, \(firstName(authManager.currentProfile.name))!").font(.raleway(25).weight(.bold)).padding(.top, 10)
                     Text("Type your password").font(.nunitoSans(19).weight(.light)).padding(.top, 10)
                     
                     RoundedTextField(

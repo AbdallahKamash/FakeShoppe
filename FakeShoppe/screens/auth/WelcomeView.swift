@@ -21,6 +21,7 @@ struct WelcomeCardView: View {
             VStack {
                 Text(text)
                     .font(.title)
+                    .multilineTextAlignment(.center)
                     .fontWeight(.semibold)
                     .foregroundColor(Color.primary)
                 if i == 3 {
@@ -50,10 +51,10 @@ struct WelcomeView: View {
     @State private var isLoading: Bool = false
     
     private let texts = [
-        "Hello",
-        "Welcome",
-        "How are you doing",
-        "Not doing much, huh?"
+        "Welcome to FakeShoppe",
+        "Discover new arrivals every week",
+        "Save favourites to your wishlist",
+        "You're all set"
     ]
     
     var body: some View {
