@@ -79,7 +79,8 @@ struct ResetPasswordView: View {
                             field: .newPassword
                         )
                         .onChange(of: newPassword) { _, _ in
-                            passwordError = ""
+                            // passwordError belongs to the field's strength check; only clear the general error.
+                            errorText = ""
                         }
                         .submitLabel(.next)
                         .onSubmit {
@@ -95,7 +96,6 @@ struct ResetPasswordView: View {
                             field: .repeatPassword
                         )
                         .onChange(of: newPasswordRepeat) { _, _ in
-                            passwordError = ""
                             errorText = ""
                         }
                         .submitLabel(.done)
