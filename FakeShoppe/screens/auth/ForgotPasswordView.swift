@@ -64,7 +64,7 @@ struct ForgotPasswordView: View {
                 VStack {
                     Spacer()
                     Group {
-                        if let img = base64StringToImage(authManager.currentProfile.image) {
+                        if let img = authManager.profileImage {
                             Image(uiImage: img).resizable()
                                 .foregroundStyle(Color.apb)
                                 .frame(width: 105, height: 105).clipShape(Circle())

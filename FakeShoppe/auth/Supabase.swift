@@ -29,7 +29,16 @@ enum AuthState: Equatable {
 final class AuthManager: ObservableObject {
     
     @Published var authState: AuthState = .loading
-    @Published var currentProfile: Profile = Profile(id: "", name: "", email: "", image: nil, firstTime: true, verified: false)
+    @Published var currentProfile: Profile = Profile(id: "", name: "", email: "", image: nil, firstTime: true, verified: false) {
+        didSet {
+            if currentProfile.image != oldValue.image {
+                profileImage = base64StringToImage(currentProfile.image)
+            }
+        }
+    }
+    /// The decoded profile photo. Decoded once when the base64 string changes,
+    /// so views don't decode a multi-MB string on every render.
+    @Published private(set) var profileImage: UIImage?
     @AppStorage("storedProfileId") var storedProfileId: String = ""
     @AppStorage("storedProfileName") var storedProfileName: String = ""
     @AppStorage("storedProfileEmail") var storedProfileEmail: String = ""

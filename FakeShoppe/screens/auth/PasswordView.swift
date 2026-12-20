@@ -75,7 +75,7 @@ struct PasswordView: View {
             BackgroundIslands(count: 3)
             ScrollView {
                 VStack(alignment: .center) {
-                    if let i = base64StringToImage(authManager.currentProfile.image) {
+                    if let i = authManager.profileImage {
                         Image(uiImage: i).resizable().frame(width: 91, height: 91).clipShape(
                             Circle())
                     } else {
