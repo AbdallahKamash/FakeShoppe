@@ -8,15 +8,108 @@
 import SwiftUI
 
 struct SearchView: View {
+    @EnvironmentObject private var router: Router
+    @FocusState private var isSearchFocused: Bool
+
+    private var results: [Item] { Catalog.search(router.searchQuery) }
+    private var trimmedQuery: String { router.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines) }
+
     var body: some View {
-        ContentUnavailableView(
-            "Search is coming soon",
-            systemImage: "magnifyingglass",
-            description: Text("You'll be able to search every item in the shop here.")
-        )
+        VStack(spacing: 0) {
+            HStack {
+                SideTitle(title: "Search", size: 28)
+                Spacer()
+            }
+            searchField
+                .padding(.horizontal)
+                .padding(.bottom, 8)
+
+            if trimmedQuery.isEmpty {
+                categoryList
+            } else if results.isEmpty {
+                ContentUnavailableView.search(text: trimmedQuery)
+                    .frame(maxHeight: .infinity)
+            } else {
+                List {
+                    Section {
+                        ForEach(results) { item in
+                            Button {
+                                router.push(.product(id: item.id))
+                            } label: {
+                                ProductRow(item: item)
+                            }
+                        }
+                    } header: {
+                        Text("\(results.count) \(results.count == 1 ? "result" : "results")")
+                    }
+                }
+                .listStyle(.insetGrouped)
+                .scrollContentBackground(.hidden)
+                .scrollDismissesKeyboard(.immediately)
+            }
+        }
+    }
+
+    private var searchField: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            TextField("Products or categories", text: $router.searchQuery)
+                .font(.raleway(16).weight(.medium))
+                .focused($isSearchFocused)
+                .submitLabel(.search)
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.never)
+            if !router.searchQuery.isEmpty {
+                Button {
+                    router.searchQuery = ""
+                    isSearchFocused = true
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel("Clear search")
+            }
+        }
+        .padding(.leading, 14)
+        .frame(minHeight: 44)
+        .background(RoundedRectangle(cornerRadius: 20).fill(Color.neutralSubtle))
+    }
+
+    /// Shown before the user types: browse by category.
+    private var categoryList: some View {
+        List {
+            Section("Browse categories") {
+                ForEach(Catalog.categories, id: \.self) { category in
+                    Button {
+                        router.searchQuery = category
+                    } label: {
+                        HStack {
+                            Text(category)
+                                .font(.nunitoSans(16))
+                                .foregroundStyle(Color.primary)
+                            Spacer()
+                            Text("\(Catalog.items(in: category).count)")
+                                .font(.nunitoSans(14))
+                                .foregroundStyle(.secondary)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                                .accessibilityHidden(true)
+                        }
+                    }
+                    .accessibilityLabel("\(category), \(Catalog.items(in: category).count) items")
+                }
+            }
+        }
+        .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
     }
 }
 
 #Preview {
-    SearchView()
+    SearchView().previewEnvironment()
 }

@@ -12,12 +12,14 @@ import Supabase
 struct FakeShoppeApp: App {
     @StateObject private var router = Router()
     @StateObject private var authManager = AuthManager()
+    @State private var shop = ShopStore()
     
     var body: some Scene {
         WindowGroup {
             NavigationRootView()
                 .environmentObject(authManager)
                 .environmentObject(router)
+                .environment(shop)
                 .addGlobalToastSupport()
                 .onOpenURL { url in
                     Task { await handleDeepLink(url) }

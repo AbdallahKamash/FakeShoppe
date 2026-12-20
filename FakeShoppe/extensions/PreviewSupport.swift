@@ -12,6 +12,7 @@ extension View {
     func previewEnvironment() -> some View {
         environmentObject(Router())
             .environmentObject(AuthManager())
+            .environment(ShopStore(defaults: UserDefaults(suiteName: "previews") ?? .standard))
             .addGlobalToastSupport()
     }
 }

@@ -13,6 +13,10 @@ final class Router: ObservableObject {
     
     @Published var path = NavigationPath()
     @Published var root: Route = .start
+    /// The selected tab on the homepage.
+    @Published var selectedTab: HomeTab = .shop
+    /// The Search tab's query; set by other screens to open a search.
+    @Published var searchQuery = ""
 
     /// False until the launch auth check has picked the root screen.
     private(set) var isReady = false
@@ -70,6 +74,21 @@ final class Router: ObservableObject {
     func replaceWith(_ route: Route) {
         root = route
         path = NavigationPath()
+        if route == .homepage {
+            selectedTab = .shop
+        }
+    }
+
+    /// Closes any pushed screens and switches the homepage to `tab`.
+    func showTab(_ tab: HomeTab) {
+        path = NavigationPath()
+        selectedTab = tab
+    }
+
+    /// Opens the Search tab with `query` filled in.
+    func search(for query: String) {
+        searchQuery = query
+        showTab(.search)
     }
 }
 
@@ -85,4 +104,11 @@ enum Route: Hashable, Equatable {
     case profile
     case homepage
     case welcome
+    /// A product page, by item id.
+    case product(id: String)
+}
+
+/// The homepage's tabs.
+enum HomeTab: Hashable {
+    case shop, wishlist, search, cart, profile
 }

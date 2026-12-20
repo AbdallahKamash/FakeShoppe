@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ProfileView: View {
     @EnvironmentObject var authManager: AuthManager
+    @Environment(ShopStore.self) private var shop
     var body: some View {
         ScrollView {
             VStack {
@@ -22,7 +23,7 @@ struct ProfileView: View {
                     SideTitle(title: "Recently Viewed", size: 21)
                     Spacer()
                 }
-                RVScroller()
+                ProductScroller(items: shop.recentlyViewedItems, emptyMessage: "Items you view will show here.")
                 HStack {
                     SideTitle(title: "My Orders", size: 21)
                     Spacer()
@@ -169,30 +170,6 @@ struct AnnouncementBanner: View {
             }
         }.padding(12).background(Color.neutralSubtle).clipShape(RoundedRectangle(cornerRadius: 10))
             .padding(.horizontal)
-    }
-}
-
-struct RVScroller: View {
-    /// Placeholder count until recently viewed items are tracked.
-    var count: Int = 10
-
-    var body: some View {
-        ScrollView(.horizontal) {
-            LazyHStack {
-                ForEach(0..<count, id: \.self) { _ in
-                    SmallItemCardView()
-                }
-            }
-            .padding(.horizontal, 8)
-        }.scrollIndicators(.hidden)
-    }
-}
-
-struct SmallItemCardView: View {
-    var body: some View {
-        VStack {
-            Text("Item 1")
-        }.frame(width: 100, height: 120).background(Color.neutralSubtle).clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }
 

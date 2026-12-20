@@ -28,6 +28,12 @@ struct NavigationRootView: View {
         case .welcome: WelcomeView()
         case .resetPassword: ResetPasswordView()
         case .verifyEmail: VerifyEmailView()
+        case .product(let id):
+            if let item = fakeItemsByID[id] {
+                ProductDetailView(item: item)
+            } else {
+                ContentUnavailableView("Item not found", systemImage: "shippingbox", description: Text("This product is no longer available."))
+            }
         }
     }
 
@@ -39,7 +45,7 @@ struct NavigationRootView: View {
         switch route {
         case .start, .homepage, .welcome, .profile, .resetPassword:
             return true
-        case .login, .createAccount, .password, .forgotPassword, .verifyEmail:
+        case .login, .createAccount, .password, .forgotPassword, .verifyEmail, .product:
             return false
         }
     }

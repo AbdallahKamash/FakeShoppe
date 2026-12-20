@@ -27,13 +27,13 @@ struct ShopView: View {
                     SideTitle(title: "Top Products", size: 21)
                     Spacer()
                 }
-                RVScroller()
+                ProductScroller(items: Catalog.topProducts)
                 HStack {
                     SideTitle(title: "New Items", size: 21)
                     Spacer()
                     SideButton(title: "See All", size: 15, destination: "All new items")
                 }
-                NamePriceHScroller()
+                ProductScroller(items: Catalog.newItems, cardWidth: 140)
                 HStack {
                     SideTitle(title: "Flash Sale", size: 21)
                     Spacer()
@@ -45,13 +45,14 @@ struct ShopView: View {
                     Spacer()
                     SideButton(title: "See All", size: 15, destination: "All popular items")
                 }
-                RVScroller()
+                ProductScroller(items: Catalog.mostPopular)
                 HStack(spacing: 5) {
                     SideTitle(title: "Just For You", size: 21)
                     Image(systemName: "star.fill").foregroundStyle(Color.brandPrimary)
+                        .accessibilityHidden(true)
                     Spacer()
                 }
-                RVScroller()
+                ProductScroller(items: Catalog.justForYou)
                 
             }.padding(.bottom, 50)
         }
@@ -60,35 +61,48 @@ struct ShopView: View {
 }
 
 struct CategoriesGrid: View {
+    @EnvironmentObject private var router: Router
+    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+
     var body: some View {
-        VStack {
-            ForEach(0..<3) { i in
-                HStack {
-                    ForEach(0..<2) { j in
-                        RoundedRectangle(cornerRadius: 9).frame(height: 192).foregroundStyle(Color.invertedPrimary).shadow(color: Color.neutralSubtle, radius: 10)
-                            .overlay {
-                                VStack(spacing: 6) {
-                                    HStack(spacing: 6) {
-                                        RoundedRectangle(cornerRadius: 6)
-                                        RoundedRectangle(cornerRadius: 6)
-                                    }.foregroundStyle(Color.neutralStrong)
-                                    HStack(spacing: 6) {
-                                        RoundedRectangle(cornerRadius: 6)
-                                        RoundedRectangle(cornerRadius: 6)
-                                    }.foregroundStyle(Color.neutralStrong)
-                                    HStack {
-                                        Text("Clothing").font(.raleway(17).bold())
-                                        Spacer()
-                                        Text("109").font(.raleway(12).bold()).padding(.horizontal, 10).background(
-                                            RoundedRectangle(cornerRadius: 6).frame(height: 20).foregroundStyle(Color.brandSecondary.opacity(0.5))
-                                        )
-                                    }.padding(0)
-                                }.padding(6)
+        LazyVGrid(columns: columns, spacing: 12) {
+            ForEach(Catalog.categories.prefix(6), id: \.self) { category in
+                let items = Catalog.items(in: category)
+                Button {
+                    router.search(for: category)
+                } label: {
+                    VStack(spacing: 6) {
+                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6)], spacing: 6) {
+                            ForEach(items.prefix(4)) { item in
+                                ProductImage(item: item, cornerRadius: 6)
+                                    .aspectRatio(1, contentMode: .fit)
                             }
+                        }
+                        HStack {
+                            Text(category).font(.raleway(17).bold())
+                                .foregroundStyle(Color.primary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                            Spacer()
+                            Text("\(items.count)").font(.raleway(12).bold())
+                                .foregroundStyle(Color.primary)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 2)
+                                .background(RoundedRectangle(cornerRadius: 6).fill(Color.brandSecondary.opacity(0.5)))
+                        }
                     }
+                    .padding(6)
+                    .background(RoundedRectangle(cornerRadius: 9).fill(Color.invertedPrimary).shadow(color: Color.neutralSubtle, radius: 10))
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(category), \(items.count) items")
+                .accessibilityAddTraits(.isButton)
+                .accessibilityHint("Shows products in this category")
             }
-        }.padding(.horizontal)
+        }
+        .padding(.horizontal)
     }
 }
 
@@ -183,6 +197,7 @@ private struct AutoAdvanceKey: Equatable {
 }
 
 struct SearchField: View {
+    @EnvironmentObject private var router: Router
     @State private var query = ""
 
     var body: some View {
@@ -191,8 +206,12 @@ struct SearchField: View {
                 .padding(.vertical, 8)
                 .padding(.horizontal, 15)
                 .submitLabel(.search)
+                .autocorrectionDisabled()
                 .onSubmit {
-                    ToastManager.shared.showComingSoon("Search")
+                    let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+                    guard !trimmed.isEmpty else { return }
+                    router.search(for: trimmed)
+                    query = ""
                 }
             
             Button {
@@ -215,5 +234,5 @@ struct SearchField: View {
 }
 
 #Preview {
-    ShopView()
+    ShopView().previewEnvironment()
 }
