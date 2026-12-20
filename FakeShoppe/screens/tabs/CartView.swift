@@ -89,7 +89,11 @@ private struct CartRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            ProductRow(item: item, detail: "\((item.price * Double(quantity)).formatted(.currency(code: "USD"))) · Qty \(quantity)")
+            ProductRow(
+                item: item,
+                detail: "\(item.priceText) each · Qty \(quantity)",
+                price: (item.price * Double(quantity)).formatted(.currency(code: "USD"))
+            )
             Stepper(
                 "Quantity of \(item.name)",
                 value: Binding(

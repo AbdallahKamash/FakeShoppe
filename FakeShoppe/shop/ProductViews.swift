@@ -92,6 +92,8 @@ struct ProductScroller: View {
 struct ProductRow: View {
     let item: Item
     var detail: String? = nil
+    /// Shown on the right instead of the unit price, e.g. a cart line's total.
+    var price: String? = nil
 
     var body: some View {
         HStack(spacing: 12) {
@@ -106,7 +108,7 @@ struct ProductRow: View {
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 8)
-            Text(item.priceText)
+            Text(price ?? item.priceText)
                 .font(.raleway(16).bold())
                 .foregroundStyle(Color.primary)
         }
