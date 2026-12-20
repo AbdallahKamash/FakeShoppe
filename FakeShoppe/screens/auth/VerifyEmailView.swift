@@ -89,6 +89,7 @@ struct VerifyEmailView: View {
                                         startResendTimer()
                                     } catch {
                                         isLoading = false
+                                        ToastManager.shared.showToast(message: error.localizedDescription, type: .error)
                                     }
                                 }
                             }

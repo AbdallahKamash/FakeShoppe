@@ -113,9 +113,13 @@ struct PasswordView: View {
                                 if isVerified {
                                     router.push(.forgotPassword)
                                 } else {
-                                    errorText = "Email is not verified. We’ve sent you a verification email."
-                                    try? await authManager.sendEmailVerification()
-                                    ToastManager.shared.showToast(message: "Verification email sent. Please verify your email.", type: .info)
+                                    do {
+                                        try await authManager.sendEmailVerification()
+                                        errorText = "Email is not verified. We’ve sent you a verification email."
+                                        ToastManager.shared.showToast(message: "Verification email sent. Please verify your email.", type: .info)
+                                    } catch {
+                                        ToastManager.shared.showToast(message: error.localizedDescription, type: .error)
+                                    }
                                 }
                             
                             isLoading = false

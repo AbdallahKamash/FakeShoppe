@@ -8,6 +8,7 @@
 import SwiftUI
 import Combine
 import Supabase
+import os
 
 enum AuthState: Equatable {
     case loading
@@ -121,8 +122,13 @@ final class AuthManager: ObservableObject {
         }
     }
     
+    /// Always ends the local session, even if the server call fails (e.g. offline).
     func signOut() async {
-        try? await supabase.auth.signOut()
+        do {
+            try await supabase.auth.signOut()
+        } catch {
+            Logger.auth.error("Sign-out request failed; clearing the local session anyway: \(error.localizedDescription, privacy: .public)")
+        }
         authState = .unauthenticated
     }
     
@@ -168,7 +174,7 @@ final class AuthManager: ObservableObject {
     }
     
     func sendEmailVerification() async throws {
-        try? await supabase.auth.resend(
+        try await supabase.auth.resend(
             email: currentProfile.email,
             type: .signup,
             emailRedirectTo: URL(string: "FakeShoppe://signup")
@@ -209,6 +215,8 @@ final class AuthManager: ObservableObject {
             self.storedProfileVerified = profile.verified
             return profile
         } catch {
+            // A decoding error here usually means the column types don't match Profile (audit 0.1).
+            Logger.auth.error("Fetching the profile by id failed: \(String(describing: error), privacy: .public)")
             return nil
         }
     }
@@ -240,6 +248,8 @@ final class AuthManager: ObservableObject {
             
             return result.image
         } catch {
+            // A decoding error here usually means the column types don't match Profile (audit 0.1).
+            Logger.auth.error("Fetching the profile image failed: \(String(describing: error), privacy: .public)")
             return nil
         }
     }
@@ -271,22 +281,30 @@ final class AuthManager: ObservableObject {
             self.storedProfileVerified = profile.verified
             return profile
         } catch {
+            // A decoding error here usually means the column types don't match Profile (audit 0.1).
+            Logger.auth.error("Fetching the profile by email failed: \(String(describing: error), privacy: .public)")
             return nil
         }
     }
     
-    func updateProfile(userId: String, name: String?, image: String?, verified: Bool?, firstTime: Bool?) async {
+    /// Throws if the update fails, so callers don't assume it worked.
+    func updateProfile(userId: String, name: String?, image: String?, verified: Bool?, firstTime: Bool?) async throws {
         var updates: [String: String?] = [:]
         if let name { updates["name"] = name }
         if let image { updates["image"] = image }
         if let verified { updates["verified"] = verified ? "true" : "false" }
         if let firstTime { updates["firstTime"] = firstTime ? "true" : "false" }
         
-        _ = try? await supabase
-            .from("profiles")
-            .update(updates)
-            .eq("id", value: userId)
-            .execute()
+        do {
+            try await supabase
+                .from("profiles")
+                .update(updates)
+                .eq("id", value: userId)
+                .execute()
+        } catch {
+            Logger.auth.error("Profile update failed: \(error.localizedDescription, privacy: .public)")
+            throw error
+        }
         
         _ = await fetchProfileByID(userId)
     }
@@ -307,6 +325,7 @@ final class AuthManager: ObservableObject {
             let rows = try JSONDecoder().decode([IdRow].self, from: response.data)
             return rows.isEmpty ? .notFound : .exists
         } catch {
+            Logger.auth.error("Email lookup failed: \(String(describing: error), privacy: .public)")
             return .failed
         }
     }

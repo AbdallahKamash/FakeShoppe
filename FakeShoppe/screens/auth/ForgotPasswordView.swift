@@ -19,7 +19,6 @@ struct ForgotPasswordView: View {
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
     
-    @State private var errorText = ""
     @State private var isLoading = false
     
     @State private var canResend: Bool = false
@@ -127,6 +126,7 @@ struct ForgotPasswordView: View {
                                             startResendTimer()
                                         } catch {
                                             isLoading = false
+                                            ToastManager.shared.showToast(message: error.localizedDescription, type: .error)
                                         }
                                     }
                                 }
@@ -146,8 +146,8 @@ struct ForgotPasswordView: View {
                                         isLoading = false
                                         startResendTimer()
                                     } catch {
-                                        errorText = error.localizedDescription
                                         isLoading = false
+                                        ToastManager.shared.showToast(message: error.localizedDescription, type: .error)
                                     }
                                 }
                             }

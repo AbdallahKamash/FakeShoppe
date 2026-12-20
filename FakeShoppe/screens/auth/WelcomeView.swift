@@ -30,7 +30,12 @@ struct WelcomeCardView: View {
                         isLoading = true
                         Task {
                             defer { isLoading = false }
-                            await authManager.updateProfile(userId: authManager.currentProfile.id, name: nil, image: nil, verified: nil, firstTime: false)
+                            do {
+                                try await authManager.updateProfile(userId: authManager.currentProfile.id, name: nil, image: nil, verified: nil, firstTime: false)
+                            } catch {
+                                ToastManager.shared.showToast(message: "There was a problem, try again.", type: .error)
+                                return
+                            }
                             if let p = await authManager.fetchProfileByID(authManager.currentProfile.id), !p.firstTime {
                                 router.replaceWith(.homepage)
                             } else {

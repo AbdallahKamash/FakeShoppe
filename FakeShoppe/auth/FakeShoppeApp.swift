@@ -45,7 +45,11 @@ struct FakeShoppeApp: App {
             await authManager.handleRecoverySession()
             // On a cold launch from the email link no profile is loaded yet, so take the id from the session.
             let userId = authManager.currentUser()?.id.uuidString ?? authManager.currentProfile.id
-            await authManager.updateProfile(userId: userId, name: nil, image: nil, verified: true, firstTime: true)
+            do {
+                try await authManager.updateProfile(userId: userId, name: nil, image: nil, verified: true, firstTime: true)
+            } catch {
+                ToastManager.shared.showToast(message: "Your email is confirmed, but we couldn't update your profile. Please try again.", type: .error)
+            }
             if authManager.currentProfile.firstTime {
                 router.replaceWith(.welcome)
             } else {
