@@ -32,6 +32,12 @@ struct ProductCard: View {
     let item: Item
     var width: CGFloat = 140
     @EnvironmentObject private var router: Router
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Wider at accessibility text sizes, so names and prices have room.
+    private var cardWidth: CGFloat {
+        dynamicTypeSize.isAccessibilitySize ? max(width, 240) : width
+    }
 
     var body: some View {
         Button {
@@ -39,17 +45,20 @@ struct ProductCard: View {
         } label: {
             VStack(alignment: .leading, spacing: 6) {
                 ProductImage(item: item)
-                    .frame(width: width, height: width)
+                    .frame(width: cardWidth, height: cardWidth)
                     .shadow(color: Color.neutralSubtle, radius: 6)
                 Text(item.name)
                     .font(.nunitoSans(12))
-                    .lineLimit(2)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(item.priceText)
                     .font(.raleway(17).bold())
+                    // A price never wraps; it shrinks a little instead.
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
-            .frame(width: width, alignment: .leading)
+            .frame(width: cardWidth, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
