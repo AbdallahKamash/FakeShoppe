@@ -115,9 +115,11 @@ struct LoginView: View {
         
         Task { @MainActor in
             vm.isLoading = true
-            let exists = await authManager.checkIfEmailExists(vm.email)
+            let lookup = await authManager.checkIfEmailExists(vm.email)
             
-            if exists {
+            if lookup == .failed {
+                ToastManager.shared.showToast(message: "Couldn't reach the server. Check your connection and try again.", type: .error)
+            } else if lookup == .exists {
                 await authManager.signOut()
                 authManager.clearProfile()
                 if let _ = await authManager.fetchProfileByEmail(vm.email) {

@@ -317,18 +317,23 @@ final class AuthManager: ObservableObject {
         try? await supabase.auth.resetPasswordForEmail(email)
     }
     
-    func checkIfEmailExists(_ email: String) async -> Bool {
+    /// Looks up whether a profile exists for `email`.
+    /// Returns `.failed` on network or server errors, so callers can tell
+    /// "no such account" apart from "couldn't check".
+    func checkIfEmailExists(_ email: String) async -> EmailLookupResult {
+        struct IdRow: Decodable { let id: String }
         do {
             let response = try await supabase
                 .from("profiles")
                 .select("id")
                 .eq("email", value: email)
-                .single()
+                .limit(1)
                 .execute()
             
-            return !response.data.isEmpty
+            let rows = try JSONDecoder().decode([IdRow].self, from: response.data)
+            return rows.isEmpty ? .notFound : .exists
         } catch {
-            return false
+            return .failed
         }
     }
     
@@ -338,6 +343,13 @@ final class AuthManager: ObservableObject {
         }
         return user.confirmedAt != nil
     }
+}
+
+enum EmailLookupResult: Equatable {
+    case exists
+    case notFound
+    /// The lookup itself failed (offline, timeout, server error).
+    case failed
 }
 
 struct Profile: Codable, Hashable, Equatable {

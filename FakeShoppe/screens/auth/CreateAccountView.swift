@@ -132,7 +132,13 @@ struct CreateAccountView: View {
             vm.isLoading = true
             vm.showLogin = false
             
-            if await authManager.checkIfEmailExists(vm.email) {
+            let lookup = await authManager.checkIfEmailExists(vm.email)
+            if lookup == .failed {
+                vm.isLoading = false
+                ToastManager.shared.showToast(message: "Couldn't reach the server. Check your connection and try again.", type: .error)
+                return
+            }
+            if lookup == .exists {
                 vm.generalError = "Email already in use."
                 vm.showLogin = true
                 focusedField = .email

@@ -58,33 +58,32 @@ struct NavigationRootView: View {
         .task {
             await authManager.handleRecoverySession()
 
-            switch authManager.authState {
-            case .authenticated:
-                if await authManager.checkIfEmailExists(authManager.storedProfileEmail) {
-                    
-                let restoredProfile = Profile(
-                    id: authManager.storedProfileId,
-                    name: authManager.storedProfileName,
-                    email: authManager.storedProfileEmail,
-                    image: authManager.storedProfileImage.isEmpty ? nil : authManager.storedProfileImage,
-                    firstTime: authManager.storedProfileFirstTime,
-                    verified: authManager.storedProfileVerified
-                )
+            if case .authenticated = authManager.authState {
+                switch await authManager.checkIfEmailExists(authManager.storedProfileEmail) {
+                case .exists, .failed:
+                    // On .failed (offline, weak network) trust the stored session and the
+                    // cached profile rather than signing the user out.
+                    let restoredProfile = Profile(
+                        id: authManager.storedProfileId,
+                        name: authManager.storedProfileName,
+                        email: authManager.storedProfileEmail,
+                        image: authManager.storedProfileImage.isEmpty ? nil : authManager.storedProfileImage,
+                        firstTime: authManager.storedProfileFirstTime,
+                        verified: authManager.storedProfileVerified
+                    )
 
-                authManager.currentProfile = restoredProfile
+                    authManager.currentProfile = restoredProfile
 
-                if restoredProfile.id.isEmpty, let userID = authManager.currentUser()?.id.uuidString {
-                    _ = await authManager.fetchProfileByID(userID)
-                }
+                    if restoredProfile.id.isEmpty, let userID = authManager.currentUser()?.id.uuidString {
+                        _ = await authManager.fetchProfileByID(userID)
+                    }
 
-                router.replaceWith(.homepage)
-                } else {
+                    router.replaceWith(.homepage)
+                case .notFound:
+                    // The account was removed on the server: end the stale session.
                     await authManager.signOut()
                     authManager.clearProfile()
-                    break
                 }
-            default:
-                break
             }
 
             withAnimation(.snappy) {
