@@ -37,12 +37,12 @@ struct FakeShoppeApp: App {
 
         switch link {
         case .passwordRecovery:
-            await authManager.handleRecoverySession()
-            router.reset()
-            try? await Task.sleep(for: .seconds(1))
-            router.push(.resetPassword)
+            await authManager.refreshSession()
+            // The root view routes to Reset Password once it is ready. Supabase also
+            // emits .passwordRecovery for implicit-flow links; PKCE links don't, so set it here.
+            authManager.pendingPasswordRecovery = true
         case .signupConfirmation:
-            await authManager.handleRecoverySession()
+            await authManager.refreshSession()
             // On a cold launch from the email link no profile is loaded yet, so take the id from the session.
             let userId = authManager.currentUser()?.id.uuidString ?? authManager.currentProfile.id
             do {
@@ -50,10 +50,10 @@ struct FakeShoppeApp: App {
             } catch {
                 ToastManager.shared.showToast(message: "Your email is confirmed, but we couldn't update your profile. Please try again.", type: .error)
             }
-            if authManager.currentProfile.firstTime {
-                router.replaceWith(.welcome)
-            } else {
-                router.replaceWith(.homepage)
+            let destination: Route = authManager.currentProfile.firstTime ? .welcome : .homepage
+            // Wait for the launch check on a cold launch, so it can't replace this with Homepage.
+            router.whenReady {
+                router.replaceWith(destination)
             }
         }
     }

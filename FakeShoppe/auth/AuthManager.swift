@@ -20,6 +20,9 @@ enum AuthState: Equatable {
 final class AuthManager: ObservableObject {
     
     @Published var authState: AuthState = .loading
+    /// Set when a password-recovery link has signed the user in; the root view
+    /// routes to Reset Password and clears it.
+    @Published var pendingPasswordRecovery = false
     @Published var currentProfile: Profile = .empty {
         didSet {
             if currentProfile.image != oldValue.image {
@@ -62,8 +65,11 @@ final class AuthManager: ObservableObject {
     private func observeAuthChanges() {
         authChangesTask?.cancel()
         authChangesTask = Task { [weak self] in
-            for await (_, session) in supabase.auth.authStateChanges {
+            for await (event, session) in supabase.auth.authStateChanges {
                 guard let self, !Task.isCancelled else { return }
+                if event == .passwordRecovery {
+                    self.pendingPasswordRecovery = true
+                }
                 if let session, !session.isExpired {
                     self.authState = .authenticated(session.user)
                 } else {
@@ -188,7 +194,8 @@ final class AuthManager: ObservableObject {
         legacyKeys.forEach(defaults.removeObject(forKey:))
     }
     
-    func handleRecoverySession() async {
+    /// Reloads the current session into `authState` (after launch or an email link).
+    func refreshSession() async {
         do {
             let session = try await supabase.auth.session
             guard !session.isExpired else {

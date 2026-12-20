@@ -61,8 +61,16 @@ struct NavigationRootView: View {
                 LaunchView()
             }
         }
+        .onChange(of: authManager.pendingPasswordRecovery, initial: true) { _, pending in
+            guard pending else { return }
+            router.whenReady {
+                // Idempotent: the recovery event and the link handler can both set the flag.
+                router.showOnTopOfRoot(.resetPassword)
+                authManager.pendingPasswordRecovery = false
+            }
+        }
         .task {
-            await authManager.handleRecoverySession()
+            await authManager.refreshSession()
 
             if case .authenticated = authManager.authState {
                 // The session's email is the source of truth; the saved profile is a fallback.
@@ -88,6 +96,7 @@ struct NavigationRootView: View {
             withAnimation(.snappy) {
                 didFinishAuthCheck = true
             }
+            router.markReady()
         }
     }
 }

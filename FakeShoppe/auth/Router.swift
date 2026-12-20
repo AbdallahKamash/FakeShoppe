@@ -13,6 +13,29 @@ final class Router: ObservableObject {
     
     @Published var path = NavigationPath()
     @Published var root: Route = .start
+
+    /// False until the launch auth check has picked the root screen.
+    private(set) var isReady = false
+    private var actionsWhenReady: [() -> Void] = []
+
+    /// Runs `action` now, or once the launch check is done. Used for navigation
+    /// triggered by an email link, so a cold launch can't override it.
+    func whenReady(_ action: @escaping () -> Void) {
+        if isReady {
+            action()
+        } else {
+            actionsWhenReady.append(action)
+        }
+    }
+
+    /// Called by the root view when the launch check has finished.
+    func markReady() {
+        guard !isReady else { return }
+        isReady = true
+        let actions = actionsWhenReady
+        actionsWhenReady = []
+        actions.forEach { $0() }
+    }
     @Published var lastScreenPopped: Bool = false
     
     func push(_ route: Route) {
@@ -38,6 +61,12 @@ final class Router: ObservableObject {
         path.removeLast()
     }
     
+    /// Shows `route` directly on top of the current root. Safe to call more than once:
+    /// repeating it doesn't stack another copy of the screen.
+    func showOnTopOfRoot(_ route: Route) {
+        path = NavigationPath([route])
+    }
+
     func replaceWith(_ route: Route) {
         root = route
         path = NavigationPath()

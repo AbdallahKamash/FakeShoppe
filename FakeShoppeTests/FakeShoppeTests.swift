@@ -139,6 +139,27 @@ struct RouterTests {
         #expect(router.path.isEmpty)
     }
 
+    @Test func whenReadyWaitsForMarkReady() {
+        let router = Router()
+        var ran = 0
+        router.whenReady { ran += 1 }
+        #expect(ran == 0)
+        router.markReady()
+        #expect(ran == 1)
+        router.whenReady { ran += 1 }   // after ready: runs immediately
+        #expect(ran == 2)
+        router.markReady()              // a second markReady doesn't rerun actions
+        #expect(ran == 2)
+    }
+
+    @Test func showOnTopOfRootDoesNotStack() {
+        let router = Router()
+        router.push(.login)
+        router.showOnTopOfRoot(.resetPassword)
+        router.showOnTopOfRoot(.resetPassword)
+        #expect(router.path.count == 1)
+    }
+
     @Test func resetKeepsRoot() {
         let router = Router()
         router.replaceWith(.homepage)
