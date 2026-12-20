@@ -95,8 +95,11 @@ struct CustomToastView: View {
 struct GlobalToastModifier: ViewModifier {
     @ObservedObject var manager = ToastManager.shared
     @State private var dragOffset: CGSize = .zero
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var customSlide: AnyTransition {
+        // Fade only when Reduce Motion is on.
+        if reduceMotion { return .opacity }
         let insertion = AnyTransition.move(edge: .top)
             .combined(with: .opacity)
         let removal = AnyTransition.move(edge: .top)
@@ -135,7 +138,7 @@ struct GlobalToastModifier: ViewModifier {
                             .padding(.horizontal, 8)
                     }
                 }
-                .animation(.spring(), value: manager.currentToast?.id)
+                .animation(reduceMotion ? .easeInOut : .spring(), value: manager.currentToast?.id)
                 
             }
     }

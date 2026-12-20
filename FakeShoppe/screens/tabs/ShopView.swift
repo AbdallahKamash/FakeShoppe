@@ -97,6 +97,16 @@ struct BannerSlide: View {
     @State private var showPrevious: Bool = false
     /// True while a finger is on the banner; auto-advance pauses until it lifts.
     @GestureState private var isDragging: Bool = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// Slides in from the side, or crossfades when Reduce Motion is on.
+    private var slideTransition: AnyTransition {
+        if reduceMotion { return .opacity }
+        return .asymmetric(
+            insertion: .move(edge: showPrevious ? .leading : .trailing),
+            removal: .move(edge: showPrevious ? .trailing : .leading)
+        )
+    }
     
     var body: some View {
         VStack {
@@ -104,7 +114,7 @@ struct BannerSlide: View {
                 ForEach(0..<5) { i in
                     if i == currentIndex {
                         RoundedRectangle(cornerRadius: 20)
-                            .transition(.asymmetric(insertion: .move(edge: showPrevious ? .leading : .trailing), removal: .move(edge: showPrevious ? .trailing : .leading))).padding(.horizontal).frame(maxWidth: .infinity).frame(height: 130).foregroundStyle(Color.apg).overlay {
+                            .transition(slideTransition).padding(.horizontal).frame(maxWidth: .infinity).frame(height: 130).foregroundStyle(Color.apg).overlay {
                                 Text(i.description)
                             }
                     }
@@ -112,8 +122,9 @@ struct BannerSlide: View {
             }
             // Restarts whenever the slide changes (auto, swipe or dot tap) or a drag
             // starts/ends, so each slide gets a full 3 seconds and dragging pauses it.
-            .task(id: AutoAdvanceKey(index: currentIndex, isDragging: isDragging)) {
-                guard !isDragging else { return }
+            // With Reduce Motion on, slides only change when the user swipes or taps a dot.
+            .task(id: AutoAdvanceKey(index: currentIndex, isDragging: isDragging, reduceMotion: reduceMotion)) {
+                guard !isDragging, !reduceMotion else { return }
                 try? await Task.sleep(for: .seconds(3))
                 guard !Task.isCancelled else { return }
                 showPrevious = false
@@ -168,6 +179,7 @@ struct BannerSlide: View {
 private struct AutoAdvanceKey: Equatable {
     let index: Int
     let isDragging: Bool
+    let reduceMotion: Bool
 }
 
 struct SearchField: View {
