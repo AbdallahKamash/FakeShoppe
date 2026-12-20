@@ -35,22 +35,13 @@ struct RoundedTextField<Field: Hashable>: View {
     var focusedField: FocusState<Field?>.Binding
     var field: Field
     
+    // Empty fields aren't flagged while typing; the screens report empty fields on submit.
     private var isPasswordValid: Bool {
-        let password = fieldText
-        if password.isEmpty { return true }
-        let hasMinLength = password.count >= 8
-        let hasSpecial = password.range(of: "[^A-Za-z0-9]", options: .regularExpression) != nil
-        let hasNumber = password.range(of: "[0-9]", options: .regularExpression) != nil
-        let hasLetter = password.range(of: "[A-Za-z]", options: .regularExpression) != nil
-        let hasUpper = password.range(of: "[A-Z]", options: .regularExpression) != nil
-        return hasMinLength && hasSpecial && hasNumber && hasLetter && hasUpper
+        fieldText.isEmpty || Validation.isStrongPassword(fieldText)
     }
     
     private var isEmailValid: Bool {
-        let email = fieldText
-        if email.isEmpty { return true }
-        let emailRegex = "^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
-        return NSPredicate(format: "SELF MATCHES %@", emailRegex).evaluate(with: email)
+        fieldText.isEmpty || Validation.isValidEmail(fieldText)
     }
 
     var body: some View {
@@ -82,11 +73,11 @@ struct RoundedTextField<Field: Hashable>: View {
                 .onChange(of: fieldText) { _, _ in
                     if type == .password && validatesStrength {
                         withAnimation(.snappy) {
-                            errorText = isPasswordValid ? "" : "Password must be 8+ characters, include upper/lowercase letters, a number, and a special character."
+                            errorText = isPasswordValid ? "" : Validation.weakPasswordMessage
                         }
                     } else if type == .email {
                         withAnimation(.snappy) {
-                            errorText = isEmailValid ? "" : "Please enter a valid email address."
+                            errorText = isEmailValid ? "" : Validation.invalidEmailMessage
                         }
                     }
                 }

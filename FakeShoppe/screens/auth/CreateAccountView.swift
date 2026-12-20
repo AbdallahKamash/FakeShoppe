@@ -142,7 +142,7 @@ struct CreateAccountView: View {
                 vm.generalError = error.localizedDescription
                 if vm.generalError == "Password should be at least 8 characters. Password should contain at least one character of each: abcdefghijklmnopqrstuvwxyz, ABCDEFGHIJKLMNOPQRSTUVWXYZ, 0123456789, !@#$%^&*()_+-=[]{};':\"|<>?,./`~."
                 {
-                    vm.generalError = "Password must be 8+ characters, include upper/lowercase letters, a number, and a special character."
+                    vm.generalError = Validation.weakPasswordMessage
                 }
                 vm.isLoading = false
                 ToastManager.shared.showToast(message: vm.generalError, type: .error)

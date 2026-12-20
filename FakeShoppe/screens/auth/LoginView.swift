@@ -13,8 +13,6 @@ final class LoginViewModel: ObservableObject {
     @Published var errorText: String = ""
     @Published var isLoading: Bool = false
     
-    private static let emailRegex = #"^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#
-    private static let invalidEmailMessage = "Please enter a valid email address."
     private static let emptyEmailMessage = "Email is required."
     private static let notFoundMessage = "No account found with this email."
     
@@ -30,9 +28,8 @@ final class LoginViewModel: ObservableObject {
             return false
         }
         
-        let isValid = NSPredicate(format: "SELF MATCHES %@", Self.emailRegex).evaluate(with: email)
-        guard isValid else {
-            errorText = Self.invalidEmailMessage
+        guard Validation.isValidEmail(email) else {
+            errorText = Validation.invalidEmailMessage
             return false
         }
         
