@@ -25,18 +25,17 @@ struct WelcomeCardView: View {
                     .foregroundColor(Color.primary)
                 if i == 3 {
                     LongButton(text: "Get Started") {
+                        guard !isLoading else { return }
                         isLoading = true
                         Task {
+                            defer { isLoading = false }
                             await authManager.updateProfile(userId: authManager.currentProfile.id, name: nil, image: nil, verified: nil, firstTime: false)
-                            if let p = await authManager.fetchProfileByID(authManager.currentProfile.id) {
-                                if !p.firstTime {
-                                    router.replaceWith(.homepage)
-                                } else {
-                                    ToastManager.shared.showToast(message: "There was a problem, try again.", type: .error)
-                                }
+                            if let p = await authManager.fetchProfileByID(authManager.currentProfile.id), !p.firstTime {
+                                router.replaceWith(.homepage)
+                            } else {
+                                ToastManager.shared.showToast(message: "There was a problem, try again.", type: .error)
                             }
                         }
-                        isLoading = false
                     }
                 }
             }
@@ -68,8 +67,10 @@ struct WelcomeView: View {
                             VStack {
                                 WelcomeCardView(text: texts[index], i: index, isLoading: $isLoading)
                                     .padding(.horizontal, 24)
-                                    .tag(index)
-                            }.padding(.horizontal)
+                            }
+                            .padding(.horizontal)
+                            // The tag must be on the TabView page itself, or the selection never changes.
+                            .tag(index)
                         }
                     }
                     .tabViewStyle(.page(indexDisplayMode: .never))
