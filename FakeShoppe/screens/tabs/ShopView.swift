@@ -62,7 +62,12 @@ struct ShopView: View {
 
 struct CategoriesGrid: View {
     @EnvironmentObject private var router: Router
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Two tiles per row, or one at accessibility text sizes so category names aren't cut off.
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 12), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
+    }
 
     var body: some View {
         LazyVGrid(columns: columns, spacing: 12) {
