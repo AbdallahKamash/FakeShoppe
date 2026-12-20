@@ -11,15 +11,15 @@ import Combine
 struct ShopView: View {
     var body: some View {
         ScrollView {
-            LazyVStack {
+            // A plain VStack: with only a few sections there's little to gain from laziness, and a
+            // LazyVStack left the Top Products row empty below the tall one-column category grid.
+            VStack {
                 HStack {
                     SideTitle(title: "Shop", size: 28)
                     SearchField()
                 }
                 BannerSlide()
-                HStack {
-                    SideTitle(title: "Categories", size: 21)
-                    Spacer()
+                SectionHeader(title: "Categories") {
                     SideButton(title: "See All", size: 15, destination: "All categories")
                 }
                 CategoriesGrid()
@@ -28,21 +28,15 @@ struct ShopView: View {
                     Spacer()
                 }
                 ProductScroller(items: Catalog.topProducts)
-                HStack {
-                    SideTitle(title: "New Items", size: 21)
-                    Spacer()
+                SectionHeader(title: "New Items") {
                     SideButton(title: "See All", size: 15, destination: "All new items")
                 }
                 ProductScroller(items: Catalog.newItems, cardWidth: 140)
-                HStack {
-                    SideTitle(title: "Flash Sale", size: 21)
-                    Spacer()
+                SectionHeader(title: "Flash Sale") {
                     CTimer(showIcon: true)
                 }
                 FlashSaleGrid()
-                HStack {
-                    SideTitle(title: "Most Popular", size: 21)
-                    Spacer()
+                SectionHeader(title: "Most Popular") {
                     SideButton(title: "See All", size: 15, destination: "All popular items")
                 }
                 ProductScroller(items: Catalog.mostPopular)
@@ -57,6 +51,29 @@ struct ShopView: View {
             }.padding(.bottom, 50)
         }
         .scrollIndicators(.hidden)
+    }
+}
+
+/// A section title with a control on the right (See All, a timer). When both don't fit on
+/// one line, as at large text sizes, the control moves under the title instead of the
+/// title breaking mid-word.
+private struct SectionHeader<Trailing: View>: View {
+    let title: String
+    @ViewBuilder let trailing: Trailing
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                SideTitle(title: title, size: 21).fixedSize()
+                Spacer()
+                trailing.fixedSize()
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                SideTitle(title: title, size: 21)
+                trailing.padding(.leading)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 }
 
