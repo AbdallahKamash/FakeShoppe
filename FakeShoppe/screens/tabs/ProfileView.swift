@@ -38,7 +38,7 @@ struct CapsuleText: View {
     var fill: Bool = false
     var notif: Bool = false
     var body: some View {
-        Text(title).font(.raleway(16).weight(.medium)).foregroundStyle(fill ? Color.invertedPrimary : Color.apb).frame(height: 35).padding(.horizontal, 20).background(fill ? Color.apb : Color.asb).clipShape(Capsule()).overlay(alignment: .topTrailing) {
+        Text(title).font(.raleway(16).weight(.medium)).foregroundStyle(fill ? Color.invertedPrimary : Color.apb).frame(minHeight: 35).padding(.horizontal, 20).background(fill ? Color.apb : Color.asb).clipShape(Capsule()).overlay(alignment: .topTrailing) {
             if notif {
                 Circle().fill(Color.notif).stroke(Color.invertedPrimary, style: StrokeStyle(lineWidth: 2, lineJoin: .miter)).frame(width: 10, height: 10)
             }

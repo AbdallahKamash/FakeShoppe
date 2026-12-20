@@ -16,10 +16,17 @@ struct LongButton: View {
         Button {
             action()
         } label: {
-            RoundedRectangle(cornerRadius: 16).frame(height: 61).overlay {
-                Text(text)
-                    .font(Font.nunitoSans(fill ? 22 : 15).weight(.regular)).foregroundStyle(fill ? .invertedPrimary : Color.primary)
-            }.foregroundStyle(fill ? Color.apb : .clear)
+            // minHeight (not a fixed height) lets the button grow with larger text sizes.
+            Text(text)
+                .font(Font.nunitoSans(fill ? 22 : 15).weight(.regular))
+                .foregroundStyle(fill ? Color.invertedPrimary : Color.primary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal)
+                .frame(maxWidth: .infinity, minHeight: 61)
+                .background(
+                    RoundedRectangle(cornerRadius: 16).fill(fill ? Color.apb : .clear)
+                )
+                .contentShape(RoundedRectangle(cornerRadius: 16))
         }
     }
 }

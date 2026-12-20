@@ -102,11 +102,13 @@ struct RoundedTextField: View {
                 router.lastScreenPopped = false
             }
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, 8)
         .padding(.horizontal)
+        // minHeight (not a fixed height) lets the field grow with larger text sizes.
+        .frame(minHeight: 51)
         .background(
             RoundedRectangle(cornerRadius: 50)
-                .fill(Color.invertedPrimary).strokeBorder(Color.asg, lineWidth: 2).frame(height: 51)
+                .fill(Color.invertedPrimary).strokeBorder(Color.asg, lineWidth: 2)
         )
     }
 

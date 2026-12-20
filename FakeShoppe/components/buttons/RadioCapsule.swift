@@ -22,14 +22,14 @@ struct RadioCapsule: View {
     }
 
     private var capsule: some View {
-        Capsule()
-            .frame(width: 200, height: 40)
-            .foregroundStyle(isSelected ? Color.asb : Color.asg)
-            .overlay {
-                Text(text)
-                    .font(.raleway(15).weight(.medium))
-                    .foregroundStyle(isSelected ? Color.apb : Color.primary)
-            }
+        // Sized by its text (with minimums), so it grows with larger text sizes.
+        Text(text)
+            .font(.raleway(15).weight(.medium))
+            .foregroundStyle(isSelected ? Color.apb : Color.primary)
+            .padding(.horizontal, 44)
+            .frame(minWidth: 200, minHeight: 44)
+            .background(Capsule().fill(isSelected ? Color.asb : Color.asg))
+            .contentShape(Capsule())
             .overlay(alignment: .trailing) {
                 Circle()
                     .frame(width: 24, height: 24)
