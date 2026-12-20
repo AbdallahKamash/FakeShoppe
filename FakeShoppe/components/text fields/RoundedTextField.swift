@@ -44,56 +44,22 @@ struct RoundedTextField<Field: Hashable>: View {
         fieldText.isEmpty || Validation.isValidEmail(fieldText)
     }
 
+    /// Fields that validate themselves (email, strength-checked password) show their
+    /// message under the field, so it stays visible while the user fixes it.
+    private var showsInlineError: Bool {
+        (type == .email || (type == .password && validatesStrength)) && !errorText.isEmpty
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                if type == .phone {
-                    HStack(spacing: 4) {
-                        CountryFlag(code: "ly")
-                        Image(systemName: "chevron.down").resizable().frame(width: 12, height: 7).padding(.leading, 3)
-                        RoundedRectangle(cornerRadius: 2).frame(width: 1, height: 24).padding(.leading, 6)
-                    }
-                }
-                
-                ZStack {
-                    if type == .password && isSecure {
-                        SecureField(hintText, text: $fieldText).focused(focusedField, equals: field)
-                            .keyboardType(keyboardType)
-                            .textContentType(resolvedContentType)
-                    } else {
-                        TextField(hintText, text: $fieldText).focused(focusedField, equals: field)
-                            .keyboardType(keyboardType)
-                            .textContentType(resolvedContentType)
-                    }
-                }
-                .font(.poppinsMedium(14))
-                .autocapitalization(.none)
-                .disableAutocorrection(true)
-                .padding(.leading, 5)
-                .onChange(of: fieldText) { _, _ in
-                    if type == .password && validatesStrength {
-                        withAnimation(.snappy) {
-                            errorText = isPasswordValid ? "" : Validation.weakPasswordMessage
-                        }
-                    } else if type == .email {
-                        withAnimation(.snappy) {
-                            errorText = isEmailValid ? "" : Validation.invalidEmailMessage
-                        }
-                    }
-                }
-                
-                if type == .password {
-                    Button(action: {
-                        isSecure.toggle()
-                    }) {
-                        Image(systemName: isSecure ? "eye.slash" : "eye")
-                            .foregroundColor(Color.primary)
-                            .frame(minWidth: 44, minHeight: 44)
-                            .contentShape(Rectangle())
-                    }
-                    .accessibilityLabel(isSecure ? "Show password" : "Hide password")
-                    .padding(.trailing, -4)
-                }
+        VStack(alignment: .leading, spacing: 6) {
+            fieldRow
+            if showsInlineError {
+                Text(errorText)
+                    .font(.nunitoSans(13))
+                    .foregroundStyle(Color.statusError)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal)
+                    .transition(.opacity)
             }
         }
         .onAppear {
@@ -104,13 +70,66 @@ struct RoundedTextField<Field: Hashable>: View {
                 router.lastScreenPopped = false
             }
         }
+    }
+
+    private var fieldRow: some View {
+        HStack {
+            if type == .phone {
+                HStack(spacing: 4) {
+                    CountryFlag(code: "ly")
+                    Image(systemName: "chevron.down").resizable().frame(width: 12, height: 7).padding(.leading, 3)
+                    RoundedRectangle(cornerRadius: 2).frame(width: 1, height: 24).padding(.leading, 6)
+                }
+            }
+            
+            ZStack {
+                if type == .password && isSecure {
+                    SecureField(hintText, text: $fieldText).focused(focusedField, equals: field)
+                        .keyboardType(keyboardType)
+                        .textContentType(resolvedContentType)
+                } else {
+                    TextField(hintText, text: $fieldText).focused(focusedField, equals: field)
+                        .keyboardType(keyboardType)
+                        .textContentType(resolvedContentType)
+                }
+            }
+            .font(.poppinsMedium(14))
+            .autocapitalization(.none)
+            .disableAutocorrection(true)
+            .padding(.leading, 5)
+            .onChange(of: fieldText) { _, _ in
+                if type == .password && validatesStrength {
+                    withAnimation(.snappy) {
+                        errorText = isPasswordValid ? "" : Validation.weakPasswordMessage
+                    }
+                } else if type == .email {
+                    withAnimation(.snappy) {
+                        errorText = isEmailValid ? "" : Validation.invalidEmailMessage
+                    }
+                }
+            }
+            
+            if type == .password {
+                Button(action: {
+                    isSecure.toggle()
+                }) {
+                    Image(systemName: isSecure ? "eye.slash" : "eye")
+                        .foregroundColor(Color.primary)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel(isSecure ? "Show password" : "Hide password")
+                .padding(.trailing, -4)
+            }
+        }
         .padding(.vertical, 8)
         .padding(.horizontal)
         // minHeight (not a fixed height) lets the field grow with larger text sizes.
         .frame(minHeight: 51)
         .background(
             RoundedRectangle(cornerRadius: 50)
-                .fill(Color.invertedPrimary).strokeBorder(Color.neutralSubtle, lineWidth: 2)
+                .fill(Color.invertedPrimary)
+                .strokeBorder(showsInlineError ? Color.statusError : Color.neutralSubtle, lineWidth: 2)
         )
     }
 
