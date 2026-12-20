@@ -38,7 +38,7 @@ struct CapsuleText: View {
     var fill: Bool = false
     var notif: Bool = false
     var body: some View {
-        Text(title).font(.raleway(16).weight(.medium)).foregroundStyle(fill ? Color.invertedPrimary : Color.apb).frame(minHeight: 35).padding(.horizontal, 20).background(fill ? Color.apb : Color.asb).clipShape(Capsule()).overlay(alignment: .topTrailing) {
+        Text(title).font(.raleway(16).weight(.medium)).foregroundStyle(fill ? Color.invertedPrimary : Color.brandPrimary).frame(minHeight: 35).padding(.horizontal, 20).background(fill ? Color.brandPrimary : Color.brandSecondary).clipShape(Capsule()).overlay(alignment: .topTrailing) {
             if notif {
                 Circle().fill(Color.notif).stroke(Color.invertedPrimary, style: StrokeStyle(lineWidth: 2, lineJoin: .miter)).frame(width: 10, height: 10)
             }
@@ -56,8 +56,8 @@ struct CircleButton: View {
         Button {
             if let action { action() } else { ToastManager.shared.showComingSoon(label) }
         } label: {
-            Circle().frame(width: 35, height: 35).foregroundStyle(Color.asg).overlay {
-                Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.apb)
+            Circle().frame(width: 35, height: 35).foregroundStyle(Color.neutralSubtle).overlay {
+                Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.brandPrimary)
             }
             // The circle stays 35 pt; the tappable area is 44 pt.
             .frame(minWidth: 44, minHeight: 44)
@@ -121,12 +121,12 @@ struct PFP: View {
                 } else {
                     if let img = authManager.profileImage {
                         Image(uiImage: img).resizable()
-                            .foregroundStyle(Color.apb)
+                            .foregroundStyle(Color.brandPrimary)
                             .frame(width: 40, height: 40).clipShape(Circle())
                         
                     } else {
                         Image("artist21").resizable()
-                            .foregroundStyle(Color.apb)
+                            .foregroundStyle(Color.brandPrimary)
                             .frame(width: 40, height: 40).clipShape(Circle())
                     }
                 }
@@ -164,10 +164,10 @@ struct AnnouncementBanner: View {
             Spacer()
             HStack {
                 Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas hendrerit luctus libero ac vulputate.").font(.nunitoSans(10)).frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.apb)
+                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brandPrimary)
                     .accessibilityHidden(true)
             }
-        }.padding(12).background(Color.asg).clipShape(RoundedRectangle(cornerRadius: 10))
+        }.padding(12).background(Color.neutralSubtle).clipShape(RoundedRectangle(cornerRadius: 10))
             .padding(.horizontal)
     }
 }
@@ -192,7 +192,7 @@ struct SmallItemCardView: View {
     var body: some View {
         VStack {
             Text("Item 1")
-        }.frame(width: 100, height: 120).background(Color.asg).clipShape(RoundedRectangle(cornerRadius: 10))
+        }.frame(width: 100, height: 120).background(Color.neutralSubtle).clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }
 
@@ -223,7 +223,7 @@ struct SideButton: View {
             HStack {
                 Text(title)
                     .font(.raleway(size).bold())
-                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.apb)
+                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brandPrimary)
                     .accessibilityHidden(true)
             }
             .frame(minHeight: 44)
@@ -246,14 +246,14 @@ struct CTimer: View {
             let remaining = Self.remaining(until: endDate ?? Self.nextHour(after: context.date), from: context.date)
             HStack(spacing: 10) {
                 if showIcon {
-                    Image(systemName: "stopwatch").font(Font.system(size: 20, weight: .bold, design: .default)).foregroundStyle(Color.apb)
+                    Image(systemName: "stopwatch").font(Font.system(size: 20, weight: .bold, design: .default)).foregroundStyle(Color.brandPrimary)
                         .accessibilityHidden(true)
                 }
                 HStack(spacing: 2) {
                     digitBox(remaining.hours)
                     digitBox(remaining.minutes)
                     digitBox(remaining.seconds)
-                }.foregroundStyle(Color.asg).font(.nunitoSans(15).weight(.black))
+                }.foregroundStyle(Color.neutralSubtle).font(.nunitoSans(15).weight(.black))
             }
             .padding(.trailing)
             .accessibilityElement(children: .ignore)

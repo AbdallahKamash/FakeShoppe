@@ -48,7 +48,7 @@ struct ShopView: View {
                 RVScroller()
                 HStack(spacing: 5) {
                     SideTitle(title: "Just For You", size: 21)
-                    Image(systemName: "star.fill").foregroundStyle(Color.apb)
+                    Image(systemName: "star.fill").foregroundStyle(Color.brandPrimary)
                     Spacer()
                 }
                 RVScroller()
@@ -65,22 +65,22 @@ struct CategoriesGrid: View {
             ForEach(0..<3) { i in
                 HStack {
                     ForEach(0..<2) { j in
-                        RoundedRectangle(cornerRadius: 9).frame(height: 192).foregroundStyle(Color.invertedPrimary).shadow(color: Color.asg, radius: 10)
+                        RoundedRectangle(cornerRadius: 9).frame(height: 192).foregroundStyle(Color.invertedPrimary).shadow(color: Color.neutralSubtle, radius: 10)
                             .overlay {
                                 VStack(spacing: 6) {
                                     HStack(spacing: 6) {
                                         RoundedRectangle(cornerRadius: 6)
                                         RoundedRectangle(cornerRadius: 6)
-                                    }.foregroundStyle(Color.apg)
+                                    }.foregroundStyle(Color.neutralStrong)
                                     HStack(spacing: 6) {
                                         RoundedRectangle(cornerRadius: 6)
                                         RoundedRectangle(cornerRadius: 6)
-                                    }.foregroundStyle(Color.apg)
+                                    }.foregroundStyle(Color.neutralStrong)
                                     HStack {
                                         Text("Clothing").font(.raleway(17).bold())
                                         Spacer()
                                         Text("109").font(.raleway(12).bold()).padding(.horizontal, 10).background(
-                                            RoundedRectangle(cornerRadius: 6).frame(height: 20).foregroundStyle(Color.asb.opacity(0.5))
+                                            RoundedRectangle(cornerRadius: 6).frame(height: 20).foregroundStyle(Color.brandSecondary.opacity(0.5))
                                         )
                                     }.padding(0)
                                 }.padding(6)
@@ -114,7 +114,7 @@ struct BannerSlide: View {
                 ForEach(0..<5) { i in
                     if i == currentIndex {
                         RoundedRectangle(cornerRadius: 20)
-                            .transition(slideTransition).padding(.horizontal).frame(maxWidth: .infinity).frame(height: 130).foregroundStyle(Color.apg).overlay {
+                            .transition(slideTransition).padding(.horizontal).frame(maxWidth: .infinity).frame(height: 130).foregroundStyle(Color.neutralStrong).overlay {
                                 Text(i.description)
                             }
                     }
@@ -161,7 +161,7 @@ struct BannerSlide: View {
                             currentIndex = i
                         }
                     } label: {
-                        Capsule().frame(width: i == currentIndex ? 40 : 10, height: 10).foregroundStyle(i == currentIndex ? Color.apb : Color.asb)
+                        Capsule().frame(width: i == currentIndex ? 40 : 10, height: 10).foregroundStyle(i == currentIndex ? Color.brandPrimary : Color.brandSecondary)
                             // The dot stays small; the tappable area is 44 pt high.
                             .frame(minWidth: 28, minHeight: 44)
                             .contentShape(Rectangle())
@@ -207,7 +207,7 @@ struct SearchField: View {
         }
         .background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(Color.asg)
+                .fill(Color.neutralSubtle)
         )
         .frame(maxWidth: .infinity)
         .padding(.trailing)

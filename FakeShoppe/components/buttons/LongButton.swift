@@ -24,7 +24,7 @@ struct LongButton: View {
                 .padding(.horizontal)
                 .frame(maxWidth: .infinity, minHeight: 61)
                 .background(
-                    RoundedRectangle(cornerRadius: 16).fill(fill ? Color.apb : .clear)
+                    RoundedRectangle(cornerRadius: 16).fill(fill ? Color.brandPrimary : .clear)
                 )
                 .contentShape(RoundedRectangle(cornerRadius: 16))
         }

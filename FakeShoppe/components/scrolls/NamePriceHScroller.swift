@@ -20,7 +20,7 @@ struct NamePriceHScroller: View {
             LazyHStack {
                 ForEach(items) { item in
                     VStack(alignment: .leading) {
-                        RoundedRectangle(cornerRadius: 9).foregroundStyle(Color.invertedPrimary).shadow(color: Color.asg, radius: 6).frame(height: 140).overlay {
+                        RoundedRectangle(cornerRadius: 9).foregroundStyle(Color.invertedPrimary).shadow(color: Color.neutralSubtle, radius: 6).frame(height: 140).overlay {
                             AsyncImage(url: URL(string: "https://placehold.co/130x130.png")) { phase in
                                         switch phase {
                                         case .empty:

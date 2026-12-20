@@ -21,11 +21,11 @@ struct FlashSaleGird: View {
                             RoundedRectangle(cornerRadius: 9)
                                 .frame(height: 114)
                                 .foregroundStyle(Color.invertedPrimary)
-                                .shadow(color: Color.asg, radius: 10)
+                                .shadow(color: Color.neutralSubtle, radius: 10)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 6)
                                         .padding(5)
-                                        .foregroundStyle(Color.asg)
+                                        .foregroundStyle(Color.neutralSubtle)
                                         .overlay(alignment: .topTrailing) {
                                             Text("20%")
                                                 .font(.raleway(13).bold())

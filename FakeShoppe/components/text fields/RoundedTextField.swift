@@ -119,7 +119,7 @@ struct RoundedTextField<Field: Hashable>: View {
         .frame(minHeight: 51)
         .background(
             RoundedRectangle(cornerRadius: 50)
-                .fill(Color.invertedPrimary).strokeBorder(Color.asg, lineWidth: 2)
+                .fill(Color.invertedPrimary).strokeBorder(Color.neutralSubtle, lineWidth: 2)
         )
     }
 

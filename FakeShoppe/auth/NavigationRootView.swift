@@ -106,7 +106,7 @@ private struct LaunchView: View {
             Image(systemName: "bag.circle.fill")
                 .resizable()
                 .frame(width: 128, height: 128)
-                .foregroundStyle(Color.apb)
+                .foregroundStyle(Color.brandPrimary)
                 .accessibilityHidden(true)
             ProgressView()
                 .accessibilityLabel("Loading")

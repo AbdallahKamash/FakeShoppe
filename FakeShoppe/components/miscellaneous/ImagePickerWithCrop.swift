@@ -72,7 +72,7 @@ struct ImagePickerWithCrop: View {
             Group {
                 if let img = finalImage {
                     Image(uiImage: img).resizable()
-                        .foregroundStyle(Color.apb)
+                        .foregroundStyle(Color.brandPrimary)
                         .frame(width: 100, height: 100).clipShape(Circle())
                 
                 } else {
@@ -94,7 +94,7 @@ struct ImagePickerWithCrop: View {
                     showPhotosPicker = true
                     showEditSheet = false
                 } label: {
-                    RoundedRectangle(cornerRadius: 20) .fill(Color.apb).overlay {
+                    RoundedRectangle(cornerRadius: 20) .fill(Color.brandPrimary).overlay {
                         Text("Pick from Gallery").font(.nunitoSans(16).bold()).foregroundStyle(Color.invertedPrimary)
                     }.frame(height: 51)
                 }.padding(.horizontal)

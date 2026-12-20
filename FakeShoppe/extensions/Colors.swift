@@ -45,7 +45,8 @@ extension Color {
     static let dmGrayLight  = Color(hex: "#181818")
     static let notif        = Color(hex: "#08C514")
     
-    static var apg: Color {
+    /// Medium gray: placeholders, unselected indicators, image placeholders.
+    static var neutralStrong: Color {
         Color(
             UIColor { traitCollection in
                 traitCollection.userInterfaceStyle == .dark
@@ -55,7 +56,8 @@ extension Color {
         )
     }
     
-    static var asg: Color {
+    /// Light gray: field borders, card shadows, subtle backgrounds.
+    static var neutralSubtle: Color {
         Color(
             UIColor { traitCollection in
                 traitCollection.userInterfaceStyle == .dark
@@ -65,7 +67,8 @@ extension Color {
         )
     }
     
-    static var apb: Color {
+    /// Main brand blue: primary buttons, icons, selected states.
+    static var brandPrimary: Color {
         Color(
             UIColor { traitCollection in
                 traitCollection.userInterfaceStyle == .dark
@@ -75,7 +78,8 @@ extension Color {
         )
     }
     
-    static var asb: Color {
+    /// Secondary brand blue: tinted backgrounds, secondary fills.
+    static var brandSecondary: Color {
         Color(
             UIColor { traitCollection in
                 traitCollection.userInterfaceStyle == .dark
@@ -92,7 +96,7 @@ extension Color {
 extension Color {
     static var statusSuccess: Color { Color(uiColor: .systemGreen) }
     static var statusError: Color { Color(uiColor: .systemRed) }
-    static var statusInfo: Color { .apb }
+    static var statusInfo: Color { .brandPrimary }
 
     /// Fill for the discount badge on sale items.
     static var saleBadgeGradient: LinearGradient {
@@ -104,5 +108,5 @@ extension Color {
     }
 
     /// Unselected page indicators.
-    static var inactiveIndicator: Color { .apg }
+    static var inactiveIndicator: Color { .neutralStrong }
 }

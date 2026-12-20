@@ -25,10 +25,10 @@ struct RadioCapsule: View {
         // Sized by its text (with minimums), so it grows with larger text sizes.
         Text(text)
             .font(.raleway(15).weight(.medium))
-            .foregroundStyle(isSelected ? Color.apb : Color.primary)
+            .foregroundStyle(isSelected ? Color.brandPrimary : Color.primary)
             .padding(.horizontal, 44)
             .frame(minWidth: 200, minHeight: 44)
-            .background(Capsule().fill(isSelected ? Color.asb : Color.asg))
+            .background(Capsule().fill(isSelected ? Color.brandSecondary : Color.neutralSubtle))
             .contentShape(Capsule())
             .overlay(alignment: .trailing) {
                 Circle()
@@ -38,7 +38,7 @@ struct RadioCapsule: View {
                         Image(systemName: isSelected ? "checkmark.circle.fill" : "circle.fill")
                             .resizable()
                             .frame(width: 20, height: 20)
-                            .foregroundStyle(isSelected ? Color.apb : Color.apg)
+                            .foregroundStyle(isSelected ? Color.brandPrimary : Color.neutralStrong)
                     }
                     .padding(.trailing, 9)
             }
