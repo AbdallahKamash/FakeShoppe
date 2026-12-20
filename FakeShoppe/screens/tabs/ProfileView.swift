@@ -89,10 +89,12 @@ struct PFP: View {
                 }
             }
         }.onTapGesture {
-            router.replaceWith(.start)
+            // Tapping the avatar signs out. Sign out before leaving, or the next
+            // launch restores the session and goes straight back to the homepage.
             Task {
-                //await authManager.signOut()
-                //authManager.clearProfile()
+                await authManager.signOut()
+                authManager.clearProfile()
+                router.replaceWith(.start)
             }
         }.onAppear {
             Task {
