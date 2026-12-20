@@ -95,13 +95,8 @@ struct CategoriesGrid: View {
 struct BannerSlide: View {
     @State private var currentIndex: Int = 0
     @State private var showPrevious: Bool = false
-    
-    @State private var timer = Timer.publish(every: 3, on: .main, in: .common).autoconnect()
-    
-    private func restartTimer() {
-        timer.upstream.connect().cancel()
-        timer = Timer.publish(every: 3, on: .main, in: .common).autoconnect()
-    }
+    /// True while a finger is on the banner; auto-advance pauses until it lifts.
+    @GestureState private var isDragging: Bool = false
     
     var body: some View {
         VStack {
@@ -114,7 +109,13 @@ struct BannerSlide: View {
                             }
                     }
                 }
-            }.onReceive(timer) { _ in
+            }
+            // Restarts whenever the slide changes (auto, swipe or dot tap) or a drag
+            // starts/ends, so each slide gets a full 3 seconds and dragging pauses it.
+            .task(id: AutoAdvanceKey(index: currentIndex, isDragging: isDragging)) {
+                guard !isDragging else { return }
+                try? await Task.sleep(for: .seconds(3))
+                guard !Task.isCancelled else { return }
                 showPrevious = false
                 withAnimation(.snappy) {
                     currentIndex = (currentIndex + 1) % 5
@@ -122,9 +123,8 @@ struct BannerSlide: View {
             }
             .gesture(
                 DragGesture()
-                    .onChanged { _ in
-                        // Pause timer when dragging starts
-                        timer.upstream.connect().cancel()
+                    .updating($isDragging) { _, state, _ in
+                        state = true
                     }
                     .onEnded { v in
                         let threshold = 100.0
@@ -133,14 +133,12 @@ struct BannerSlide: View {
                             withAnimation(.snappy) {
                                 currentIndex = (currentIndex - 1 + 5) % 5
                             }
-                            restartTimer()
                         }
                         if v.translation.width < -threshold {
                             showPrevious = false
                             withAnimation(.bouncy) {
                                 currentIndex = (currentIndex + 1) % 5
                             }
-                            restartTimer()
                         }
                     }
             )
@@ -151,12 +149,16 @@ struct BannerSlide: View {
                         withAnimation(.bouncy) {
                             currentIndex = i
                         }
-                        restartTimer()
                     }.transition(.scale)
                 }
             }
         }
     }
+}
+
+private struct AutoAdvanceKey: Equatable {
+    let index: Int
+    let isDragging: Bool
 }
 
 struct SearchField: View {
