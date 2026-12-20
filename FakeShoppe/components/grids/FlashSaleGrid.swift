@@ -28,6 +28,9 @@ struct FlashSaleGrid: View {
                         .overlay(alignment: .topTrailing) {
                             Text("-\(discountText)")
                                 .font(.raleway(13).bold())
+                                // Capped so the badge doesn't cover the picture; the discount is
+                                // also in the tile's VoiceOver label.
+                                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                                 .foregroundStyle(Color.invertedPrimary)
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 2)
