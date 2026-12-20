@@ -21,6 +21,10 @@ struct RoundedTextField: View {
     
     var hintText: String = ""
     var type: TextFieldType = .normal
+    /// Checks a `.password` field against the strength rule while typing.
+    /// Turn this off where the user types an existing password (sign-in),
+    /// so passwords created under an older rule are not blocked.
+    var validatesStrength: Bool = true
     
     @Binding var errorText: String
     
@@ -69,7 +73,7 @@ struct RoundedTextField: View {
                 .disableAutocorrection(true)
                 .padding(.leading, 5)
                 .onChange(of: fieldText) { _, _ in
-                    if type == .password {
+                    if type == .password && validatesStrength {
                         withAnimation(.snappy) {
                             errorText = isPasswordValid ? "" : "Password must be 8+ characters, include upper/lowercase letters, a number, and a special character."
                         }

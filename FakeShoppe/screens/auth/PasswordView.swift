@@ -92,6 +92,7 @@ struct PasswordView: View {
                         fieldText: $password,
                         hintText: "Password",
                         type: .password,
+                        validatesStrength: false,
                         errorText: $passwordError
                     )
                     .onChange(of: password) { _, _ in
