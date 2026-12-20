@@ -173,7 +173,7 @@ struct ForgotPasswordView: View {
                     ProgressInWorkView(val: isLoading)
                 }
             }
-        }.navigationBarBackButtonHidden()
+        }
             .task(id: resendDeadline) {
                 await runResendCountdown()
             }

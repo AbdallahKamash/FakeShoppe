@@ -14,41 +14,47 @@ struct NavigationRootView: View {
     @EnvironmentObject var authManager: AuthManager
     @State private var didFinishAuthCheck = false
     
+    /// The screen for a route, used both for the stack's root and for pushed screens.
     @ViewBuilder
-    private func rootView(for route: Route) -> some View {
+    private func screen(for route: Route) -> some View {
         switch route {
-        case .start: StartView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-        case .login: LoginView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-        case .createAccount: CreateAccountView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-        case .password: PasswordView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-        case .homepage: HomepageView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-        case .profile: ProfileView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-        case .forgotPassword: ForgotPasswordView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-        case .welcome: WelcomeView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-        case .resetPassword: ResetPasswordView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-        case .verifyEmail: VerifyEmailView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
+        case .start: StartView()
+        case .login: LoginView()
+        case .createAccount: CreateAccountView()
+        case .password: PasswordView()
+        case .homepage: HomepageView()
+        case .profile: ProfileView()
+        case .forgotPassword: ForgotPasswordView()
+        case .welcome: WelcomeView()
+        case .resetPassword: ResetPasswordView()
+        case .verifyEmail: VerifyEmailView()
         }
     }
-    
+
+    /// Whether a pushed screen hides the system back button (and with it, edge-swipe back).
+    /// Only screens where going back would skip a required step hide it:
+    /// - homepage/welcome/start are destinations, not steps to back out of;
+    /// - resetPassword's Cancel ends the recovery session, which plain back would skip.
+    private func hidesBackButton(_ route: Route) -> Bool {
+        switch route {
+        case .start, .homepage, .welcome, .profile, .resetPassword:
+            return true
+        case .login, .createAccount, .password, .forgotPassword, .verifyEmail:
+            return false
+        }
+    }
+
     var body: some View {
         Group {
             if didFinishAuthCheck {
                 NavigationStack(path: $router.path) {
-                    rootView(for: router.root)
+                    screen(for: router.root)
+                        .environment(\.bgNamespace, bgNamespace)
                         .navigationBarBackButtonHidden(true)
                         .navigationDestination(for: Route.self) { route in
-                            switch route {
-                            case .start: StartView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-                            case .login: LoginView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-                            case .createAccount: CreateAccountView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-                            case .password: PasswordView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-                            case .homepage: HomepageView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-                            case .profile: ProfileView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-                            case .forgotPassword: ForgotPasswordView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-                            case .welcome: WelcomeView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-                            case .resetPassword: ResetPasswordView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-                            case .verifyEmail: VerifyEmailView().environment(\.bgNamespace, bgNamespace).navigationBarBackButtonHidden()
-                            }
+                            screen(for: route)
+                                .environment(\.bgNamespace, bgNamespace)
+                                .navigationBarBackButtonHidden(hidesBackButton(route))
                         }
                 }
             } else {

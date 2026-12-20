@@ -116,7 +116,6 @@ struct VerifyEmailView: View {
         .task(id: resendDeadline) {
             await runResendCountdown()
         }
-        .navigationBarBackButtonHidden()
     }
 }
 
