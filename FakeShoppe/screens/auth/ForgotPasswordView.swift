@@ -14,6 +14,8 @@ enum RecoveryMethod {
 }
 
 struct ForgotPasswordView: View {
+    /// The account to send the recovery link to.
+    let email: String
     @State private var selectedMethod: RecoveryMethod = .email
     @State var currentPage: Int? = 0
     @EnvironmentObject var router: Router
@@ -103,7 +105,7 @@ struct ForgotPasswordView: View {
                             
                             VStack(spacing: 12) {
                                 
-                                Text(selectedMethod == .sms ? "+21891*****63" : authManager.currentProfile.email).font(.nunitoSans(16).bold())
+                                Text(selectedMethod == .sms ? "+21891*****63" : email).font(.nunitoSans(16).bold())
                             }
                             .frame(width: gm.size.width)
                             .id(1)
@@ -121,7 +123,7 @@ struct ForgotPasswordView: View {
                                     Task {
                                         do {
                                             isLoading = true
-                                            try await authManager.sendPasswordRecoveryEmail(email: authManager.currentProfile.email)
+                                            try await authManager.sendPasswordRecoveryEmail(email: email)
                                             isLoading = false
                                             startResendTimer()
                                         } catch {
@@ -139,7 +141,7 @@ struct ForgotPasswordView: View {
                                 Task {
                                     do {
                                         isLoading = true
-                                        try await authManager.sendPasswordRecoveryEmail(email: authManager.currentProfile.email)
+                                        try await authManager.sendPasswordRecoveryEmail(email: email)
                                         withAnimation(.snappy) {
                                             currentPage = 1
                                         }

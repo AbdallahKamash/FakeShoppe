@@ -50,7 +50,8 @@ enum Route: Hashable, Equatable {
     case createAccount
     case verifyEmail
     case password
-    case forgotPassword
+    /// Carries the account's email, so the screen doesn't depend on whatever profile is loaded.
+    case forgotPassword(email: String)
     case resetPassword
     case profile
     case homepage

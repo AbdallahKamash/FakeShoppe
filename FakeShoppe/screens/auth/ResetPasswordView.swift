@@ -61,7 +61,8 @@ struct ResetPasswordView: View {
                                     .clipShape(Circle())
                             }
                     
-                        Text(authManager.storedProfileEmail)
+                        // The recovery link signed this user in, so the session has their email.
+                        Text(authManager.currentUser()?.email ?? "")
                             .font(.raleway(21).weight(.bold))
                             .padding(.top, 10)
                     

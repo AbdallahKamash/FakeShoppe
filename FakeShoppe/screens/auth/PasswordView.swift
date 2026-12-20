@@ -111,7 +111,7 @@ struct PasswordView: View {
                             let isVerified = await authManager.isEmailVerified(authManager.currentProfile.email)
                             
                                 if isVerified {
-                                    router.push(.forgotPassword)
+                                    router.push(.forgotPassword(email: authManager.currentProfile.email))
                                 } else {
                                     do {
                                         try await authManager.sendEmailVerification()

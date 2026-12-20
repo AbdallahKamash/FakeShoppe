@@ -24,7 +24,7 @@ struct NavigationRootView: View {
         case .password: PasswordView()
         case .homepage: HomepageView()
         case .profile: ProfileView()
-        case .forgotPassword: ForgotPasswordView()
+        case .forgotPassword(let email): ForgotPasswordView(email: email)
         case .welcome: WelcomeView()
         case .resetPassword: ResetPasswordView()
         case .verifyEmail: VerifyEmailView()
