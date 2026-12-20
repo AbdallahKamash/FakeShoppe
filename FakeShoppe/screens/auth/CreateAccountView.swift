@@ -116,6 +116,7 @@ struct CreateAccountView: View {
                 }
                 .scrollIndicators(.hidden)
                 .defaultScrollAnchor(.bottom)
+                .scrollDismissesKeyboard(.interactively)
             if vm.isLoading {
                 ProgressInWorkView(val: vm.isLoading)
             }

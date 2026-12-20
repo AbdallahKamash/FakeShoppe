@@ -60,36 +60,41 @@ struct LoginView: View {
         ZStack(alignment: .top) {
             BackgroundIslands(count: 3)
             
-            VStack(alignment: .leading, spacing: 16) {
-                Spacer()
+            // A scroll view keeps the fields reachable above the keyboard;
+            // the bottom anchor keeps the form at the bottom when it fits.
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Login")
+                        .font(.raleway(50).bold())
+                    Text("Welcome Back!")
+                        .font(.nunitoSans(19).weight(.light))
+                        .padding(.top, 4)
                 
-                Text("Login")
-                    .font(.raleway(50).bold())
-                Text("Welcome Back!")
-                    .font(.nunitoSans(19).weight(.light))
-                    .padding(.top, 4)
-                
-                RoundedTextField(
-                    fieldText: $vm.email,
-                    hintText: "Email",
-                    type: .email,
-                    errorText: .constant("")
-                )
-                .focused($focusedField, equals: .email)
-                .submitLabel(.go)
-                .onSubmit(handleSubmit)
-                .onChange(of: vm.email) { _, _ in vm.resetError() }
+                    RoundedTextField(
+                        fieldText: $vm.email,
+                        hintText: "Email",
+                        type: .email,
+                        errorText: .constant("")
+                    )
+                    .focused($focusedField, equals: .email)
+                    .submitLabel(.go)
+                    .onSubmit(handleSubmit)
+                    .onChange(of: vm.email) { _, _ in vm.resetError() }
                                 
-                LongButton(text: "Next", fill: true) { handleSubmit() }
-                    .disabled(vm.isLoading)
+                    LongButton(text: "Next", fill: true) { handleSubmit() }
+                        .disabled(vm.isLoading)
                 
-                LongButton(text: "Cancel", fill: false) {
-                    dismissKeyboard()
-                    router.pop()
+                    LongButton(text: "Cancel", fill: false) {
+                        dismissKeyboard()
+                        router.pop()
+                    }
+                    .disabled(vm.isLoading)
                 }
-                .disabled(vm.isLoading)
+                .padding(.horizontal)
             }
-            .padding(.horizontal)
+            .scrollIndicators(.hidden)
+            .defaultScrollAnchor(.bottom)
+            .scrollDismissesKeyboard(.interactively)
             
             if vm.isLoading {
                 ProgressInWorkView(val: vm.isLoading)

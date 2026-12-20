@@ -149,7 +149,7 @@ struct PasswordView: View {
                     .buttonStyle(.plain)
                     .padding(.bottom, 20)
                 }.padding(.horizontal)
-            }.defaultScrollAnchor(.bottom).scrollIndicators(.hidden)
+            }.defaultScrollAnchor(.bottom).scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
             if isLoading {
                 ProgressInWorkView(val: isLoading)
             }

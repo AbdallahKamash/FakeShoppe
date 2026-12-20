@@ -46,104 +46,110 @@ struct ResetPasswordView: View {
         return GeometryReader { gm in
             ZStack(alignment: .top) {
                 BackgroundIslands(count: 3)
-                VStack(spacing: 20) {
-                    Spacer()
-                    Circle()
-                        .frame(width: 105, height: 105)
-                        .foregroundStyle(Color.invertedPrimary)
-                        .shadow(radius: 2)
-                        .overlay {
-                            Image("artist21")
-                                .resizable()
-                                .frame(width: 91, height: 91)
-                                .clipShape(Circle())
+                // A scroll view keeps both fields reachable above the keyboard;
+                // the bottom anchor keeps the form at the bottom when it fits.
+                ScrollView {
+                    VStack(spacing: 20) {
+                        Circle()
+                            .frame(width: 105, height: 105)
+                            .foregroundStyle(Color.invertedPrimary)
+                            .shadow(radius: 2)
+                            .overlay {
+                                Image("artist21")
+                                    .resizable()
+                                    .frame(width: 91, height: 91)
+                                    .clipShape(Circle())
+                            }
+                    
+                        Text(authManager.storedProfileEmail)
+                            .font(.raleway(21).weight(.bold))
+                            .padding(.top, 10)
+                    
+                        Text("Please, setup a new password\nfor your account")
+                            .font(.nunitoSans(19).weight(.light))
+                            .multilineTextAlignment(.center)
+                            .padding(.vertical, 20)
+                    
+                        RoundedTextField(
+                            fieldText: $newPassword,
+                            hintText: "New Password",
+                            type: .password,
+                            errorText: $passwordError
+                        )
+                        .onChange(of: newPassword) { _, _ in
+                            passwordError = ""
+                        }
+                        .focused($focusedField, equals: .newPassword)
+                        .submitLabel(.next)
+                        .onSubmit {
+                            submitNext(from: .newPassword)
                         }
                     
-                    Text(authManager.storedProfileEmail)
-                        .font(.raleway(21).weight(.bold))
-                        .padding(.top, 10)
+                        RoundedTextField(
+                            fieldText: $newPasswordRepeat,
+                            hintText: "Repeat Password",
+                            type: .password,
+                            errorText: .constant("")
+                        )
+                        .onChange(of: newPasswordRepeat) { _, _ in
+                            passwordError = ""
+                            errorText = ""
+                        }
+                        .focused($focusedField, equals: .repeatPassword)
+                        .submitLabel(.done)
+                        .onSubmit {
+                            submitNext(from: .repeatPassword)
+                        }
                     
-                    Text("Please, setup a new password\nfor your account")
-                        .font(.nunitoSans(19).weight(.light))
-                        .multilineTextAlignment(.center)
-                        .padding(.vertical, 20)
+                        if !errorText.isEmpty {
+                            Text(errorText)
+                                .font(.nunitoSans(13))
+                                .foregroundStyle(.red)
+                                .padding(.top, 4)
+                        }
                     
-                    RoundedTextField(
-                        fieldText: $newPassword,
-                        hintText: "New Password",
-                        type: .password,
-                        errorText: $passwordError
-                    )
-                    .onChange(of: newPassword) { _, _ in
-                        passwordError = ""
-                    }
-                    .focused($focusedField, equals: .newPassword)
-                    .submitLabel(.next)
-                    .onSubmit {
-                        submitNext(from: .newPassword)
-                    }
-                    
-                    RoundedTextField(
-                        fieldText: $newPasswordRepeat,
-                        hintText: "Repeat Password",
-                        type: .password,
-                        errorText: .constant("")
-                    )
-                    .onChange(of: newPasswordRepeat) { _, _ in
-                        passwordError = ""
-                        errorText = ""
-                    }
-                    .focused($focusedField, equals: .repeatPassword)
-                    .submitLabel(.done)
-                    .onSubmit {
-                        submitNext(from: .repeatPassword)
-                    }
-                    
-                    if !errorText.isEmpty {
-                        Text(errorText)
-                            .font(.nunitoSans(13))
-                            .foregroundStyle(.red)
-                            .padding(.top, 4)
-                    }
-                    
-                    Group {
-                        LongButton(text: "Save") {
-                            Task {
-                                isLoading = true
-                                errorText = ""
+                        Group {
+                            LongButton(text: "Save") {
+                                Task {
+                                    isLoading = true
+                                    errorText = ""
                                 
-                                if let validationError = validatePasswords() {
-                                    errorText = validationError
-                                    isLoading = false
-                                    ToastManager.shared.showToast(message: errorText, type: .error)
-                                    return
+                                    if let validationError = validatePasswords() {
+                                        errorText = validationError
+                                        isLoading = false
+                                        ToastManager.shared.showToast(message: errorText, type: .error)
+                                        return
+                                    }
+                                
+                                    do {
+                                        try await authManager.resetPasswordFromRecoveryLink(newPassword: newPassword)
+                                        ToastManager.shared.showToast(message: "Password reset successfully", type: .success)
+                                        await authManager.signOut()
+                                        authManager.clearProfile()
+                                        router.replaceWith(.start)
+                                        isLoading = false
+                                    } catch {
+                                        errorText = error.localizedDescription
+                                        ToastManager.shared.showToast(message: errorText, type: .error)
+                                        isLoading = false
+                                    }
                                 }
-                                
-                                do {
-                                    try await authManager.resetPasswordFromRecoveryLink(newPassword: newPassword)
-                                    ToastManager.shared.showToast(message: "Password reset successfully", type: .success)
+                            }.padding(.horizontal, 50)
+                            LongButton(text: "Cancel", fill: false) {
+                                // The recovery link signed the user in; end that session so
+                                // the next launch doesn't skip straight to the homepage.
+                                Task {
                                     await authManager.signOut()
                                     authManager.clearProfile()
                                     router.replaceWith(.start)
-                                    isLoading = false
-                                } catch {
-                                    errorText = error.localizedDescription
-                                    ToastManager.shared.showToast(message: errorText, type: .error)
-                                    isLoading = false
                                 }
                             }
-                        }.padding(.horizontal, 50)
-                        LongButton(text: "Cancel", fill: false) {
-                            // The recovery link signed the user in; end that session so
-                            // the next launch doesn't skip straight to the homepage.
-                            Task {
-                                await authManager.signOut()
-                                authManager.clearProfile()
-                                router.replaceWith(.start)
-                            }
                         }
-                    }
-                }.padding(.horizontal)
+                    }.padding(.horizontal)
+                }
+                .scrollIndicators(.hidden)
+                .defaultScrollAnchor(.bottom)
+                .scrollDismissesKeyboard(.interactively)
                 if isLoading {
                     ProgressInWorkView(val: isLoading)
                 }
