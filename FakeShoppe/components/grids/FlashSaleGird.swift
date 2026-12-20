@@ -38,7 +38,7 @@ struct FlashSaleGird: View {
                                         }
                                 }
                                 .overlay {
-                                    Text(fakeItems["item\(items[index] + 1)"]?.name ?? "").padding(10)
+                                    Text(fakeItemsByID["item\(items[index] + 1)"]?.name ?? "").padding(10)
                                 }
                         } else {
                             RoundedRectangle(cornerRadius: 9)

@@ -10,9 +10,9 @@ import SwiftUI
 struct NamePriceHScroller: View {
     var range: Range<Int> = 0..<12
 
-    /// Items for the range, skipping keys that don't exist in `fakeItems` (e.g. item16–item20).
+    /// Items for the range, skipping ids that don't exist (e.g. item16–item20).
     private var items: [Item] {
-        range.compactMap { fakeItems["item\($0 + 1)"] }
+        range.compactMap { fakeItemsByID["item\($0 + 1)"] }
     }
 
     var body: some View {
