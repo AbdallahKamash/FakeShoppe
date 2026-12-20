@@ -118,6 +118,10 @@ final class ShopStore {
 
     var recentlyViewedItems: [Item] { recentlyViewed.compactMap { fakeItemsByID[$0] } }
 
+    func clearRecentlyViewed() {
+        recentlyViewed = []
+    }
+
     // MARK: Reset
 
     /// Clears everything, e.g. when the user signs out or deletes their account.

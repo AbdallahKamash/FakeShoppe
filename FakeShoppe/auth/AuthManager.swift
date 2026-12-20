@@ -137,6 +137,16 @@ final class AuthManager: ObservableObject {
         currentProfile = .empty
     }
 
+    /// Permanently deletes the signed-in user's account, then ends the local session.
+    ///
+    /// Needs the `delete_user` database function from `docs/delete-account.sql`; until it
+    /// exists the call throws and nothing is deleted.
+    func deleteAccount() async throws {
+        try await supabase.rpc("delete_user").execute()
+        await signOut()
+        clearProfile()
+    }
+
     // MARK: - Saved profile
 
     private static let storedProfileKey = "storedProfile"

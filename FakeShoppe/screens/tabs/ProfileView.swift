@@ -90,32 +90,32 @@ struct CapsuleButton: View {
 }
 
 struct TopBar: View {
+    @State private var showSettings = false
+
     var body: some View {
         HStack {
-            PFP()
+            PFP { showSettings = true }
             CapsuleButton(title: "My Activity", fill: true)
             Spacer()
             CircleButton(icon: "barcode.viewfinder", label: "Scan barcode")
             CircleButton(icon: "line.3.horizontal", label: "Menu")
-            CircleButton(icon: "gear", label: "Settings")
-        }.padding(.horizontal)
+            CircleButton(icon: "gear", label: "Settings") { showSettings = true }
+        }
+        .padding(.horizontal)
+        .sheet(isPresented: $showSettings) {
+            SettingsView()
+        }
     }
 }
 
 struct PFP: View {
     @EnvironmentObject var authManager: AuthManager
-    @EnvironmentObject var router: Router
     @State private var isLoading: Bool = true
+    /// Opens account settings (sign out lives there, behind a confirmation).
+    var action: () -> Void = { }
+
     var body: some View {
-        Button {
-            // Tapping the avatar signs out. Sign out before leaving, or the next
-            // launch restores the session and goes straight back to the homepage.
-            Task {
-                await authManager.signOut()
-                authManager.clearProfile()
-                router.replaceWith(.start)
-            }
-        } label: {
+        Button(action: action) {
             Group {
                 if isLoading {
                     ProgressView().frame(width: 40, height: 40)
@@ -134,7 +134,9 @@ struct PFP: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Sign out")
+        .frame(minWidth: 44, minHeight: 44)
+        .contentShape(Circle())
+        .accessibilityLabel("Account settings")
         .onAppear {
             Task {
                 isLoading = true

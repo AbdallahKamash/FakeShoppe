@@ -97,4 +97,15 @@ struct ShopStoreTests {
         #expect(store.cart.isEmpty && store.wishlist.isEmpty && store.recentlyViewed.isEmpty)
         #expect(ShopStore(defaults: defaults).cart.isEmpty)
     }
+
+    @Test func clearingHistoryKeepsCartAndWishlist() {
+        let (store, _) = makeStore()
+        store.addToCart("item1")
+        store.toggleWishlist("item2")
+        store.markViewed("item3")
+        store.clearRecentlyViewed()
+        #expect(store.recentlyViewed.isEmpty)
+        #expect(store.quantity(of: "item1") == 1)
+        #expect(store.isWishlisted("item2"))
+    }
 }
