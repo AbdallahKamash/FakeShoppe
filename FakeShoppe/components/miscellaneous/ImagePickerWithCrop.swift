@@ -71,15 +71,15 @@ struct ImagePickerWithCrop: View {
         } label: {
             Group {
                 if let img = finalImage {
-                    Image(uiImage: img).resizable()
-                        .foregroundStyle(Color.brandPrimary)
+                    // scaledToFill keeps the photo's proportions instead of stretching it.
+                    Image(uiImage: img).resizable().scaledToFill()
                         .frame(width: 100, height: 100).clipShape(Circle())
                 
                 } else {
                     Circle()
                         .foregroundStyle(.thinMaterial)
                         .frame(width: 100, height: 100).overlay{
-                            Image(systemName: "camera.fill").font(.system(size: 30))
+                            Image(systemName: "camera.fill").font(.title)
                                 .foregroundStyle(Color.primary)
                         }
                 }
@@ -87,31 +87,12 @@ struct ImagePickerWithCrop: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(finalImage == nil ? "Add profile photo" : "Change or remove profile photo")
-        .sheet(isPresented: $showEditSheet) {
-            VStack {
-                Spacer()
-                Button {
-                    showPhotosPicker = true
-                    showEditSheet = false
-                } label: {
-                    RoundedRectangle(cornerRadius: 20) .fill(Color.brandPrimary).overlay {
-                        Text("Pick from Gallery").font(.nunitoSans(16).bold()).foregroundStyle(Color.invertedPrimary)
-                    }.frame(height: 51)
-                }.padding(.horizontal)
-                Spacer()
-                Button {
-                    imageToCropWrapper = nil
-                    DispatchQueue.main.async {
-                        finalImage = nil
-                    }
-                    showEditSheet = false
-                } label: {
-                    RoundedRectangle(cornerRadius: 20) .fill(Color.statusError).overlay {
-                        Text("Delete").font(.nunitoSans(16).bold()).foregroundStyle(Color.invertedPrimary)
-                    }.frame(height: 51)
-                }.padding(.horizontal)
-                Spacer()
-            }.ignoresSafeArea().presentationDetents([.height(150)])
+        .confirmationDialog("Profile Photo", isPresented: $showEditSheet, titleVisibility: .visible) {
+            Button("Choose Photo") { showPhotosPicker = true }
+            Button("Remove Photo", role: .destructive) {
+                imageToCropWrapper = nil
+                finalImage = nil
+            }
         }
         .photosPicker(isPresented: $showPhotosPicker, selection: $selectedItem, matching: .images)
         .onChange(of: selectedItem) { _, newItem in
@@ -122,6 +103,8 @@ struct ImagePickerWithCrop: View {
                    let img = UIImage(data: data) {
                     imageToCropWrapper = CropImageWrapper(image: img)
                 }
+                // Clear the selection so picking the same photo again still triggers onChange.
+                selectedItem = nil
             }
         }
         .fullScreenCover(item: $imageToCropWrapper) { wrapper in

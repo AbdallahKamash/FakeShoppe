@@ -65,12 +65,12 @@ struct PasswordView: View {
             ScrollView {
                 VStack(alignment: .center) {
                     if let i = authManager.profileImage {
-                        Image(uiImage: i).resizable().frame(width: 91, height: 91).clipShape(
+                        Image(uiImage: i).resizable().scaledToFill().frame(width: 91, height: 91).clipShape(
                             Circle())
                     } else {
                         Circle().frame(width: 105, height: 105).foregroundStyle(Color.invertedPrimary).shadow(radius: 2)
                             .overlay {
-                                Image("artist21").resizable().frame(width: 91, height: 91).clipShape(
+                                Image("artist21").resizable().scaledToFill().frame(width: 91, height: 91).clipShape(
                                     Circle())
                             }
                     }

@@ -61,7 +61,7 @@ struct ForgotPasswordView: View {
                     Spacer()
                     Group {
                         if let img = authManager.profileImage {
-                            Image(uiImage: img).resizable()
+                            Image(uiImage: img).resizable().scaledToFill()
                                 .foregroundStyle(Color.brandPrimary)
                                 .frame(width: 105, height: 105).clipShape(Circle())
                             

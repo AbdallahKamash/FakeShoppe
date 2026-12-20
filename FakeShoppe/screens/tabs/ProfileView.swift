@@ -121,13 +121,11 @@ struct PFP: View {
                     ProgressView().frame(width: 40, height: 40)
                 } else {
                     if let img = authManager.profileImage {
-                        Image(uiImage: img).resizable()
-                            .foregroundStyle(Color.brandPrimary)
+                        Image(uiImage: img).resizable().scaledToFill()
                             .frame(width: 40, height: 40).clipShape(Circle())
                         
                     } else {
-                        Image("artist21").resizable()
-                            .foregroundStyle(Color.brandPrimary)
+                        Image("artist21").resizable().scaledToFill()
                             .frame(width: 40, height: 40).clipShape(Circle())
                     }
                 }
