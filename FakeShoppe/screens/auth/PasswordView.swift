@@ -33,29 +33,24 @@ struct PasswordView: View {
         isLoading = true
         
         Task {
+            defer { isLoading = false }
             do {
-                let isVerified = await authManager.isEmailVerified(authManager.currentProfile.email)
-                
-                if isVerified {
-                    try await authManager.signIn(email: authManager.currentProfile.email, password: password)
-                    ToastManager.shared.showToast(message: "Signed in successfully", type: .success)
-                    if authManager.currentProfile.firstTime {
-                        router.replaceWith(.welcome)
-                    } else {
-                        router.replaceWith(.homepage)
-                    }
-                } else {
+                try await authManager.signIn(email: authManager.currentProfile.email, password: password)
+                ToastManager.shared.showToast(message: "Signed in successfully", type: .success)
+                router.replaceWith(authManager.currentProfile.firstTime ? .welcome : .homepage)
+            } catch AuthFailure.emailNotConfirmed {
+                do {
                     try await authManager.sendEmailVerification()
                     ToastManager.shared.showToast(message: "Verification email sent. Please verify to continue.", type: .info)
                     router.backHomeThen(.verifyEmail)
+                } catch {
+                    errorText = AuthFailure(error).localizedDescription
+                    ToastManager.shared.showToast(message: errorText, type: .error)
                 }
-                
             } catch {
-                isLoading = false
-                errorText = (error as NSError).localizedDescription
+                errorText = AuthFailure(error).localizedDescription
                 ToastManager.shared.showToast(message: errorText, type: .error)
             }
-            self.isLoading = false
         }
     }
     
@@ -74,7 +69,7 @@ struct PasswordView: View {
                                     Circle())
                             }
                     }
-                    Text("Hello, \(firstName(authManager.currentProfile.name))!").font(.raleway(25).weight(.bold)).padding(.top, 10)
+                    Text(authManager.currentProfile.name.isEmpty ? "Welcome back!" : "Hello, \(firstName(authManager.currentProfile.name))!").font(.raleway(25).weight(.bold)).padding(.top, 10)
                     Text("Type your password").font(.nunitoSans(19).weight(.light)).padding(.top, 10)
                     
                     RoundedTextField(
@@ -105,25 +100,8 @@ struct PasswordView: View {
                     }
                     
                     Button {
-                        Task {
-                            isLoading = true
-                            
-                            let isVerified = await authManager.isEmailVerified(authManager.currentProfile.email)
-                            
-                                if isVerified {
-                                    router.push(.forgotPassword(email: authManager.currentProfile.email))
-                                } else {
-                                    do {
-                                        try await authManager.sendEmailVerification()
-                                        errorText = "Email is not verified. We’ve sent you a verification email."
-                                        ToastManager.shared.showToast(message: "Verification email sent. Please verify your email.", type: .info)
-                                    } catch {
-                                        ToastManager.shared.showToast(message: error.localizedDescription, type: .error)
-                                    }
-                                }
-                            
-                            isLoading = false
-                        }
+                        // The reset email is sent without signing in, so no account check is needed here.
+                        router.push(.forgotPassword(email: authManager.currentProfile.email))
                     } label: {
                         Text("Forgot your password?")
                             .font(.nunitoSans(15).weight(.light))
@@ -150,10 +128,6 @@ struct PasswordView: View {
             }.defaultScrollAnchor(.bottom).scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
             if isLoading {
                 ProgressInWorkView(val: isLoading)
-            }
-        }.onAppear() {
-            Task {
-               _ = await authManager.fetchProfileImage(userId: authManager.currentProfile.id)
             }
         }
         .contentShape(Rectangle())

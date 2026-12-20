@@ -79,21 +79,15 @@ struct NavigationRootView: View {
             await authManager.refreshSession()
 
             if case .authenticated = authManager.authState {
-                // The session's email is the source of truth; the saved profile is a fallback.
-                let email = authManager.currentUser()?.email ?? authManager.storedProfile?.email ?? ""
-                switch await authManager.checkIfEmailExists(email) {
-                case .exists, .failed:
-                    // On .failed (offline, weak network) trust the stored session and the
-                    // cached profile rather than signing the user out.
-                    authManager.restoreStoredProfile()
-
-                    if authManager.currentProfile.id.isEmpty, let userID = authManager.currentUser()?.id.uuidString {
-                        _ = await authManager.fetchProfileByID(userID)
-                    }
-
+                // Show the saved profile at once; the server check below refreshes it.
+                authManager.restoreStoredProfile()
+                switch await authManager.validateStoredSession() {
+                case .valid, .unreachable:
+                    // When unreachable (offline, weak network), trust the stored session
+                    // and the cached profile rather than signing the user out.
                     router.replaceWith(.homepage)
-                case .notFound:
-                    // The account was removed on the server: end the stale session.
+                case .invalid:
+                    // Signed out elsewhere or the account was deleted: end the stale session.
                     await authManager.signOut()
                     authManager.clearProfile()
                 }

@@ -14,7 +14,6 @@ final class LoginViewModel: ObservableObject {
     @Published var isLoading: Bool = false
     
     private static let emptyEmailMessage = "Email is required."
-    private static let notFoundMessage = "No account found with this email."
     
     func resetError() {
         errorText = ""
@@ -35,10 +34,7 @@ final class LoginViewModel: ObservableObject {
         
         return true
     }
-    
-    func setNotFoundError() {
-        errorText = Self.notFoundMessage
-    }
+
 }
 
 private enum LoginField: Hashable {
@@ -114,27 +110,17 @@ struct LoginView: View {
         }
         
         Task { @MainActor in
-            vm.isLoading = true
-            let lookup = await authManager.checkIfEmailExists(vm.email)
-            
-            if lookup == .failed {
-                ToastManager.shared.showToast(message: "Couldn't reach the server. Check your connection and try again.", type: .error)
-            } else if lookup == .exists {
-                await authManager.signOut()
-                authManager.clearProfile()
-                if let _ = await authManager.fetchProfileByEmail(vm.email) {
-                    router.push(.password)
-                } else {
-                    vm.setNotFoundError()
-                    focusedField = .email
-                    ToastManager.shared.showToast(message: vm.errorText, type: .error)
-                }
+            // Profiles can only be read after signing in, so the account is checked on the
+            // password step. Greet by name only if this device last signed in with this email.
+            let saved = authManager.storedProfile
+            await authManager.signOut()
+            authManager.clearProfile()
+            if let saved, saved.email.caseInsensitiveCompare(vm.email) == .orderedSame {
+                authManager.currentProfile = Profile(id: "", name: saved.name, email: vm.email, image: nil, firstTime: saved.firstTime, verified: saved.verified)
             } else {
-                vm.setNotFoundError()
-                focusedField = .email
-                ToastManager.shared.showToast(message: vm.errorText, type: .error)
+                authManager.currentProfile = Profile(id: "", name: "", email: vm.email, image: nil, firstTime: true, verified: false)
             }
-            vm.isLoading = false
+            router.push(.password)
         }
     }
     

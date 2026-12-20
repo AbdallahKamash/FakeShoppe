@@ -79,48 +79,128 @@ final class AuthManager: ObservableObject {
         }
     }
     
-    func signUp(email: String, password: String, name: String, image: String? = nil) async throws {
-        let response = try await supabase.auth.signUp(
-            email: email,
-            password: password,
-            redirectTo: URL(string: "FakeShoppe://signup")
-        )
-        
+    /// Creates the account. The profile row is written once there is a session
+    /// (see `loadProfile`), because the `profiles` rules only let users write their own row.
+    ///
+    /// - Returns: `true` if the user is signed in now; `false` if they must confirm their email first.
+    /// - Throws: `AuthFailure.emailInUse` if the email already has an account.
+    @discardableResult
+    func signUp(email: String, password: String, name: String, image: String? = nil) async throws -> Bool {
+        let response: AuthResponse
+        do {
+            response = try await supabase.auth.signUp(
+                email: email,
+                password: password,
+                data: ["name": .string(name)],
+                redirectTo: URL(string: "FakeShoppe://signup")
+            )
+        } catch {
+            throw AuthFailure(error)
+        }
+
+        // With "Confirm email" on, Supabase answers a sign-up for an existing email with a
+        // stand-in user that has no identities, instead of an error.
+        if response.user.identities?.isEmpty == true {
+            throw AuthFailure.emailInUse
+        }
+
         let userId = response.user.id.uuidString
-        
-        try await supabase
-            .from("profiles")
-            .insert([
-                "id": userId,
-                "name": name,
-                "email": email,
-                "image": image,
-                "firstTime": "true",
-                "verified": "false"
-            ])
-            .execute()
-        
+        setPendingImage(image, for: userId)
+        // Kept on the device so Verify Email can show the address and photo before sign-in.
+        currentProfile = Profile(id: userId, name: name, email: email, image: image, firstTime: true, verified: false)
+
+        guard response.session != nil else { return false }
         authState = .authenticated(response.user)
-        
-        if let userId = response.user.id.uuidString as String? {
-            _ = await fetchProfileByID(userId)
+        try await loadProfile(for: response.user)
+        return true
+    }
+
+    /// Signs in, then loads (or first creates) the user's profile.
+    /// - Throws: an `AuthFailure`.
+    func signIn(email: String, password: String) async throws {
+        let session: Session
+        do {
+            session = try await supabase.auth.signIn(email: email, password: password)
+        } catch {
+            throw AuthFailure(error)
+        }
+        authState = .authenticated(session.user)
+        try await loadProfile(for: session.user)
+    }
+
+    /// Loads the signed-in user's profile into `currentProfile`, creating the row if it
+    /// doesn't exist yet (the first sign-in after sign-up), and uploads a photo chosen at sign-up.
+    func loadProfile(for user: User) async throws {
+        let userId = user.id.uuidString
+        struct Row: Decodable { let id: String; let name: String; let email: String; let firstTime: Bool; let verified: Bool }
+
+        let response = try await supabase
+            .from("profiles")
+            .select("id, name, email, firstTime, verified")
+            .eq("id", value: userId)
+            .execute()
+        let rows = try JSONDecoder().decode([Row].self, from: response.data)
+
+        let pendingImage = pendingImage(for: userId)
+        if let row = rows.first {
+            currentProfile = Profile(id: row.id, name: row.name, email: row.email, image: currentProfile.id == userId ? currentProfile.image : nil, firstTime: row.firstTime, verified: row.verified)
+            if let pendingImage {
+                try await updateProfile(userId: userId, name: nil, image: pendingImage, verified: nil, firstTime: nil)
+            }
+        } else {
+            let name = user.userMetadata["name"]?.stringValue
+                ?? (currentProfile.id == userId ? currentProfile.name : "")
+            let verified = user.emailConfirmedAt != nil
+            try await supabase
+                .from("profiles")
+                .insert([
+                    "id": userId,
+                    "name": name,
+                    "email": user.email ?? "",
+                    "image": pendingImage,
+                    "firstTime": "true",
+                    "verified": verified ? "true" : "false"
+                ])
+                .execute()
+            currentProfile = Profile(id: userId, name: name, email: user.email ?? "", image: pendingImage, firstTime: true, verified: verified)
+        }
+        setPendingImage(nil, for: userId)
+        if currentProfile.image == nil {
             _ = await fetchProfileImage(userId: userId)
         }
     }
-    
-    func signIn(email: String, password: String) async throws {
-        let response = try await supabase.auth.signIn(
-            email: email,
-            password: password
-        )
-        
-        authState = .authenticated(response.user)
-        if let userId = response.user.id.uuidString as String? {
-            if currentProfile.id != userId {
-                _ = await fetchProfileByID(userId)
-                _ = await fetchProfileImage(userId: userId)
+
+    /// Checks the stored session with the server at launch.
+    func validateStoredSession() async -> SessionCheck {
+        do {
+            let user = try await supabase.auth.user()
+            do {
+                try await loadProfile(for: user)
+            } catch {
+                Logger.auth.error("Loading the profile at launch failed: \(String(describing: error), privacy: .public)")
             }
+            return .valid
+        } catch let error as URLError {
+            Logger.auth.error("Session check failed (network): \(error.localizedDescription, privacy: .public)")
+            return .unreachable
+        } catch {
+            // The server rejected the session, e.g. the account was deleted.
+            return .invalid
         }
+    }
+
+    // MARK: Photo chosen at sign-up
+
+    /// A photo picked on Create Account is uploaded once the user has a session,
+    /// which may be after they confirm their email, possibly on a later launch.
+    private static func pendingImageKey(_ userId: String) -> String { "pendingProfileImage.\(userId.lowercased())" }
+
+    private func pendingImage(for userId: String) -> String? {
+        UserDefaults.standard.string(forKey: Self.pendingImageKey(userId))
+    }
+
+    private func setPendingImage(_ image: String?, for userId: String) {
+        UserDefaults.standard.set(image, forKey: Self.pendingImageKey(userId))
     }
     
     /// Always ends the local session, even if the server call fails (e.g. offline).
@@ -229,13 +309,6 @@ final class AuthManager: ObservableObject {
         supabase.auth.currentUser
     }
     
-    func isEmailVerified(_ email: String) async -> Bool {
-        if let i = await fetchProfileByEmail(email) {
-            return i.verified == true
-        }
-        return false
-    }
-    
     func sendEmailVerification() async throws {
         try await supabase.auth.resend(
             email: currentProfile.email,
@@ -310,33 +383,6 @@ final class AuthManager: ObservableObject {
         }
     }
     
-    func fetchProfileByEmail(_ email: String) async -> Profile? {
-        do {
-            let response = try await supabase
-                .from("profiles")
-                .select("*")
-                .eq("email", value: email)
-                .single()
-                .execute()
-            
-            var profile = try JSONDecoder().decode(Profile.self, from: response.data)
-            profile = Profile(
-                id: profile.id,
-                name: profile.name,
-                email: profile.email,
-                image: profile.image,
-                firstTime: profile.firstTime,
-                verified: profile.verified
-            )
-            self.currentProfile = profile
-            return profile
-        } catch {
-            // A decoding error here usually means the column types don't match Profile (audit 0.1).
-            Logger.auth.error("Fetching the profile by email failed: \(String(describing: error), privacy: .public)")
-            return nil
-        }
-    }
-    
     /// Throws if the update fails, so callers don't assume it worked.
     func updateProfile(userId: String, name: String?, image: String?, verified: Bool?, firstTime: Bool?) async throws {
         var updates: [String: String?] = [:]
@@ -359,27 +405,6 @@ final class AuthManager: ObservableObject {
         _ = await fetchProfileByID(userId)
     }
     
-    /// Looks up whether a profile exists for `email`.
-    /// Returns `.failed` on network or server errors, so callers can tell
-    /// "no such account" apart from "couldn't check".
-    func checkIfEmailExists(_ email: String) async -> EmailLookupResult {
-        struct IdRow: Decodable { let id: String }
-        do {
-            let response = try await supabase
-                .from("profiles")
-                .select("id")
-                .eq("email", value: email)
-                .limit(1)
-                .execute()
-            
-            let rows = try JSONDecoder().decode([IdRow].self, from: response.data)
-            return rows.isEmpty ? .notFound : .exists
-        } catch {
-            Logger.auth.error("Email lookup failed: \(String(describing: error), privacy: .public)")
-            return .failed
-        }
-    }
-    
     func isEmailConfirmed() async -> Bool {
         guard let user = supabase.auth.currentUser else {
             return false
@@ -388,9 +413,48 @@ final class AuthManager: ObservableObject {
     }
 }
 
-enum EmailLookupResult: Equatable {
-    case exists
-    case notFound
-    /// The lookup itself failed (offline, timeout, server error).
-    case failed
+/// The result of checking a stored session with the server at launch.
+enum SessionCheck: Equatable {
+    case valid
+    /// The server rejected it (signed out elsewhere, or the account was deleted).
+    case invalid
+    /// No answer (offline, timeout): keep the session and the cached profile.
+    case unreachable
+}
+
+/// Sign-in and sign-up errors the screens show differently, matched on Supabase's error codes.
+enum AuthFailure: Error, Equatable, LocalizedError {
+    case wrongCredentials
+    case emailNotConfirmed
+    case emailInUse
+    case weakPassword
+    case tooManyRequests
+    case other(String)
+
+    init(_ error: Error) {
+        if let failure = error as? AuthFailure { self = failure; return }
+        guard let authError = error as? AuthError else {
+            self = .other(error.localizedDescription)
+            return
+        }
+        switch authError.errorCode {
+        case .invalidCredentials: self = .wrongCredentials
+        case .emailNotConfirmed: self = .emailNotConfirmed
+        case .userAlreadyExists, .emailExists: self = .emailInUse
+        case .weakPassword: self = .weakPassword
+        case .overEmailSendRateLimit, .overRequestRateLimit: self = .tooManyRequests
+        default: self = .other(authError.message)
+        }
+    }
+
+    var errorDescription: String? {
+        switch self {
+        case .wrongCredentials: "Incorrect email or password."
+        case .emailNotConfirmed: "Please verify your email to continue."
+        case .emailInUse: "Email already in use."
+        case .weakPassword: Validation.weakPasswordMessage
+        case .tooManyRequests: "Too many attempts. Please wait a minute and try again."
+        case .other(let message): message
+        }
+    }
 }

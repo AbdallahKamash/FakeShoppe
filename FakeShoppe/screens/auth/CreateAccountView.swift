@@ -117,42 +117,31 @@ struct CreateAccountView: View {
             vm.isLoading = true
             vm.showLogin = false
             
-            let lookup = await authManager.checkIfEmailExists(vm.email)
-            if lookup == .failed {
-                vm.isLoading = false
-                ToastManager.shared.showToast(message: "Couldn't reach the server. Check your connection and try again.", type: .error)
-                return
-            }
-            if lookup == .exists {
-                vm.generalError = "Email already in use."
-                vm.showLogin = true
-                focusedField = .email
-                vm.isLoading = false
-                ToastManager.shared.showToast(message: vm.generalError, type: .error)
-                return
-            }
-            
+            let signedIn: Bool
             do {
-                try await authManager.signUp(
+                signedIn = try await authManager.signUp(
                     email: vm.email,
                     password: vm.password,
                     name: vm.name,
                     image: imageToBase64String(vm.profileImage)
                 )
             } catch {
-                // Match on Supabase's error code, not its message text, which can change.
-                if let authError = error as? AuthError, authError.errorCode == .weakPassword {
-                    vm.generalError = Validation.weakPasswordMessage
-                } else {
-                    vm.generalError = error.localizedDescription
+                let failure = AuthFailure(error)
+                vm.generalError = failure.localizedDescription
+                if failure == .emailInUse {
+                    vm.showLogin = true
+                    focusedField = .email
                 }
                 vm.isLoading = false
                 ToastManager.shared.showToast(message: vm.generalError, type: .error)
                 return
             }
             
-            if case .authenticated = authManager.authState {
-                ToastManager.shared.showToast(message: "Account created successfully", type: .success)
+            ToastManager.shared.showToast(message: "Account created successfully", type: .success)
+            if signedIn {
+                // "Confirm email" is off in Supabase, so there is nothing to verify.
+                router.replaceWith(.welcome)
+            } else {
                 router.backHomeThen(.verifyEmail)
             }
             

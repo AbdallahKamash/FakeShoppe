@@ -45,10 +45,12 @@ struct FakeShoppeApp: App {
             authManager.pendingPasswordRecovery = true
         case .signupConfirmation:
             await authManager.refreshSession()
-            // On a cold launch from the email link no profile is loaded yet, so take the id from the session.
-            let userId = authManager.currentUser()?.id.uuidString ?? authManager.currentProfile.id
             do {
-                try await authManager.updateProfile(userId: userId, name: nil, image: nil, verified: true, firstTime: true)
+                // The first session after sign-up: this creates the profile row (and uploads the
+                // photo chosen on Create Account), then marks the email as verified.
+                guard let user = authManager.currentUser() else { throw AuthError.sessionMissing }
+                try await authManager.loadProfile(for: user)
+                try await authManager.updateProfile(userId: user.id.uuidString, name: nil, image: nil, verified: true, firstTime: nil)
             } catch {
                 ToastManager.shared.showToast(message: "Your email is confirmed, but we couldn't update your profile. Please try again.", type: .error)
             }
