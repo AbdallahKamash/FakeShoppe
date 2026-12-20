@@ -9,7 +9,11 @@ import SwiftUI
 
 struct CartView: View {
     var body: some View {
-        Text("Hello, World!")
+        ContentUnavailableView(
+            "Your cart is empty",
+            systemImage: "cart",
+            description: Text("Items you add to your cart will show up here.")
+        )
     }
 }
 

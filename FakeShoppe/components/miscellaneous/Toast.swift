@@ -65,6 +65,13 @@ final class ToastManager: ObservableObject {
     }
 }
 
+extension ToastManager {
+    /// Feedback for controls whose feature isn't built yet, so they don't look broken.
+    func showComingSoon(_ feature: String) {
+        showToast(message: "\(feature) is coming soon.", type: .info)
+    }
+}
+
 struct CustomToastView: View {
     let data: ToastData
 

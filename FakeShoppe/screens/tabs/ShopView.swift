@@ -20,7 +20,7 @@ struct ShopView: View {
                 HStack {
                     SideTitle(title: "Categories", size: 21)
                     Spacer()
-                    SideButton(title: "See All", size: 15)
+                    SideButton(title: "See All", size: 15, destination: "All categories")
                 }
                 CategoriesGrid()
                 HStack {
@@ -31,7 +31,7 @@ struct ShopView: View {
                 HStack {
                     SideTitle(title: "New Items", size: 21)
                     Spacer()
-                    SideButton(title: "See All", size: 15)
+                    SideButton(title: "See All", size: 15, destination: "All new items")
                 }
                 NamePriceHScroller()
                 HStack {
@@ -43,7 +43,7 @@ struct ShopView: View {
                 HStack {
                     SideTitle(title: "Most Popular", size: 21)
                     Spacer()
-                    SideButton(title: "See All", size: 15)
+                    SideButton(title: "See All", size: 15, destination: "All popular items")
                 }
                 RVScroller()
                 HStack(spacing: 5) {
@@ -183,16 +183,27 @@ private struct AutoAdvanceKey: Equatable {
 }
 
 struct SearchField: View {
+    @State private var query = ""
+
     var body: some View {
         HStack {
-            TextField("Search", text: .constant("")).font(.raleway(16).weight(.medium))
+            TextField("Search", text: $query).font(.raleway(16).weight(.medium))
                 .padding(.vertical, 8)
                 .padding(.horizontal, 15)
+                .submitLabel(.search)
+                .onSubmit {
+                    ToastManager.shared.showComingSoon("Search")
+                }
             
-            Button(action: {}) {
+            Button {
+                ToastManager.shared.showComingSoon("Search by photo")
+            } label: {
                 Image(systemName: "camera")
-                    .padding(.trailing, 12)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
             }
+            .accessibilityLabel("Search by photo")
+            .padding(.trailing, 2)
         }
         .background(
             RoundedRectangle(cornerRadius: 20)

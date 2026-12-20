@@ -48,10 +48,43 @@ struct CapsuleText: View {
 
 struct CircleButton: View {
     let icon: String
+    /// Spoken by VoiceOver, and used in the "coming soon" message.
+    let label: String
+    var action: (() -> Void)? = nil
+
     var body: some View {
-        Circle().frame(width: 35, height: 35).foregroundStyle(Color.asg).overlay {
-            Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.apb)
+        Button {
+            if let action { action() } else { ToastManager.shared.showComingSoon(label) }
+        } label: {
+            Circle().frame(width: 35, height: 35).foregroundStyle(Color.asg).overlay {
+                Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.apb)
+            }
+            // The circle stays 35 pt; the tappable area is 44 pt.
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+    }
+}
+
+/// A CapsuleText that acts as a button (shows "coming soon" until its screen exists).
+struct CapsuleButton: View {
+    let title: String
+    var fill: Bool = false
+    var notif: Bool = false
+    var action: (() -> Void)? = nil
+
+    var body: some View {
+        Button {
+            if let action { action() } else { ToastManager.shared.showComingSoon(title) }
+        } label: {
+            CapsuleText(title: title, fill: fill, notif: notif)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(notif ? "New updates" : "")
     }
 }
 
@@ -59,11 +92,11 @@ struct TopBar: View {
     var body: some View {
         HStack {
             PFP()
-            CapsuleText(title: "My Activity", fill: true)
+            CapsuleButton(title: "My Activity", fill: true)
             Spacer()
-            CircleButton(icon: "barcode.viewfinder")
-            CircleButton(icon: "line.3.horizontal")
-            CircleButton(icon: "gear")
+            CircleButton(icon: "barcode.viewfinder", label: "Scan barcode")
+            CircleButton(icon: "line.3.horizontal", label: "Menu")
+            CircleButton(icon: "gear", label: "Settings")
         }.padding(.horizontal)
     }
 }
@@ -117,12 +150,22 @@ struct PFP: View {
 struct AnnouncementBanner: View {
     //--------------TODO: ADD TITLE AND SUB AS VARS
     var body: some View {
+        Button {
+            ToastManager.shared.showComingSoon("Announcements")
+        } label: {
+            content
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var content: some View {
         VStack {
                 Text("Announcement").font(.raleway(14).bold()).frame(maxWidth: .infinity, alignment: .leading)
             Spacer()
             HStack {
                 Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas hendrerit luctus libero ac vulputate.").font(.nunitoSans(10)).frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.apb)
+                    .accessibilityHidden(true)
             }
         }.padding(12).background(Color.asg).clipShape(RoundedRectangle(cornerRadius: 10))
             .padding(.horizontal)
@@ -169,13 +212,26 @@ struct SideTitle: View {
 struct SideButton: View {
     let title: String
     let size: CGFloat
+    /// What the button opens, e.g. "All categories"; used for VoiceOver and the "coming soon" message.
+    var destination: String = ""
+    var action: (() -> Void)? = nil
     
     var body: some View {
-        HStack {
-            Text(title)
-                .font(.raleway(size).bold())
-            Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.apb)
-        }.padding(.trailing)
+        Button {
+            if let action { action() } else { ToastManager.shared.showComingSoon(destination.isEmpty ? title : destination) }
+        } label: {
+            HStack {
+                Text(title)
+                    .font(.raleway(size).bold())
+                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.apb)
+                    .accessibilityHidden(true)
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(destination.isEmpty ? title : "\(title), \(destination)")
+        .padding(.trailing)
     }
 }
 
@@ -208,11 +264,11 @@ struct MyOrdersButtons: View {
     var body: some View {
         HStack {
             Spacer()
-            CapsuleText(title: "To Pay")
+            CapsuleButton(title: "To Pay")
             Spacer()
-            CapsuleText(title: "To Recieve", notif: true)
+            CapsuleButton(title: "To Recieve", notif: true)
             Spacer()
-            CapsuleText(title: "To Review")
+            CapsuleButton(title: "To Review")
             Spacer()
         }.padding(.horizontal)
     }

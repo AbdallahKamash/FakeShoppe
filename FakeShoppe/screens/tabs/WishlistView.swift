@@ -9,7 +9,11 @@ import SwiftUI
 
 struct WishlistView: View {
     var body: some View {
-        Text("Hello, World!")
+        ContentUnavailableView(
+            "No saved items yet",
+            systemImage: "heart",
+            description: Text("Tap the heart on an item to save it here.")
+        )
     }
 }
 

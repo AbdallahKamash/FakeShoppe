@@ -9,7 +9,11 @@ import SwiftUI
 
 struct SearchView: View {
     var body: some View {
-        Text("Hello, World!")
+        ContentUnavailableView(
+            "Search is coming soon",
+            systemImage: "magnifyingglass",
+            description: Text("You'll be able to search every item in the shop here.")
+        )
     }
 }
 
