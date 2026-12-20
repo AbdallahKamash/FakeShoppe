@@ -92,7 +92,7 @@ final class AuthManager: ObservableObject {
                 email: email,
                 password: password,
                 data: ["name": .string(name)],
-                redirectTo: URL(string: "FakeShoppe://signup")
+                redirectTo: DeepLink.signupRedirect
             )
         } catch {
             throw AuthFailure(error)
@@ -339,14 +339,14 @@ final class AuthManager: ObservableObject {
         try await supabase.auth.resend(
             email: currentProfile.email,
             type: .signup,
-            emailRedirectTo: URL(string: "FakeShoppe://signup")
+            emailRedirectTo: DeepLink.signupRedirect
         )
     }
     
     func sendPasswordRecoveryEmail(email: String) async throws {
         try await supabase.auth.resetPasswordForEmail(
             email,
-            redirectTo: URL(string: "FakeShoppe://recovery")
+            redirectTo: DeepLink.recoveryRedirect
         )
     }
     

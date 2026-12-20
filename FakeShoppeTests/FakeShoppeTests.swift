@@ -79,6 +79,15 @@ struct DeepLinkTests {
         #expect(DeepLink(url: url) == .signupConfirmation)
     }
 
+    // The redirect addresses must match Supabase's Redirect URLs list exactly (lowercase)
+    // and still be recognised when the app opens them.
+    @Test func redirectAddressesAreLowercaseAndRecognised() {
+        #expect(DeepLink.signupRedirect.absoluteString == "fakeshoppe://signup")
+        #expect(DeepLink.recoveryRedirect.absoluteString == "fakeshoppe://recovery")
+        #expect(DeepLink(url: DeepLink.signupRedirect) == .signupConfirmation)
+        #expect(DeepLink(url: DeepLink.recoveryRedirect) == .passwordRecovery)
+    }
+
     @Test("Other URLs are ignored", arguments: [
         "FakeShoppe://unknown",
         "https://recovery.example.com",

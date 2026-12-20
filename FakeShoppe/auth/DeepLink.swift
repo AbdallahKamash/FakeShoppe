@@ -14,6 +14,11 @@ enum DeepLink: Equatable {
 
     static let scheme = "fakeshoppe"
 
+    /// Where Supabase sends the user after the email link. Lowercase to match the
+    /// Redirect URLs list in Supabase exactly; iOS opens the app whatever the case.
+    static let signupRedirect = URL(string: "fakeshoppe://signup")!
+    static let recoveryRedirect = URL(string: "fakeshoppe://recovery")!
+
     /// Parses a URL opened by the app. URL schemes are case-insensitive and
     /// `URL.scheme` keeps the case it was written in (the app registers
     /// `FakeShoppe`), so both scheme and host are compared lowercased.
