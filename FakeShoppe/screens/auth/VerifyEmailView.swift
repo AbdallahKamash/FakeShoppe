@@ -120,5 +120,5 @@ struct VerifyEmailView: View {
 }
 
 #Preview {
-    VerifyEmailView()
+    VerifyEmailView().previewEnvironment()
 }

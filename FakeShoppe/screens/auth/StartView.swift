@@ -50,5 +50,5 @@ struct StartView: View {
 }
 
 #Preview {
-    StartView()
+    StartView().previewEnvironment()
 }

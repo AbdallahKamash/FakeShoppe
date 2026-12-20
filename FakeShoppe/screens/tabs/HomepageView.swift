@@ -40,5 +40,5 @@ struct HomepageView: View {
 }
 
 #Preview {
-    HomepageView()
+    HomepageView().previewEnvironment()
 }

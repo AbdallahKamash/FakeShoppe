@@ -95,5 +95,5 @@ struct WelcomeView: View {
 }
 
 #Preview {
-    WelcomeView().environmentObject(Router()).environmentObject(AuthManager())
+    WelcomeView().previewEnvironment()
 }

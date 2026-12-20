@@ -160,5 +160,5 @@ struct CreateAccountView: View {
 }
 
 #Preview {
-    CreateAccountView()
+    CreateAccountView().previewEnvironment()
 }
