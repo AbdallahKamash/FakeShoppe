@@ -16,14 +16,17 @@ struct Profile: Codable, Hashable, Equatable {
     let verified: Bool
 }
 
+/// The first word of a full name, capitalised ("ada lovelace" → "Ada").
+/// Splits on any whitespace, so tabs, newlines and repeated spaces are handled.
 func firstName(_ sentence: String) -> String {
-    let words = sentence.split(separator: " ")
+    let words = sentence.split(whereSeparator: \.isWhitespace)
     guard let first = words.first else { return "" }
     return first.prefix(1).uppercased() + first.dropFirst()
 }
 
+/// The last word of a full name, capitalised ("ada lovelace" → "Lovelace").
 func lastName(_ sentence: String) -> String {
-    let words = sentence.split(separator: " ")
+    let words = sentence.split(whereSeparator: \.isWhitespace)
     guard let last = words.last else { return "" }
     return last.prefix(1).uppercased() + last.dropFirst()
 }

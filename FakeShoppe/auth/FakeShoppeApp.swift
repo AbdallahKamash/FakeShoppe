@@ -25,25 +25,23 @@ struct FakeShoppeApp: App {
         }
     }
 
-    /// Handles the email links Supabase sends (`FakeShoppe://recovery`, `FakeShoppe://signup`).
-    /// URL schemes are case-insensitive, and `URL.scheme` keeps the case it was written in,
-    /// so the comparison is done on the lowercased value.
+    /// Handles the email links Supabase sends (see `DeepLink`).
     @MainActor
     private func handleDeepLink(_ url: URL) async {
-        guard url.scheme?.lowercased() == "fakeshoppe" else { return }
+        guard let link = DeepLink(url: url) else { return }
 
         guard (try? await supabase.auth.session(from: url)) != nil else {
             ToastManager.shared.showToast(message: "This link is invalid or has expired. Please request a new one.", type: .error)
             return
         }
 
-        switch url.host?.lowercased() {
-        case "recovery":
+        switch link {
+        case .passwordRecovery:
             await authManager.handleRecoverySession()
             router.reset()
             try? await Task.sleep(for: .seconds(1))
             router.push(.resetPassword)
-        case "signup":
+        case .signupConfirmation:
             await authManager.handleRecoverySession()
             // On a cold launch from the email link no profile is loaded yet, so take the id from the session.
             let userId = authManager.currentUser()?.id.uuidString ?? authManager.currentProfile.id
@@ -53,8 +51,6 @@ struct FakeShoppeApp: App {
             } else {
                 router.replaceWith(.homepage)
             }
-        default:
-            break
         }
     }
 }

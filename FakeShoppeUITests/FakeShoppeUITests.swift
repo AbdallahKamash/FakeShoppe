@@ -22,13 +22,19 @@ final class FakeShoppeUITests: XCTestCase {
         // Put teardown code here. This method is called after the invocation of each test method in the class.
     }
 
+    /// Start → Login. Needs no account or network: a fresh install with no
+    /// stored session lands on Start.
     @MainActor
-    func testExample() throws {
-        // UI tests must launch the application that they test.
+    func testStartToLogin() throws {
         let app = XCUIApplication()
         app.launch()
 
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
+        let haveAccount = app.buttons["I already have an account"]
+        XCTAssertTrue(haveAccount.waitForExistence(timeout: 10), "Start screen did not appear")
+        haveAccount.tap()
+
+        XCTAssertTrue(app.staticTexts["Login"].waitForExistence(timeout: 5), "Login screen did not appear")
+        XCTAssertTrue(app.textFields["Email"].exists, "Email field is missing")
     }
 
     @MainActor
