@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Xcode per-user state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# Build output
+build/
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+# Package.resolved is committed (pins dependency versions)
+
+# Archives / test results
+*.xcarchive
+*.xcresult
+
+# Local configuration
+*.local.xcconfig
