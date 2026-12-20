@@ -32,7 +32,7 @@ struct FlashSaleGird: View {
                                                 .foregroundStyle(Color.invertedPrimary)
                                                 .padding(.horizontal, 5)
                                                 .padding(.vertical, 2)
-                                                .background(LinearGradient(colors: [.red, .pink.opacity(0.5)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                                                .background(Color.saleBadgeGradient)
                                                 .clipShape(UnevenRoundedRectangle(cornerRadii: RectangleCornerRadii(topLeading: 0, bottomLeading: 6, bottomTrailing: 0, topTrailing: 6)))
                                                 .padding(5)
                                         }

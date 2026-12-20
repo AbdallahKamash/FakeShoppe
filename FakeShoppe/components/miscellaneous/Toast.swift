@@ -23,9 +23,9 @@ enum ToastType {
 
     var tintColor: Color {
         switch self {
-        case .success: return .green
-        case .error: return .red
-        case .info: return .blue
+        case .success: return .statusSuccess
+        case .error: return .statusError
+        case .info: return .statusInfo
         }
     }
 }

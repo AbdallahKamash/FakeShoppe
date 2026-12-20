@@ -106,7 +106,7 @@ struct ResetPasswordView: View {
                         if !errorText.isEmpty {
                             Text(errorText)
                                 .font(.nunitoSans(13))
-                                .foregroundStyle(.red)
+                                .foregroundStyle(Color.statusError)
                                 .padding(.top, 4)
                         }
                     

@@ -85,3 +85,24 @@ extension Color {
         )
     }
 }
+
+// MARK: - Semantic colors
+// Use these instead of raw .red/.green/.gray, so status colors stay consistent
+// and can be retuned in one place. System colors already adapt to dark mode.
+extension Color {
+    static var statusSuccess: Color { Color(uiColor: .systemGreen) }
+    static var statusError: Color { Color(uiColor: .systemRed) }
+    static var statusInfo: Color { .apb }
+
+    /// Fill for the discount badge on sale items.
+    static var saleBadgeGradient: LinearGradient {
+        LinearGradient(
+            colors: [Color(uiColor: .systemRed), Color(uiColor: .systemPink).opacity(0.5)],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+    }
+
+    /// Unselected page indicators.
+    static var inactiveIndicator: Color { .apg }
+}

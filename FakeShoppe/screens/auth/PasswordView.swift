@@ -106,7 +106,7 @@ struct PasswordView: View {
                     if !errorText.isEmpty {
                         Text(errorText)
                             .font(.nunitoSans(13))
-                            .foregroundStyle(.red)
+                            .foregroundStyle(Color.statusError)
                             .frame(maxWidth: .infinity, alignment: .center)
                             .padding(.bottom, 8)
                     }
