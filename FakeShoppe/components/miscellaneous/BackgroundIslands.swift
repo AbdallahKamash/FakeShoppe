@@ -6,12 +6,16 @@
 //
 
 import SwiftUI
-import Combine
 
 struct BackgroundIslands: View {
     let count: Int
 
     @State private var islands: [IslandConfig]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// How often the islands pick a new target. Each drift takes longer than this,
+    /// so a new target arrives mid-move and the motion never stops.
+    private static let retargetInterval: Duration = .seconds(8)
 
     struct IslandConfig: Identifiable {
         let id = UUID()
@@ -20,6 +24,8 @@ struct BackgroundIslands: View {
         let rotation: Angle
         let size: CGSize
         let color: Color
+        /// Fixed per island, so the animation doesn't change on every render.
+        let driftDuration: Double
 
         func withNewRandomOffset() -> IslandConfig {
             IslandConfig(
@@ -27,7 +33,8 @@ struct BackgroundIslands: View {
                 offsetY: .random(in: -500...500),
                 rotation: rotation,
                 size: size,
-                color: color
+                color: color,
+                driftDuration: driftDuration
             )
         }
     }
@@ -43,16 +50,15 @@ struct BackgroundIslands: View {
                     width: .random(in: 300...400),
                     height: .random(in: 300...400),
                 ),
-                color: Bool.random() ? .asb.opacity(0.3) : .apb.opacity(0.3)
+                color: Bool.random() ? .asb.opacity(0.3) : .apb.opacity(0.3),
+                driftDuration: .random(in: 20...40)
             )
         })
     }
 
     var body: some View {
         ZStack {
-            ForEach(islands.indices, id: \.self) { index in
-                let island = islands[index]
-
+            ForEach(islands) { island in
                 Image("island-1")
                     .renderingMode(.template)
                     .resizable()
@@ -60,25 +66,20 @@ struct BackgroundIslands: View {
                     .foregroundStyle(island.color)
                     .rotationEffect(island.rotation)
                     .offset(x: island.offsetX, y: island.offsetY)
-                    .animation(
-                        .smooth(duration: Double.random(in: 50...100)),
-                        value: island.offsetX
-                    )
-                    .animation(
-                        .smooth(duration: Double.random(in: 50...100)),
-                        value: island.offsetY
-                    )
             }
-        }.ignoresSafeArea()
-        .onAppear {
-            startSlowRandomMovement()
         }
-    }
-
-    private func startSlowRandomMovement() {
-        Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in
-            for index in islands.indices {
-                islands[index] = islands[index].withNewRandomOffset()
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
+        // .task is cancelled when the view disappears, so the loop stops with the screen.
+        .task(id: reduceMotion) {
+            guard !reduceMotion else { return }
+            while !Task.isCancelled {
+                for index in islands.indices {
+                    withAnimation(.smooth(duration: islands[index].driftDuration)) {
+                        islands[index] = islands[index].withNewRandomOffset()
+                    }
+                }
+                try? await Task.sleep(for: Self.retargetInterval)
             }
         }
     }
