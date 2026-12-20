@@ -41,9 +41,8 @@ struct FakeShoppeApp: App {
         case "recovery":
             await authManager.handleRecoverySession()
             router.reset()
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                router.push(.resetPassword)
-            }
+            try? await Task.sleep(for: .seconds(1))
+            router.push(.resetPassword)
         case "signup":
             await authManager.handleRecoverySession()
             // On a cold launch from the email link no profile is loaded yet, so take the id from the session.

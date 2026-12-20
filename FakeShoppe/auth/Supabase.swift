@@ -46,10 +46,12 @@ final class AuthManager: ObservableObject {
     @AppStorage("storedProfileFirstTime") var storedProfileFirstTime: Bool = true
     @AppStorage("storedProfileVerified") var storedProfileVerified: Bool = false
     
+    private var startupTask: Task<Void, Never>?
+
     init() {
-        Task {
-            await loadInitialSession()
-            observeAuthChanges()
+        startupTask = Task { [weak self] in
+            await self?.loadInitialSession()
+            self?.observeAuthChanges()
         }
     }
     
@@ -208,15 +210,13 @@ final class AuthManager: ObservableObject {
                 firstTime: profile.firstTime,
                 verified: profile.verified
             )
-            await MainActor.run {
-                self.currentProfile = profile
-                self.storedProfileId = profile.id
-                self.storedProfileName = profile.name
-                self.storedProfileEmail = profile.email
-                self.storedProfileImage = profile.image ?? ""
-                self.storedProfileFirstTime = profile.firstTime
-                self.storedProfileVerified = profile.verified
-            }
+            self.currentProfile = profile
+            self.storedProfileId = profile.id
+            self.storedProfileName = profile.name
+            self.storedProfileEmail = profile.email
+            self.storedProfileImage = profile.image ?? ""
+            self.storedProfileFirstTime = profile.firstTime
+            self.storedProfileVerified = profile.verified
             return profile
         } catch {
             return nil
@@ -238,17 +238,15 @@ final class AuthManager: ObservableObject {
             
             let result = try JSONDecoder().decode(ImageResult.self, from: response.data)
             
-            await MainActor.run {
-                self.currentProfile = Profile(
-                    id: self.currentProfile.id,
-                    name: self.currentProfile.name,
-                    email: self.currentProfile.email,
-                    image: result.image,
-                    firstTime: self.currentProfile.firstTime,
-                    verified: self.currentProfile.verified
-                )
-                self.storedProfileImage = result.image ?? ""
-            }
+            self.currentProfile = Profile(
+                id: self.currentProfile.id,
+                name: self.currentProfile.name,
+                email: self.currentProfile.email,
+                image: result.image,
+                firstTime: self.currentProfile.firstTime,
+                verified: self.currentProfile.verified
+            )
+            self.storedProfileImage = result.image ?? ""
             
             return result.image
         } catch {
@@ -274,15 +272,13 @@ final class AuthManager: ObservableObject {
                 firstTime: profile.firstTime,
                 verified: profile.verified
             )
-            await MainActor.run {
-                self.currentProfile = profile
-                self.storedProfileId = profile.id
-                self.storedProfileName = profile.name
-                self.storedProfileEmail = profile.email
-                self.storedProfileImage = profile.image ?? ""
-                self.storedProfileFirstTime = profile.firstTime
-                self.storedProfileVerified = profile.verified
-            }
+            self.currentProfile = profile
+            self.storedProfileId = profile.id
+            self.storedProfileName = profile.name
+            self.storedProfileEmail = profile.email
+            self.storedProfileImage = profile.image ?? ""
+            self.storedProfileFirstTime = profile.firstTime
+            self.storedProfileVerified = profile.verified
             return profile
         } catch {
             return nil

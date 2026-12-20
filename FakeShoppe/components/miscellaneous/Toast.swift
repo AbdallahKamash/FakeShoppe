@@ -37,6 +37,7 @@ struct ToastData: Identifiable {
     let duration: Double = 3.0
 }
 
+@MainActor
 final class ToastManager: ObservableObject {
     static let shared = ToastManager()
     

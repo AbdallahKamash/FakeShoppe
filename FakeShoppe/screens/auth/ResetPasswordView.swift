@@ -127,11 +127,9 @@ struct ResetPasswordView: View {
                                     router.replaceWith(.start)
                                     isLoading = false
                                 } catch {
-                                    await MainActor.run {
-                                        errorText = error.localizedDescription
-                                        ToastManager.shared.showToast(message: errorText, type: .error)
-                                        isLoading = false
-                                    }
+                                    errorText = error.localizedDescription
+                                    ToastManager.shared.showToast(message: errorText, type: .error)
+                                    isLoading = false
                                 }
                             }
                         }.padding(.horizontal, 50)

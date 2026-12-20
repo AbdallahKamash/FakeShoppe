@@ -37,9 +37,7 @@ struct PasswordView: View {
             do {
                 errorText = passwordError
                 if !errorText.isEmpty {
-                    await MainActor.run {
-                        self.isLoading = false
-                    }
+                    self.isLoading = false
                     ToastManager.shared.showToast(message: errorText, type: .error)
                     return
                 }
@@ -60,11 +58,9 @@ struct PasswordView: View {
                 }
                 
             } catch {
-                await MainActor.run {
-                    isLoading = false
-                    errorText = (error as NSError).localizedDescription
-                    ToastManager.shared.showToast(message: errorText, type: .error)
-                }
+                isLoading = false
+                errorText = (error as NSError).localizedDescription
+                ToastManager.shared.showToast(message: errorText, type: .error)
             }
             self.isLoading = false
         }

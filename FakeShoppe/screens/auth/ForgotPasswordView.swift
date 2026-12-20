@@ -145,18 +145,14 @@ struct ForgotPasswordView: View {
                                     do {
                                         isLoading = true
                                         try await authManager.sendPasswordRecoveryEmail(email: authManager.currentProfile.email)
-                                        await MainActor.run {
-                                            withAnimation(.snappy) {
-                                                currentPage = 1
-                                            }
-                                            isLoading = false
-                                            startResendTimer()
+                                        withAnimation(.snappy) {
+                                            currentPage = 1
                                         }
+                                        isLoading = false
+                                        startResendTimer()
                                     } catch {
-                                        await MainActor.run {
-                                            errorText = error.localizedDescription
-                                            isLoading = false
-                                        }
+                                        errorText = error.localizedDescription
+                                        isLoading = false
                                     }
                                 }
                             }
