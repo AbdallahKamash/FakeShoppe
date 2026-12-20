@@ -143,7 +143,7 @@ struct BannerSlide: View {
                     }
             )
             
-            HStack {
+            HStack(spacing: 0) {
                 ForEach(0..<5) { i in
                     Button {
                         withAnimation(.bouncy) {
@@ -151,6 +151,9 @@ struct BannerSlide: View {
                         }
                     } label: {
                         Capsule().frame(width: i == currentIndex ? 40 : 10, height: 10).foregroundStyle(i == currentIndex ? Color.apb : Color.asb)
+                            // The dot stays small; the tappable area is 44 pt high.
+                            .frame(minWidth: 28, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Slide \(i + 1) of 5")
