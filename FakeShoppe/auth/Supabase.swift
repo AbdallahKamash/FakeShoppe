@@ -10,8 +10,8 @@ import Combine
 import Supabase
 
 let supabase = SupabaseClient(
-    supabaseURL: URL(string: "https://vgzraiyoyblcfuzgutcc.supabase.co")!,
-    supabaseKey: "sb_publishable_EBGW45MPXmEgF1gqODJw9Q_cCDPKKjO",
+    supabaseURL: URL(string: "https://bpsowhqurvvshfifqmat.supabase.co")!,
+    supabaseKey: "sb_publishable_SKXfpcEhQJsh1160322XEQ_W3vvKXBo",
     options: SupabaseClientOptions(
         auth: .init(
             emitLocalSessionAsInitialSession: true
