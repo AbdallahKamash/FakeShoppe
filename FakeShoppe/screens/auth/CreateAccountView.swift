@@ -6,6 +6,7 @@
 //
 import SwiftUI
 import Combine
+import Supabase
 
 @MainActor
 final class CreateAccountViewModel: ObservableObject {
@@ -139,10 +140,11 @@ struct CreateAccountView: View {
                     image: imageToBase64String(vm.profileImage)
                 )
             } catch {
-                vm.generalError = error.localizedDescription
-                if vm.generalError == "Password should be at least 8 characters. Password should contain at least one character of each: abcdefghijklmnopqrstuvwxyz, ABCDEFGHIJKLMNOPQRSTUVWXYZ, 0123456789, !@#$%^&*()_+-=[]{};':\"|<>?,./`~."
-                {
+                // Match on Supabase's error code, not its message text, which can change.
+                if let authError = error as? AuthError, authError.errorCode == .weakPassword {
                     vm.generalError = Validation.weakPasswordMessage
+                } else {
+                    vm.generalError = error.localizedDescription
                 }
                 vm.isLoading = false
                 ToastManager.shared.showToast(message: vm.generalError, type: .error)
