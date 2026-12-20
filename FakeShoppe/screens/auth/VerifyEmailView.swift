@@ -41,7 +41,7 @@ struct VerifyEmailView: View {
     }
     
     var body: some View {
-        GeometryReader { gm in
+        Group {
             ZStack(alignment: .top) {
                 BackgroundIslands(count: 3)
                 VStack {

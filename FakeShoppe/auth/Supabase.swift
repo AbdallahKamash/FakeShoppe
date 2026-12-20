@@ -285,23 +285,6 @@ final class AuthManager: ObservableObject {
         }
     }
     
-    func getUserIdByEmail(_ email: String) async -> String? {
-        do {
-            let response = try await supabase
-                .from("profiles")
-                .select("id")
-                .eq("email", value: email)
-                .single()
-                .execute()
-            
-            struct IdResult: Codable { let id: String }
-            let result = try JSONDecoder().decode(IdResult.self, from: response.data)
-            return result.id
-        } catch {
-            return nil
-        }
-    }
-    
     func updateProfile(userId: String, name: String?, image: String?, verified: Bool?, firstTime: Bool?) async {
         var updates: [String: String?] = [:]
         if let name { updates["name"] = name }
@@ -316,10 +299,6 @@ final class AuthManager: ObservableObject {
             .execute()
         
         _ = await fetchProfileByID(userId)
-    }
-    
-    func resetPassword(email: String) async {
-        try? await supabase.auth.resetPasswordForEmail(email)
     }
     
     /// Looks up whether a profile exists for `email`.

@@ -19,11 +19,7 @@ struct ForgotPasswordView: View {
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
     
-    @State private var newPassword = ""
-    @State private var newPasswordRepeat = ""
     @State private var errorText = ""
-    @State private var passwordError = ""
-    @State private var digits: [String] = ["", "", "", "", "", ""]
     @State private var isLoading = false
     
     @State private var canResend: Bool = false
@@ -54,7 +50,6 @@ struct ForgotPasswordView: View {
         }
     }
     
-    let buttonText:[String] = ["Next", "Send Again"]
     let tabText:[String] = ["How would you like to\nreset your password?", "We sent you a recovery link\nto your email:"]
     
     var body: some View {

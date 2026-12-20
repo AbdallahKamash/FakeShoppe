@@ -42,13 +42,6 @@ final class Router: ObservableObject {
         root = route
         path = NavigationPath()
     }
-    
-    func replaceLastWith(_ route: Route) {
-        if !path.isEmpty {
-            path.removeLast()
-            path.append(route)
-        }
-    }
 }
 
 enum Route: Hashable, Equatable {

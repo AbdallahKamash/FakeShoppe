@@ -43,7 +43,7 @@ struct ResetPasswordView: View {
     }
     
     var body: some View {
-        return GeometryReader { gm in
+        Group {
             ZStack(alignment: .top) {
                 BackgroundIslands(count: 3)
                 // A scroll view keeps both fields reachable above the keyboard;

@@ -25,27 +25,6 @@ final class CreateAccountViewModel: ObservableObject {
         emailError = ""
         passwordError = ""
     }
-
-    func validateFields() -> Bool {
-        resetErrors()
-
-        if name.isEmpty || email.isEmpty || password.isEmpty {
-            generalError = "Please fill in all fields."
-            return false
-        }
-
-        if !emailError.isEmpty {
-            generalError = emailError
-            return false
-        }
-
-        if !passwordError.isEmpty {
-            generalError = passwordError
-            return false
-        }
-
-        return true
-    }
 }
 
 struct CreateAccountView: View {
@@ -177,10 +156,6 @@ struct CreateAccountView: View {
             
             vm.isLoading = false
         }
-    }
-    
-    private func firstNonEmptyError() -> String? {
-        [vm.generalError, vm.emailError, vm.passwordError].first(where: { !$0.isEmpty })
     }
 }
 

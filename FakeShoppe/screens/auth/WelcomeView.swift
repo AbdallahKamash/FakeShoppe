@@ -58,7 +58,7 @@ struct WelcomeView: View {
     ]
     
     var body: some View {
-        GeometryReader { gm in
+        Group {
             ZStack(alignment: .center) {
                 BackgroundIslands(count: 3)
                 VStack(spacing: 20) {

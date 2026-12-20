@@ -18,7 +18,6 @@ struct PasswordView: View {
     @EnvironmentObject var authManager: AuthManager
     
     @State private var errorText = ""
-    @State private var passwordError = ""
     @State private var password = ""
     @State private var isLoading = false
     
@@ -35,12 +34,6 @@ struct PasswordView: View {
         
         Task {
             do {
-                errorText = passwordError
-                if !errorText.isEmpty {
-                    self.isLoading = false
-                    ToastManager.shared.showToast(message: errorText, type: .error)
-                    return
-                }
                 let isVerified = await authManager.isEmailVerified(authManager.currentProfile.email)
                 
                 if isVerified {
@@ -89,7 +82,7 @@ struct PasswordView: View {
                         hintText: "Password",
                         type: .password,
                         validatesStrength: false,
-                        errorText: $passwordError,
+                        errorText: .constant(""),
                         focusedField: $focusedField,
                         field: .password
                     )

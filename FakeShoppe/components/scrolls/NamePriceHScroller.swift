@@ -9,7 +9,6 @@ import SwiftUI
 
 struct NamePriceHScroller: View {
     var range: Range<Int> = 0..<12
-    var initV: Int = 0
 
     /// Items for the range, skipping keys that don't exist in `fakeItems` (e.g. item16–item20).
     private var items: [Item] {
