@@ -237,26 +237,47 @@ struct SideButton: View {
 
 struct CTimer: View {
     var showIcon = false
-    
+    /// When the sale ends. Defaults to the top of the next hour, so the demo sale
+    /// always shows a running countdown that restarts every hour.
+    var endDate: Date? = nil
+
     var body: some View {
-        HStack(spacing: 10) {
-            if showIcon {
-                Image(systemName: "stopwatch").font(Font.system(size: 20, weight: .bold, design: .default)).foregroundStyle(Color.apb)
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let remaining = Self.remaining(until: endDate ?? Self.nextHour(after: context.date), from: context.date)
+            HStack(spacing: 10) {
+                if showIcon {
+                    Image(systemName: "stopwatch").font(Font.system(size: 20, weight: .bold, design: .default)).foregroundStyle(Color.apb)
+                        .accessibilityHidden(true)
+                }
+                HStack(spacing: 2) {
+                    digitBox(remaining.hours)
+                    digitBox(remaining.minutes)
+                    digitBox(remaining.seconds)
+                }.foregroundStyle(Color.asg).font(.nunitoSans(15).weight(.black))
             }
-            HStack(spacing: 2) {
-                RoundedRectangle(cornerRadius: 7).frame(width: 30, height: 27).overlay {
-                    Text("00").foregroundStyle(Color.primary)
-                }
-                RoundedRectangle(cornerRadius: 7).frame(width: 30, height: 27).overlay {
-                    Text("59").foregroundStyle(Color.primary)
-                }
-                RoundedRectangle(cornerRadius: 7).frame(width: 30, height: 27).overlay {
-                    Text("58").foregroundStyle(Color.primary)
-                }
-                
-               
-            }.foregroundStyle(Color.asg).font(.nunitoSans(15).weight(.black))
-        }.padding(.trailing)
+            .padding(.trailing)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Sale ends in \(remaining.hours) hours, \(remaining.minutes) minutes")
+        }
+    }
+
+    private func digitBox(_ value: Int) -> some View {
+        RoundedRectangle(cornerRadius: 7).frame(width: 30, height: 27).overlay {
+            Text(String(format: "%02d", value))
+                .monospacedDigit()
+                .foregroundStyle(Color.primary)
+        }
+    }
+
+    private static func nextHour(after date: Date) -> Date {
+        let calendar = Calendar.current
+        let startOfHour = calendar.dateInterval(of: .hour, for: date)?.start ?? date
+        return calendar.date(byAdding: .hour, value: 1, to: startOfHour) ?? date
+    }
+
+    private static func remaining(until end: Date, from now: Date) -> (hours: Int, minutes: Int, seconds: Int) {
+        let total = max(0, Int(end.timeIntervalSince(now).rounded(.down)))
+        return (total / 3600, (total % 3600) / 60, total % 60)
     }
 }
 
