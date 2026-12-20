@@ -42,25 +42,26 @@ final class ToastManager: ObservableObject {
     static let shared = ToastManager()
     
     @Published var currentToast: ToastData? = nil
-    private var dismissWorkItem: DispatchWorkItem?
+    private var dismissTask: Task<Void, Never>?
 
     private init() {}
 
     func showToast(message: String, type: ToastType) {
-        dismissWorkItem?.cancel()
+        dismissTask?.cancel()
 
+        let toast = ToastData(message: message, type: type)
         withAnimation(.spring()) {
-            currentToast = ToastData(message: message, type: type)
+            currentToast = toast
         }
         
-        let workItem = DispatchWorkItem { [weak self] in
+        dismissTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(toast.duration))
+            // Only clear this toast: a newer one may have replaced it in the meantime.
+            guard !Task.isCancelled, let self, self.currentToast?.id == toast.id else { return }
             withAnimation(.easeInOut) {
-                self?.currentToast = nil
+                self.currentToast = nil
             }
         }
-        self.dismissWorkItem = workItem
-        let duration = currentToast?.duration ?? 3.0
-        DispatchQueue.main.asyncAfter(deadline: .now() + duration, execute: workItem)
     }
 }
 

@@ -27,14 +27,12 @@ final class LoginViewModel: ObservableObject {
         
         guard !email.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             errorText = Self.emptyEmailMessage
-            ToastManager.shared.showToast(message: errorText, type: .error)
             return false
         }
         
         let isValid = NSPredicate(format: "SELF MATCHES %@", Self.emailRegex).evaluate(with: email)
         guard isValid else {
             errorText = Self.invalidEmailMessage
-            ToastManager.shared.showToast(message: errorText, type: .error)
             return false
         }
         
@@ -43,7 +41,6 @@ final class LoginViewModel: ObservableObject {
     
     func setNotFoundError() {
         errorText = Self.notFoundMessage
-        ToastManager.shared.showToast(message: errorText, type: .error)
     }
 }
 
