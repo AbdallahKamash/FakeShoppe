@@ -30,6 +30,8 @@ final class Router: ObservableObject {
     }
     
     func pop() {
+        // A root screen has nothing to pop; removeLast() on an empty path crashes.
+        guard !path.isEmpty else { return }
         lastScreenPopped = true
         path.removeLast()
     }

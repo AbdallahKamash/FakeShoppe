@@ -10,12 +10,18 @@ import SwiftUI
 struct NamePriceHScroller: View {
     var range: Range<Int> = 0..<12
     var initV: Int = 0
+
+    /// Items for the range, skipping keys that don't exist in `fakeItems` (e.g. item16–item20).
+    private var items: [Item] {
+        range.compactMap { fakeItems["item\($0 + 1)"] }
+    }
+
     var body: some View {
         ScrollView(.horizontal) {
             HStack {
                 Spacer()
                 Spacer()
-                ForEach(range, id: \.self) { i in
+                ForEach(items) { item in
                     VStack(alignment: .leading) {
                         RoundedRectangle(cornerRadius: 9).foregroundStyle(Color.invertedPrimary).shadow(color: Color.asg, radius: 6).frame(height: 140).overlay {
                             AsyncImage(url: URL(string: "https://placehold.co/130x130.png")) { phase in
@@ -36,12 +42,12 @@ struct NamePriceHScroller: View {
                                         }
                             }.padding(5)
                         }
-                        Text(fakeItems["item\(i+1)"]!.name)
+                        Text(item.name)
                             .font(.nunitoSans(12))
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
                         HStack {
-                            Text("$"+fakeItems["item\(i+1)"]!.price.description).font(.raleway(17).bold())
+                            Text("$"+item.price.description).font(.raleway(17).bold())
                             Spacer()
                         }
                     }.frame(width: 140)

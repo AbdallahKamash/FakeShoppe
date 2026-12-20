@@ -75,7 +75,7 @@ struct ForgotPasswordView: View {
                         .font(.raleway(21).weight(.bold))
                         .padding(.top, 10)
                     
-                    Text(tabText[currentPage!])
+                    Text(tabText[min(currentPage ?? 0, tabText.count - 1)])
                         .font(.nunitoSans(19).weight(.light))
                         .multilineTextAlignment(.center)
                         .padding(.vertical, 20)
