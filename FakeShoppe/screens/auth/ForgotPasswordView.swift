@@ -87,11 +87,14 @@ struct ForgotPasswordView: View {
                         HStack(spacing: 0) {
                             VStack(alignment: .center) {
                                 VStack(spacing: 12) {
+                                    // SMS recovery isn't available yet; shown disabled and labelled so.
                                     RadioCapsule(
-                                        text: "SMS",
-                                        isSelected: selectedMethod == .sms,
-                                        onTap: { selectedMethod = .sms }
-                                    ).disabled(true)
+                                        text: "SMS · Coming soon",
+                                        isSelected: false,
+                                        onTap: {}
+                                    )
+                                    .disabled(true)
+                                    .opacity(0.5)
                                     
                                     RadioCapsule(
                                         text: "Email",
@@ -105,7 +108,7 @@ struct ForgotPasswordView: View {
                             
                             VStack(spacing: 12) {
                                 
-                                Text(selectedMethod == .sms ? "+21891*****63" : email).font(.nunitoSans(16).bold())
+                                Text(email).font(.nunitoSans(16).bold())
                             }
                             .frame(width: gm.size.width)
                             .id(1)
