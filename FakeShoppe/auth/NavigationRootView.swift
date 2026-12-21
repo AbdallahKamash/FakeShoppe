@@ -12,6 +12,7 @@ struct NavigationRootView: View {
     @Namespace private var bgNamespace
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
+    @Environment(ShopStore.self) private var shop
     @State private var didFinishAuthCheck = false
     
     /// The screen for a route, used both for the stack's root and for pushed screens.
@@ -76,6 +77,14 @@ struct NavigationRootView: View {
             }
         }
         .task {
+            // Debug builds only: open a screen with demo data (screenshots, UI tests).
+            if let debugScreen = DebugLaunch.screen,
+               DebugLaunch.prepare(debugScreen, router: router, auth: authManager, shop: shop) {
+                didFinishAuthCheck = true
+                router.markReady()
+                return
+            }
+
             await authManager.refreshSession()
 
             if case .authenticated = authManager.authState {

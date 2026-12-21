@@ -90,7 +90,7 @@ struct CapsuleButton: View {
 }
 
 struct TopBar: View {
-    @State private var showSettings = false
+    @State private var showSettings = DebugLaunch.opensSettings
 
     var body: some View {
         HStack {
