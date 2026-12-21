@@ -91,6 +91,13 @@ struct RouterTests {
         #expect(router.selectedTab == .shop)
     }
 
+    @Test("A tab survives being saved by name, and an unknown name is ignored",
+          arguments: [HomeTab.shop, .wishlist, .search, .cart, .profile])
+    func tabRoundTrips(tab: HomeTab) {
+        #expect(HomeTab(rawValue: tab.rawValue) == tab)
+        #expect(HomeTab(rawValue: "orders") == nil)
+    }
+
     @Test("Searching fills the query, switches to Search and closes pushed screens")
     func search() {
         let router = Router()

@@ -14,6 +14,9 @@ struct NavigationRootView: View {
     @Environment(AuthCoordinator.self) private var auth
     @Environment(ShopStore.self) private var shop
     @State private var didFinishAuthCheck = false
+    /// The tab open when the app was last left, restored on a warm launch. App-wide
+    /// rather than per window: iOS drops window state when the app is force-quit.
+    @AppStorage("lastTab") private var lastTab = HomeTab.shop.rawValue
     
     /// The screen for a route, used both for the stack's root and for pushed screens.
     @ViewBuilder
@@ -99,24 +102,35 @@ struct NavigationRootView: View {
 
             await session.refresh()
 
-            if case .authenticated = session.authState {
-                // Show the saved profile at once; the server check below refreshes it.
-                profileStore.restoreStored(for: session.currentUser)
-                switch await auth.validateStoredSession() {
-                case .valid, .unreachable:
-                    // When unreachable (offline, weak network), trust the stored session
-                    // and the cached profile rather than signing the user out.
-                    router.replaceWith(.homepage)
-                case .invalid:
-                    // Signed out elsewhere or the account was deleted: end the stale session.
-                    await auth.signOut()
-                }
+            guard case .authenticated = session.authState else {
+                finishLaunch()
+                return
             }
+            // A stored session goes straight to the Shop with the saved profile and the
+            // last tab; the server check runs behind it.
+            profileStore.restoreStored(for: session.currentUser)
+            router.replaceWith(.homepage)
+            if let tab = HomeTab(rawValue: lastTab) { router.selectedTab = tab }
+            finishLaunch()
 
-            withMotion(.quick) {
-                didFinishAuthCheck = true
+            switch await auth.validateStoredSession() {
+            case .valid, .unreachable:
+                // When unreachable (offline, weak network), trust the stored session
+                // and the cached profile rather than signing the user out.
+                break
+            case .invalid:
+                // Signed out elsewhere or the account was deleted: end the stale session.
+                await auth.signOut()
+                router.replaceWith(.start)
             }
-            router.markReady()
         }
+        .onChange(of: router.selectedTab) { _, tab in lastTab = tab.rawValue }
+    }
+
+    private func finishLaunch() {
+        withMotion(.quick) {
+            didFinishAuthCheck = true
+        }
+        router.markReady()
     }
 }
