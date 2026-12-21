@@ -558,6 +558,7 @@ Record each step's state, its failure states and its exits.
 
 5.8 **Remove the `backHomeThen` 200 ms hop** for sign-up → verify, using the typed auth stack (3.10).
 - *Done when:* the transition is a single push with no flash of the Start screen.
+- ✅ *Done early in 3.10* (`d056764`): `backHomeThen` is gone and both callers use `showOnTopOfRoot`. Phase 5 only needs to confirm there's no flash on the redesigned screens.
 
 5.9 **Redesign Forgot Password.**
 - One screen: email (prefilled), a "Send reset link" button, then an inline success state ("Check your inbox") with a resend countdown and Open Mail.
