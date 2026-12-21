@@ -6,29 +6,22 @@
 //
 
 import SwiftUI
-import Combine
 
 struct ShopView: View {
     @Environment(ProfileStore.self) private var profileStore
+    @Environment(Router.self) private var router
 
     var body: some View {
         ScrollView {
             // A plain VStack: with only a few sections there's little to gain from laziness, and a
             // LazyVStack left the Top Products row empty below the tall one-column category grid.
             VStack {
-                HStack {
-                    SideTitle(title: "Shop", size: 28)
-                    SearchField()
-                }
                 BannerSlide()
                 SectionHeader(title: "Categories") {
                     SideButton(title: "See All", size: 15, destination: "All categories")
                 }
                 CategoriesGrid()
-                HStack {
-                    SideTitle(title: "Top Products", size: 21)
-                    Spacer()
-                }
+                SectionHeader(title: "Top Products")
                 ProductScroller(items: Catalog.topProducts)
                 SectionHeader(title: "New Items") {
                     SideButton(title: "See All", size: 15, destination: "All new items")
@@ -43,7 +36,7 @@ struct ShopView: View {
                 }
                 ProductScroller(items: Catalog.mostPopular)
                 HStack(spacing: 5) {
-                    SideTitle(title: "Just For You", size: 21)
+                    SectionTitle(title: "Just For You")
                     Image(systemName: "star.fill").foregroundStyle(Color.brand)
                         .accessibilityHidden(true)
                     Spacer()
@@ -54,9 +47,20 @@ struct ShopView: View {
         }
         .scrollIndicators(.hidden)
         .scrollsToTop(on: .shop)
+        .navigationTitle("Shop")
+        .navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            // Search has its own tab; this opens it on its first screen rather than
+            // keeping a second search field here.
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Search products", systemImage: "magnifyingglass") {
+                    router.showTab(.search)
+                }
+            }
+        }
     }
 }
 
 #Preview {
-    ShopView().previewEnvironment()
+    NavigationStack { ShopView() }.previewEnvironment()
 }

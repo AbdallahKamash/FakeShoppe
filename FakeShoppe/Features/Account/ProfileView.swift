@@ -13,25 +13,19 @@ struct ProfileView: View {
     var body: some View {
         ScrollView {
             VStack {
+                // Its buttons stay in the page for now: 6.8 moves Settings to a pushed
+                // screen, and the bar's controls move to the toolbar with it.
                 TopBar()
-                HStack {
-                    SideTitle(title: "Hello, " + firstName(profileStore.profile.name), size: 28)
-                    Spacer()
-                }
                 AnnouncementBanner()
-                HStack {
-                    SideTitle(title: "Recently Viewed", size: 21)
-                    Spacer()
-                }
+                SectionHeader(title: "Recently Viewed")
                 ProductScroller(items: shop.recentlyViewedItems, emptyMessage: "Items you view will show here.")
-                HStack {
-                    SideTitle(title: "My Orders", size: 21)
-                    Spacer()
-                }
+                SectionHeader(title: "My Orders")
                 MyOrdersButtons()
             }
         }
         .scrollsToTop(on: .profile)
+        .navigationTitle("Hello, " + firstName(profileStore.profile.name))
+        .navigationBarTitleDisplayMode(.large)
     }
 }
 

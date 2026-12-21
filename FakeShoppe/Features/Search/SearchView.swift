@@ -9,21 +9,17 @@ import SwiftUI
 
 struct SearchView: View {
     @Environment(Router.self) private var router
-    @FocusState private var isSearchFocused: Bool
 
     private var results: [Item] { Catalog.search(router.searchQuery) }
     private var trimmedQuery: String { router.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                SideTitle(title: "Search", size: 28)
-                Spacer()
-            }
-            searchField
-                .padding(.horizontal)
-                .padding(.bottom, 8)
-
+        // The query lives in the router, so other screens can open a search and it is
+        // restored after a relaunch.
+        @Bindable var router = router
+        // A Group rather than a VStack, so the List is the screen's root scroll view
+        // and the large title collapses as it scrolls.
+        Group {
             if trimmedQuery.isEmpty {
                 categoryList
             } else if results.isEmpty {
@@ -51,37 +47,20 @@ struct SearchView: View {
                 .scrollDismissesKeyboard(.immediately)
             }
         }
-    }
-
-    @ViewBuilder
-    private var searchField: some View {
-        @Bindable var router = router
-        HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass")
-                .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
-            TextField("Products or categories", text: $router.searchQuery)
-                .font(.callout.weight(.semibold))
-                .focused($isSearchFocused)
-                .submitLabel(.search)
-                .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
-            if !router.searchQuery.isEmpty {
-                Button {
-                    router.searchQuery = ""
-                    isSearchFocused = true
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(.secondary)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityLabel("Clear search")
+        .navigationTitle("Search")
+        .navigationBarTitleDisplayMode(.large)
+        // The system search field. In a tab with the search role, iOS places it
+        // in the tab bar and handles the keyboard, clear and cancel buttons itself.
+        .searchable(text: $router.searchQuery, prompt: "Products or categories")
+        .autocorrectionDisabled()
+        .textInputAutocapitalization(.never)
+        .searchSuggestions {
+            // Categories that match what has been typed so far; picking one fills it in.
+            ForEach(SearchSuggestions.categories(matching: router.searchQuery), id: \.self) { category in
+                Label(category, systemImage: "square.grid.2x2")
+                    .searchCompletion(category)
             }
         }
-        .padding(.leading, 14)
-        .frame(minHeight: 44)
-        .background(Color.surfaceSunken, in: RoundedRectangle(Radius.xl))
     }
 
     /// Shown before the user types: browse by category.
@@ -119,5 +98,5 @@ struct SearchView: View {
 }
 
 #Preview {
-    SearchView().previewEnvironment()
+    NavigationStack { SearchView() }.previewEnvironment()
 }

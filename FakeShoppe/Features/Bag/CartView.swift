@@ -14,22 +14,9 @@ struct CartView: View {
     @State private var confirmClear = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                SideTitle(title: "Cart", size: 28)
-                Spacer()
-                if !shop.cart.isEmpty {
-                    Button("Clear", role: .destructive) { confirmClear = true }
-                        .font(.callout.weight(.semibold))
-                        .frame(minHeight: 44)
-                        // Attached to the button so the popover points at it.
-                        .confirmationDialog("Remove everything from your cart?", isPresented: $confirmClear, titleVisibility: .visible) {
-                            Button("Clear Cart", role: .destructive) { shop.clearCart() }
-                        }
-                        .padding(.trailing)
-                }
-            }
-
+        // A Group rather than a VStack, so the List is the screen's root scroll view
+        // and the large title collapses as it scrolls.
+        Group {
             if shop.cart.isEmpty {
                 EmptyStateView(
                     title: "Your cart is empty",
@@ -56,6 +43,19 @@ struct CartView: View {
                 .scrollsToTop(on: .cart)
                 .safeAreaInset(edge: .bottom) {
                     checkoutBar
+                }
+            }
+        }
+        .navigationTitle("Cart")
+        .navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            if !shop.cart.isEmpty {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Clear", role: .destructive) { confirmClear = true }
+                        // Attached to the button so the popover points at it.
+                        .confirmationDialog("Remove everything from your cart?", isPresented: $confirmClear, titleVisibility: .visible) {
+                            Button("Clear Cart", role: .destructive) { shop.clearCart() }
+                        }
                 }
             }
         }
@@ -99,5 +99,5 @@ struct CartView: View {
 }
 
 #Preview {
-    CartView().previewEnvironment()
+    NavigationStack { CartView() }.previewEnvironment()
 }

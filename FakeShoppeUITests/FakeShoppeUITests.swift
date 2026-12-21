@@ -42,9 +42,12 @@ final class FakeShoppeUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Add to Cart"].waitForExistence(timeout: 5), "The product did not open")
         XCTAssertTrue(tabBar.isHittable, "The tab bar is hidden on a product opened from Wishlist")
 
-        // Search → a product.
+        // Search → a product, typed into the system search field.
         tabBar.buttons["Search"].tap()
-        app.buttons["Watches, 10 items"].tap()
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5), "The search field did not appear")
+        field.tap()
+        field.typeText("Chronograph")
         let watch = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Chronograph Watch'")).firstMatch
         XCTAssertTrue(watch.waitForExistence(timeout: 5), "Search showed no watches")
         watch.tap()

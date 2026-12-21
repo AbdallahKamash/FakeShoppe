@@ -12,12 +12,9 @@ struct WishlistView: View {
     @Environment(Router.self) private var router
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                SideTitle(title: "Wishlist", size: 28)
-                Spacer()
-            }
-
+        // A Group rather than a VStack, so the List is the screen's root scroll view
+        // and the large title collapses as it scrolls.
+        Group {
             if shop.wishlistItems.isEmpty {
                 EmptyStateView(
                     title: "No saved items yet",
@@ -57,9 +54,11 @@ struct WishlistView: View {
                 .scrollsToTop(on: .wishlist)
             }
         }
+        .navigationTitle("Wishlist")
+        .navigationBarTitleDisplayMode(.large)
     }
 }
 
 #Preview {
-    WishlistView().previewEnvironment()
+    NavigationStack { WishlistView() }.previewEnvironment()
 }
