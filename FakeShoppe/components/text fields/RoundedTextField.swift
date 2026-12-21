@@ -11,7 +11,6 @@ enum TextFieldType {
     case normal
     case email
     case password
-    case phone
 }
 
 struct RoundedTextField<Field: Hashable>: View {
@@ -74,14 +73,6 @@ struct RoundedTextField<Field: Hashable>: View {
 
     private var fieldRow: some View {
         HStack {
-            if type == .phone {
-                HStack(spacing: 4) {
-                    CountryFlag(code: "ly")
-                    Image(systemName: "chevron.down").resizable().frame(width: 12, height: 7).padding(.leading, 3)
-                    RoundedRectangle(cornerRadius: 2).frame(width: 1, height: 24).padding(.leading, 6)
-                }
-            }
-            
             ZStack {
                 if type == .password && isSecure {
                     SecureField(hintText, text: $fieldText).focused(focusedField, equals: field)
@@ -141,7 +132,6 @@ struct RoundedTextField<Field: Hashable>: View {
         switch type {
         case .email: return .username
         case .password: return validatesStrength ? .newPassword : .password
-        case .phone: return .telephoneNumber
         case .normal: return nil
         }
     }
@@ -149,7 +139,6 @@ struct RoundedTextField<Field: Hashable>: View {
     private var keyboardType: UIKeyboardType {
         switch type {
         case .email: return .emailAddress
-        case .phone: return .phonePad
         default: return .default
         }
     }
