@@ -153,7 +153,7 @@ struct ToastView: View {
         .padding(.vertical, Spacing.md)
         .background(Color.surface, in: RoundedRectangle(Radius.xl))
         .overlay { RoundedRectangle(Radius.xl).strokeBorder(Color.hairline, lineWidth: 1) }
-        .shadow(color: .black.opacity(0.12), radius: 24, y: 8)
+        .floatingShadow()
         .accessibilityElement(children: .combine)
     }
 }

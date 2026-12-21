@@ -84,7 +84,7 @@ Every corner uses `RoundedRectangle(cornerRadius:style: .continuous)`.
 ## Elevation
 
 - The UI is flat by default. Cards separate from the ground by colour (`surface` on `ground`), not by shadow.
-- **One shadow token, `floating`:** y 8, blur 24, black at 12% (dark: 40%). Used only for things that float above content: the toast, and a dragged item.
+- **One shadow token, `floating`** (`.floatingShadow()` in `Theme/Elevation.swift`): y 8, blur 24, black at 12% (dark: 40%). Used only for things that float above content: the toast, and a dragged item.
 - The tab bar and sheets use the system's Liquid Glass and materials. There is no hand-made glass.
 
 ## Motion
@@ -110,19 +110,22 @@ Defined in `Theme/Motion.swift`:
 
 ## Components
 
-Each component lives in `FakeShoppe/DesignSystem/` and appears in the gallery (step 2.15).
+Each component lives in `FakeShoppe/DesignSystem/` and appears in the gallery: launch a Debug build with `-DebugScreen gallery`. The gallery's toolbar switches appearance and text size (up to AX5).
 
-| Component | States | Notes |
-|---|---|---|
-| Buttons: `.primary`, `.secondary`, `.tertiary`, `.destructive` | normal, pressed, disabled, loading | Pill-shaped and at least 50 pt tall. Primary is a filled `brand` button; on the band it inverts to white with cobalt text. Loading keeps the width and swaps the label for a `ProgressView`. |
-| `FormField` | empty, focused, filled, error, disabled; secure toggle; counter | Visible label above, helper or error below. The error is announced to VoiceOver. |
-| `RemoteImage` | loading (`surfaceSunken` plus a symbol), loaded, failed (symbol) | Fixed aspect ratio, cached |
-| `ProductCard` (rail and grid) | normal, sale, sold out, wishlisted | Photo 4:5, heart top-right (44 pt hit area), name, `PriceView` |
-| `CategoryTile`, `PromoCard` (hero), `OrderCard` | | Shared tokens |
-| `PriceView` | regular, sale | Formatted with `.currency(code: "USD")` in the shopper's locale |
-| `Sticker` | | Yellow seal: `ink` on `sticker`, `Font.sticker`, `Radius.sm` (or circular for the order seal) |
-| Toast | info, success, error; with an optional action ("Undo", "View Bag") | Queued, announced, `floating` shadow |
-| `LoadingStateView`, `EmptyStateView`, `ErrorStateView` | | Static skeleton under Reduce Motion; error has Retry |
+| Component | File | States | Notes |
+|---|---|---|---|
+| Buttons: `.primary`, `.secondary`, `.tertiary`, `.destructive` | `Buttons/AppButtonStyle.swift` | normal, pressed, disabled, loading (`.isLoading(_:)`) | Full-width pills, 52 pt tall (tertiary 44 pt). Loading keeps the width, overlays a `ProgressView` and blocks taps. Disabled uses neutral colours, never reduced opacity. |
+| `FormField` | `Fields/FormField.swift` | empty, focused, filled, error; secure toggle; counter | Kinds `.text`, `.name`, `.email`, `.password(validatesStrength:)`. Visible label above, helper or error below; the error is announced to VoiceOver. |
+| `RemoteImage`, `ProductImage` | `Media/` | loading, loaded, failed (category symbol) | Loads through `ImagePipeline` (memory and disk cache, shared in-flight downloads). Decorative, so hidden from VoiceOver. |
+| `ProductCard` | `Cards/ProductCard.swift` | regular, sale, wishlisted | `.rail(width:)` or `.grid`. Photo 4:5, name (two lines reserved so grid rows align), `PriceView`. The heart is a separate button with a 44 pt target. Sold out arrives with stock in Phase 4. |
+| `ProductRow` | `Cards/ProductCard.swift` | regular, sale | List rows in Search, Wishlist and Bag. Stacks vertically at accessibility sizes. |
+| `CategoryTile` | `Cards/CategoryTile.swift` | | One square cover photo, name, item count. |
+| `PromoCard` | `Cards/PromoCard.swift` | | The hero inside the cobalt band: photo with a scrim, `Sticker`, `Font.hero` headline in `onBrand`, and its own white pill button (ink text). |
+| `OrderCard` | `Cards/OrderCard.swift` | active, delivered | Takes plain values until the order model lands in Phase 4. Active status uses `brand`, delivered uses `success`. |
+| `PriceView` | `Commerce/PriceView.swift` | regular, sale | US dollars in the shopper's locale. A sale is the sale price in semibold, the original struck through and a `−N%` sticker; it wraps onto a second line rather than truncating. VoiceOver reads "$X, was $Y, N% off". |
+| `Sticker` | `Commerce/Sticker.swift` | | `ink` on `sticker`, `Font.sticker`, uppercase, `Radius.sm`. |
+| Toast | `Feedback/Toast.swift` | info, success, error; optional action | Shown with `@Environment(\.toast)`. One at a time, the rest queued and exact repeats dropped. Every toast is announced; it stays longer with an action and longer still under VoiceOver. Swipe up or the "Dismiss" action closes it. |
+| `LoadingStateView`, `EmptyStateView`, `ErrorStateView` | `States/StateViews.swift` | | Skeletons in rail, grid or list shape that hold still under Reduce Motion; empty wraps `ContentUnavailableView`; error has Try Again with a loading state. |
 
 ## Imagery
 

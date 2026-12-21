@@ -54,7 +54,6 @@ struct ResetPasswordView: View {
                         Circle()
                             .frame(width: 105, height: 105)
                             .foregroundStyle(Color.surface)
-                            .shadow(radius: 2)
                             .overlay {
                                 Image("artist21")
                                     .resizable()

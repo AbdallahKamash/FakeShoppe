@@ -35,7 +35,6 @@ struct ProductCard: View {
     var style: Style = .rail(width: 150)
 
     @EnvironmentObject private var router: Router
-    @Environment(ShopStore.self) private var shop
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var fixedWidth: CGFloat? {
@@ -44,30 +43,28 @@ struct ProductCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Button {
-                router.push(.product(id: item.id))
-            } label: {
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    ProductImage(item: item, cornerRadius: Radius.lg)
-                        .aspectRatio(4 / 5, contentMode: .fit)
-                    VStack(alignment: .leading, spacing: Spacing.xs) {
-                        Text(item.name)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.textPrimary)
-                            .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2, reservesSpace: true)
-                            .multilineTextAlignment(.leading)
-                        PriceView(item: item)
-                    }
+        Button {
+            router.push(.product(id: item.id))
+        } label: {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                ProductImage(item: item, cornerRadius: Radius.lg)
+                    .aspectRatio(4 / 5, contentMode: .fit)
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    Text(item.name)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.textPrimary)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2, reservesSpace: true)
+                        .multilineTextAlignment(.leading)
+                    PriceView(item: item)
                 }
-                .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(accessibilityLabel)
-            .accessibilityHint("Opens the product page")
-            .accessibilityAddTraits(.isButton)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityLabel)
+        .accessibilityHint("Opens the product page")
+        .accessibilityAddTraits(.isButton)
         .frame(width: fixedWidth, alignment: .leading)
         .overlay(alignment: .topTrailing) {
             WishlistHeart(item: item)
@@ -88,7 +85,7 @@ struct WishlistHeart: View {
 
     var body: some View {
         let isSaved = shop.isWishlisted(item.id)
-        Button(isSaved ? "Remove from Wishlist" : "Add to Wishlist",
+        Button(isSaved ? "Remove \(item.name) from Wishlist" : "Add \(item.name) to Wishlist",
                systemImage: isSaved ? "heart.fill" : "heart") {
             withMotion(.quick) { shop.toggleWishlist(item.id) }
         }
@@ -101,7 +98,6 @@ struct WishlistHeart: View {
         .contentShape(Rectangle())
         .padding(Spacing.xxs)
         .sensoryFeedback(.selection, trigger: isSaved)
-        .accessibilityValue(Text(item.name))
     }
 }
 

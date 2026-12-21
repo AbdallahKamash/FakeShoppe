@@ -24,7 +24,7 @@ struct WelcomeCardView: View {
                     .font(.title)
                     .multilineTextAlignment(.center)
                     .fontWeight(.semibold)
-                    .foregroundColor(Color.primary)
+                    .foregroundStyle(Color.textPrimary)
                 if i == 3 {
                     Button("Get Started") {
                         guard !isLoading else { return }
@@ -87,7 +87,7 @@ struct WelcomeView: View {
                         ForEach(texts.indices, id: \.self) { index in
                             Circle()
                                 .frame(width: 20, height: 20)
-                                .foregroundColor(
+                                .foregroundStyle(
                                     currentPage == index ? Color.brand : Color.textSecondary
                                 )
                         }

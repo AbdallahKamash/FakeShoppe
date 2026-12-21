@@ -64,7 +64,7 @@ struct PasswordView: View {
                         Image(uiImage: i).resizable().scaledToFill().frame(width: 91, height: 91).clipShape(
                             Circle())
                     } else {
-                        Circle().frame(width: 105, height: 105).foregroundStyle(Color.surface).shadow(radius: 2)
+                        Circle().frame(width: 105, height: 105).foregroundStyle(Color.surface)
                             .overlay {
                                 Image("artist21").resizable().scaledToFill().frame(width: 91, height: 91).clipShape(
                                     Circle())
