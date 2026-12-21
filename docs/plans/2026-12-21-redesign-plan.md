@@ -531,6 +531,7 @@ Record each step's state, its failure states and its exits.
 - Onboarding: three short steps, each with a personalisation choice.
 - Shop.
 - *Skill:* `swiftui-app-design:flow`, `onboarding-ux-flow`, `brainstorming` visual companion · *Done when:* you approve the mockups.
+- ✅ *Approved 2026-12-21* (`docs/redesign/auth-flow.html`). Decisions: **no Sign in with Apple** (needs the paid Apple Developer Program; free plans only, so 5.4 is dropped); after a password reset the user **stays signed in and lands in the Shop** (5.11); the **byline moves to About** (5.12).
 
 5.2 **Merge Login + Password into one screen.**
 - Email and password fields together, so the Passwords app and AutoFill offer the saved login (with `.username` and `.password` content types).
@@ -541,7 +542,7 @@ Record each step's state, its failure states and its exits.
 - If the device has a stored profile, show the avatar and "Welcome back, Ada" above the prefilled email, with a "Not you?" link that clears it.
 - *Done when:* a returning user sees their name, and a new user sees neutral copy.
 
-5.4 **Sign in with Apple.** 🔑
+5.4 **Sign in with Apple.** 🔑 ❌ *Dropped 2026-12-21: needs the paid Apple Developer Program.*
 - Native `SignInWithAppleButton`, `supabase.auth.signInWithIdToken(provider: .apple)` and the nonce flow.
 - Setup: capability in the developer portal, Services ID, key, and the Supabase Apple provider.
 - *Skill:* `oauth-implementation`, `authentication-system` · *Done when:* a new Apple ID creates a profile via the 4.4 trigger.
