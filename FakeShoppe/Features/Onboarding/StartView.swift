@@ -35,7 +35,7 @@ struct StartView: View {
                 .buttonStyle(.primary)
        
                 Button{
-                    router.push(.login)
+                    router.push(.signIn)
                 } label: {
                     HStack(alignment: .center) {
                         Text("I already have an account")

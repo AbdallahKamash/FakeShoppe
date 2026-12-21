@@ -37,6 +37,15 @@ struct ValidationTests {
         #expect(!Validation.isStrongPassword(password))
     }
 
+    @Test("The checklist names exactly the rules a password still misses")
+    func unmetRules() {
+        #expect(Validation.unmetRules("") == Validation.PasswordRule.allCases)
+        #expect(Validation.unmetRules("abcdefgh") == [.mixedCase, .digit, .symbol])
+        #expect(Validation.unmetRules("Abcdefg1") == [.symbol])
+        #expect(Validation.unmetRules("Ab1!") == [.length])
+        #expect(Validation.unmetRules("Abcdefg1!").isEmpty)
+    }
+
     @Test("Valid emails pass", arguments: [
         "ada@example.com",
         "first.last+shop@sub.example.co.uk",

@@ -20,8 +20,8 @@ struct RouterTests {
 
     @Test func pushThenPop() {
         let router = Router()
-        router.push(.login)
-        router.push(.password)
+        router.push(.signIn)
+        router.push(.forgotPassword(email: "ada@example.com"))
         #expect(router.path.count == 2)
         router.pop()
         #expect(router.path.count == 1)
@@ -29,8 +29,8 @@ struct RouterTests {
 
     @Test func replaceWithSetsRootAndClearsPath() {
         let router = Router()
-        router.push(.login)
-        router.push(.password)
+        router.push(.signIn)
+        router.push(.forgotPassword(email: "ada@example.com"))
         router.replaceWith(.homepage)
         #expect(router.root == .homepage)
         #expect(router.path.isEmpty)
@@ -51,7 +51,7 @@ struct RouterTests {
 
     @Test func showOnTopOfRootDoesNotStack() {
         let router = Router()
-        router.push(.login)
+        router.push(.signIn)
         router.showOnTopOfRoot(.resetPassword)
         router.showOnTopOfRoot(.resetPassword)
         #expect(router.path.count == 1)
@@ -69,15 +69,15 @@ struct RouterTests {
     @Test("The path is plain data: equal paths compare equal")
     func pathIsTyped() {
         let router = Router()
-        router.push(.login)
+        router.push(.signIn)
         router.push(.forgotPassword(email: "ada@example.com"))
-        #expect(router.path == [.login, .forgotPassword(email: "ada@example.com")])
+        #expect(router.path == [.signIn, .forgotPassword(email: "ada@example.com")])
     }
 
     @Test("Showing a screen on top of the root happens at once, with no delay")
     func showOnTopOfRootIsImmediate() {
         let router = Router()
-        router.push(.login)
+        router.push(.signIn)
         router.push(.createAccount)
         router.showOnTopOfRoot(.verifyEmail)
         #expect(router.path == [.verifyEmail])
@@ -103,7 +103,7 @@ struct RouterTests {
 
     @Test("A path survives a Codable round trip")
     func pathIsCodable() throws {
-        let path: [Route] = [.login, .forgotPassword(email: "ada@example.com"), .product(id: "item4")]
+        let path: [Route] = [.signIn, .forgotPassword(email: "ada@example.com"), .product(id: "item4")]
         let data = try JSONEncoder().encode(path)
         #expect(try JSONDecoder().decode([Route].self, from: data) == path)
     }

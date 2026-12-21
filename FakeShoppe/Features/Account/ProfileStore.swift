@@ -22,6 +22,21 @@ final class ProfileStore {
     private let avatars: any AvatarService
     private let directory: URL
     private let storedFile: CodableFile<Profile>
+    private let lastAccountFile: CodableFile<LastAccount>
+
+    /// Who last signed in on this device. Kept after signing out, so Sign in can say
+    /// "Welcome back, Ada"; cleared by "Not you?" and by deleting the account.
+    nonisolated struct LastAccount: Codable, Equatable, Sendable {
+        let id: String
+        let name: String
+        let email: String
+
+        var firstName: String {
+            name.split(separator: " ").first.map(String.init) ?? name
+        }
+    }
+
+    private(set) var lastAccount: LastAccount?
 
     /// - Parameters:
     ///   - directory: where the saved profile, the photo cache and the pending photo
@@ -36,8 +51,12 @@ final class ProfileStore {
         self.avatars = avatars
         self.directory = directory
         storedFile = CodableFile("profile", in: directory)
+        lastAccountFile = CodableFile("last-account", in: directory)
         if let legacyDefaults {
             migrateFromDefaults(legacyDefaults)
+        }
+        lastAccount = lastAccountFile.load() ?? storedFile.load().flatMap {
+            $0.id.isEmpty ? nil : LastAccount(id: $0.id, name: $0.name, email: $0.email)
         }
     }
 
@@ -225,7 +244,26 @@ final class ProfileStore {
             storedFile.remove()
         } else {
             storedFile.save(profile)
+            let account = LastAccount(id: profile.id, name: profile.name, email: profile.email)
+            if account != lastAccount {
+                lastAccount = account
+                lastAccountFile.save(account)
+            }
         }
+    }
+
+    /// The last account's photo, if it is still cached on the device.
+    var lastAccountPhoto: UIImage? {
+        lastAccount.flatMap { photoCacheFile(for: $0.id).load() }.flatMap { UIImage(data: $0.jpeg) }
+    }
+
+    /// "Not you?": forgets who last signed in here, and their cached photo.
+    func forgetLastAccount() {
+        if let lastAccount, lastAccount.id != profile.id {
+            photoCacheFile(for: lastAccount.id).remove()
+        }
+        lastAccount = nil
+        lastAccountFile.remove()
     }
 
     /// Moves what older versions kept in UserDefaults into files, then deletes the keys:

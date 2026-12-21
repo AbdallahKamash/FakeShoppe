@@ -43,6 +43,6 @@ struct AuthFailureTests {
 
     @Test("Wrong email and wrong password get the same message")
     func wrongCredentialsMessage() {
-        #expect(AuthFailure.wrongCredentials.localizedDescription == "Incorrect email or password.")
+        #expect(AuthFailure.wrongCredentials.localizedDescription == "That email and password don't match. Check them and try again.")
     }
 }

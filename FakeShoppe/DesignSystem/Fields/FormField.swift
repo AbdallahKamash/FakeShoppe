@@ -8,8 +8,13 @@ import SwiftUI
 /// A labelled text field (see DESIGN.md → Components).
 ///
 /// The label sits above the field, so it stays visible while typing. Helper
-/// text or an inline error sits below it. Email and new-password fields check
-/// themselves while the user types and write the message into `error`.
+/// text or an inline error sits below it.
+///
+/// Email and new-password fields check themselves when the user leaves them (not on
+/// every keystroke) and write the message into `error`; once shown, an error clears
+/// as soon as the input is fixed. A new-password field shows the rules as a live
+/// checklist instead of a sentence. Any other error the screen writes into `error`
+/// (a server error, say) shows under the field too.
 struct FormField<Field: Hashable>: View {
     enum Kind: Equatable {
         case text
@@ -35,18 +40,14 @@ struct FormField<Field: Hashable>: View {
     var field: Field
 
     @State private var isSecure = true
+    /// Set once the user has left the field, so errors don't appear mid-typing.
+    @State private var wasLeft = false
 
     private var isFocused: Bool { focus.wrappedValue == field }
 
-    /// Only fields that validate themselves show their error inline; screen-level
-    /// errors (network, wrong password) are shown by the screen.
-    private var showsError: Bool {
-        guard !error.isEmpty else { return false }
-        switch kind {
-        case .email, .password(validatesStrength: true): return true
-        default: return false
-        }
-    }
+    private var showsError: Bool { !error.isEmpty }
+
+    private var isNewPassword: Bool { kind == .password(validatesStrength: true) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -64,7 +65,14 @@ struct FormField<Field: Hashable>: View {
             if let characterLimit, newValue.count > characterLimit {
                 text = String(newValue.prefix(characterLimit))
             }
-            validate()
+            // Typing never adds an error, but fixing the input clears one at once.
+            if showsError, isValid(newValue) { error = "" }
+        }
+        .onChange(of: isFocused) { _, focused in
+            if !focused, !text.isEmpty {
+                wasLeft = true
+                validate()
+            }
         }
         .onChange(of: showsError) { _, isShowing in
             if isShowing {
@@ -119,6 +127,15 @@ struct FormField<Field: Hashable>: View {
 
     @ViewBuilder
     private var footer: some View {
+        if isNewPassword, !text.isEmpty || isFocused {
+            PasswordRulesList(password: text, showsUnmetAsErrors: wasLeft && showsError)
+        } else {
+            messageFooter
+        }
+    }
+
+    @ViewBuilder
+    private var messageFooter: some View {
         let message = showsError ? error : helper
         if message != nil || characterLimit != nil {
             HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
@@ -154,13 +171,20 @@ struct FormField<Field: Hashable>: View {
     }
 
     private func validate() {
+        guard !isValid(text) else { return }
         switch kind {
-        case .email:
-            error = text.isEmpty || Validation.isValidEmail(text) ? "" : Validation.invalidEmailMessage
-        case .password(validatesStrength: true):
-            error = text.isEmpty || Validation.isStrongPassword(text) ? "" : Validation.weakPasswordMessage
-        default:
-            break
+        case .email: error = Validation.invalidEmailMessage
+        case .password(validatesStrength: true): error = Validation.weakPasswordMessage
+        default: break
+        }
+    }
+
+    /// Whether `value` passes this field's own check (fields without one always pass).
+    private func isValid(_ value: String) -> Bool {
+        switch kind {
+        case .email: value.isEmpty || Validation.isValidEmail(value)
+        case .password(validatesStrength: true): value.isEmpty || Validation.isStrongPassword(value)
+        default: true
         }
     }
 

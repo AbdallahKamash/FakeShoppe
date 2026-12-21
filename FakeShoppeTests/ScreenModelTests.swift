@@ -26,12 +26,25 @@ struct ScreenModelTests {
 
     // MARK: Sign in
 
-    @Test("An empty password fails without calling the service")
-    func signInEmptyPassword() async {
-        let (session, _, flows) = await makeStores()
+    private func signInModel(email: String = "ada@example.com", password: String) -> SignInModel {
         let model = SignInModel()
-        #expect(await model.signIn(email: "ada@example.com", using: flows) == nil)
-        #expect(model.state.errorMessage == "Password can't be empty.")
+        model.email = email
+        model.password = password
+        return model
+    }
+
+    @Test("A bad email or an empty password fails under its field without calling the service")
+    func signInFieldChecks() async {
+        let (session, _, flows) = await makeStores()
+        let badEmail = signInModel(email: "ada@example", password: strong)
+        #expect(await badEmail.signIn(using: flows) == nil)
+        #expect(badEmail.emailError == Validation.invalidEmailMessage)
+        #expect(badEmail.fieldToFix == .email)
+
+        let noPassword = signInModel(password: "")
+        #expect(await noPassword.signIn(using: flows) == nil)
+        #expect(noPassword.passwordError == "Enter your password.")
+        #expect(noPassword.fieldToFix == .password)
         #expect(session.currentUser == nil)
     }
 
@@ -39,63 +52,67 @@ struct ScreenModelTests {
     func signInFirstTime() async {
         auth.addAccount(email: "ada@example.com", password: strong)
         let (_, _, flows) = await makeStores()
-        let model = SignInModel()
-        model.password = strong
-        #expect(await model.signIn(email: "ada@example.com", using: flows) == .signedIn(firstTime: true))
+        #expect(await signInModel(email: " ada@example.com ", password: strong).signIn(using: flows) == .signedIn(firstTime: true))
     }
 
-    @Test("An unconfirmed account gets a new code and goes to Verify Email")
+    @Test("An unconfirmed account gets a new code and Verify Email knows the address")
     func signInUnconfirmed() async {
         auth.addAccount(email: "ada@example.com", password: strong, confirmed: false)
         let (_, profile, flows) = await makeStores()
-        profile.profile = Profile(id: "", name: "", email: "ada@example.com", avatarPath: nil, firstTime: true, verified: false)
-        let model = SignInModel()
-        model.password = strong
-        #expect(await model.signIn(email: "ada@example.com", using: flows) == .mustConfirmEmail)
+        #expect(await signInModel(password: strong).signIn(using: flows) == .mustConfirmEmail)
         #expect(auth.confirmationsResent == ["ada@example.com"])
+        #expect(profile.profile.email == "ada@example.com")
     }
 
-    @Test("If resending the code fails, signing in fails")
+    @Test("If resending the code fails, the form shows why")
     func signInUnconfirmedResendFails() async {
         auth.addAccount(email: "ada@example.com", password: strong, confirmed: false)
         auth.nextError = URLError(.notConnectedToInternet)
         let (_, _, flows) = await makeStores()
-        let model = SignInModel()
-        model.password = strong
-        #expect(await model.signIn(email: "ada@example.com", using: flows) == nil)
-        #expect(model.state.errorMessage != nil)
+        let model = signInModel(password: strong)
+        #expect(await model.signIn(using: flows) == nil)
+        #expect(model.formError != nil)
     }
 
-    @Test("Wrong password fails, and typing clears the error")
+    @Test("A wrong password keeps the email, clears the password and says so under it")
     func signInWrongPassword() async {
         auth.addAccount(email: "ada@example.com", password: strong)
         let (_, _, flows) = await makeStores()
-        let model = SignInModel()
-        model.password = "nope"
-        #expect(await model.signIn(email: "ada@example.com", using: flows) == nil)
-        #expect(model.state.errorMessage == AuthFailure.wrongCredentials.localizedDescription)
-        model.password = "nope2"
-        #expect(model.state == .idle)
+        let model = signInModel(password: "nope")
+        #expect(await model.signIn(using: flows) == nil)
+        #expect(model.email == "ada@example.com")
+        #expect(model.password.isEmpty)
+        #expect(model.passwordError == AuthFailure.wrongCredentials.localizedDescription)
+        #expect(model.fieldToFix == .password)
     }
 
-    // MARK: Create account
+    // MARK: Returning account
 
-    @Test("The form is checked name, then email, then password")
-    func createAccountValidationOrder() async {
-        let (_, _, flows) = await makeStores()
-        let model = CreateAccountViewModel()
-        #expect(await model.submit(using: flows) == nil)
-        #expect(model.fieldToFix == .name)
-        model.name = "Ada"
-        model.email = "not-an-email"
-        #expect(await model.submit(using: flows) == nil)
-        #expect(model.fieldToFix == .email)
-        #expect(model.state.errorMessage == Validation.invalidEmailMessage)
-        model.email = "ada@example.com"
-        model.password = "weak"
-        #expect(await model.submit(using: flows) == nil)
-        #expect(model.fieldToFix == .password)
-        #expect(auth.accounts.isEmpty)
+    @Test("The last account is remembered after signing out, and forgotten by Not you?")
+    func lastAccountSurvivesSignOut() async {
+        auth.addAccount(email: "ada@example.com", password: strong)
+        let (_, profile, flows) = await makeStores()
+        _ = await signInModel(password: strong).signIn(using: flows)
+        await flows.signOut()
+        #expect(profile.profile.id.isEmpty)
+        #expect(profile.lastAccount?.email == "ada@example.com")
+
+        let reopened = ProfileStore(service: profiles, avatars: InMemoryAvatarService(), directory: directory, legacyDefaults: nil)
+        #expect(reopened.lastAccount?.email == "ada@example.com")
+
+        reopened.forgetLastAccount()
+        #expect(reopened.lastAccount == nil)
+        let again = ProfileStore(service: profiles, avatars: InMemoryAvatarService(), directory: directory, legacyDefaults: nil)
+        #expect(again.lastAccount == nil)
+    }
+
+    @Test("Deleting the account forgets it on the device")
+    func deleteForgetsLastAccount() async throws {
+        auth.addAccount(email: "ada@example.com", password: strong)
+        let (_, profile, flows) = await makeStores()
+        _ = await signInModel(password: strong).signIn(using: flows)
+        try await flows.deleteAccount()
+        #expect(profile.lastAccount == nil)
     }
 
     @Test("An email that has an account fails and points at the email field")

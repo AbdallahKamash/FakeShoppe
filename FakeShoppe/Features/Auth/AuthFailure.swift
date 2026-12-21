@@ -23,12 +23,12 @@ nonisolated enum AuthFailure: Error, Equatable, LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .wrongCredentials: "Incorrect email or password."
-        case .emailNotConfirmed: "Please verify your email to continue."
-        case .emailInUse: "Email already in use."
+        case .wrongCredentials: "That email and password don't match. Check them and try again."
+        case .emailNotConfirmed: "Confirm your email first. We've sent you a new code."
+        case .emailInUse: "This email already has an account. Sign in instead?"
         case .invalidCode: "That code is wrong or has expired. Check the latest email, or send a new code."
         case .weakPassword: Validation.weakPasswordMessage
-        case .tooManyRequests: "Too many attempts. Please wait a minute and try again."
+        case .tooManyRequests: "Too many tries. Wait a minute, then try again."
         case .other(let message): message
         }
     }

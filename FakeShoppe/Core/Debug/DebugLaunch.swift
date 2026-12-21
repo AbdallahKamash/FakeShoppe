@@ -51,9 +51,8 @@ enum DebugLaunch {
         seed(shop)
 
         let authScreens: [String: Route] = [
-            "login": .login,
+            "signIn": .signIn,
             "createAccount": .createAccount,
-            "password": .password,
             "verifyEmail": .verifyEmail,
             "forgotPassword": .forgotPassword(email: demoProfile.email),
         ]
@@ -67,6 +66,13 @@ enum DebugLaunch {
             router.replaceWith(.start)
         case ("welcome", _, _):
             router.replaceWith(.welcome)
+        case ("signInReturning", _, _):
+            // Someone signed in here before and has signed out since.
+            profiles.profile = Profile(id: "demo-ada", name: demoProfile.name, email: demoProfile.email,
+                                       avatarPath: nil, firstTime: false, verified: true)
+            profiles.clear()
+            router.replaceWith(.start)
+            router.push(.signIn)
         case ("resetPassword", _, _):
             router.replaceWith(.start)
             router.showOnTopOfRoot(.resetPassword)

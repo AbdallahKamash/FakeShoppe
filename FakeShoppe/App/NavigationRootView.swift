@@ -20,9 +20,8 @@ struct NavigationRootView: View {
     private func screen(for route: Route) -> some View {
         switch route {
         case .start: StartView()
-        case .login: LoginView()
+        case .signIn: SignInView()
         case .createAccount: CreateAccountView()
-        case .password: PasswordView()
         case .homepage: HomepageView()
         case .profile: ProfileView()
         case .forgotPassword(let email): ForgotPasswordView(email: email)
@@ -46,7 +45,7 @@ struct NavigationRootView: View {
         switch route {
         case .start, .homepage, .welcome, .profile, .resetPassword:
             return true
-        case .login, .createAccount, .password, .forgotPassword, .verifyEmail, .product:
+        case .signIn, .createAccount, .forgotPassword, .verifyEmail, .product:
             return false
         }
     }

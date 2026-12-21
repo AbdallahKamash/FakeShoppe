@@ -7,20 +7,45 @@ import Foundation
 
 /// Input rules shared by the auth screens, kept free of UI so they can be unit tested.
 nonisolated enum Validation {
-    static let weakPasswordMessage = "Password must be 8+ characters, include upper/lowercase letters, a number, and a special character."
-    static let invalidEmailMessage = "Please enter a valid email address."
+    static let weakPasswordMessage = "Your password needs 8+ characters, upper and lower case, a number and a symbol."
+    static let invalidEmailMessage = "Enter a full email, like name@example.com."
 
     // Computed: Regex isn't Sendable, and a literal is built at compile time anyway.
     private static var emailRegex: Regex<Substring> { #/[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/# }
 
-    /// The sign-up strength rule: 8+ characters with an uppercase letter, a lowercase
-    /// letter, a number and a special character. Matches Supabase's password policy.
+    /// One part of the sign-up strength rule, which matches Supabase's password
+    /// policy (`supabase/config.jsonc`: 8+ characters, lower and upper case, digits, symbols).
+    enum PasswordRule: CaseIterable, Sendable {
+        case length, mixedCase, digit, symbol
+
+        /// Short, for the checklist under the field.
+        var label: String {
+            switch self {
+            case .length: "8+ characters"
+            case .mixedCase: "Upper and lower case"
+            case .digit: "A number"
+            case .symbol: "A symbol"
+            }
+        }
+
+        func isMet(by password: String) -> Bool {
+            switch self {
+            case .length: password.count >= 8
+            case .mixedCase: password.range(of: "[A-Z]", options: .regularExpression) != nil
+                && password.range(of: "[a-z]", options: .regularExpression) != nil
+            case .digit: password.range(of: "[0-9]", options: .regularExpression) != nil
+            case .symbol: password.range(of: "[^A-Za-z0-9]", options: .regularExpression) != nil
+            }
+        }
+    }
+
+    /// The rules `password` doesn't meet yet, in checklist order.
+    static func unmetRules(_ password: String) -> [PasswordRule] {
+        PasswordRule.allCases.filter { !$0.isMet(by: password) }
+    }
+
     static func isStrongPassword(_ password: String) -> Bool {
-        password.count >= 8
-            && password.range(of: "[A-Z]", options: .regularExpression) != nil
-            && password.range(of: "[a-z]", options: .regularExpression) != nil
-            && password.range(of: "[0-9]", options: .regularExpression) != nil
-            && password.range(of: "[^A-Za-z0-9]", options: .regularExpression) != nil
+        unmetRules(password).isEmpty
     }
 
     static func isValidEmail(_ email: String) -> Bool {

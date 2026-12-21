@@ -8,10 +8,9 @@ import Foundation
 /// Codable, so a navigation path can be saved and restored (Phase 6 adds per-tab paths).
 nonisolated enum Route: Hashable, Codable, Sendable {
     case start
-    case login
+    case signIn
     case createAccount
     case verifyEmail
-    case password
     /// Carries the account's email, so the screen doesn't depend on whatever profile is loaded.
     case forgotPassword(email: String)
     case resetPassword

@@ -24,7 +24,7 @@ struct AppErrorTests {
     func knownAuthFailure() {
         let error = AppError(AuthFailure.wrongCredentials)
         #expect(error == .auth(.wrongCredentials))
-        #expect(error.message == "Incorrect email or password.")
+        #expect(error.message == "That email and password don't match. Check them and try again.")
     }
 
     @Test("Raw backend or system text never becomes the message")
