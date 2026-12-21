@@ -80,7 +80,6 @@ The only fake part is payment, and it says so plainly.
 - Orders use the statuses placed → packed → shipped → out for delivery → delivered.
 
 **Still undecided** (each has a plan step that decides it)
-- Visual direction: step 1.5.
 - Backend scope: step 1.10.
 - Sign-in methods: step 1.11.
 - Checkout depth: step 1.12.
@@ -91,7 +90,7 @@ The only fake part is payment, and it says so plainly.
 ## Brand Commitments
 
 - **Name:** FakeShoppe. The name is a deliberate joke that tells reviewers it's a demo; the product itself should still look and work like a real store.
-- **Current identity:** a blue brand color (`#0052FF` in light mode, `#A3BFFF` in dark), with Raleway and Nunito Sans. Whether this is kept or replaced is decided in step 1.5.
+- **Visual direction:** "Carrier bag" (chosen 2026-12-21). The shop's bag is the identity: one bold cobalt field, and a Bag that fills as you shop. Details live in `docs/redesign/direction.md`; the old blue, Raleway and Nunito Sans are not commitments.
 - **Credit:** the app is "by Abdallah Kamash". Where that credit lives (start screen vs About) is decided in step 5.12.
 
 ## Evidence on Hand
