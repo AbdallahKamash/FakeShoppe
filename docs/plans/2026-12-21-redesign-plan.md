@@ -608,7 +608,7 @@ Record each step's state, its failure states and its exits.
 5.14 **Save onboarding preferences.**
 - `profiles.favorite_categories text[]` and `notifications_opt_in bool` (migration). They drive the 7.8 ranking.
 - *Done when:* "Picked for you" changes with the choices.
-- ✅ *Done* (`cfd5cd0`). The migration `20261221150000_onboarding_preferences` is on the local stack only; production is approved by the owner (2026-12-21) but not yet applied.
+- ✅ *Done* (`cfd5cd0`). The migration `20261221150000_onboarding_preferences` was applied to production on 2026-12-21 with the Supabase CLI after the owner's approval; the advisors show only the documented warnings.
 
 5.15 **Polish the session at launch.**
 - Show `LaunchView` only if the session check takes more than 300 ms. A brand mark with no spinner flash on fast paths.
