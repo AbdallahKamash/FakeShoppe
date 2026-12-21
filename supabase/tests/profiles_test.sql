@@ -99,4 +99,21 @@ set local role anon;
 select pg_temp.check((select count(*) = 0 from storage.objects where bucket_id = 'avatars'), 'anon sees no avatars');
 reset role;
 
+-- 5.14 onboarding preferences
+select pg_temp.check((select favorite_categories = '{}' and not notifications_opt_in from public.profiles
+                      where id = '22222222-2222-2222-2222-222222222222'),
+                     'a new profile starts with no favourite categories and notifications off');
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+update public.profiles set favorite_categories = '{Shoes,Shirts,Shoes}', notifications_opt_in = true
+  where id = '11111111-1111-1111-1111-111111111111';
+reset role;
+select pg_temp.check((select favorite_categories = '{Shoes,Shirts}' and notifications_opt_in from public.profiles
+                      where id = '11111111-1111-1111-1111-111111111111'),
+                     'a user saves their own preferences; duplicates are dropped and the order kept');
+select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select pg_temp.check(pg_temp.fails($$update public.profiles set favorite_categories = '{Spaceships}'
+                                     where id = '11111111-1111-1111-1111-111111111111'$$),
+                     'an unknown category is refused');
+reset role;
+
 rollback;

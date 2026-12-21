@@ -9,6 +9,8 @@ import SwiftUI
 import Combine
 
 struct ShopView: View {
+    @Environment(ProfileStore.self) private var profileStore
+
     var body: some View {
         ScrollView {
             // A plain VStack: with only a few sections there's little to gain from laziness, and a
@@ -46,7 +48,7 @@ struct ShopView: View {
                         .accessibilityHidden(true)
                     Spacer()
                 }
-                ProductScroller(items: Catalog.justForYou)
+                ProductScroller(items: Catalog.pickedForYou(favorites: profileStore.profile.favoriteCategories))
                 
             }.padding(.bottom, 50)
         }

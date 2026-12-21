@@ -54,6 +54,8 @@ final class InMemoryProfileService: ProfileService {
         if changes.clearsLegacyImage { row.image = nil }
         row.updatedAt = Date.now.formatted(.iso8601) + "-\(sentUpdates.count)"
         if let firstTime = changes.firstTime { row.firstTime = firstTime }
+        if let favorites = changes.favoriteCategories { row.favoriteCategories = favorites }
+        if let optIn = changes.notificationsOptIn { row.notificationsOptIn = optIn }
         rows[id] = row
     }
 }

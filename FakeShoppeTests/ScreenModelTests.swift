@@ -319,12 +319,31 @@ struct ScreenModelTests {
         let (_, profile, _) = await makeStores()
         try await profile.load(for: user)
         let model = WelcomeModel()
-        #expect(await model.finish(using: profile))
+        model.toggle("Shoes"); model.toggle("Bags"); model.toggle("Shoes"); model.toggle("Hats")
+        #expect(model.favorites == ["Bags", "Hats"])
+        #expect(await model.finish(notificationsOptIn: true, using: profile))
         #expect(profile.profile.firstTime == false)
+        #expect(profile.profile.favoriteCategories == ["Bags", "Hats"])
+        #expect(profile.profile.notificationsOptIn)
+        let sent = try #require(profiles.sentUpdates.last)
+        let json = try #require(try JSONSerialization.jsonObject(with: sent) as? [String: Any])
+        #expect(json["favorite_categories"] as? [String] == ["Bags", "Hats"])
+        #expect(json["notifications_opt_in"] as? Bool == true)
 
         profiles.nextError = URLError(.timedOut)
         #expect(await model.finish(using: profile) == false)
-        #expect(model.state.errorMessage == "There was a problem, try again.")
+        #expect(model.state.errorMessage == AppError.timedOut.message)
+    }
+
+    @Test("Skipping onboarding finishes it without touching the preferences")
+    func welcomeSkip() async throws {
+        let user = AuthUser(id: "user-1", email: "ada@example.com", isEmailConfirmed: true, name: "Ada")
+        auth.sessionUser = user
+        let (_, profile, _) = await makeStores()
+        try await profile.load(for: user)
+        #expect(await WelcomeModel().finish(notificationsOptIn: nil, using: profile))
+        let body = try #require(profiles.sentUpdates.last)
+        #expect(String(data: body, encoding: .utf8) == #"{"firstTime":false}"#)
     }
 
     // MARK: Email links

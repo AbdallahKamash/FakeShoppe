@@ -12,22 +12,31 @@ nonisolated struct ProfileChanges: Encodable, Equatable, Sendable {
     var name: String?
     var firstTime: Bool?
     var avatarPath: String?
+    var favoriteCategories: [String]?
+    var notificationsOptIn: Bool?
     /// Sends `image: null`, removing a base64 photo once it has been moved to Storage.
     var clearsLegacyImage = false
     /// Sends `avatar_path: null`, after the photo is removed from Storage.
     var clearsAvatar = false
 
-    var isEmpty: Bool { name == nil && firstTime == nil && avatarPath == nil && !clearsLegacyImage && !clearsAvatar }
+    var isEmpty: Bool {
+        name == nil && firstTime == nil && avatarPath == nil && favoriteCategories == nil
+            && notificationsOptIn == nil && !clearsLegacyImage && !clearsAvatar
+    }
 
     enum CodingKeys: String, CodingKey {
         case name, firstTime, image
         case avatarPath = "avatar_path"
+        case favoriteCategories = "favorite_categories"
+        case notificationsOptIn = "notifications_opt_in"
     }
 
     func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(firstTime, forKey: .firstTime)
+        try container.encodeIfPresent(favoriteCategories, forKey: .favoriteCategories)
+        try container.encodeIfPresent(notificationsOptIn, forKey: .notificationsOptIn)
         if clearsAvatar {
             try container.encodeNil(forKey: .avatarPath)
         } else {
@@ -47,6 +56,8 @@ extension Profile {
                 email: email,
                 avatarPath: changes.clearsAvatar ? nil : (changes.avatarPath ?? avatarPath),
                 firstTime: changes.firstTime ?? firstTime,
-                verified: verified)
+                verified: verified,
+                favoriteCategories: changes.favoriteCategories ?? favoriteCategories,
+                notificationsOptIn: changes.notificationsOptIn ?? notificationsOptIn)
     }
 }

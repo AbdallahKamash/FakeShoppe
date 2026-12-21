@@ -3,6 +3,7 @@
 //  FakeShoppeTests
 //
 
+import Foundation
 import Testing
 @testable import FakeShoppe
 
@@ -73,5 +74,25 @@ struct CatalogTests {
         let tee = try #require(Catalog.item(id: "item1"))
         #expect(tee.price == 19.99)
         #expect(tee.name == "Classic White T-Shirt")
+    }
+
+    @Test("Picked for you leads with the chosen categories, taking turns, then the editors' picks")
+    func pickedForYou() {
+        #expect(Catalog.pickedForYou(favorites: []) == Catalog.justForYou)
+        #expect(Catalog.pickedForYou(favorites: ["Not a category"]) == Catalog.justForYou)
+
+        let picked = Catalog.pickedForYou(favorites: ["Shoes", "Bags"], limit: 6)
+        #expect(picked.count == 6)
+        #expect(picked.map(\.category) == ["Shoes", "Bags", "Shoes", "Bags", "Shoes", "Bags"])
+        #expect(Set(picked.map(\.id)).count == picked.count)
+        #expect(Catalog.pickedForYou(favorites: ["Shoes"]) != Catalog.pickedForYou(favorites: ["Hats"]))
+    }
+
+    @Test("A profile saved before onboarding existed still loads, with no preferences")
+    func oldProfileDecodes() throws {
+        let json = #"{"id":"u","name":"Ada","email":"a@b.co","firstTime":false,"verified":true}"#
+        let profile = try JSONDecoder().decode(Profile.self, from: Data(json.utf8))
+        #expect(profile.favoriteCategories.isEmpty)
+        #expect(profile.notificationsOptIn == false)
     }
 }

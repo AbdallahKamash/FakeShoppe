@@ -38,6 +38,32 @@ nonisolated enum Catalog {
     static let mostPopular = collection("most-popular")
     static let justForYou = collection("picked-for-you")
 
+    /// "Picked for you": products from the categories chosen in onboarding first
+    /// (new and trending ones before the rest, taking turns between categories),
+    /// then the editors' picks. Without choices it is the editors' picks.
+    static func pickedForYou(favorites: [String], limit: Int = 12) -> [Item] {
+        let liked = favorites.filter { categories.contains($0) }
+        guard !liked.isEmpty else { return justForYou }
+        let featured = Set((newItems + topProducts + mostPopular).map(\.id))
+        let queues = liked.map { category in
+            items(in: category).enumerated()
+                .sorted { (featured.contains($0.element.id) ? 0 : 1, $0.offset) < (featured.contains($1.element.id) ? 0 : 1, $1.offset) }
+                .map(\.element)
+        }
+        var picked: [Item] = []
+        var round = 0
+        while picked.count < limit, queues.contains(where: { round < $0.count }) {
+            for queue in queues where round < queue.count && picked.count < limit {
+                picked.append(queue[round])
+            }
+            round += 1
+        }
+        for item in justForYou where picked.count < limit && !picked.contains(item) {
+            picked.append(item)
+        }
+        return picked
+    }
+
     private static func collection(_ slug: String) -> [Item] {
         file.collections.first { $0.slug == slug }?.productIds.compactMap(item(id:)) ?? []
     }

@@ -18,6 +18,8 @@ nonisolated struct ProfileRow: Codable, Equatable, Sendable {
     var image: String?
     var firstTime: Bool
     var verified: Bool
+    var favoriteCategories: [String] = []
+    var notificationsOptIn = false
     /// When the row last changed, as the server wrote it. Used only to tell whether
     /// the cached photo is current, so it is kept as the server's text.
     var updatedAt: String?
@@ -26,15 +28,18 @@ nonisolated struct ProfileRow: Codable, Equatable, Sendable {
         case id, name, email, image, firstTime, verified
         case avatarPath = "avatar_path"
         case updatedAt = "updated_at"
+        case favoriteCategories = "favorite_categories"
+        case notificationsOptIn = "notifications_opt_in"
     }
 
     /// The columns the app reads.
-    static let columns = "id, name, email, avatar_path, image, firstTime, verified, updated_at"
+    static let columns = "id, name, email, avatar_path, image, firstTime, verified, updated_at, favorite_categories, notifications_opt_in"
 }
 
 extension Profile {
     nonisolated init(_ row: ProfileRow) {
         self.init(id: row.id, name: row.name, email: row.email, avatarPath: row.avatarPath,
-                  firstTime: row.firstTime, verified: row.verified)
+                  firstTime: row.firstTime, verified: row.verified,
+                  favoriteCategories: row.favoriteCategories, notificationsOptIn: row.notificationsOptIn)
     }
 }
