@@ -13,12 +13,24 @@ import Foundation
 /// resetPassword, welcome, shop, search, wishlist, cart, profile, settings, product,
 /// gallery (the design-system gallery).
 /// Always `nil` in Release builds.
+///
+/// `-DebugOffline YES` makes the app act as if it had no network, to check the
+/// offline banner without airplane mode. It works alone or with `-DebugScreen`.
 enum DebugLaunch {
     static var screen: String? {
         #if DEBUG
         UserDefaults.standard.string(forKey: "DebugScreen")
         #else
         nil
+        #endif
+    }
+
+    /// Whether to report the network as offline (`-DebugOffline YES`). Always false in Release.
+    static var forcesOffline: Bool {
+        #if DEBUG
+        UserDefaults.standard.bool(forKey: "DebugOffline")
+        #else
+        false
         #endif
     }
 

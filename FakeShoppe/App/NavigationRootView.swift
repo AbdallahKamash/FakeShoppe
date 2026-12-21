@@ -14,6 +14,8 @@ struct NavigationRootView: View {
     @Environment(AuthCoordinator.self) private var auth
     @Environment(ShopStore.self) private var shop
     @State private var didFinishAuthCheck = false
+    /// Whether the network is reachable, for the offline banner over the tabs.
+    @State private var connectivity = ConnectivityStore.forLaunch()
     /// The tab open when the app was last left, restored on a warm launch. App-wide
     /// rather than per window: iOS drops window state when the app is force-quit.
     @AppStorage("lastTab") private var lastTab = HomeTab.shop.rawValue
@@ -73,6 +75,10 @@ struct NavigationRootView: View {
             } else if router.root == .homepage {
                 // Each tab holds its own stack, so pushed screens keep the tab bar.
                 HomepageView()
+                    // Only over the tabs: the shop works offline from saved data,
+                    // but signing in needs the network, so "showing saved items"
+                    // wouldn't be true on those screens.
+                    .offlineBanner(isOffline: !connectivity.isOnline)
             } else {
                 NavigationStack(path: $router.authPath) {
                     screen(for: router.root)
@@ -84,6 +90,8 @@ struct NavigationRootView: View {
                 }
             }
         }
+        .environment(connectivity)
+        .onAppear { connectivity.start() }
         .onChange(of: session.pendingPasswordRecovery, initial: true) { _, pending in
             guard pending else { return }
             router.whenReady {
