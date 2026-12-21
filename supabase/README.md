@@ -17,17 +17,18 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 |---|---|---|
 | `20261220225900_baseline_profiles.sql` | The `profiles` table and its policies as they were before migrations existed | Yes (made in the dashboard; not in the migration history) |
 | `20261220225906_create_delete_user_function.sql` | `delete_user()` for Settings > Delete Account | Yes |
-| `20261221100000_profile_columns.sql` | `name`/`email` not null; `avatar_path`, `created_at`, `updated_at` | No |
-| `20261221100100_profiles_from_auth.sql` | The server creates profile rows and keeps `email` and `verified` in step with the account | No |
-| `20261221100200_profiles_rls.sql` | Own row only; clients may update just `name`, `firstTime`, `avatar_path`, `image` | No |
-| `20261221100300_avatars_bucket.sql` | Private `avatars` bucket; each user reads and writes only `<their id>/avatar.jpg` | No |
-| `20261221110000_catalog_tables.sql` | `categories`, `products`, `product_images`, `product_variants`; read by anyone, written only by the service role | No |
-| `20261221110100_merchandising.sql` | `collections` and `promotions` behind the shop's rails and flash sale; `product_prices` view | No |
-| `20261221120000_bag_and_wishlist.sql` | `bag_items` and `wishlist_items`, own rows only | No |
-| `20261221120100_orders.sql` | `orders` and `order_items` (read own, never written directly) and `promo_codes` | No |
-| `20261221120200_place_order.sql` | `place_order(address, promo_code)`: prices, stock, promo, shipping and the order in one transaction | No |
-| `20261221120300_order_progression.sql` | A `pg_cron` job moves demo orders to delivered over 15 minutes | No |
-| `20261221120400_harden_delete_user.sql` | `delete_user()` also clears the bag, wishlist and order addresses | No |
+| `20261221100000_profile_columns.sql` | `name`/`email` not null; `avatar_path`, `created_at`, `updated_at` | Yes |
+| `20261221100100_profiles_from_auth.sql` | The server creates profile rows and keeps `email` and `verified` in step with the account | Yes |
+| `20261221100200_profiles_rls.sql` | Own row only; clients may update just `name`, `firstTime`, `avatar_path`, `image` | Yes |
+| `20261221100300_avatars_bucket.sql` | Private `avatars` bucket; each user reads and writes only `<their id>/avatar.jpg` | Yes |
+| `20261221110000_catalog_tables.sql` | `categories`, `products`, `product_images`, `product_variants`; read by anyone, written only by the service role | Yes |
+| `20261221110100_merchandising.sql` | `collections` and `promotions` behind the shop's rails and flash sale; `product_prices` view | Yes |
+| `20261221120000_bag_and_wishlist.sql` | `bag_items` and `wishlist_items`, own rows only | Yes |
+| `20261221120100_orders.sql` | `orders` and `order_items` (read own, never written directly) and `promo_codes` | Yes |
+| `20261221120200_place_order.sql` | `place_order(address, promo_code)`: prices, stock, promo, shipping and the order in one transaction | Yes |
+| `20261221120300_order_progression.sql` | A `pg_cron` job moves demo orders to delivered over 15 minutes | Yes |
+| `20261221120400_harden_delete_user.sql` | `delete_user()` also clears the bag, wishlist and order addresses | Yes |
+| `20261221130000_renew_flash_sale.sql` | A `pg_cron` job restarts the demo flash sale for 24 hours whenever it ends | Yes |
 
 ## Seed
 
@@ -37,6 +38,14 @@ in step: `python3 scripts/generate_seed.py && git diff --exit-code supabase/seed
 reads the same JSON, so the two catalogs can't drift apart. Product photos aren't
 in the seed yet (the licensed stock from `docs/redesign/imagery.md` isn't
 downloaded); the app shows category symbols until they are.
+
+## Production
+
+All migrations were applied to production (`bpsowhqurvvshfifqmat`) on
+2026-12-21 with the owner's go-ahead, and its migration history uses the same
+versions as the files here. The catalog in `seed.sql` was loaded there once by
+hand (seeds don't run on hosted projects); after editing `catalog.json`, load the
+changes there deliberately.
 
 ## Accepted advisor warnings
 
@@ -49,6 +58,15 @@ can call. Both are deliberate:
 
 Both act only on `auth.uid()`, take no user id, set `search_path = ''` and use
 schema-qualified names. `anon` can't call either.
+
+Two more, also accepted:
+
+- **`promo_codes` has RLS on but no policies** (info). Deliberate: clients never
+  read it; only `place_order()` looks codes up.
+- **Leaked password protection is off.** It needs the Pro plan and this project
+  stays on the free plan (owner's decision, 2026-12-21). Passwords still need 8+
+  characters with upper and lower case, a digit and a symbol, and email
+  confirmation is on.
 
 ## Local stack
 

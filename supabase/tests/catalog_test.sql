@@ -48,4 +48,10 @@ select pg_temp.check(pg_temp.fails_as('authenticated', $$update public.promotion
 select pg_temp.check((select count(*) > 0 from public.products where name % 'hodie'),
                      'trigram search finds "hoodie" from a typo');
 
+update public.promotions set starts_at = now() - interval '2 days', ends_at = now() - interval '1 day' where slug = 'flash-sale';
+select public.renew_flash_sale();
+select pg_temp.check((select ends_at > now() + interval '23 hours' from public.promotions where slug = 'flash-sale'),
+                     'an ended flash sale restarts for 24 hours');
+select pg_temp.check((select count(*) = 1 from cron.job where jobname = 'renew-flash-sale'), 'the renewal job is scheduled');
+
 rollback;
