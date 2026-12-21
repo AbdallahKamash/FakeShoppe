@@ -38,9 +38,9 @@ Findings A (an update cleared the photo) and B (booleans sent as strings) are fi
 | Check | Result |
 |---|---|
 | Swift 6, zero warnings | Pass. A clean Debug build-for-testing, the Release build and the Demo build all have zero compiler warnings. |
-| Tests | Pass. The full suite is 103/103: 99 unit tests and 4 UI tests, run once on the iPhone 17e with parallel testing off. The plan's "41 existing tests" all still run, with a number of new ones added. |
+| Tests | Pass. The result bundle holds 103 test cases, 4 of them UI tests, and all 103 pass. One run on the iPhone 17e, with parallel testing off. Phase 2 ended at 56; Phase 3 moved those tests to the new types and added more. They haven't been matched one-to-one against the plan's original 41. |
 | No `do`/`catch` in views | Pass. Nothing matches in `*View.swift` or `App/`. |
-| swiftui-pro review, no high findings | Pass after fixes, **but the review was partial** (see below). |
+| swiftui-pro full review, no high findings | **Partial.** A partial review found one high finding, which is fixed; a full review hasn't been run. Your call whether that's enough to merge. |
 
 ### The swiftui-pro review: what it covered
 
@@ -57,7 +57,14 @@ Left open, each with an owner:
 - `ForEach(texts.indices, id: \.self)` on Welcome, over a fixed array → Phase 5.13 (Welcome rebuild).
 - The Supabase publishable key is committed in `Config/Shared.xcconfig`. It's meant to ship in the app and row-level security protects the data, so this is not a secret. Phase 4 reviews the RLS policies.
 
+## Skills the plan names that weren't run
+
+- **`impeccable clarify` (3.13).** The new error copy in `AppError` and the screen models was written by hand without it. Phase 5.10 rewrites the recovery copy anyway.
+- **`offline-first-design` (3.14).** The file storage follows the plan's own description, without that skill's review.
+
 ## Not verified
+
+- The built Info.plist has the right Supabase URL and key in Debug and Release (checked with `plutil`). But nothing has used them at runtime since 3.16, because every run used the Demo build or `-DebugScreen`.
 
 - Findings A and B are checked against the in-memory fake only, not the live Supabase project.
 - The move from UserDefaults to files is unit-tested, but hasn't been run on an install that has real old data. Every run here used `-DebugScreen` or Demo, which skip the move, because a live launch reaches the real project.
