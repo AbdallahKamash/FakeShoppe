@@ -9,7 +9,8 @@ import SwiftUI
 /// Debug-only: every design-system token and component on one screen, with
 /// switches for appearance and text size. Open it with `-DebugScreen gallery`.
 struct DesignSystemGalleryView: View {
-    @State private var scheme: ColorScheme = .light
+    /// nil follows the system appearance.
+    @State private var scheme: ColorScheme?
     @State private var textSize: DynamicTypeSize = .large
     @State private var name = "Ada Lovelace"
     @State private var email = "ada@"
@@ -58,8 +59,9 @@ struct DesignSystemGalleryView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Picker("Appearance", selection: $scheme) {
-                        Label("Light", systemImage: "sun.max").tag(ColorScheme.light)
-                        Label("Dark", systemImage: "moon").tag(ColorScheme.dark)
+                        Label("System", systemImage: "circle.lefthalf.filled").tag(ColorScheme?.none)
+                        Label("Light", systemImage: "sun.max").tag(ColorScheme?.some(.light))
+                        Label("Dark", systemImage: "moon").tag(ColorScheme?.some(.dark))
                     }
                     .pickerStyle(.menu)
                 }
