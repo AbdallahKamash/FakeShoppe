@@ -26,9 +26,7 @@ struct WishlistView: View {
                 List {
                     Section {
                         ForEach(shop.wishlistItems) { item in
-                            Button {
-                                router.push(.product(id: item.id))
-                            } label: {
+                            NavigationLink(value: TabRoute.product(id: item.id)) {
                                 ProductRow(item: item)
                             }
                             .swipeActions(edge: .trailing) {

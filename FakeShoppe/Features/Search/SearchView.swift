@@ -29,9 +29,8 @@ struct SearchView: View {
                 List {
                     Section {
                         ForEach(results) { item in
-                            Button {
-                                router.push(.product(id: item.id))
-                            } label: {
+                            // A value link: native row highlight and chevron, same typed path.
+                            NavigationLink(value: TabRoute.product(id: item.id)) {
                                 ProductRow(item: item)
                             }
                         }
@@ -49,9 +48,9 @@ struct SearchView: View {
         }
         .navigationTitle("Search")
         .navigationBarTitleDisplayMode(.large)
-        // The system search field. In a tab with the search role, iOS places it
-        // in the tab bar and handles the keyboard, clear and cancel buttons itself.
-        // Always shown: hidden until a pull-down, people didn't find it on this tab.
+        // The system search field, in the navigation bar's drawer and always shown:
+        // with the default placement it stayed hidden until a pull-down. iOS handles
+        // the keyboard, clear and cancel buttons itself.
         .searchable(text: $router.searchQuery,
                     placement: .navigationBarDrawer(displayMode: .always),
                     prompt: "Products or categories")

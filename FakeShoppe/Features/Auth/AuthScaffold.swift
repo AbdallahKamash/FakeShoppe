@@ -103,9 +103,11 @@ final class KeyboardWatch {
             forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main
         ) { note in
             guard let end = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-            let screenHeight = (note.object as? UIScreen)?.bounds.height ?? end.maxY
-            let height = max(0, screenHeight - end.minY)
-            MainActor.assumeIsolated { KeyboardWatch.shared.height = height }
+            let screen = note.object as? UIScreen
+            MainActor.assumeIsolated {
+                let screenHeight = screen?.bounds.height ?? end.maxY
+                KeyboardWatch.shared.height = max(0, screenHeight - end.minY)
+            }
         }
     }
 

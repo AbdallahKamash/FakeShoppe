@@ -34,6 +34,9 @@ final class FakeShoppeUITests: XCTestCase {
 
         let tabBar = app.tabBars.firstMatch
         XCTAssertTrue(tabBar.waitForExistence(timeout: 10), "The tab bar did not appear")
+        // VoiceOver hears how many items the cart holds, not just "Cart".
+        let cartValue = tabBar.buttons["Cart"].value as? String ?? ""
+        XCTAssertTrue(cartValue.contains("item"), "The Cart tab has no spoken count: \"\(cartValue)\"")
 
         // Wishlist → a product.
         let saved = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Black Oversized Tee'")).firstMatch

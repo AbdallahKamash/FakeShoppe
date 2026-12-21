@@ -80,7 +80,8 @@ struct SettingsView: View {
 
             Section {
                 LabeledContent("Version", value: appVersion)
-                NavigationLink("Photo Credits") { PhotoCreditsView() }
+                // A typed route, so the tab's path knows it is showing (pop to root, restore).
+                NavigationLink("Photo Credits", value: TabRoute.photoCredits)
             } header: {
                 Text("About")
             } footer: {

@@ -92,9 +92,18 @@ struct NavigationRootView: View {
         }
         .environment(connectivity)
         .onAppear { connectivity.start() }
+        // The session is shared by every window (iPad, iPhone Duo): signing out in one
+        // sends the others back to Start too, instead of leaving them in the shop.
+        .onChange(of: session.authState) { _, state in
+            guard didFinishAuthCheck, DebugLaunch.screen == nil,
+                  state == .unauthenticated, router.root == .homepage else { return }
+            router.replaceWith(.start)
+        }
         .onChange(of: session.pendingPasswordRecovery, initial: true) { _, pending in
             guard pending else { return }
             router.whenReady {
+                // Another window may have handled it already.
+                guard session.pendingPasswordRecovery else { return }
                 // Idempotent: the recovery event and the link handler can both set the flag.
                 router.showOnTopOfRoot(.resetPassword)
                 session.pendingPasswordRecovery = false

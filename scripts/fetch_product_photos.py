@@ -62,6 +62,20 @@ HINTS = {  # nudges searches toward product shots on a plain ground
 }
 
 
+# What a photo's description must mention to be this kind of product at all. Search
+# results drift to street lights and waterfalls once the good matches run out.
+SUBJECT = {
+    "shirts": r"shirt|tee|blouse|polo|top|henley|flannel|sweater|jersey",
+    "pants": r"pants|trousers|jeans|denim|shorts|joggers|chinos|leggings|sweatpants|slacks",
+    "hoodies": r"hoodie|hooded|sweatshirt|sweater|pullover|fleece|jumper",
+    "shoes": r"shoes?|sneakers?|boots?|loafers?|sandals?|trainers?|heels?|slippers?|footwear|espadrilles?|clogs?",
+    "bags": r"bag|bags|backpack|tote|duffel|duffle|purse|handbag|satchel|briefcase|pouch|rucksack|luggage",
+    "watches": r"watch|watches|wristwatch|chronograph|timepiece",
+    "hats": r"hat|hats|cap|caps|beanie|fedora|beret|visor|snapback",
+    "accessories": r"sunglasses|glasses|belt|scarf|gloves?|wallet|socks?|tie|necklace|bracelet|ring|umbrella|earrings?|jewel\w*|keychain|bandana",
+}
+
+
 def api_key():
     key = os.environ.get("PEXELS_API_KEY") or (KEY_FILE.read_text().strip() if KEY_FILE.exists() else "")
     if not key:
@@ -77,12 +91,15 @@ def search(key, query):
         return json.load(response)["photos"]
 
 
-def pick(photos, used, skipped):
+def pick(photos, used, skipped, category="", allow_brands=False):
+    subject = re.compile(rf"\b({SUBJECT[category]})\b", re.I) if category in SUBJECT else None
     for photo in photos:
         if str(photo["id"]) in used or str(photo["id"]) in skipped:
             continue
         alt = photo.get("alt") or ""
-        if PEOPLE.search(alt) or BRANDS.search(alt):
+        if PEOPLE.search(alt) or (BRANDS.search(alt) and not allow_brands):
+            continue
+        if subject and not subject.search(alt):
             continue
         return photo
     return None
@@ -175,6 +192,7 @@ def main():
     parser.add_argument("--skip-photo", default="", help="comma-separated photo ids to avoid, for example rejected ones")
     parser.add_argument("--plain", action="store_true",
                         help="search for plain product shots on a white ground, then flat lays")
+    parser.add_argument("--allow-brands", action="store_true", help="keep photos whose description names a brand")
     args = parser.parse_args()
 
     unsplash = args.provider == "unsplash"
@@ -207,7 +225,7 @@ def main():
             queries = [query, product["name"]]
         photo = None
         for q in queries:
-            photo = pick(find(q), used, skipped)
+            photo = pick(find(q), used, skipped, product["category"], args.allow_brands)
             if photo:
                 break
         if not photo:

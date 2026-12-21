@@ -68,9 +68,12 @@ struct HomepageView: View {
             } else {
                 ContentUnavailableView("Item not found", systemImage: "shippingbox",
                                        description: Text("This product is no longer available."))
+                    .navigationTitle("Not Found")
             }
         case .settings:
             SettingsView()
+        case .photoCredits:
+            PhotoCreditsView()
         }
     }
 }

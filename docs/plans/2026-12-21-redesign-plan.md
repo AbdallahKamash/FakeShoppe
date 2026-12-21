@@ -648,7 +648,7 @@ Record each step's state, its failure states and its exits.
 6.3 **Tap the active tab to go home.**
 - Tapping the selected tab pops to root, then scrolls to top (system behavior).
 - *Done when:* it matches Photos and the App Store.
-- ✅ *Done (2026-12-21).* Tapping the open tab pops to its first screen; tapping again there scrolls it to the top (`Router.scrollToTopRequests`, `scrollsToTop(on:)` on each tab's scroll view; Lists scroll to their first section, marked `ScrollTop.id`). Checked on the iPhone 17e in Shop and Search. Lists stop at their first row, so a small section header such as "15 results" stays just out of view.
+- ✅ *Done (2026-12-21).* Tapping the open tab pops to its first screen; tapping again there scrolls it to the top (`Router.scrollToTopRequests`, `scrollsToTop(on:)` on each tab's scroll view; Lists scroll to their first section, marked `ScrollTop.id`). Checked on the iPhone 17e in Shop and Search. Lists stop at their first row, so a small section header such as "15 results" stays just out of view. The large title doesn't grow back until the next pull-down.
 
 6.4 **Restore state.**
 - Persist the selected tab and the stack paths (Codable) in `@SceneStorage`.
@@ -672,7 +672,7 @@ Record each step's state, its failure states and its exits.
 - Settings opens as a pushed screen in the Account tab, not a sheet (it's a destination, not a task).
 - Use sheets only for focused tasks (variant picker, address editor, promo code), with detents.
 - *Skill:* `modal-dialog-design`, `swiftui-pro` · *Done when:* each modal has one job and a clear dismiss.
-- ✅ *Done (2026-12-21).* Settings is a pushed `TabRoute.settings` in the Profile tab (restored after relaunch, edge-swipe back checked on the iPhone 17e). Profile's buttons are system toolbar items; My Activity moved into the menu. Settings' confirmation dialogs sit on their own buttons; no sheets remain. Photo Credits is still a plain `NavigationLink` and isn't restored.
+- ✅ *Done (2026-12-21).* Settings is a pushed `TabRoute.settings` in the Profile tab (restored after relaunch, edge-swipe back checked on the iPhone 17e). Profile's buttons are system toolbar items; My Activity moved into the menu. Settings' confirmation dialogs sit on their own buttons; no sheets remain. Photo Credits is `TabRoute.photoCredits`, restored too.
 
 6.9 **Tab bar polish.**
 - Use the iOS 26 Liquid Glass tab bar, `tabBarMinimizeBehavior(.onScrollDown)` and a Bag badge with an accessible value ("3 items").

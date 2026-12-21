@@ -220,6 +220,7 @@ struct RouterTests {
     @Test("Settings is restorable even when no product is known")
     func settingsIsAlwaysRestorable() {
         #expect(TabRoute.settings.isRestorable { _ in false })
+        #expect(TabRoute.photoCredits.isRestorable { _ in false })
         #expect(!TabRoute.product(id: "item4").isRestorable { _ in false })
     }
 
