@@ -131,7 +131,7 @@ struct SettingsView: View {
             if let image = profileStore.image {
                 Image(uiImage: image).resizable().scaledToFill()
             } else {
-                Image("artist21").resizable().scaledToFill()
+                Image(.artist21).resizable().scaledToFill()
             }
         }
         .frame(width: 56, height: 56)

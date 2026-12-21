@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct NavigationRootView: View {
-    @Namespace private var bgNamespace
     @Environment(Router.self) var router
     @Environment(SessionStore.self) private var session
     @Environment(ProfileStore.self) private var profileStore
@@ -72,11 +71,9 @@ struct NavigationRootView: View {
             if didFinishAuthCheck {
                 NavigationStack(path: $router.path) {
                     screen(for: router.root)
-                        .environment(\.bgNamespace, bgNamespace)
                         .navigationBarBackButtonHidden(true)
                         .navigationDestination(for: Route.self) { route in
                             screen(for: route)
-                                .environment(\.bgNamespace, bgNamespace)
                                 .navigationBarBackButtonHidden(hidesBackButton(route))
                         }
                 }

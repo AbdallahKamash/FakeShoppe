@@ -28,7 +28,7 @@ struct RadioCapsule: View {
             .foregroundStyle(isSelected ? Color.brand : Color.primary)
             .padding(.horizontal, 44)
             .frame(minWidth: 200, minHeight: 44)
-            .background(Capsule().fill(isSelected ? Color.brandSoft : Color.surfaceSunken))
+            .background(isSelected ? Color.brandSoft : Color.surfaceSunken, in: Capsule())
             .contentShape(Capsule())
             .overlay(alignment: .trailing) {
                 Circle()

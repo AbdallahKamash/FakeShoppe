@@ -22,7 +22,7 @@ struct PFP: View {
                             .frame(width: 40, height: 40).clipShape(Circle())
                         
                     } else {
-                        Image("artist21").resizable().scaledToFill()
+                        Image(.artist21).resizable().scaledToFill()
                             .frame(width: 40, height: 40).clipShape(Circle())
                     }
                 }

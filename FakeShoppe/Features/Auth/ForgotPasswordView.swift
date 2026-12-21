@@ -138,7 +138,7 @@ struct ForgotPasswordView: View {
                                 .buttonStyle(.primary)
                             } else {
                                 ProgressView("Resend available in \(remainingSeconds)s")
-                                    .progressViewStyle(CircularProgressViewStyle())
+                                    .progressViewStyle(.circular)
                             }
                         } else {
                             Button("Next", action: sendReset)

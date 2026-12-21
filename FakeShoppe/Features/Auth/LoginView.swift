@@ -11,7 +11,6 @@ struct LoginView: View {
     @Environment(Router.self) var router
     @Environment(ProfileStore.self) private var profileStore
     @Environment(AuthCoordinator.self) private var auth
-    @Environment(\.bgNamespace) private var bgNamespace
     
     @State private var vm = LoginViewModel()
     @FocusState private var focusedField: LoginField?

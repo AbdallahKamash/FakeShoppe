@@ -62,7 +62,7 @@ struct VerifyEmailView: View {
                 .textContentType(.oneTimeCode)
                 .focused($codeFocused)
                 .frame(minHeight: 60)
-                .background(RoundedRectangle(Radius.xl).fill(Color.surfaceSunken))
+                .background(Color.surfaceSunken, in: RoundedRectangle(Radius.xl))
                 .accessibilityLabel("Confirmation code")
                 .onChange(of: model.code) { _, code in
                     // A full code (typed or filled in by iOS) is sent straight away.
@@ -151,7 +151,7 @@ struct VerifyEmailView: View {
                             .buttonStyle(.primary)
                         } else {
                             ProgressView("Resend available in \(remainingSeconds)s")
-                                .progressViewStyle(CircularProgressViewStyle())
+                                .progressViewStyle(.circular)
                         }
                         
                         Button("Back to start") {

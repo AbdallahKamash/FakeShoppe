@@ -14,7 +14,8 @@ struct ProgressInWorkView<Value: Equatable>: View {
         ZStack {
             Color.primary.opacity(0.4).ignoresSafeArea()
             ProgressView()
-                .progressViewStyle(CircularProgressViewStyle(tint: Color.surface))
+                .progressViewStyle(.circular)
+                .tint(Color.surface)
                 .scaleEffect(2)
                 .animation(Motion.quick, value: val)
         }

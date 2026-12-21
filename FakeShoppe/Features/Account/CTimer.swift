@@ -38,7 +38,7 @@ struct CTimer: View {
             .foregroundStyle(Color.primary)
             .padding(.horizontal, 4)
             .frame(minWidth: 30, minHeight: 27)
-            .background(RoundedRectangle(Radius.sm).fill(Color.surfaceSunken))
+            .background(Color.surfaceSunken, in: RoundedRectangle(Radius.sm))
     }
 
     private static func nextHour(after date: Date) -> Date {

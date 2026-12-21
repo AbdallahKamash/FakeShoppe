@@ -62,7 +62,7 @@ struct ResetPasswordView: View {
                             .frame(width: 105, height: 105)
                             .foregroundStyle(Color.surface)
                             .overlay {
-                                Image("artist21")
+                                Image(.artist21)
                                     .resizable()
                                     .frame(width: 91, height: 91)
                                     .clipShape(Circle())
