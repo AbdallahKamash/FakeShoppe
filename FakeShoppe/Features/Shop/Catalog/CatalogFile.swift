@@ -30,6 +30,9 @@ nonisolated struct CatalogFile: Decodable, Sendable {
         let description: String
         let rating: Double
         let ratingCount: Int
+        /// The product photo, hotlinked from Unsplash; nil until one is picked.
+        let imageUrl: URL?
+        let imageAlt: String?
         let variants: [Variant]
     }
 
@@ -69,7 +72,7 @@ nonisolated struct CatalogFile: Decodable, Sendable {
     var items: [Item] {
         let names = Dictionary(uniqueKeysWithValues: categories.map { ($0.slug, $0.name) })
         return products.map {
-            Item(id: $0.id, name: $0.name, price: Double($0.priceCents) / 100, imageUrl: nil,
+            Item(id: $0.id, name: $0.name, price: Double($0.priceCents) / 100, imageUrl: $0.imageUrl,
                  category: names[$0.category] ?? $0.category)
         }
     }

@@ -84,7 +84,9 @@
      "color": "White",
      "stock": 13
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1581655353564-df123a1eb820?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8Q2xhc3NpYyUyMFdoaXRlJTIwVC1TaGlydCUyMGZvbGRlZCUyMHNoaXJ0fGVufDF8MXx8fDE3OTc4NTA0MzZ8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "white crew neck t-shirt"
   },
   {
    "id": "item2",
@@ -127,7 +129,9 @@
      "color": "Black",
      "stock": 13
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1759572095384-1a7e646d0d4f?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8QmxhY2slMjBPdmVyc2l6ZWQlMjBUZWUlMjBmb2xkZWQlMjBzaGlydHxlbnwxfDF8fHwxNzk3ODUwNDQwfDA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "Two t-shirts, black and light green, with cotton sprigs"
   },
   {
    "id": "item3",
@@ -200,7 +204,9 @@
      "color": "Black/Ecru",
      "stock": 30
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1731865383721-0fd2f97ee077?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MTl8fFN0cmlwZWQlMjBMb25nJTIwU2xlZXZlJTIwZm9sZGVkJTIwc2hpcnR8ZW58MXwxfHx8MTc5Nzg1MDQ0Mnww&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "A black and white photo of a shirt hanging on a rack"
   },
   {
    "id": "item4",
@@ -243,7 +249,9 @@
      "color": "Mid Blue",
      "stock": 16
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8RGVuaW0lMjBTaGlydCUyMGZvbGRlZCUyMHNoaXJ0fGVufDF8MXx8fDE3OTc4NTA0NDN8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "A blue button-down shirt with a white heart pattern hanging on a hanger"
   },
   {
    "id": "item5",
@@ -346,7 +354,9 @@
      "color": "Sky",
      "stock": 17
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1713881587420-113c1c43e28a?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8TGluZW4lMjBCdXR0b24tVXAlMjBmb2xkZWQlMjBzaGlydHxlbnwxfDF8fHwxNzk3ODUwNDQ1fDA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "a white shirt hanging on a clothes line"
   },
   {
    "id": "item6",
@@ -419,7 +429,9 @@
      "color": "Black",
      "stock": 42
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1602293589930-45aad59ba3ab?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8U2xpbSUyMEZpdCUyMEplYW5zJTIwdHJvdXNlcnN8ZW58MXwxfHx8MTc5Nzg1MDQ0Nnww&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "blue denim jeans on brown clothes hanger"
   },
   {
    "id": "item7",
@@ -492,7 +504,9 @@
      "color": "Stone",
      "stock": 6
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1779040621437-f74e405f07d5?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8N3x8Q2FyZ28lMjBQYW50cyUyMHRyb3VzZXJzfGVufDF8MXx8fDE3OTc4NTA0NDh8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "Hand with ring and bracelet on black bdg jeans"
   },
   {
    "id": "item8",
@@ -1102,7 +1116,9 @@
      "color": "Grey",
      "stock": 20
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1709258228137-19a8c193be39?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8Mnx8UnVubmluZyUyMFNob2VzJTIwc2hvZXN8ZW58MXwxfHx8MTc5Nzg1MDQ2M3ww&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "a pair of running shoes sitting on top of a table"
   },
   {
    "id": "item23",
@@ -1195,7 +1211,9 @@
      "color": "Black",
      "stock": 40
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8TGVhdGhlciUyMEJvb3RzJTIwc2hvZXN8ZW58MXwxfHx8MTc5Nzg1MDQ2NHww&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "brown leather lace up boots"
   },
   {
    "id": "item24",
@@ -1288,7 +1306,9 @@
      "color": "Black",
      "stock": 6
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1625318880107-49baad6765fd?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8M3x8U2FuZGFscyUyMHNob2VzfGVufDF8MXx8fDE3OTc4NTA0NjZ8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "black and brown leather sandals on green grass"
   },
   {
    "id": "item25",
@@ -1381,7 +1401,9 @@
      "color": "Navy",
      "stock": 39
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1764155161021-bab07b550c01?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8U2xpcC1PbiUyMENhbnZhcyUyMHNob2VzfGVufDF8MXx8fDE3OTc4NTA0Njd8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "A pair of blue slip-on shoes with white pattern"
   },
   {
    "id": "item26",
@@ -1404,7 +1426,9 @@
      "color": "Black",
      "stock": 27
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1622560480654-d96214fdc887?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8TGVhdGhlciUyMEJhY2twYWNrJTIwYmFnfGVufDF8MXx8fDE3OTc4NTA0Njh8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "red leather backpack on white wall"
   },
   {
    "id": "item27",
@@ -1427,7 +1451,9 @@
      "color": "Black",
      "stock": 39
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8Q2FudmFzJTIwVG90ZSUyMGJhZ3xlbnwxfDF8fHwxNzk3ODUwNDcwfDA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "beige eco bag"
   },
   {
    "id": "item28",
@@ -1450,7 +1476,9 @@
      "color": "Brown",
      "stock": 21
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1603219527847-24c87f552a77?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8TWVzc2VuZ2VyJTIwQmFnJTIwYmFnfGVufDF8MXx8fDE3OTc4NTA0NzF8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "black leather sling bag on brown wooden round table"
   },
   {
    "id": "item29",
@@ -1473,7 +1501,9 @@
      "color": "Navy",
      "stock": 36
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1531938716357-224c16b5ace3?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8VHJhdmVsJTIwRHVmZmVsJTIwYmFnfGVufDF8MXx8fDE3OTc4NTA0NzN8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "silver MacBook in duffel bag"
   },
   {
    "id": "item30",
@@ -1501,7 +1531,9 @@
      "color": "Sage",
      "stock": 24
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8TWluaSUyMENyb3NzYm9keSUyMGJhZ3xlbnwxfDF8fHwxNzk3ODUzMjI3fDA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "brown leather sling bag on white background"
   },
   {
    "id": "item31",
@@ -1519,7 +1551,9 @@
      "color": "Steel/Black",
      "stock": 20
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8Q2hyb25vZ3JhcGglMjBXYXRjaCUyMHdyaXN0d2F0Y2h8ZW58MXwxfHx8MTc5Nzg1MzIyOXww&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "round silver-colored chronograph watch with brown leather strap"
   },
   {
    "id": "item32",
@@ -1542,7 +1576,9 @@
      "color": "Black/Black",
      "stock": 25
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1557531365-e8b22d93dbd0?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8TGVhdGhlciUyMFN0cmFwJTIwV2F0Y2glMjB3cmlzdHdhdGNofGVufDF8MXx8fDE3OTc4NTMyMzB8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "round gray analog watch with brown band"
   },
   {
    "id": "item33",
@@ -1565,7 +1601,9 @@
      "color": "Olive",
      "stock": 11
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1783792894899-51779c9a850f?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8RGlnaXRhbCUyMFNwb3J0cyUyMFdhdGNoJTIwd3Jpc3R3YXRjaHxlbnwxfDF8fHwxNzk3ODUzMjMyfDA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "Black watch, pen, and water bottle on a light surface"
   },
   {
    "id": "item34",
@@ -1588,7 +1626,9 @@
      "color": "Black/Black",
      "stock": 37
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1689287428096-7e1dcc705a5c?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8TWluaW1hbGlzdCUyMFdhdGNoJTIwd3Jpc3R3YXRjaHxlbnwxfDF8fHwxNzk3ODUzMjMzfDA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "a close up of a watch on a table"
   },
   {
    "id": "item35",
@@ -1606,7 +1646,9 @@
      "color": "Gold",
      "stock": 42
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1670177257750-9b47927f68eb?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8THV4dXJ5JTIwR29sZCUyMFdhdGNoJTIwd3Jpc3R3YXRjaHxlbnwxfDF8fHwxNzk3ODUzMjM1fDA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "a watch on a rock"
   },
   {
    "id": "item36",
@@ -1649,7 +1691,9 @@
      "color": "Khaki",
      "stock": 2
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8QmFzZWJhbGwlMjBDYXAlMjBoYXR8ZW58MXwxfHx8MTc5Nzg1MzIzNnww&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "white baseball cap on white surface"
   },
   {
    "id": "item37",
@@ -1682,7 +1726,9 @@
      "color": "Black",
      "stock": 30
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1763771520451-564a8fac5cca?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MTN8fEJ1Y2tldCUyMEhhdCUyMGhhdHxlbnwxfDF8fHwxNzk3ODUzMjM3fDA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "Various hats displayed on a golden stand"
   },
   {
    "id": "item38",
@@ -1715,7 +1761,9 @@
      "color": "Mustard",
      "stock": 0
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8QmVhbmllJTIwaGF0fGVufDF8MXx8fDE3OTc4NTMyMzl8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "assorted-color knitted hat lot"
   },
   {
    "id": "item39",
@@ -1748,7 +1796,9 @@
      "color": "Black",
      "stock": 24
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1572307480813-ceb0e59d8325?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8V2lkZSUyMEJyaW0lMjBIYXQlMjBoYXR8ZW58MXwxfHx8MTc5Nzg1MzI0MHww&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "shallow focus photo of gray and brown hat"
   },
   {
    "id": "item40",
@@ -1781,7 +1831,9 @@
      "color": "Navy",
      "stock": 31
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1759012036404-975090ca1f9a?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8Q29yZHVyb3klMjBDYXAlMjBoYXR8ZW58MXwxfHx8MTc5Nzg1MzI0MXww&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "A peach colored cap with the word happy"
   },
   {
    "id": "item41",
@@ -1854,7 +1906,9 @@
      "color": "Washed Black",
      "stock": 20
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1628068431732-b8d752c52523?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8U3Vuc2V0JTIwR3JhcGhpYyUyMFRlZSUyMGZvbGRlZCUyMHNoaXJ0fGVufDF8MXx8fDE3OTc4NTMyNDN8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "white and black crew neck shirt"
   },
   {
    "id": "item42",
@@ -2063,7 +2117,9 @@
      "color": "Navy",
      "stock": 18
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1715532098035-a343b26eaeaa?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8M3x8VHJhaW5pbmclMjBTaG9ydHMlMjB0cm91c2Vyc3xlbnwxfDF8fHwxNzk3ODUzMjQ2fDA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "a pair of black and white pants hanging from a rack"
   },
   {
    "id": "item45",
@@ -2126,7 +2182,9 @@
      "color": "Black",
      "stock": 0
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1719473442915-016f3ebda79a?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MTF8fE1lc2glMjBTcG9ydCUyMFNob3J0cyUyMHRyb3VzZXJzfGVufDF8MXx8fDE3OTc4NTMyNDh8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "A group of three shorts sitting next to each other"
   },
   {
    "id": "item46",
@@ -2199,7 +2257,9 @@
      "color": "Navy/White",
      "stock": 24
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1715532098304-1e81e1f42600?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8N3x8VHJhY2slMjBQYW50cyUyMHRyb3VzZXJzfGVufDF8MXx8fDE3OTc4NTMyNDl8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "a row of black and white shorts hanging on a rack"
   },
   {
    "id": "item47",
@@ -2272,7 +2332,9 @@
      "color": "Olive",
      "stock": 8
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1592232646213-93ef20507b6b?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MjF8fFdpbmQlMjBQYW50cyUyMHRyb3VzZXJzfGVufDF8MXx8fDE3OTc4NTMyNTF8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "blue textile on persons lap"
   },
   {
    "id": "item48",
@@ -2418,7 +2480,9 @@
      "color": "Navy",
      "stock": 40
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1711443813147-def27861b9af?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8N3x8U2xpbSUyMEpvZ2dlcnMlMjB0cm91c2Vyc3xlbnwxfDF8fHwxNzk3ODUzMjU0fDA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "a pair of glasses, a book, and a pair of pants on a table"
   },
   {
    "id": "item50",
