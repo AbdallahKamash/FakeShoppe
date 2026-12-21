@@ -1,5 +1,46 @@
 # FakeShoppe — Codebase Audit & Fix Plan
 
+> **Superseded on 2026-12-21. Don't work from this plan.**
+> Most items below have since been fixed. What is still open has moved into
+> [`2026-12-21-redesign-plan.md`](2026-12-21-redesign-plan.md) (see its "Where the app stands today" section).
+>
+> | Item | Status |
+> |---|---|
+> | 1.1 deep-link casing | Done (`DeepLink.swift`) |
+> | 1.2 auth listener | Done (stored `authChangesTask`) |
+> | 1.3 strength rule on sign-in | Done (`validatesStrength: false`) |
+> | 1.4 force-unwrap crashes | Done |
+> | 1.5 Cancel / "Go to Mainpage" | Done (explicit destinations) |
+> | 1.6 Welcome spinner and dots | Done; the dots still aren't accessible → redesign 5.13 |
+> | 1.7 avatar sign-out | Done (Settings → Sign Out) |
+> | 1.8 / 1.9 offline logout, blank launch | Done |
+> | 2.1 pre-sign-in profile lookup | Done (profile is read after sign-in) |
+> | 2.2 client-written `verified` | **Open** → redesign 4.3 |
+> | 2.3 verify before auth | Done |
+> | 2.4 orphaned users | Mostly done → server-side trigger in redesign 4.4 |
+> | 2.5 swallowed errors | Mostly done → redesign 3.13, 5.10 |
+> | 2.6 wrong email on Forgot | Done |
+> | 2.7 hard-coded phone / SMS | Done (SMS labelled "coming soon") → removed in redesign 5.9 |
+> | 2.8 base64 photo | **Open** → redesign 4.6 |
+> | 2.9 `@AppStorage` in the object | Done |
+> | 2.10 duplicated profile fetches | **Open** → redesign 3.7 |
+> | 2.11 error-string matching | Done |
+> | 2.12 recovery flow | Done (`pendingPasswordRecovery`, `whenReady`) |
+> | 3.1–3.3, 3.7 timers and toasts | Done |
+> | 3.4 base64 decoded in `body` | Done (`profileImage` decoded once) |
+> | 3.5 image loading and lists | Partly done → redesign 2.9 |
+> | 3.6 Swift 6 | **Open** → redesign 3.2 |
+> | 4.1–4.8 | Done |
+> | 4.9 dead controls | Now "coming soon" toasts → real features across redesign phases 7–10 |
+> | 4.10, 4.11, 4.13, 4.14 | Done |
+> | 4.12 copy | Mostly done → redesign 5.13, 10.14 |
+> | 5.1 logic in views | **Open** → redesign 3.11 |
+> | 5.2 dead code | Mostly done → redesign 1.15 |
+> | 5.3, 5.5, 5.6, 5.9 | Done |
+> | 5.4 naming | Done |
+> | 5.7 tests | 44 tests now → redesign 12.10–12.11 |
+> | 5.8 deployment target | Done (26.0) |
+
 **Date:** 2026-12-20
 **Scope:** All 44 tracked source/config files (~3,150 lines of Swift): `FakeShoppe/`, tests, Xcode project, repo root.
 **Method:**
