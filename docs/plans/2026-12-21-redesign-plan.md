@@ -537,10 +537,12 @@ Record each step's state, its failure states and its exits.
 - Email and password fields together, so the Passwords app and AutoFill offer the saved login (with `.username` and `.password` content types).
 - Removes `PasswordView`, the profile pre-fill dance and the sign-out on Next (`LoginView.swift:112-124`).
 - *Done when:* a saved credential signs in with two taps.
+- ✅ *Done* (`d811877`).
 
 5.3 **"Welcome back" personalisation without the two-step screen.**
 - If the device has a stored profile, show the avatar and "Welcome back, Ada" above the prefilled email, with a "Not you?" link that clears it.
 - *Done when:* a returning user sees their name, and a new user sees neutral copy.
+- ✅ *Done* (`d811877`).
 
 5.4 **Sign in with Apple.** 🔑 ❌ *Dropped 2026-12-21: needs the paid Apple Developer Program.*
 - Native `SignInWithAppleButton`, `supabase.auth.signInWithIdToken(provider: .apple)` and the nonce flow.
@@ -551,11 +553,13 @@ Record each step's state, its failure states and its exits.
 - `FormField`s with visible labels, inline validation on blur (not every keystroke), and a password-rules checklist that ticks off live instead of one long error sentence.
 - `.newPassword` with `passwordRules` so iOS suggests a strong password.
 - *Skill:* `form-design-guide`, `impeccable harden` · *Done when:* all errors sit next to their fields and input is kept after a server error.
+- ✅ *Done* (`5f1d571`).
 
 5.6 **Make the avatar optional and move it later.**
 - Keep the photo picker on sign-up, but make it clearly optional. Upload it after verification via Storage (4.6), not as base64.
 - Choosing a photo also works in Account (10.6).
 - *Done when:* sign-up works without a photo and with a 12 MB HEIC.
+- ✅ *Done* (`5f1d571`), with one change: the approved storyboard moved the photo picker off sign-up and into **Settings** (it uploads on change and has "Remove Photo"). Still to check at the 5.17 gate: a 12 MB HEIC against the local stack.
 
 5.7 **Redesign Verify Email.**
 - A segmented 6-box code field: one hidden `TextField` with `.oneTimeCode` and six visual boxes, which keeps the auto-submit.
@@ -563,6 +567,7 @@ Record each step's state, its failure states and its exits.
 - A resend countdown as text ("Resend in 1:32") instead of a spinning `ProgressView`.
 - "Wrong email?" edits the address.
 - *Files:* `VerifyEmailView.swift` · *Done when:* the code autofills from Mail, and VoiceOver reads "Digit 3 of 6".
+- ✅ *Done* (`ee8d52d`).
 
 5.8 **Remove the `backHomeThen` 200 ms hop** for sign-up → verify, using the typed auth stack (3.10).
 - *Done when:* the transition is a single push with no flash of the Start screen.
@@ -572,42 +577,50 @@ Record each step's state, its failure states and its exits.
 - One screen: email (prefilled), a "Send reset link" button, then an inline success state ("Check your inbox") with a resend countdown and Open Mail.
 - Delete the horizontal-paging `ScrollView`, `RadioCapsule` and the SMS "coming soon" (`ForgotPasswordView.swift:86-121`).
 - *Done when:* the screen is under 120 lines and has no `GeometryReader`.
+- ✅ *Done* (`6a3ffeb`).
 
 5.10 **Write human error copy for recovery.**
 - Map rate-limit and unknown-email cases to `AuthFailure`.
 - Never reveal whether an email exists: the message is always "If an account exists, we've sent a link".
 - *Skill:* `impeccable clarify`, `ux-writing-guide` · *Done when:* there is no raw `error.localizedDescription` (`ForgotPasswordView.swift:134,155`).
+- ✅ *Done* (`6a3ffeb`).
 
 5.11 **Redesign Reset Password.**
 - Two `FormField`s with a live match indicator and the strength checklist.
 - Show the account email from the session (keeps `ResetPasswordView.swift:65`).
 - After success, **stay signed in** and go to Shop, instead of signing out to Start (today's `:130-132`). 🔑 Confirm.
 - *Done when:* recovery ends in the shop in one step.
+- ✅ *Done* (`6a3ffeb`).
 
 5.12 **Redesign Start.**
 - A full-bleed editorial hero (product imagery from 1.13), the brand mark, and one primary "Get started" plus a secondary "I have an account" and Sign in with Apple.
 - Drop the "by Abdallah Kamash" line from the hero and move it to About. 🔑 Your call.
 - *Skill:* `impeccable` new-work (Persuade mode), `landing-page-optimizer` · *Done when:* the screen passes the impeccable critique for hierarchy.
+- ✅ *Done* (`718b676`).
 
 5.13 **Rebuild Welcome as real onboarding.**
 - Three steps: pick the categories you like (this seeds "Picked for you"), turn on order notifications (asked here, *after* the value is explained), done.
 - Use the system `TabView(.page)` index, or an accessible custom one, instead of the 20-pt circles that aren't accessible (`WelcomeView.swift:84-92`).
 - Make it skippable.
 - *Skill:* `impeccable onboard`, `onboarding-ux-flow`, `notification-ux-design` · *Done when:* `firstTime` flips once and the preferences are saved to the profile.
+- ✅ *Done* (`cfd5cd0`). "Turn on notifications" only asks iOS for permission and saves `notifications_opt_in`; real order notifications come in Phase 11 as **local** notifications (remote push needs paid APNs).
 
 5.14 **Save onboarding preferences.**
 - `profiles.favorite_categories text[]` and `notifications_opt_in bool` (migration). They drive the 7.8 ranking.
 - *Done when:* "Picked for you" changes with the choices.
+- ✅ *Done* (`cfd5cd0`). The migration `20261221150000_onboarding_preferences` is on the local stack only; production is approved by the owner (2026-12-21) but not yet applied.
 
 5.15 **Polish the session at launch.**
 - Show `LaunchView` only if the session check takes more than 300 ms. A brand mark with no spinner flash on fast paths.
 - Restore the last tab.
 - *Files:* `NavigationRootView.swift:66-68, 78-100` · *Done when:* a warm launch goes straight to Shop.
+- ✅ *Done* (`0590d89`). Checked on the iPhone 17e: a warm launch opens the Shop, and the last tab (Wishlist) comes back after a force-quit. The tab is kept in `@AppStorage`, because iOS drops `@SceneStorage` on force-quit.
 
 5.16 **Auth tests.**
 - Unit tests for each flow model against the fake `AuthService`: success, wrong credentials, unconfirmed, rate limit, offline.
 - A UI test covering Start → Sign up (fake) → Verify (fake code) → Onboarding → Shop.
 - *Skill:* `swift-testing-pro`, `e2e-test-plan` · *Done when:* the tests are green in the `Demo` configuration.
+- ✅ *Done* (`3afa013`, `0a7c291`). 141 unit tests pass; the UI tests `testSignUpToShop` and `testStartToSignIn` pass in both the `FakeShoppe` and `FakeShoppe Demo` schemes. They launch with `-DebugScreen start`, which uses the in-memory services. The Demo build needs no email confirmation, so the test skips Verify there.
 
 5.17 **Phase gate.**
 - `impeccable critique` on all the auth screens scores at least 4 on each heuristic.
