@@ -9,7 +9,8 @@ import SwiftUI
 struct LoginView: View {
     @Environment(\.toast) private var toast
     @Environment(Router.self) var router
-    @Environment(AuthManager.self) var authManager
+    @Environment(ProfileStore.self) private var profileStore
+    @Environment(AuthCoordinator.self) private var auth
     @Environment(\.bgNamespace) private var bgNamespace
     
     @State private var vm = LoginViewModel()
@@ -80,13 +81,12 @@ struct LoginView: View {
         Task { @MainActor in
             // Profiles can only be read after signing in, so the account is checked on the
             // password step. Greet by name only if this device last signed in with this email.
-            let saved = authManager.storedProfile
-            await authManager.signOut()
-            authManager.clearProfile()
+            let saved = profileStore.storedProfile
+            await auth.signOut()
             if let saved, saved.email.caseInsensitiveCompare(vm.email) == .orderedSame {
-                authManager.currentProfile = Profile(id: "", name: saved.name, email: vm.email, image: nil, firstTime: saved.firstTime, verified: saved.verified)
+                profileStore.profile = Profile(id: "", name: saved.name, email: vm.email, image: nil, firstTime: saved.firstTime, verified: saved.verified)
             } else {
-                authManager.currentProfile = Profile(id: "", name: "", email: vm.email, image: nil, firstTime: true, verified: false)
+                profileStore.profile = Profile(id: "", name: "", email: vm.email, image: nil, firstTime: true, verified: false)
             }
             router.push(.password)
         }

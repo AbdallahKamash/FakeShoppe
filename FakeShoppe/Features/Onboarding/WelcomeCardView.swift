@@ -11,7 +11,7 @@ struct WelcomeCardView: View {
     let i: Int
     @Binding var isLoading: Bool
     @Environment(Router.self) var router
-    @Environment(AuthManager.self) var authManager
+    @Environment(ProfileStore.self) private var profileStore
     
     var body: some View {
         ZStack {
@@ -30,7 +30,7 @@ struct WelcomeCardView: View {
                         Task {
                             defer { isLoading = false }
                             do {
-                                try await authManager.updateProfile(ProfileChanges(firstTime: false))
+                                try await profileStore.update(ProfileChanges(firstTime: false))
                                 router.replaceWith(.homepage)
                             } catch {
                                 toast("There was a problem, try again.", type: .error)

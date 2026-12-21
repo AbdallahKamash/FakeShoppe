@@ -10,18 +10,17 @@ import SwiftUI
 @main
 struct FakeShoppeApp: App {
     @State private var router = Router()
-    @State private var authManager: AuthManager
+    @State private var account: AccountStores
 
     init() {
-        let environment = AppEnvironment.forLaunch()
-        _authManager = State(initialValue: environment.makeAuthManager())
+        _account = State(initialValue: AppEnvironment.forLaunch().makeAccountStores())
     }
     @State private var shop = ShopStore()
     
     var body: some Scene {
         WindowGroup {
             NavigationRootView()
-                .environment(authManager)
+                .environment(account)
                 .environment(router)
                 .environment(shop)
                 .addGlobalToastSupport()
@@ -38,7 +37,7 @@ struct FakeShoppeApp: App {
 
         let user: AuthUser
         do {
-            user = try await authManager.openSession(from: url)
+            user = try await account.session.openSession(from: url)
         } catch {
             // A confirmation link only signs in on the device that signed up, since it needs a
             // key saved there. Opened elsewhere it may still have confirmed the email.
@@ -53,14 +52,14 @@ struct FakeShoppeApp: App {
         case .passwordRecovery:
             // The root view routes to Reset Password once it is ready. Supabase also
             // emits .passwordRecovery for implicit-flow links; PKCE links don't, so set it here.
-            authManager.pendingPasswordRecovery = true
+            account.session.pendingPasswordRecovery = true
         case .signupConfirmation:
             do {
-                try await authManager.finishEmailConfirmation(for: user)
+                try await account.coordinator.finishEmailConfirmation(for: user)
             } catch {
                 ToastManager.shared.show("Your email is confirmed, but we couldn't update your profile. Please try again.", type: .error)
             }
-            let destination: Route = authManager.currentProfile.firstTime ? .welcome : .homepage
+            let destination: Route = account.profiles.profile.firstTime ? .welcome : .homepage
             // Wait for the launch check on a cold launch, so it can't replace this with Homepage.
             router.whenReady {
                 router.replaceWith(destination)

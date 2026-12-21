@@ -10,7 +10,9 @@ import SwiftUI
 struct NavigationRootView: View {
     @Namespace private var bgNamespace
     @Environment(Router.self) var router
-    @Environment(AuthManager.self) var authManager
+    @Environment(SessionStore.self) private var session
+    @Environment(ProfileStore.self) private var profileStore
+    @Environment(AuthCoordinator.self) private var auth
     @Environment(ShopStore.self) private var shop
     @State private var didFinishAuthCheck = false
     
@@ -82,37 +84,36 @@ struct NavigationRootView: View {
                 LaunchView()
             }
         }
-        .onChange(of: authManager.pendingPasswordRecovery, initial: true) { _, pending in
+        .onChange(of: session.pendingPasswordRecovery, initial: true) { _, pending in
             guard pending else { return }
             router.whenReady {
                 // Idempotent: the recovery event and the link handler can both set the flag.
                 router.showOnTopOfRoot(.resetPassword)
-                authManager.pendingPasswordRecovery = false
+                session.pendingPasswordRecovery = false
             }
         }
         .task {
             // Debug builds only: open a screen with demo data (screenshots, UI tests).
             if let debugScreen = DebugLaunch.screen,
-               DebugLaunch.prepare(debugScreen, router: router, auth: authManager, shop: shop) {
+               DebugLaunch.prepare(debugScreen, router: router, profiles: profileStore, shop: shop) {
                 didFinishAuthCheck = true
                 router.markReady()
                 return
             }
 
-            await authManager.refreshSession()
+            await session.refresh()
 
-            if case .authenticated = authManager.authState {
+            if case .authenticated = session.authState {
                 // Show the saved profile at once; the server check below refreshes it.
-                authManager.restoreStoredProfile()
-                switch await authManager.validateStoredSession() {
+                profileStore.restoreStored(for: session.currentUser)
+                switch await auth.validateStoredSession() {
                 case .valid, .unreachable:
                     // When unreachable (offline, weak network), trust the stored session
                     // and the cached profile rather than signing the user out.
                     router.replaceWith(.homepage)
                 case .invalid:
                     // Signed out elsewhere or the account was deleted: end the stale session.
-                    await authManager.signOut()
-                    authManager.clearProfile()
+                    await auth.signOut()
                 }
             }
 

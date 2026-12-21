@@ -9,7 +9,7 @@ import SwiftUI
 
 struct StartView: View {
     @Environment(Router.self) var router
-    @Environment(AuthManager.self) var authManager
+
 
     var body: some View {
             VStack {

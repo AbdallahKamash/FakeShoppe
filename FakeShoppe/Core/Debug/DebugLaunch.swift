@@ -46,8 +46,8 @@ enum DebugLaunch {
 
     /// Sets up the router, profile and shop for `screen`. Returns false for an unknown name.
     @MainActor
-    static func prepare(_ screen: String, router: Router, auth: AuthManager, shop: ShopStore) -> Bool {
-        auth.currentProfile = demoProfile
+    static func prepare(_ screen: String, router: Router, profiles: ProfileStore, shop: ShopStore) -> Bool {
+        profiles.profile = demoProfile
         seed(shop)
 
         let authScreens: [String: Route] = [

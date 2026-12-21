@@ -9,7 +9,8 @@ import os
 /// Account settings, shown as a sheet from the Profile tab.
 struct SettingsView: View {
     @Environment(\.toast) private var toast
-    @Environment(AuthManager.self) private var authManager
+    @Environment(ProfileStore.self) private var profileStore
+    @Environment(AuthCoordinator.self) private var auth
     @Environment(Router.self) private var router
     @Environment(ShopStore.self) private var shop
     @Environment(\.dismiss) private var dismiss
@@ -20,7 +21,7 @@ struct SettingsView: View {
     @State private var isWorking = false
     @State private var errorMessage: String?
 
-    private var profile: Profile { authManager.currentProfile }
+    private var profile: Profile { profileStore.profile }
 
     private var appVersion: String {
         let info = Bundle.main.infoDictionary
@@ -126,7 +127,7 @@ struct SettingsView: View {
     @ViewBuilder
     private var avatar: some View {
         Group {
-            if let image = authManager.profileImage {
+            if let image = profileStore.image {
                 Image(uiImage: image).resizable().scaledToFill()
             } else {
                 Image("artist21").resizable().scaledToFill()
@@ -140,7 +141,7 @@ struct SettingsView: View {
     private func signOut() {
         isWorking = true
         Task {
-            await authManager.signOut()
+            await auth.signOut()
             leave()
         }
     }
@@ -149,7 +150,7 @@ struct SettingsView: View {
         isWorking = true
         Task {
             do {
-                try await authManager.deleteAccount()
+                try await auth.deleteAccount()
                 leave()
                 toast("Your account was deleted.", type: .success)
             } catch {
@@ -162,7 +163,7 @@ struct SettingsView: View {
 
     /// Clears local data and returns to the start screen.
     private func leave() {
-        authManager.clearProfile()
+        profileStore.clear()
         shop.reset()
         isWorking = false
         dismiss()

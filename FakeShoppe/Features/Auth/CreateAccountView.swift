@@ -9,7 +9,7 @@ import SwiftUI
 struct CreateAccountView: View {
     @Environment(\.toast) private var toast
     @Environment(Router.self) var router
-    @Environment(AuthManager.self) var authManager
+    @Environment(AuthCoordinator.self) private var auth
     
     @State private var vm = CreateAccountViewModel()
     
@@ -99,7 +99,7 @@ struct CreateAccountView: View {
             
             let signedIn: Bool
             do {
-                signedIn = try await authManager.signUp(
+                signedIn = try await auth.signUp(
                     email: vm.email,
                     password: vm.password,
                     name: vm.name,

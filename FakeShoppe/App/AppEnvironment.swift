@@ -32,7 +32,11 @@ struct AppEnvironment {
         DebugLaunch.screen == nil ? live() : inMemory()
     }
 
-    func makeAuthManager() -> AuthManager {
-        AuthManager(auth: auth, profiles: profiles)
+    /// The account stores, wired together.
+    func makeAccountStores() -> AccountStores {
+        let session = SessionStore(service: auth)
+        let profileStore = ProfileStore(service: profiles)
+        return AccountStores(session: session, profiles: profileStore,
+                             coordinator: AuthCoordinator(session: session, profiles: profileStore))
     }
 }

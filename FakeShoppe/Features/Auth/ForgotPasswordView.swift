@@ -14,7 +14,8 @@ struct ForgotPasswordView: View {
     @State private var selectedMethod: RecoveryMethod = .email
     @State var currentPage: Int? = 0
     @Environment(Router.self) var router
-    @Environment(AuthManager.self) var authManager
+    @Environment(SessionStore.self) private var session
+    @Environment(ProfileStore.self) private var profileStore
     
     @State private var isLoading = false
     
@@ -55,7 +56,7 @@ struct ForgotPasswordView: View {
                 VStack {
                     Spacer()
                     Group {
-                        if let img = authManager.profileImage {
+                        if let img = profileStore.image {
                             Image(uiImage: img).resizable().scaledToFill()
                                 .foregroundStyle(Color.brand)
                                 .frame(width: 105, height: 105).clipShape(Circle())
@@ -121,7 +122,7 @@ struct ForgotPasswordView: View {
                                     Task {
                                         do {
                                             isLoading = true
-                                            try await authManager.sendPasswordRecoveryEmail(email: email)
+                                            try await session.sendPasswordReset(to: email)
                                             isLoading = false
                                             startResendTimer()
                                         } catch {
@@ -140,7 +141,7 @@ struct ForgotPasswordView: View {
                                 Task {
                                     do {
                                         isLoading = true
-                                        try await authManager.sendPasswordRecoveryEmail(email: email)
+                                        try await session.sendPasswordReset(to: email)
                                         withMotion(.quick) {
                                             currentPage = 1
                                         }

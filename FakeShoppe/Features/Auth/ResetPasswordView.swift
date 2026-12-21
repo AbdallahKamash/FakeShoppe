@@ -17,7 +17,8 @@ struct ResetPasswordView: View {
     @FocusState private var focusedField: Field?
     
     @Environment(Router.self) var router
-    @Environment(AuthManager.self) var authManager
+    @Environment(SessionStore.self) private var session
+    @Environment(AuthCoordinator.self) private var auth
     
     @State private var newPassword = ""
     @State private var newPasswordRepeat = ""
@@ -61,7 +62,7 @@ struct ResetPasswordView: View {
                             }
                     
                         // The recovery link signed this user in, so the session has their email.
-                        Text(authManager.currentUser?.email ?? "")
+                        Text(session.currentUser?.email ?? "")
                             .font(.section)
                             .padding(.top, 10)
                     
@@ -124,10 +125,9 @@ struct ResetPasswordView: View {
                                     }
                                 
                                     do {
-                                        try await authManager.resetPasswordFromRecoveryLink(newPassword: newPassword)
+                                        try await session.updatePassword(newPassword)
                                         toast("Password reset successfully", type: .success)
-                                        await authManager.signOut()
-                                        authManager.clearProfile()
+                                        await auth.signOut()
                                         router.replaceWith(.start)
                                         isLoading = false
                                     } catch {
@@ -142,8 +142,7 @@ struct ResetPasswordView: View {
                                 // The recovery link signed the user in; end that session so
                                 // the next launch doesn't skip straight to the homepage.
                                 Task {
-                                    await authManager.signOut()
-                                    authManager.clearProfile()
+                                    await auth.signOut()
                                     router.replaceWith(.start)
                                 }
                             }

@@ -10,7 +10,8 @@ import SwiftUI
 struct VerifyEmailView: View {
     @Environment(\.toast) private var toast
     @Environment(Router.self) var router
-    @Environment(AuthManager.self) var authManager
+    @Environment(ProfileStore.self) private var profileStore
+    @Environment(AuthCoordinator.self) private var auth
     
     @State private var isLoading: Bool = false
     @State private var canResend: Bool = false
@@ -35,9 +36,9 @@ struct VerifyEmailView: View {
         Task {
             defer { isLoading = false }
             do {
-                try await authManager.confirmEmail(code: code)
+                try await auth.confirmEmail(code: code)
                 toast("Email confirmed", type: .success)
-                router.replaceWith(authManager.currentProfile.firstTime ? .welcome : .homepage)
+                router.replaceWith(profileStore.profile.firstTime ? .welcome : .homepage)
             } catch {
                 codeError = AuthFailure(error).localizedDescription
                 toast(codeError, type: .error)
@@ -104,7 +105,7 @@ struct VerifyEmailView: View {
                 VStack {
                     Spacer()
                     Group {
-                        if let img = authManager.profileImage {
+                        if let img = profileStore.image {
                             Image(uiImage: img).resizable().scaledToFill()
                                 .foregroundStyle(Color.brand)
                                 .frame(width: 105, height: 105).clipShape(Circle())
@@ -129,7 +130,7 @@ struct VerifyEmailView: View {
                     
                     
                     
-                    Text(authManager.currentProfile.email).font(.callout.weight(.semibold))
+                    Text(profileStore.profile.email).font(.callout.weight(.semibold))
 
                     codeField
                         .padding(.horizontal)
@@ -154,7 +155,7 @@ struct VerifyEmailView: View {
                                 Task {
                                     do {
                                         isLoading = true
-                                        try await authManager.sendEmailVerification()
+                                        try await auth.resendConfirmation()
                                         isLoading = false
                                         code = ""
                                         codeError = ""

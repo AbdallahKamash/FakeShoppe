@@ -1,5 +1,5 @@
 //
-//  AuthManagerTests.swift
+//  AuthFlowTests.swift
 //  FakeShoppeTests
 //
 
@@ -8,23 +8,22 @@ import Testing
 @testable import FakeShoppe
 
 @MainActor
-@Suite("AuthManager", .serialized)
-struct AuthManagerTests {
+@Suite("Session, profile and auth flows", .serialized)
+struct AuthFlowTests {
     private let auth = InMemoryAuthService()
     private let profiles = InMemoryProfileService()
+    private let defaults = UserDefaults(suiteName: "AuthFlowTests-\(UUID().uuidString)")!
 
-    private func makeManager() async -> AuthManager {
-        let manager = AuthManager(auth: auth, profiles: profiles)
-        await manager.startup?.value
-        return manager
+    /// The stores as the app wires them, with the session's startup finished.
+    private func makeStores() async -> (session: SessionStore, profile: ProfileStore, flows: AuthCoordinator) {
+        let session = SessionStore(service: auth)
+        let profile = ProfileStore(service: profiles, defaults: defaults)
+        await session.startup?.value
+        return (session, profile, AuthCoordinator(session: session, profiles: profile))
     }
 
     private func signedInUser(id: String = "user-1") -> AuthUser {
         AuthUser(id: id, email: "ada@example.com", isEmailConfirmed: true, name: "Ada")
-    }
-
-    private func clearDefaults(for manager: AuthManager) {
-        manager.clearProfile()
     }
 
     // MARK: Session
@@ -32,24 +31,24 @@ struct AuthManagerTests {
     @Test("A stored session restores the signed-in state")
     func restoresSession() async {
         auth.sessionUser = signedInUser()
-        let manager = await makeManager()
-        #expect(manager.authState == .authenticated(signedInUser()))
+        let (session, _, _) = await makeStores()
+        #expect(session.authState == .authenticated(signedInUser()))
     }
 
     @Test("Offline at launch keeps the session (unreachable, not invalid)")
     func offlineLaunchIsUnreachable() async {
         auth.sessionUser = signedInUser()
         auth.remoteUserError = URLError(.notConnectedToInternet)
-        let manager = await makeManager()
-        #expect(await manager.validateStoredSession() == .unreachable)
+        let (_, _, flows) = await makeStores()
+        #expect(await flows.validateStoredSession() == .unreachable)
     }
 
     @Test("A session the server rejects is invalid")
     func rejectedSessionIsInvalid() async {
         auth.sessionUser = signedInUser()
         auth.remoteUserError = AuthFailure.other("JWT expired")
-        let manager = await makeManager()
-        #expect(await manager.validateStoredSession() == .invalid)
+        let (_, _, flows) = await makeStores()
+        #expect(await flows.validateStoredSession() == .invalid)
     }
 
     @Test("A valid session loads the profile")
@@ -58,22 +57,21 @@ struct AuthManagerTests {
         auth.sessionUser = user
         profiles.rows[user.id] = ProfileRow(id: user.id, name: "Ada", email: "ada@example.com",
                                             image: "IMG", firstTime: false, verified: true)
-        let manager = await makeManager()
-        #expect(await manager.validateStoredSession() == .valid)
-        #expect(manager.currentProfile.name == "Ada")
-        #expect(manager.currentProfile.image == "IMG")
-        clearDefaults(for: manager)
+        let (_, profile, flows) = await makeStores()
+        #expect(await flows.validateStoredSession() == .valid)
+        #expect(profile.profile.name == "Ada")
+        #expect(profile.profile.image == "IMG")
     }
 
     @Test("A password-recovery event sets pendingPasswordRecovery")
     func passwordRecoveryEvent() async {
-        let manager = await makeManager()
+        let (session, _, _) = await makeStores()
         auth.send(AuthEvent(user: signedInUser(), isPasswordRecovery: true))
-        for _ in 0..<100 where !manager.pendingPasswordRecovery {
+        for _ in 0..<100 where !session.pendingPasswordRecovery {
             await Task.yield()
         }
-        #expect(manager.pendingPasswordRecovery)
-        #expect(manager.authState == .authenticated(signedInUser()))
+        #expect(session.pendingPasswordRecovery)
+        #expect(session.authState == .authenticated(signedInUser()))
     }
 
     // MARK: Sign-up and sign-in
@@ -81,37 +79,36 @@ struct AuthManagerTests {
     @Test("Signing up with an email that has an account fails with emailInUse")
     func signUpEmailInUse() async {
         auth.addAccount(email: "ada@example.com", password: "Str0ng!pass")
-        let manager = await makeManager()
+        let (_, _, flows) = await makeStores()
         await #expect(throws: AuthFailure.emailInUse) {
-            try await manager.signUp(email: "ada@example.com", password: "Str0ng!pass", name: "Ada")
+            try await flows.signUp(email: "ada@example.com", password: "Str0ng!pass", name: "Ada")
         }
     }
 
     @Test("Wrong credentials surface as wrongCredentials")
     func wrongCredentials() async {
         auth.addAccount(email: "ada@example.com", password: "Str0ng!pass")
-        let manager = await makeManager()
+        let (_, _, flows) = await makeStores()
         await #expect(throws: AuthFailure.wrongCredentials) {
-            try await manager.signIn(email: "ada@example.com", password: "nope")
+            try await flows.signIn(email: "ada@example.com", password: "nope")
         }
     }
 
     @Test("Confirming the email creates the row with the sign-up photo, then forgets the photo")
     func confirmationCreatesRowWithPendingPhoto() async throws {
-        let manager = await makeManager()
-        let signedIn = try await manager.signUp(email: "new@example.com", password: "Str0ng!pass",
+        let (_, profile, flows) = await makeStores()
+        let signedIn = try await flows.signUp(email: "new@example.com", password: "Str0ng!pass",
                                                 name: "New User", image: "PHOTO")
         #expect(signedIn == false)
-        let id = manager.currentProfile.id
+        let id = profile.profile.id
 
-        try await manager.confirmEmail(code: auth.confirmationCode)
+        try await flows.confirmEmail(code: auth.confirmationCode)
 
         let row = try #require(profiles.rows[id])
         #expect(row.image == "PHOTO")
         #expect(row.verified)
-        #expect(manager.currentProfile.verified)
-        #expect(UserDefaults.standard.string(forKey: "pendingProfileImage.\(id.lowercased())") == nil)
-        clearDefaults(for: manager)
+        #expect(profile.profile.verified)
+        #expect(profile.pendingImage(for: id) == nil)
     }
 
     // MARK: Profile updates (findings A and B)
@@ -122,15 +119,14 @@ struct AuthManagerTests {
         auth.sessionUser = user
         profiles.rows[user.id] = ProfileRow(id: user.id, name: "Ada", email: "ada@example.com",
                                             image: "IMG", firstTime: true, verified: true)
-        let manager = await makeManager()
-        try await manager.loadProfile(for: user)
+        let (_, profile, _) = await makeStores()
+        try await profile.load(for: user)
 
-        try await manager.updateProfile(ProfileChanges(name: "Ada Lovelace"))
+        try await profile.update(ProfileChanges(name: "Ada Lovelace"))
 
-        #expect(manager.currentProfile.name == "Ada Lovelace")
-        #expect(manager.currentProfile.image == "IMG")
+        #expect(profile.profile.name == "Ada Lovelace")
+        #expect(profile.profile.image == "IMG")
         #expect(profiles.rows[user.id]?.image == "IMG")
-        clearDefaults(for: manager)
     }
 
     @Test("Updates send only the changed fields, with real booleans (finding B)")
@@ -139,17 +135,16 @@ struct AuthManagerTests {
         auth.sessionUser = user
         profiles.rows[user.id] = ProfileRow(id: user.id, name: "Ada", email: "ada@example.com",
                                             image: "IMG", firstTime: true, verified: true)
-        let manager = await makeManager()
-        try await manager.loadProfile(for: user)
+        let (_, profile, _) = await makeStores()
+        try await profile.load(for: user)
 
-        try await manager.updateProfile(ProfileChanges(firstTime: false))
+        try await profile.update(ProfileChanges(firstTime: false))
 
         let body = try #require(profiles.sentUpdates.last)
         let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
         #expect(json.keys.sorted() == ["firstTime"])
         #expect(json["firstTime"] as? Bool == false)
         #expect(String(data: body, encoding: .utf8) == #"{"firstTime":false}"#)
-        clearDefaults(for: manager)
     }
 
     @Test("A failed update throws and leaves the local profile alone")
@@ -158,14 +153,13 @@ struct AuthManagerTests {
         auth.sessionUser = user
         profiles.rows[user.id] = ProfileRow(id: user.id, name: "Ada", email: "ada@example.com",
                                             image: nil, firstTime: true, verified: true)
-        let manager = await makeManager()
-        try await manager.loadProfile(for: user)
+        let (_, profile, _) = await makeStores()
+        try await profile.load(for: user)
         profiles.nextError = URLError(.timedOut)
 
         await #expect(throws: URLError.self) {
-            try await manager.updateProfile(ProfileChanges(firstTime: false))
+            try await profile.update(ProfileChanges(firstTime: false))
         }
-        #expect(manager.currentProfile.firstTime)
-        clearDefaults(for: manager)
+        #expect(profile.profile.firstTime)
     }
 }

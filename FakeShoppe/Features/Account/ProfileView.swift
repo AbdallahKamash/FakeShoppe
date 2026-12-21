@@ -8,14 +8,14 @@
 import SwiftUI
 
 struct ProfileView: View {
-    @Environment(AuthManager.self) var authManager
+    @Environment(ProfileStore.self) private var profileStore
     @Environment(ShopStore.self) private var shop
     var body: some View {
         ScrollView {
             VStack {
                 TopBar()
                 HStack {
-                    SideTitle(title: "Hello, " + firstName(authManager.currentProfile.name), size: 28)
+                    SideTitle(title: "Hello, " + firstName(profileStore.profile.name), size: 28)
                     Spacer()
                 }
                 AnnouncementBanner()

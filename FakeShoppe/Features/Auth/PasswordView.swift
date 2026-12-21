@@ -15,7 +15,8 @@ struct PasswordView: View {
     @FocusState private var focusedField: Field?
     
     @Environment(Router.self) var router
-    @Environment(AuthManager.self) var authManager
+    @Environment(ProfileStore.self) private var profileStore
+    @Environment(AuthCoordinator.self) private var auth
     
     @State private var errorText = ""
     @State private var password = ""
@@ -35,12 +36,12 @@ struct PasswordView: View {
         Task {
             defer { isLoading = false }
             do {
-                try await authManager.signIn(email: authManager.currentProfile.email, password: password)
+                try await auth.signIn(email: profileStore.profile.email, password: password)
                 toast("Signed in successfully", type: .success)
-                router.replaceWith(authManager.currentProfile.firstTime ? .welcome : .homepage)
+                router.replaceWith(profileStore.profile.firstTime ? .welcome : .homepage)
             } catch AuthFailure.emailNotConfirmed {
                 do {
-                    try await authManager.sendEmailVerification()
+                    try await auth.resendConfirmation()
                     toast("Verification email sent. Please verify to continue.", type: .info)
                     router.backHomeThen(.verifyEmail)
                 } catch {
@@ -59,7 +60,7 @@ struct PasswordView: View {
             Color.ground.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .center) {
-                    if let i = authManager.profileImage {
+                    if let i = profileStore.image {
                         Image(uiImage: i).resizable().scaledToFill().frame(width: 91, height: 91).clipShape(
                             Circle())
                     } else {
@@ -69,7 +70,7 @@ struct PasswordView: View {
                                     Circle())
                             }
                     }
-                    Text(authManager.currentProfile.name.isEmpty ? "Welcome back!" : "Hello, \(firstName(authManager.currentProfile.name))!").font(.hero).padding(.top, 10)
+                    Text(profileStore.profile.name.isEmpty ? "Welcome back!" : "Hello, \(firstName(profileStore.profile.name))!").font(.hero).padding(.top, 10)
                     Text("Type your password").font(.body).padding(.top, 10)
                     
                     FormField(
@@ -100,7 +101,7 @@ struct PasswordView: View {
                     
                     Button {
                         // The reset email is sent without signing in, so no account check is needed here.
-                        router.push(.forgotPassword(email: authManager.currentProfile.email))
+                        router.push(.forgotPassword(email: profileStore.profile.email))
                     } label: {
                         Text("Forgot your password?")
                             .font(.subheadline)

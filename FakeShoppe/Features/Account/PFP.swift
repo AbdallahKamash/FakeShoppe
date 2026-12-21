@@ -6,7 +6,7 @@
 import SwiftUI
 
 struct PFP: View {
-    @Environment(AuthManager.self) var authManager
+    @Environment(ProfileStore.self) private var profileStore
     @State private var isLoading: Bool = true
     /// Opens account settings (sign out lives there, behind a confirmation).
     var action: () -> Void = { }
@@ -17,7 +17,7 @@ struct PFP: View {
                 if isLoading {
                     ProgressView().frame(width: 40, height: 40)
                 } else {
-                    if let img = authManager.profileImage {
+                    if let img = profileStore.image {
                         Image(uiImage: img).resizable().scaledToFill()
                             .frame(width: 40, height: 40).clipShape(Circle())
                         
@@ -35,8 +35,8 @@ struct PFP: View {
         .onAppear {
             Task {
                 isLoading = true
-                if authManager.currentProfile.image == nil {
-                    await authManager.refreshProfile()
+                if profileStore.profile.image == nil {
+                    await profileStore.refresh()
                 }
                 isLoading = false
             }
