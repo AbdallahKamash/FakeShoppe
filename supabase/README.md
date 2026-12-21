@@ -20,6 +20,7 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 | `20261221100000_profile_columns.sql` | `name`/`email` not null; `avatar_path`, `created_at`, `updated_at` | No |
 | `20261221100100_profiles_from_auth.sql` | The server creates profile rows and keeps `email` and `verified` in step with the account | No |
 | `20261221100200_profiles_rls.sql` | Own row only; clients may update just `name`, `firstTime`, `avatar_path`, `image` | No |
+| `20261221100300_avatars_bucket.sql` | Private `avatars` bucket; each user reads and writes only `<their id>/avatar.jpg` | No |
 
 ## Local stack
 
