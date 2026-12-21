@@ -8,26 +8,6 @@ import SwiftUI
 import Combine
 import Supabase
 
-@MainActor
-final class CreateAccountViewModel: ObservableObject {
-    @Published var name = ""
-    @Published var email = ""
-    @Published var password = ""
-
-    @Published var generalError = ""
-    @Published var emailError = ""
-    @Published var passwordError = ""
-    @Published var isLoading = false
-    @Published var profileImage: UIImage?
-    @Published var showLogin = false
-
-    func resetErrors() {
-        generalError = ""
-        emailError = ""
-        passwordError = ""
-    }
-}
-
 struct CreateAccountView: View {
     @Environment(\.toast) private var toast
     @EnvironmentObject var router: Router

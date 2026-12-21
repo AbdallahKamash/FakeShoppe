@@ -5,13 +5,7 @@
 //  Created by Abdallah Kamash on 4/12/2025.
 //
 
-
 import SwiftUI
-
-enum RecoveryMethod {
-    case sms
-    case email
-}
 
 struct ForgotPasswordView: View {
     @Environment(\.toast) private var toast

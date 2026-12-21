@@ -1,0 +1,15 @@
+//
+//  SessionCheck.swift
+//  FakeShoppe
+//
+
+import SwiftUI
+
+/// The result of checking a stored session with the server at launch.
+enum SessionCheck: Equatable {
+    case valid
+    /// The server rejected it (signed out elsewhere, or the account was deleted).
+    case invalid
+    /// No answer (offline, timeout): keep the session and the cached profile.
+    case unreachable
+}

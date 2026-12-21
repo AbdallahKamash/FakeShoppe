@@ -41,16 +41,6 @@ func withMotion<Result>(
     return try withAnimation(motion.animation(reduceMotion: reduceMotion), body)
 }
 
-private struct MotionModifier<Value: Equatable>: ViewModifier {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    let motion: Motion
-    let value: Value
-
-    func body(content: Content) -> some View {
-        content.animation(motion.animation(reduceMotion: reduceMotion), value: value)
-    }
-}
-
 extension View {
     /// `.animation(_:value:)` using a motion token, honouring Reduce Motion.
     func animation<Value: Equatable>(_ motion: Motion, value: Value) -> some View {
