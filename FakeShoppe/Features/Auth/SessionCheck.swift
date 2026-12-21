@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// The result of checking a stored session with the server at launch.
-enum SessionCheck: Equatable {
+nonisolated enum SessionCheck: Equatable, Sendable {
     case valid
     /// The server rejected it (signed out elsewhere, or the account was deleted).
     case invalid

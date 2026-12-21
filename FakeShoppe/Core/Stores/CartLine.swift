@@ -7,7 +7,7 @@ import Foundation
 import Observation
 
 /// One product in the cart and how many of it.
-struct CartLine: Codable, Hashable, Identifiable {
+nonisolated struct CartLine: Codable, Hashable, Identifiable, Sendable {
     let itemID: String
     var quantity: Int
 

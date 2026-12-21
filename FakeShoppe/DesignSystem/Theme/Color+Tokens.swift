@@ -11,7 +11,7 @@ import SwiftUI
 /// Increase Contrast appearances. Xcode generates the `Color.brand`,
 /// `Color.surface`, … accessors from the asset catalog, so views use those
 /// directly; this list exists so tests can check every token is present.
-enum ColorToken: String, CaseIterable {
+nonisolated enum ColorToken: String, CaseIterable, Sendable {
     case brand, brandBand, brandSoft
     case onBrand, onBrandSecondary, onBrandTint
     case sticker, ink

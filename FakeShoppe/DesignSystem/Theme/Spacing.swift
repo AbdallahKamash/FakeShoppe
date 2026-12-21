@@ -7,7 +7,7 @@ import SwiftUI
 
 /// Spacing on a 4 pt base (see DESIGN.md → Spacing).
 /// Leave more space above a section header (`xl`) than below it (`sm`).
-enum Spacing {
+nonisolated enum Spacing {
     static let xxs: CGFloat = 2
     static let xs: CGFloat = 4
     static let sm: CGFloat = 8

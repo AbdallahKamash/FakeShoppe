@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-enum Route: Hashable, Equatable {
+nonisolated enum Route: Hashable, Equatable, Sendable {
     case start
     case login
     case createAccount

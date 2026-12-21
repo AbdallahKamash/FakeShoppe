@@ -7,6 +7,7 @@ import Testing
 import UIKit
 @testable import FakeShoppe
 
+@MainActor
 @Suite("Colour tokens")
 struct ColorTokenTests {
     /// Light, dark, and both with Increase Contrast.
@@ -18,7 +19,7 @@ struct ColorTokenTests {
     ]
 
     /// Text/background pairs that must meet WCAG AA for normal text (4.5:1).
-    static let textPairs: [(text: ColorToken, background: ColorToken)] = [
+    nonisolated static let textPairs: [(text: ColorToken, background: ColorToken)] = [
         (.textPrimary, .ground), (.textPrimary, .surface),
         (.textSecondary, .ground), (.textSecondary, .surface),
         (.brand, .ground), (.brand, .surface),

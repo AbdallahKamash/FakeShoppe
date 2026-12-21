@@ -6,7 +6,7 @@
 import SwiftUI
 import Supabase
 
-enum AuthState: Equatable {
+nonisolated enum AuthState: Equatable, Sendable {
     case loading
     case authenticated(User)
     case unauthenticated

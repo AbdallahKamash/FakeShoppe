@@ -6,6 +6,6 @@
 import SwiftUI
 
 /// The homepage's tabs.
-enum HomeTab: Hashable {
+nonisolated enum HomeTab: Hashable, Sendable {
     case shop, wishlist, search, cart, profile
 }

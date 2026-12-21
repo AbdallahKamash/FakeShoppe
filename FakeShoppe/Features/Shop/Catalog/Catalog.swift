@@ -6,7 +6,7 @@
 import Foundation
 
 /// Read-only queries over the demo catalogue (`fakeItems`). UI-free, so it can be tested.
-enum Catalog {
+nonisolated enum Catalog {
     /// Categories in the order they first appear in the catalogue.
     static let categories: [String] = {
         var seen = Set<String>()
@@ -39,7 +39,7 @@ enum Catalog {
     static let flashSaleDiscount = 0.2
 }
 
-extension Item {
+nonisolated extension Item {
     /// The price formatted as US dollars, e.g. "$19.99".
     var priceText: String { price.formatted(.currency(code: "USD")) }
 

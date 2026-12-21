@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// Corner radii (see DESIGN.md → Radius). Always used with `.continuous` corners.
-enum Radius {
+nonisolated enum Radius {
     /// Stickers, small badges, image wells inside small tiles.
     static let sm: CGFloat = 8
     /// Inputs, image wells inside rows.

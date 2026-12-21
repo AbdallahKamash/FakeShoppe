@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Item: Codable, Identifiable, Hashable {
+nonisolated struct Item: Codable, Identifiable, Hashable, Sendable {
     /// Stable identifier ("item1", "item2", ...). Decoded like the other fields,
     /// so an item keeps its identity across decodes and SwiftUI updates.
     let id: String
@@ -20,7 +20,7 @@ struct Item: Codable, Identifiable, Hashable {
 }
 
 /// All demo items, in display order. Numbering has gaps (there is no item16-item20).
-let fakeItems: [Item] = [
+nonisolated let fakeItems: [Item] = [
     // Shirts
     Item(id: "item1", name: "Classic White T-Shirt", price: 19.99, imageUrl: nil, category: "Shirts"),
     Item(id: "item2", name: "Black Oversized Tee", price: 24.99, imageUrl: nil, category: "Shirts"),
@@ -148,4 +148,4 @@ let fakeItems: [Item] = [
 ]
 
 /// Lookup by id, e.g. `fakeItemsByID["item12"]`.
-let fakeItemsByID: [String: Item] = Dictionary(uniqueKeysWithValues: fakeItems.map { ($0.id, $0) })
+nonisolated let fakeItemsByID: [String: Item] = Dictionary(uniqueKeysWithValues: fakeItems.map { ($0.id, $0) })
