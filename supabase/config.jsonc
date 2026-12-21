@@ -285,13 +285,18 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
+      // Like production, the emails carry the 6-digit code the app's Verify Email
+      // and Reset Password screens ask for, as well as the link.
+      "template": {
+        "confirmation": {
+          "subject": "Your FakeShoppe code",
+          "content_path": "./supabase/templates/confirmation.html"
+        },
+        "recovery": {
+          "subject": "Reset your FakeShoppe password",
+          "content_path": "./supabase/templates/recovery.html"
+        }
+      },
 
       // Uncomment to customize notification email template
       // "notification": {
