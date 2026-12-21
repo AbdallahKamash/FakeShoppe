@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// A product page: picture, details, wishlist toggle and Add to Cart.
+/// A product page: picture, details, Share, wishlist toggle and Add to Cart.
 /// Pushed on the app's NavigationStack, so it has the system back button and edge swipe.
 struct ProductDetailView: View {
     @Environment(\.toast) private var toast
@@ -80,6 +80,9 @@ struct ProductDetailView: View {
             .background(.bar)
         }
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ProductShareLink(item: item)
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     shop.toggleWishlist(item.id)
