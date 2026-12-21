@@ -19,6 +19,8 @@ struct NavigationRootView: View {
     @AppStorage("lastTab") private var lastTab = HomeTab.shop.rawValue
     /// Each tab's history, restored with the tab. Kept for the same reason as `lastTab`.
     @AppStorage("tabPaths") private var savedTabPaths = Data()
+    /// The Search tab's text, so a relaunch shows the same results.
+    @AppStorage("searchQuery") private var savedSearchQuery = ""
     
     /// The screen at the top of the sign-in area.
     @ViewBuilder
@@ -129,6 +131,7 @@ struct NavigationRootView: View {
             }
         }
         .onChange(of: router.selectedTab) { _, tab in lastTab = tab.rawValue }
+        .onChange(of: router.searchQuery) { _, query in savedSearchQuery = query }
         .onChange(of: router.tabPaths) { _, paths in
             savedTabPaths = (try? JSONEncoder().encode(paths)) ?? Data()
         }
@@ -138,6 +141,7 @@ struct NavigationRootView: View {
     /// longer decodes, or a product no longer in the catalog, is dropped rather than shown.
     private func restoreSavedPlace() {
         if let tab = HomeTab(rawValue: lastTab) { router.selectedTab = tab }
+        router.searchQuery = savedSearchQuery
         guard let paths = try? JSONDecoder().decode(TabPaths.self, from: savedTabPaths) else { return }
         router.tabPaths = paths.filtered { route in
             switch route {
@@ -150,6 +154,7 @@ struct NavigationRootView: View {
     private func forgetSavedPlace() {
         lastTab = HomeTab.shop.rawValue
         savedTabPaths = Data()
+        savedSearchQuery = ""
     }
 
     private func finishLaunch() {

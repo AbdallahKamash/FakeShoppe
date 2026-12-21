@@ -648,12 +648,12 @@ Record each step's state, its failure states and its exits.
 6.3 **Tap the active tab to go home.**
 - Tapping the selected tab pops to root, then scrolls to top (system behavior).
 - *Done when:* it matches Photos and the App Store.
-- ✅ Pop to root done (`Router.select`). Scroll to top is left to the system and not checked yet.
+- ⏳ Pop to root done (`Router.select`). Scroll to top does not happen yet: the custom tab binding takes the reselect from the system. Needs each tab's first screen to scroll itself.
 
 6.4 **Restore state.**
 - Persist the selected tab and the stack paths (Codable) in `@SceneStorage`.
 - *Done when:* after the app is killed, it reopens on the same product.
-- ✅ Done, with `@AppStorage` rather than `@SceneStorage`, so it survives a force-quit. Cleared on sign-out; products no longer in the catalog are dropped. The Search tab's query is not restored.
+- ✅ Done, with `@AppStorage` rather than `@SceneStorage`, so it survives a force-quit. Cleared on sign-out; products no longer in the catalog are dropped. The Search tab's query is restored too.
 
 6.5 **Universal Links.** 🔑
 - `https://<domain>/p/<slug>` opens a product, `/c/<slug>` a collection, `/orders/<id>` an order.

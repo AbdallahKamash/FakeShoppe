@@ -19,6 +19,7 @@ struct FakeShoppeApp: App {
         _account = State(initialValue: environment.makeAccountStores())
         _shop = State(initialValue: environment.makeShopStore())
         _flashSale = State(initialValue: environment.makeFlashSaleStore())
+        KeyboardWatch.start()
     }
 
     var body: some Scene {

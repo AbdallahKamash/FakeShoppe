@@ -62,11 +62,12 @@ final class Router {
     }
 
     /// Makes `root` the whole app, with nothing pushed in either area. Signing in or out
-    /// clears every tab's history, so one account never sees another's screens.
+    /// clears every tab's history and the search, so one account never sees another's.
     func replaceWith(_ root: AppRoot) {
         self.root = root
         authPath = []
         tabPaths = TabPaths()
+        searchQuery = ""
         if root == .homepage {
             selectedTab = .shop
         }

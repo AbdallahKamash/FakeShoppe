@@ -12,6 +12,7 @@ struct AuthScaffold<Content: View>: View {
     let title: String
     var subtitle: String? = nil
     @ViewBuilder var content: Content
+    private let keyboard = KeyboardWatch.shared
 
     var body: some View {
         ScrollViewReader { scroller in
@@ -24,12 +25,26 @@ struct AuthScaffold<Content: View>: View {
                         .padding(.bottom, Spacing.xxl)
                 }
             }
+            // Make room for the keyboard ourselves: on a screen you come back to, SwiftUI
+            // leaves the keyboard's safe area off, so the form couldn't scroll at all.
+            .ignoresSafeArea(.keyboard)
+            .contentMargins(.bottom, keyboard.height, for: .scrollContent)
             // When the keyboard comes up, bring the main button above it. The title
             // scrolls under the cobalt bar; a form that already fits doesn't move.
-            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+            .onChange(of: keyboard.height > 0) { _, shown in
+                guard shown else { return }
                 Task {
-                    // Wait for the keyboard's safe area, or there is nothing to scroll past yet.
+                    // Let the new margin lay out first, or there is nothing to scroll past yet.
                     try? await Task.sleep(for: .milliseconds(100))
+                    withMotion(.standard) { scroller.scrollTo(AuthPrimaryAction.id, anchor: .bottom) }
+                }
+            }
+            // Going back to a screen whose keyboard never went down: nothing changes, so
+            // check each time it appears, once the pop has settled.
+            .onAppear {
+                Task {
+                    try? await Task.sleep(for: .milliseconds(400))
+                    guard keyboard.height > 0 else { return }
                     withMotion(.standard) { scroller.scrollTo(AuthPrimaryAction.id, anchor: .bottom) }
                 }
             }
@@ -74,6 +89,30 @@ struct AuthScaffold<Content: View>: View {
 }
 
 /// Marks a screen's main button, so `AuthScaffold` can keep it above the keyboard.
+/// How much of the screen the keyboard covers, for screens that make room for it themselves.
+@MainActor
+@Observable
+final class KeyboardWatch {
+    static let shared = KeyboardWatch()
+    /// The keyboard's height over the screen; zero when it is down.
+    private(set) var height: CGFloat = 0
+    @ObservationIgnored private var observer: NSObjectProtocol?
+
+    private init() {
+        observer = NotificationCenter.default.addObserver(
+            forName: UIResponder.keyboardWillChangeFrameNotification, object: nil, queue: .main
+        ) { note in
+            guard let end = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+            let screenHeight = (note.object as? UIScreen)?.bounds.height ?? end.maxY
+            let height = max(0, screenHeight - end.minY)
+            MainActor.assumeIsolated { KeyboardWatch.shared.height = height }
+        }
+    }
+
+    /// Starts watching. Called at launch, so the first keyboard is seen.
+    static func start() { _ = shared }
+}
+
 enum AuthPrimaryAction {
     static let id = "auth-primary-action"
 }

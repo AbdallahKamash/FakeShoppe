@@ -90,13 +90,15 @@ struct RouterTests {
         #expect(router.authPath.isEmpty)
     }
 
-    @Test("Signing out clears every tab, so the next account starts fresh")
+    @Test("Signing out clears every tab and the search, so the next account starts fresh")
     func signOutClearsTabs() {
         let router = signedIn()
         router.push(.product(id: "item4"))
+        router.search(for: "Watches")
         router.replaceWith(.start)
         #expect(router.root == .start)
         #expect(router.tabPaths == TabPaths())
+        #expect(router.searchQuery.isEmpty)
     }
 
     @Test("A product opens on the selected tab, and switching tabs keeps each tab's history")
