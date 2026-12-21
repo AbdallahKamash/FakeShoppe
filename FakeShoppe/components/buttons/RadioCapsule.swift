@@ -42,6 +42,6 @@ struct RadioCapsule: View {
                     }
                     .padding(.trailing, 9)
             }
-            .animation(.bouncy, value: isSelected)
+            .animation(Motion.quick, value: isSelected)
     }
 }

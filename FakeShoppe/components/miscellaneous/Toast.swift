@@ -50,7 +50,7 @@ final class ToastManager: ObservableObject {
         dismissTask?.cancel()
 
         let toast = ToastData(message: message, type: type)
-        withAnimation(.spring()) {
+        withMotion(.standard) {
             currentToast = toast
         }
         
@@ -58,7 +58,7 @@ final class ToastManager: ObservableObject {
             try? await Task.sleep(for: .seconds(toast.duration))
             // Only clear this toast: a newer one may have replaced it in the meantime.
             guard !Task.isCancelled, let self, self.currentToast?.id == toast.id else { return }
-            withAnimation(.easeInOut) {
+            withMotion(.standard) {
                 self.currentToast = nil
             }
         }
@@ -133,7 +133,7 @@ struct GlobalToastModifier: ViewModifier {
                                     .onEnded { value in
                                         let dismissThreshold: CGFloat = -60
                                         if value.translation.height < dismissThreshold {
-                                            withAnimation(.easeInOut) {
+                                            withMotion(.standard) {
                                                 manager.currentToast = nil
                                             }
                                         }
@@ -145,7 +145,7 @@ struct GlobalToastModifier: ViewModifier {
                             .padding(.horizontal, 8)
                     }
                 }
-                .animation(reduceMotion ? .easeInOut : .spring(), value: manager.currentToast?.id)
+                .animation(Motion.standard, value: manager.currentToast?.id)
                 
             }
     }

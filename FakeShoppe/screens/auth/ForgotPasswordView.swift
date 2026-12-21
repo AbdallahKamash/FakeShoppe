@@ -145,7 +145,7 @@ struct ForgotPasswordView: View {
                                     do {
                                         isLoading = true
                                         try await authManager.sendPasswordRecoveryEmail(email: email)
-                                        withAnimation(.snappy) {
+                                        withMotion(.quick) {
                                             currentPage = 1
                                         }
                                         isLoading = false

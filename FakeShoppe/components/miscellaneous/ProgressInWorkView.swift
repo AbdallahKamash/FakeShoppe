@@ -16,7 +16,7 @@ struct ProgressInWorkView<Value: Equatable>: View {
             ProgressView()
                 .progressViewStyle(CircularProgressViewStyle(tint: Color.surface))
                 .scaleEffect(2)
-                .animation(.snappy, value: val)
+                .animation(Motion.quick, value: val)
         }
     }
 }

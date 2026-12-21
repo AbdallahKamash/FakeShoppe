@@ -102,7 +102,7 @@ struct NavigationRootView: View {
                 }
             }
 
-            withAnimation(.snappy) {
+            withMotion(.quick) {
                 didFinishAuthCheck = true
             }
             router.markReady()

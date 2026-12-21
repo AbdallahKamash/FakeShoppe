@@ -164,7 +164,7 @@ struct BannerSlide: View {
                 try? await Task.sleep(for: .seconds(3))
                 guard !Task.isCancelled else { return }
                 showPrevious = false
-                withAnimation(.snappy) {
+                withMotion(.quick) {
                     currentIndex = (currentIndex + 1) % 5
                 }
             }
@@ -177,13 +177,13 @@ struct BannerSlide: View {
                         let threshold = 100.0
                         if v.translation.width > threshold {
                             showPrevious = true
-                            withAnimation(.snappy) {
+                            withMotion(.quick) {
                                 currentIndex = (currentIndex - 1 + 5) % 5
                             }
                         }
                         if v.translation.width < -threshold {
                             showPrevious = false
-                            withAnimation(.bouncy) {
+                            withMotion(.quick) {
                                 currentIndex = (currentIndex + 1) % 5
                             }
                         }
@@ -193,7 +193,7 @@ struct BannerSlide: View {
             HStack(spacing: 0) {
                 ForEach(0..<5) { i in
                     Button {
-                        withAnimation(.bouncy) {
+                        withMotion(.quick) {
                             currentIndex = i
                         }
                     } label: {

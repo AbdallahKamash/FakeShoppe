@@ -90,11 +90,11 @@ struct RoundedTextField<Field: Hashable>: View {
             .padding(.leading, 5)
             .onChange(of: fieldText) { _, _ in
                 if type == .password && validatesStrength {
-                    withAnimation(.snappy) {
+                    withMotion(.quick) {
                         errorText = isPasswordValid ? "" : Validation.weakPasswordMessage
                     }
                 } else if type == .email {
-                    withAnimation(.snappy) {
+                    withMotion(.quick) {
                         errorText = isEmailValid ? "" : Validation.invalidEmailMessage
                     }
                 }
