@@ -34,15 +34,15 @@ final class FakeShoppeUITests: XCTestCase {
 
         let tabBar = app.tabBars.firstMatch
         XCTAssertTrue(tabBar.waitForExistence(timeout: 10), "The tab bar did not appear")
-        // VoiceOver hears how many items the cart holds, not just "Cart".
-        let cartValue = tabBar.buttons["Cart"].value as? String ?? ""
-        XCTAssertTrue(cartValue.contains("item"), "The Cart tab has no spoken count: \"\(cartValue)\"")
+        // VoiceOver hears how many items the bag holds, not just "Bag".
+        let bagValue = tabBar.buttons["Bag"].value as? String ?? ""
+        XCTAssertTrue(bagValue.contains("item"), "The Bag tab has no spoken count: \"\(bagValue)\"")
 
         // Wishlist → a product.
         let saved = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Black Oversized Tee'")).firstMatch
         XCTAssertTrue(saved.waitForExistence(timeout: 5), "The wishlist is empty")
         saved.tap()
-        XCTAssertTrue(app.buttons["Add to Cart"].waitForExistence(timeout: 5), "The product did not open")
+        XCTAssertTrue(app.buttons["Add to Bag"].waitForExistence(timeout: 5), "The product did not open")
         XCTAssertTrue(tabBar.isHittable, "The tab bar is hidden on a product opened from Wishlist")
 
         // Search → a product. Browsing a category rather than typing keeps the search
@@ -63,7 +63,32 @@ final class FakeShoppeUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Black Oversized Tee"].waitForExistence(timeout: 5), "Wishlist lost its history")
         tabBar.buttons["Wishlist"].tap()
         XCTAssertTrue(saved.waitForExistence(timeout: 5), "Tapping the open tab did not go back to the list")
-        XCTAssertFalse(app.buttons["Add to Cart"].exists, "The product is still open")
+        XCTAssertFalse(app.buttons["Add to Bag"].exists, "The product is still open")
+    }
+
+    /// Shop → a product → back keeps the scroll position; a category and "See all" open grids.
+    @MainActor
+    func testShopKeepsItsPlaceAndOpensGrids() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-DebugScreen", "shop"]
+        app.launch()
+
+        let shoes = app.buttons["Shoes, 15 items"]
+        XCTAssertTrue(shoes.waitForExistence(timeout: 10), "The Shop has no categories")
+        shoes.tap()
+        XCTAssertTrue(app.navigationBars["Shoes"].waitForExistence(timeout: 5), "Shoes did not open its own screen")
+        XCTAssertTrue(app.staticTexts["15 items"].waitForExistence(timeout: 5), "The shoes grid has no count")
+        app.navigationBars.buttons.firstMatch.tap()
+
+        let seeAll = app.buttons["See all, Trending"]
+        for _ in 0..<6 where !(seeAll.exists && seeAll.isHittable) { app.swipeUp() }
+        XCTAssertTrue(seeAll.isHittable, "Trending was not reached")
+        let before = seeAll.frame.minY
+        seeAll.tap()
+        XCTAssertTrue(app.navigationBars["Trending"].waitForExistence(timeout: 5), "See all did not open Trending")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(seeAll.waitForExistence(timeout: 5))
+        XCTAssertEqual(seeAll.frame.minY, before, accuracy: 30, "Shop lost its place")
     }
 
     /// The Search tab uses the system search field: typing in it lists matching products.
@@ -84,6 +109,35 @@ final class FakeShoppeUITests: XCTestCase {
 
         let watch = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Chronograph Watch'")).firstMatch
         XCTAssertTrue(watch.waitForExistence(timeout: 5), "Typing in the search field found nothing")
+    }
+
+    /// Search → a product → a size → the bag. Without a size nothing is added.
+    @MainActor
+    func testSearchToBag() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-DebugScreen", "search"]
+        app.launch()
+
+        let popular = app.buttons["Denim"]
+        XCTAssertTrue(popular.waitForExistence(timeout: 10), "Search has no popular searches")
+        popular.tap()
+        let shirt = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Denim Shirt'")).firstMatch
+        XCTAssertTrue(shirt.waitForExistence(timeout: 5), "The search found nothing")
+        shirt.tap()
+
+        let bag = app.tabBars.buttons["Bag"]
+        let add = app.buttons["Add to Bag"]
+        XCTAssertTrue(add.waitForExistence(timeout: 5), "The product did not open")
+        let before = bag.value as? String
+        add.tap()
+        XCTAssertEqual(bag.value as? String, before, "It was added without a size")
+
+        let size = app.buttons["M"]
+        XCTAssertTrue(size.waitForExistence(timeout: 5) && size.isHittable, "The sizes were not scrolled into view")
+        size.tap()
+        add.tap()
+        let changed = expectation(for: NSPredicate(format: "value != %@", before ?? ""), evaluatedWith: bag)
+        wait(for: [changed], timeout: 5)
     }
 
     /// Start → Sign in.

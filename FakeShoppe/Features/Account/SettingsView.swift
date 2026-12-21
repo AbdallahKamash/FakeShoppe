@@ -63,7 +63,7 @@ struct SettingsView: View {
             }
 
             Section {
-                LabeledContent("Items in cart", value: "\(shop.cartCount)")
+                LabeledContent("Items in bag", value: "\(shop.cartCount)")
                 LabeledContent("Saved items", value: "\(shop.wishlist.count)")
                 Button("Clear Recently Viewed") { confirmClearHistory = true }
                     .disabled(shop.recentlyViewed.isEmpty)
@@ -75,7 +75,7 @@ struct SettingsView: View {
             } header: {
                 Text("Shopping")
             } footer: {
-                Text("Your cart, saved items and history are kept on this device.")
+                Text("Your bag and saved items are kept with your account.")
             }
 
             Section {
@@ -95,7 +95,7 @@ struct SettingsView: View {
                                         titleVisibility: .visible) {
                         Button("Sign Out", role: .destructive) { signOut() }
                     } message: {
-                        Text("Your cart and saved items on this device will be cleared.")
+                        Text("Your bag and wishlist are saved to your account and come back when you sign in.")
                     }
             }
 

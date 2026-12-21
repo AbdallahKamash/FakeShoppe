@@ -24,7 +24,7 @@ enum DeepLink: Equatable {
     case signupConfirmation
     /// A product page, by item id.
     case product(id: String)
-    /// A collection, by slug. There is no collection screen yet.
+    /// A collection, by slug.
     case collection(slug: String)
     /// An order, by id. There is no order screen yet.
     case order(id: String)

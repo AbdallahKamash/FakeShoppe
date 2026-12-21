@@ -13,6 +13,9 @@ import SwiftUI
 struct RemoteImage: View {
     let url: URL?
     var fallbackSymbol = "photo"
+    /// The longest side to decode, in pixels: enough for a card by default. nil for a
+    /// photo that fills the screen.
+    var maxPixels: Int? = 640
 
     private enum Phase: Equatable {
         case loading, loaded(UIImage), failed
@@ -30,14 +33,11 @@ struct RemoteImage: View {
                         .scaledToFill()
                         .transition(.opacity)
                 case .loading, .failed:
-                    GeometryReader { proxy in
-                        Image(systemName: fallbackSymbol)
-                            .resizable()
-                            .scaledToFit()
-                            .foregroundStyle(Color.brand.opacity(phase == .loading ? 0.35 : 1))
-                            .padding(proxy.size.width * 0.25)
-                            .frame(width: proxy.size.width, height: proxy.size.height)
-                    }
+                    Image(systemName: fallbackSymbol)
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundStyle(Color.brand.opacity(phase == .loading ? 0.35 : 1))
+                        .scaleEffect(0.5)
                 }
             }
             .clipped()
@@ -51,7 +51,7 @@ struct RemoteImage: View {
             return
         }
         do {
-            phase = .loaded(try await ImagePipeline.shared.image(for: url))
+            phase = .loaded(try await ImagePipeline.shared.image(for: url, maxPixels: maxPixels))
         } catch {
             if !Task.isCancelled { phase = .failed }
         }

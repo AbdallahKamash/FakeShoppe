@@ -29,6 +29,8 @@ nonisolated enum AuthRoute: Hashable, Codable, Sendable {
 nonisolated enum TabRoute: Hashable, Codable, Sendable {
     /// A product page, by item id.
     case product(id: String)
+    /// A grid of products: a collection, category or the flash sale.
+    case products(GridSource)
     /// Account settings, pushed on the Profile tab. A place to browse, not a task,
     /// so it's a screen with a back button rather than a sheet.
     case settings
@@ -39,7 +41,7 @@ nonisolated enum TabRoute: Hashable, Codable, Sendable {
     func isRestorable(isKnownProduct: (String) -> Bool) -> Bool {
         switch self {
         case .product(let id): isKnownProduct(id)
-        case .settings, .photoCredits: true
+        case .products, .settings, .photoCredits: true
         }
     }
 }

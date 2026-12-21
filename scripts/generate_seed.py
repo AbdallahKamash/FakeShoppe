@@ -61,6 +61,14 @@ def main():
         "insert into public.collection_products (collection_slug, product_id, sort) values",
         rows([(c["slug"], pid, i) for c in catalog["collections"] for i, pid in enumerate(c["productIds"])]) + ";",
         "",
+        "insert into public.product_reviews (product_id, author_name, rating, body, created_at) values",
+        ",\n".join("  (" + ", ".join(q(v) for v in (p["id"], r["author"], r["rating"], r["text"]))
+                   + f", now() - interval '{r['daysOld']} days')" for p in catalog["products"] for r in p["reviews"]) + ";",
+        "",
+        "insert into public.announcements (slug, title, message, action_title, link, sort) values",
+        rows([(a["slug"], a["title"], a["message"], a["action_title"], a["link"], i)
+              for i, a in enumerate(catalog["announcements"])]) + ";",
+        "",
         "-- Promotions start when the seed runs and last durationHours.",
         "insert into public.promotions (slug, title, discount_percent, starts_at, ends_at) values",
         ",\n".join(f"  ({q(p['slug'])}, {q(p['title'])}, {p['discountPercent']}, now(), now() + interval '{int(p['durationHours'])} hours')"

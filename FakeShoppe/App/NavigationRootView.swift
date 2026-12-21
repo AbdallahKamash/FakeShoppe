@@ -7,6 +7,13 @@
 
 import SwiftUI
 
+/// When any of these change, the bag may have something to send.
+private nonisolated struct SyncMoment: Hashable {
+    let isOnline: Bool
+    let isActive: Bool
+    let userID: String?
+}
+
 struct NavigationRootView: View {
     @Environment(Router.self) var router
     @Environment(SessionStore.self) private var session
@@ -15,6 +22,7 @@ struct NavigationRootView: View {
     @Environment(ShopStore.self) private var shop
     @State private var didFinishAuthCheck = false
     /// Whether the network is reachable, for the offline banner over the tabs.
+    @Environment(\.scenePhase) private var scenePhase
     @State private var connectivity = ConnectivityStore.forLaunch()
     /// The tab open when the app was last left, restored on a warm launch. App-wide
     /// rather than per window: iOS drops window state when the app is force-quit.
@@ -92,6 +100,11 @@ struct NavigationRootView: View {
         }
         .environment(connectivity)
         .onAppear { connectivity.start() }
+        // Sends bag and wishlist changes made offline once the network, or the app, is back.
+        .task(id: SyncMoment(isOnline: connectivity.isOnline, isActive: scenePhase == .active, userID: session.currentUser?.id)) {
+            guard connectivity.isOnline, scenePhase == .active, let userId = session.currentUser?.id else { return }
+            await shop.sync(userId: userId)
+        }
         // The session is shared by every window (iPad, iPhone Duo): signing out in one
         // sends the others back to Start too, instead of leaving them in the shop.
         .onChange(of: session.authState) { _, state in

@@ -19,9 +19,9 @@ struct CartView: View {
         Group {
             if shop.cart.isEmpty {
                 EmptyStateView(
-                    title: "Your cart is empty",
-                    systemImage: "cart",
-                    message: "Items you add to your cart will show up here.",
+                    title: "Your bag is empty",
+                    systemImage: "bag",
+                    message: "Items you add to your bag will show up here.",
                     actionTitle: "Start Shopping"
                 ) { router.showTab(.shop) }
             } else {
@@ -29,7 +29,7 @@ struct CartView: View {
                     Section {
                         ForEach(shop.cart) { line in
                             if let item = shop.catalog.item(id: line.itemID) {
-                                CartRow(item: item, quantity: line.quantity)
+                                CartRow(item: item, line: line)
                             }
                         }
                         .listRowBackground(Color.surfaceSunken)
@@ -46,15 +46,15 @@ struct CartView: View {
                 }
             }
         }
-        .navigationTitle("Cart")
+        .navigationTitle("Bag")
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
             if !shop.cart.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Clear", role: .destructive) { confirmClear = true }
                         // Attached to the button so the popover points at it.
-                        .confirmationDialog("Remove everything from your cart?", isPresented: $confirmClear, titleVisibility: .visible) {
-                            Button("Clear Cart", role: .destructive) { shop.clearCart() }
+                        .confirmationDialog("Remove everything from your bag?", isPresented: $confirmClear, titleVisibility: .visible) {
+                            Button("Clear Bag", role: .destructive) { shop.clearCart() }
                         }
                 }
             }
@@ -67,7 +67,7 @@ struct CartView: View {
     }
 
     private var totalAmount: some View {
-        Text(shop.cartTotal.formatted(.currency(code: "USD")))
+        Text(Money.text(shop.subtotalCents))
             .font(.section)
     }
 

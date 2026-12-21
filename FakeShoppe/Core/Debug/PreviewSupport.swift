@@ -10,11 +10,11 @@ extension View {
     ///
     /// Injects the stores screens expect (Router, the account stores, ShopStore) and toast
     /// support. The services are in-memory fakes, so previews never reach the network.
-    func previewEnvironment() -> some View {
-        let environment = AppEnvironment.inMemory()
+    func previewEnvironment(_ environment: AppEnvironment = .inMemory()) -> some View {
         return self.environment(Router())
             .environment(environment.makeAccountStores())
             .environment(environment.makeShopStore())
+            .environment(environment.makeServices())
             .addGlobalToastSupport()
     }
 }

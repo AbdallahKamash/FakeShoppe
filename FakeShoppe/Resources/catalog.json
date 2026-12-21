@@ -50,8 +50,8 @@
    "category": "shirts",
    "priceCents": 1999,
    "description": "A midweight cotton tee with a clean crew neck and a straight, easy fit. The one you reach for first.",
-   "rating": 4.0,
-   "ratingCount": 291,
+   "rating": 4.5,
+   "ratingCount": 4,
    "daysOld": 0,
    "variants": [
     {
@@ -90,7 +90,33 @@
    "imageCredit": {
     "photographer": "Haryo Setyadi",
     "sourceUrl": "https://unsplash.com/photos/white-crew-neck-t-shirt-acn5ERAeSb4"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Tom H.",
+     "rating": 3,
+     "text": "It's fine for everyday use. Nothing special.",
+     "daysOld": 16
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 42
+    },
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 58
+    },
+    {
+     "author": "Nour E.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 104
+    }
+   ]
   },
   {
    "id": "item2",
@@ -99,8 +125,8 @@
    "category": "shirts",
    "priceCents": 2499,
    "description": "Heavy cotton jersey cut wide through the body with dropped shoulders. Holds its shape wash after wash.",
-   "rating": 4.3,
-   "ratingCount": 287,
+   "rating": 4.7,
+   "ratingCount": 3,
    "daysOld": 1,
    "variants": [
     {
@@ -139,7 +165,27 @@
    "imageCredit": {
     "photographer": "tian dayong",
     "sourceUrl": "https://unsplash.com/photos/two-t-shirts-black-and-light-green-with-cotton-sprigs-EFCpLBQbxIU"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Elena V.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 12
+    },
+    {
+     "author": "Noah B.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 20
+    },
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 115
+    }
+   ]
   },
   {
    "id": "item3",
@@ -148,8 +194,8 @@
    "category": "shirts",
    "priceCents": 2950,
    "description": "Soft cotton long sleeve with even Breton stripes and ribbed cuffs.",
-   "rating": 4.3,
-   "ratingCount": 449,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 2,
    "variants": [
     {
@@ -218,7 +264,33 @@
    "imageCredit": {
     "photographer": "Laura Chouette",
     "sourceUrl": "https://unsplash.com/photos/a-black-and-white-photo-of-a-shirt-hanging-on-a-rack-bs4j8U5D6aM"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Hana T.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 42
+    },
+    {
+     "author": "Sofia D.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 46
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 57
+    },
+    {
+     "author": "Nour E.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 76
+    }
+   ]
   },
   {
    "id": "item4",
@@ -227,8 +299,8 @@
    "category": "shirts",
    "priceCents": 4500,
    "description": "Mid-wash denim shirt with two chest pockets and pearl snaps. Wear it buttoned or open over a tee.",
-   "rating": 4.3,
-   "ratingCount": 133,
+   "rating": 4.6,
+   "ratingCount": 5,
    "daysOld": 3,
    "variants": [
     {
@@ -267,7 +339,39 @@
    "imageCredit": {
     "photographer": "Santhosh Kumar",
     "sourceUrl": "https://unsplash.com/photos/blue-heart-pattern-button-down-shirt-RqYTuWkTdEs"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Nour E.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 27
+    },
+    {
+     "author": "Maya R.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 43
+    },
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 59
+    },
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 90
+    },
+    {
+     "author": "Noah B.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 113
+    }
+   ]
   },
   {
    "id": "item5",
@@ -276,8 +380,8 @@
    "category": "shirts",
    "priceCents": 3999,
    "description": "Breathable linen in a relaxed fit, with a soft collar that looks better a little creased.",
-   "rating": 4.7,
-   "ratingCount": 368,
+   "rating": 4.6,
+   "ratingCount": 5,
    "daysOld": 4,
    "variants": [
     {
@@ -376,7 +480,39 @@
    "imageCredit": {
     "photographer": "tian dayong",
     "sourceUrl": "https://unsplash.com/photos/a-white-shirt-hanging-on-a-clothes-line-S4f4apZd-hA"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Marcus J.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 57
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 88
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 90
+    },
+    {
+     "author": "Karim A.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 103
+    },
+    {
+     "author": "Tom H.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 113
+    }
+   ]
   },
   {
    "id": "item6",
@@ -385,8 +521,8 @@
    "category": "pants",
    "priceCents": 5999,
    "description": "Stretch denim cut slim from hip to ankle, with a mid rise and a dark rinse.",
-   "rating": 4.6,
-   "ratingCount": 488,
+   "rating": 4.3,
+   "ratingCount": 3,
    "daysOld": 5,
    "variants": [
     {
@@ -455,7 +591,27 @@
    "imageCredit": {
     "photographer": "Jason Leung",
     "sourceUrl": "https://unsplash.com/photos/blue-denim-jeans-on-brown-clothes-hanger-EtOMMg1nSR8"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 51
+    },
+    {
+     "author": "Nour E.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 67
+    },
+    {
+     "author": "Lina K.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 114
+    }
+   ]
   },
   {
    "id": "item7",
@@ -464,8 +620,8 @@
    "category": "pants",
    "priceCents": 4999,
    "description": "Cotton twill cargos with deep side pockets and adjustable ankle tabs.",
-   "rating": 4.1,
-   "ratingCount": 222,
+   "rating": 4.3,
+   "ratingCount": 3,
    "daysOld": 6,
    "variants": [
     {
@@ -534,7 +690,27 @@
    "imageCredit": {
     "photographer": "sammy swae",
     "sourceUrl": "https://unsplash.com/photos/hand-with-ring-and-bracelet-on-black-bdg-jeans-N-z0F4JM9Kg"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Hana T.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 57
+    },
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 88
+    },
+    {
+     "author": "Maya R.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 95
+    }
+   ]
   },
   {
    "id": "item8",
@@ -543,8 +719,8 @@
    "category": "pants",
    "priceCents": 4499,
    "description": "Tailored-casual chinos in brushed cotton with a little stretch. Dress them up or down.",
-   "rating": 3.9,
-   "ratingCount": 289,
+   "rating": 4.0,
+   "ratingCount": 4,
    "daysOld": 7,
    "variants": [
     {
@@ -577,6 +753,32 @@
      "color": "Black",
      "stock": 15
     }
+   ],
+   "reviews": [
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 9
+    },
+    {
+     "author": "Clara P.",
+     "rating": 2,
+     "text": "The sizing was off for me, so I had to swap it.",
+     "daysOld": 45
+    },
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 51
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 89
+    }
    ]
   },
   {
@@ -586,8 +788,8 @@
    "category": "pants",
    "priceCents": 5499,
    "description": "High-waisted trousers with a fluid wide leg and pressed front creases.",
-   "rating": 3.9,
-   "ratingCount": 274,
+   "rating": 5.0,
+   "ratingCount": 3,
    "daysOld": 8,
    "variants": [
     {
@@ -650,6 +852,26 @@
      "color": "Camel",
      "stock": 30
     }
+   ],
+   "reviews": [
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 33
+    },
+    {
+     "author": "Hana T.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 37
+    },
+    {
+     "author": "Elena V.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 80
+    }
    ]
   },
   {
@@ -659,8 +881,8 @@
    "category": "pants",
    "priceCents": 3950,
    "description": "Drawstring linen trousers for hot days, with a relaxed straight leg.",
-   "rating": 4.4,
-   "ratingCount": 263,
+   "rating": 4.2,
+   "ratingCount": 5,
    "daysOld": 9,
    "variants": [
     {
@@ -723,6 +945,38 @@
      "color": "Black",
      "stock": 2
     }
+   ],
+   "reviews": [
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 13
+    },
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 70
+    },
+    {
+     "author": "Jonas W.",
+     "rating": 3,
+     "text": "It's fine for everyday use. Nothing special.",
+     "daysOld": 77
+    },
+    {
+     "author": "Clara P.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 81
+    },
+    {
+     "author": "Omar S.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 94
+    }
    ]
   },
   {
@@ -732,8 +986,8 @@
    "category": "hoodies",
    "priceCents": 3499,
    "description": "Brushed-back fleece hoodie with a lined hood and a roomy kangaroo pocket.",
-   "rating": 4.1,
-   "ratingCount": 248,
+   "rating": 4.4,
+   "ratingCount": 5,
    "daysOld": 10,
    "variants": [
     {
@@ -772,7 +1026,39 @@
    "imageCredit": {
     "photographer": "Erik Mclean",
     "sourceUrl": "https://unsplash.com/photos/gray-and-red-crew-neck-shirt-WLoul1iO6Mo"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Karim A.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 76
+    },
+    {
+     "author": "Elena V.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 104
+    },
+    {
+     "author": "Omar S.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 111
+    },
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 112
+    },
+    {
+     "author": "Hana T.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 118
+    }
+   ]
   },
   {
    "id": "item12",
@@ -781,8 +1067,8 @@
    "category": "hoodies",
    "priceCents": 4200,
    "description": "Full-zip hoodie in loopback cotton with metal hardware and ribbed hems.",
-   "rating": 4.4,
-   "ratingCount": 391,
+   "rating": 3.7,
+   "ratingCount": 3,
    "daysOld": 11,
    "variants": [
     {
@@ -815,6 +1101,26 @@
      "color": "Navy",
      "stock": 10
     }
+   ],
+   "reviews": [
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 22
+    },
+    {
+     "author": "Hana T.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 53
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 2,
+     "text": "The sizing was off for me, so I had to swap it.",
+     "daysOld": 63
+    }
    ]
   },
   {
@@ -824,8 +1130,8 @@
    "category": "hoodies",
    "priceCents": 4999,
    "description": "An oversized hoodie in heavyweight cotton with dropped shoulders and a deep hood.",
-   "rating": 4.3,
-   "ratingCount": 257,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 12,
    "variants": [
     {
@@ -858,6 +1164,32 @@
      "color": "Beige",
      "stock": 13
     }
+   ],
+   "reviews": [
+    {
+     "author": "Jonas W.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 2
+    },
+    {
+     "author": "Hana T.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 43
+    },
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 53
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 85
+    }
    ]
   },
   {
@@ -867,8 +1199,8 @@
    "category": "hoodies",
    "priceCents": 4500,
    "description": "Midweight hoodie with a large screen-printed back graphic.",
-   "rating": 4.9,
-   "ratingCount": 445,
+   "rating": 5.0,
+   "ratingCount": 3,
    "daysOld": 13,
    "variants": [
     {
@@ -931,6 +1263,26 @@
      "color": "Off White",
      "stock": 22
     }
+   ],
+   "reviews": [
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 74
+    },
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 86
+    },
+    {
+     "author": "Elena V.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 99
+    }
    ]
   },
   {
@@ -940,8 +1292,8 @@
    "category": "hoodies",
    "priceCents": 3999,
    "description": "Sherpa-lined fleece hoodie that traps warmth without the bulk of a jacket.",
-   "rating": 4.0,
-   "ratingCount": 185,
+   "rating": 4.6,
+   "ratingCount": 5,
    "daysOld": 14,
    "variants": [
     {
@@ -1010,7 +1362,39 @@
    "imageCredit": {
     "photographer": "Kelvin Lutan",
     "sourceUrl": "https://unsplash.com/photos/yellow-toxic-peeps-pullover-hoodie-AT5-DnsNq70"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 6
+    },
+    {
+     "author": "Hana T.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 18
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 30
+    },
+    {
+     "author": "Karim A.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 86
+    },
+    {
+     "author": "Nour E.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 89
+    }
+   ]
   },
   {
    "id": "item21",
@@ -1019,8 +1403,8 @@
    "category": "shoes",
    "priceCents": 7499,
    "description": "Low-top leather sneakers with a cushioned insole and a cupsole that goes with everything.",
-   "rating": 3.8,
-   "ratingCount": 27,
+   "rating": 4.0,
+   "ratingCount": 3,
    "daysOld": 15,
    "variants": [
     {
@@ -1069,7 +1453,27 @@
    "imageCredit": {
     "photographer": "SJ 📸",
     "sourceUrl": "https://unsplash.com/photos/a-pair-of-white-sneakers-sitting-on-top-of-a-green-box-EgN1AQ37AuU"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Sofia D.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 57
+    },
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 70
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 2,
+     "text": "The sizing was off for me, so I had to swap it.",
+     "daysOld": 119
+    }
+   ]
   },
   {
    "id": "item22",
@@ -1078,8 +1482,8 @@
    "category": "shoes",
    "priceCents": 8999,
    "description": "Lightweight runners with a responsive foam midsole and a breathable knit upper.",
-   "rating": 4.7,
-   "ratingCount": 363,
+   "rating": 4.6,
+   "ratingCount": 5,
    "daysOld": 16,
    "variants": [
     {
@@ -1168,7 +1572,39 @@
    "imageCredit": {
     "photographer": "Vlad Ciutacu",
     "sourceUrl": "https://unsplash.com/photos/a-white-running-shoe-hovering-in-the-air-tR2ZoPR4OPc"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 34
+    },
+    {
+     "author": "Noah B.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 38
+    },
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 39
+    },
+    {
+     "author": "Omar S.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 86
+    },
+    {
+     "author": "Lina K.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 117
+    }
+   ]
   },
   {
    "id": "item23",
@@ -1177,8 +1613,8 @@
    "category": "shoes",
    "priceCents": 11999,
    "description": "Lace-up boots in waxed leather on a lugged rubber sole. They break in, not down.",
-   "rating": 4.2,
-   "ratingCount": 261,
+   "rating": 4.5,
+   "ratingCount": 4,
    "daysOld": 17,
    "variants": [
     {
@@ -1267,7 +1703,33 @@
    "imageCredit": {
     "photographer": "Zac Wolff",
     "sourceUrl": "https://unsplash.com/photos/brown-leather-lace-up-boots-esxf7PJmExQ"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Noah B.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 8
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 53
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 108
+    },
+    {
+     "author": "Omar S.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 110
+    }
+   ]
   },
   {
    "id": "item24",
@@ -1276,8 +1738,8 @@
    "category": "shoes",
    "priceCents": 3499,
    "description": "Two-strap sandals with a contoured footbed and adjustable buckles.",
-   "rating": 3.9,
-   "ratingCount": 316,
+   "rating": 4.0,
+   "ratingCount": 4,
    "daysOld": 18,
    "variants": [
     {
@@ -1366,7 +1828,33 @@
    "imageCredit": {
     "photographer": "KIKI",
     "sourceUrl": "https://unsplash.com/photos/black-and-brown-leather-sandals-on-green-grass-5fL4SPSzqaY"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Karim A.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 2
+    },
+    {
+     "author": "Noah B.",
+     "rating": 2,
+     "text": "The sizing was off for me, so I had to swap it.",
+     "daysOld": 36
+    },
+    {
+     "author": "Nour E.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 69
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 70
+    }
+   ]
   },
   {
    "id": "item25",
@@ -1375,8 +1863,8 @@
    "category": "shoes",
    "priceCents": 2999,
    "description": "Canvas slip-ons with elastic side gores and a vulcanised sole.",
-   "rating": 4.9,
-   "ratingCount": 111,
+   "rating": 4.7,
+   "ratingCount": 3,
    "daysOld": 19,
    "variants": [
     {
@@ -1459,6 +1947,26 @@
      "color": "Navy",
      "stock": 39
     }
+   ],
+   "reviews": [
+    {
+     "author": "Nour E.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 11
+    },
+    {
+     "author": "Elena V.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 20
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 44
+    }
    ]
   },
   {
@@ -1468,8 +1976,8 @@
    "category": "bags",
    "priceCents": 8999,
    "description": "Full-grain leather backpack with a padded 15-inch laptop sleeve and magnetic straps.",
-   "rating": 4.8,
-   "ratingCount": 461,
+   "rating": 4.3,
+   "ratingCount": 3,
    "daysOld": 20,
    "variants": [
     {
@@ -1488,7 +1996,27 @@
    "imageCredit": {
     "photographer": "Wiser by the Mile",
     "sourceUrl": "https://unsplash.com/photos/red-leather-backpack-on-white-wall-SwWCo1k92M4"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Clara P.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 23
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 53
+    },
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 67
+    }
+   ]
   },
   {
    "id": "item27",
@@ -1497,8 +2025,8 @@
    "category": "bags",
    "priceCents": 2250,
    "description": "Heavy canvas tote with long handles and an inside zip pocket for keys.",
-   "rating": 4.7,
-   "ratingCount": 332,
+   "rating": 3.8,
+   "ratingCount": 4,
    "daysOld": 21,
    "variants": [
     {
@@ -1517,7 +2045,33 @@
    "imageCredit": {
     "photographer": "Kelly Sikkema",
     "sourceUrl": "https://unsplash.com/photos/beige-eco-bag-1Pgq9ZpIatI"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Nour E.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 40
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 58
+    },
+    {
+     "author": "Sofia D.",
+     "rating": 2,
+     "text": "Not quite what I expected from the photos.",
+     "daysOld": 77
+    },
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 93
+    }
+   ]
   },
   {
    "id": "item28",
@@ -1526,8 +2080,8 @@
    "category": "bags",
    "priceCents": 5999,
    "description": "Waxed canvas messenger with a wide adjustable strap and room for a 13-inch laptop.",
-   "rating": 3.9,
-   "ratingCount": 313,
+   "rating": 4.3,
+   "ratingCount": 3,
    "daysOld": 22,
    "variants": [
     {
@@ -1546,7 +2100,27 @@
    "imageCredit": {
     "photographer": "Alexandr Sadkov",
     "sourceUrl": "https://unsplash.com/photos/black-leather-sling-bag-on-brown-wooden-round-table-BnG4KWAzt9c"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 20
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 38
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 49
+    }
+   ]
   },
   {
    "id": "item29",
@@ -1555,8 +2129,8 @@
    "category": "bags",
    "priceCents": 9900,
    "description": "A weekend duffel in water-resistant nylon with a separate shoe compartment.",
-   "rating": 4.6,
-   "ratingCount": 123,
+   "rating": 3.7,
+   "ratingCount": 3,
    "daysOld": 23,
    "variants": [
     {
@@ -1569,6 +2143,26 @@
      "color": "Navy",
      "stock": 36
     }
+   ],
+   "reviews": [
+    {
+     "author": "Karim A.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 64
+    },
+    {
+     "author": "Leo M.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 65
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 80
+    }
    ]
   },
   {
@@ -1578,8 +2172,8 @@
    "category": "bags",
    "priceCents": 3999,
    "description": "A compact crossbody with a zip top, front slip pocket and adjustable strap.",
-   "rating": 4.3,
-   "ratingCount": 135,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 24,
    "variants": [
     {
@@ -1603,7 +2197,33 @@
    "imageCredit": {
     "photographer": "Aurélia Dubois",
     "sourceUrl": "https://unsplash.com/photos/brown-leather-sling-bag-on-white-background-xzrJCS4grC4"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Jonas W.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 29
+    },
+    {
+     "author": "Nour E.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 49
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 105
+    },
+    {
+     "author": "Noah B.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 117
+    }
+   ]
   },
   {
    "id": "item31",
@@ -1612,8 +2232,8 @@
    "category": "watches",
    "priceCents": 14999,
    "description": "A 42 mm chronograph with a stainless steel case, sapphire-coated glass and 100 m water resistance.",
-   "rating": 4.6,
-   "ratingCount": 353,
+   "rating": 4.4,
+   "ratingCount": 5,
    "daysOld": 25,
    "variants": [
     {
@@ -1627,7 +2247,39 @@
    "imageCredit": {
     "photographer": "Pat Taylor",
     "sourceUrl": "https://unsplash.com/photos/round-silver-colored-chronograph-watch-with-brown-leather-strap-12V36G17IbQ"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Tom H.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 17
+    },
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 40
+    },
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 48
+    },
+    {
+     "author": "Omar S.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 65
+    },
+    {
+     "author": "Hana T.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 118
+    }
+   ]
   },
   {
    "id": "item32",
@@ -1636,8 +2288,8 @@
    "category": "watches",
    "priceCents": 8999,
    "description": "A slim 38 mm dial on a vegetable-tanned leather strap that softens with wear.",
-   "rating": 4.1,
-   "ratingCount": 223,
+   "rating": 4.0,
+   "ratingCount": 3,
    "daysOld": 26,
    "variants": [
     {
@@ -1656,7 +2308,27 @@
    "imageCredit": {
     "photographer": "Rick Muigo",
     "sourceUrl": "https://unsplash.com/photos/round-gray-analog-watch-with-brown-band-SX9IouL_qOg"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Noah B.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 15
+    },
+    {
+     "author": "Elena V.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 33
+    },
+    {
+     "author": "Lina K.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 37
+    }
+   ]
   },
   {
    "id": "item33",
@@ -1665,8 +2337,8 @@
    "category": "watches",
    "priceCents": 5999,
    "description": "Digital sports watch with a stopwatch, lap timer, backlight and 200 m water resistance.",
-   "rating": 4.2,
-   "ratingCount": 469,
+   "rating": 3.8,
+   "ratingCount": 4,
    "daysOld": 27,
    "variants": [
     {
@@ -1685,7 +2357,33 @@
    "imageCredit": {
     "photographer": "Kalimuthu K",
     "sourceUrl": "https://unsplash.com/photos/a-black-digital-watch-with-orange-accents-q0KfXHXBwmc"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Marcus J.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 19
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 42
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 46
+    },
+    {
+     "author": "Clara P.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 106
+    }
+   ]
   },
   {
    "id": "item34",
@@ -1694,8 +2392,8 @@
    "category": "watches",
    "priceCents": 7999,
    "description": "A clean 40 mm dial with no numerals, on a quick-release strap.",
-   "rating": 4.4,
-   "ratingCount": 140,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 28,
    "variants": [
     {
@@ -1714,7 +2412,33 @@
    "imageCredit": {
     "photographer": "Luise and Nic",
     "sourceUrl": "https://unsplash.com/photos/silver-and-black-analog-watch-Jn3rTOAyOwo"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 2
+    },
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 28
+    },
+    {
+     "author": "Sofia D.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 66
+    },
+    {
+     "author": "Noah B.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 92
+    }
+   ]
   },
   {
    "id": "item35",
@@ -1723,8 +2447,8 @@
    "category": "watches",
    "priceCents": 24999,
    "description": "Gold-tone 36 mm watch with a sunray dial and a link bracelet.",
-   "rating": 4.6,
-   "ratingCount": 203,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 29,
    "variants": [
     {
@@ -1738,7 +2462,33 @@
    "imageCredit": {
     "photographer": "fatemeh zakeri",
     "sourceUrl": "https://unsplash.com/photos/a-watch-on-a-rock-L_6OdCI8jSA"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Elena V.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 30
+    },
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 31
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 105
+    },
+    {
+     "author": "Jonas W.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 114
+    }
+   ]
   },
   {
    "id": "item36",
@@ -1747,8 +2497,8 @@
    "category": "hats",
    "priceCents": 1999,
    "description": "Six-panel cotton twill cap with a curved brim and a brass adjuster.",
-   "rating": 4.1,
-   "ratingCount": 277,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 30,
    "variants": [
     {
@@ -1787,7 +2537,33 @@
    "imageCredit": {
     "photographer": "Mediamodifier",
     "sourceUrl": "https://unsplash.com/photos/white-baseball-cap-on-white-surface-t8HiP3e5abg"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Hana T.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 37
+    },
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 51
+    },
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 74
+    },
+    {
+     "author": "Priya N.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 88
+    }
+   ]
   },
   {
    "id": "item37",
@@ -1796,8 +2572,8 @@
    "category": "hats",
    "priceCents": 2299,
    "description": "Washed cotton bucket hat with a short, soft brim that packs flat.",
-   "rating": 3.9,
-   "ratingCount": 290,
+   "rating": 4.4,
+   "ratingCount": 5,
    "daysOld": 31,
    "variants": [
     {
@@ -1826,7 +2602,39 @@
    "imageCredit": {
     "photographer": "Austin",
     "sourceUrl": "https://unsplash.com/photos/various-hats-displayed-on-a-golden-stand-SME-ZikUXUI"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Sofia D.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 8
+    },
+    {
+     "author": "Nour E.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 33
+    },
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 61
+    },
+    {
+     "author": "Omar S.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 93
+    },
+    {
+     "author": "Lina K.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 94
+    }
+   ]
   },
   {
    "id": "item38",
@@ -1835,8 +2643,8 @@
    "category": "hats",
    "priceCents": 1599,
    "description": "Rib-knit beanie in a soft wool blend with a fold-over cuff.",
-   "rating": 3.8,
-   "ratingCount": 35,
+   "rating": 4.6,
+   "ratingCount": 5,
    "daysOld": 32,
    "variants": [
     {
@@ -1865,7 +2673,39 @@
    "imageCredit": {
     "photographer": "Fábio  Alves",
     "sourceUrl": "https://unsplash.com/photos/assorted-color-knitted-hat-lot-MNzyXXfnnCg"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 12
+    },
+    {
+     "author": "Maya R.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 37
+    },
+    {
+     "author": "Jonas W.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 48
+    },
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 51
+    },
+    {
+     "author": "Leo M.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 60
+    }
+   ]
   },
   {
    "id": "item39",
@@ -1874,8 +2714,8 @@
    "category": "hats",
    "priceCents": 3499,
    "description": "Wool felt hat with a wide flat brim and a grosgrain band.",
-   "rating": 4.9,
-   "ratingCount": 263,
+   "rating": 3.4,
+   "ratingCount": 5,
    "daysOld": 33,
    "variants": [
     {
@@ -1904,7 +2744,39 @@
    "imageCredit": {
     "photographer": "Mary Oloumi",
     "sourceUrl": "https://unsplash.com/photos/shallow-focus-photo-of-gray-and-brown-hat-KYKnR-pfURc"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 9
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 32
+    },
+    {
+     "author": "Nour E.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 33
+    },
+    {
+     "author": "Elena V.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 51
+    },
+    {
+     "author": "Priya N.",
+     "rating": 2,
+     "text": "Not quite what I expected from the photos.",
+     "daysOld": 86
+    }
+   ]
   },
   {
    "id": "item40",
@@ -1913,8 +2785,8 @@
    "category": "hats",
    "priceCents": 2499,
    "description": "Corduroy cap with a low crown and a fabric strap back.",
-   "rating": 4.3,
-   "ratingCount": 333,
+   "rating": 4.6,
+   "ratingCount": 5,
    "daysOld": 34,
    "variants": [
     {
@@ -1943,7 +2815,39 @@
    "imageCredit": {
     "photographer": "Yuri Krupenin",
     "sourceUrl": "https://unsplash.com/photos/a-peach-colored-cap-with-the-word-happy-yRLgZ7IqVv8"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Hana T.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 50
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 55
+    },
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 76
+    },
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 100
+    },
+    {
+     "author": "Priya N.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 115
+    }
+   ]
   },
   {
    "id": "item41",
@@ -1952,8 +2856,8 @@
    "category": "shirts",
    "priceCents": 2199,
    "description": "Soft cotton tee with a faded sunset print across the chest.",
-   "rating": 4.8,
-   "ratingCount": 415,
+   "rating": 4.3,
+   "ratingCount": 4,
    "daysOld": 35,
    "variants": [
     {
@@ -2022,7 +2926,33 @@
    "imageCredit": {
     "photographer": "Toa Heftiba",
     "sourceUrl": "https://unsplash.com/photos/white-and-black-crew-neck-shirt-uLOoeEYhLSc"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Karim A.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 40
+    },
+    {
+     "author": "Elena V.",
+     "rating": 3,
+     "text": "It's fine for everyday use. Nothing special.",
+     "daysOld": 42
+    },
+    {
+     "author": "Hana T.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 86
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 87
+    }
+   ]
   },
   {
    "id": "item42",
@@ -2031,8 +2961,8 @@
    "category": "shirts",
    "priceCents": 2199,
    "description": "Relaxed tee with a line-drawn mountain range on the back.",
-   "rating": 4.5,
-   "ratingCount": 160,
+   "rating": 3.8,
+   "ratingCount": 4,
    "daysOld": 36,
    "variants": [
     {
@@ -2095,6 +3025,32 @@
      "color": "Black",
      "stock": 28
     }
+   ],
+   "reviews": [
+    {
+     "author": "Nour E.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 3
+    },
+    {
+     "author": "Leo M.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 48
+    },
+    {
+     "author": "Noah B.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 56
+    },
+    {
+     "author": "Hana T.",
+     "rating": 3,
+     "text": "Decent, but the fabric is thinner than I hoped.",
+     "daysOld": 118
+    }
    ]
   },
   {
@@ -2104,8 +3060,8 @@
    "category": "shirts",
    "priceCents": 2199,
    "description": "Garment-dyed tee with a small wave print on the chest.",
-   "rating": 4.5,
-   "ratingCount": 208,
+   "rating": 4.7,
+   "ratingCount": 3,
    "daysOld": 37,
    "variants": [
     {
@@ -2168,6 +3124,26 @@
      "color": "White",
      "stock": 6
     }
+   ],
+   "reviews": [
+    {
+     "author": "Maya R.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 9
+    },
+    {
+     "author": "Noah B.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 75
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 104
+    }
    ]
   },
   {
@@ -2177,8 +3153,8 @@
    "category": "pants",
    "priceCents": 2599,
    "description": "Quick-dry training shorts with a 7-inch inseam and a zip back pocket.",
-   "rating": 3.9,
-   "ratingCount": 241,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 38,
    "variants": [
     {
@@ -2231,6 +3207,32 @@
      "color": "Navy",
      "stock": 18
     }
+   ],
+   "reviews": [
+    {
+     "author": "Noah B.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 41
+    },
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 61
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 74
+    },
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 75
+    }
    ]
   },
   {
@@ -2241,7 +3243,7 @@
    "priceCents": 2599,
    "description": "Lightweight mesh shorts with an elastic drawcord waist.",
    "rating": 4.8,
-   "ratingCount": 115,
+   "ratingCount": 4,
    "daysOld": 39,
    "variants": [
     {
@@ -2300,7 +3302,33 @@
    "imageCredit": {
     "photographer": "TuanAnh Blue",
     "sourceUrl": "https://unsplash.com/photos/a-group-of-three-shorts-sitting-next-to-each-other-ZgDpz1A9-U4"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Marcus J.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 56
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 85
+    },
+    {
+     "author": "Hana T.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 103
+    },
+    {
+     "author": "Jonas W.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 112
+    }
+   ]
   },
   {
    "id": "item46",
@@ -2309,8 +3337,8 @@
    "category": "pants",
    "priceCents": 3599,
    "description": "Track pants with side stripes, tapered legs and ankle zips.",
-   "rating": 4.9,
-   "ratingCount": 409,
+   "rating": 4.3,
+   "ratingCount": 4,
    "daysOld": 40,
    "variants": [
     {
@@ -2373,6 +3401,32 @@
      "color": "Navy/White",
      "stock": 24
     }
+   ],
+   "reviews": [
+    {
+     "author": "Clara P.",
+     "rating": 3,
+     "text": "It's fine for everyday use. Nothing special.",
+     "daysOld": 11
+    },
+    {
+     "author": "Hana T.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 48
+    },
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 63
+    },
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 111
+    }
    ]
   },
   {
@@ -2382,8 +3436,8 @@
    "category": "pants",
    "priceCents": 3399,
    "description": "Packable wind pants in ripstop nylon with elastic cuffs.",
-   "rating": 4.5,
-   "ratingCount": 295,
+   "rating": 4.4,
+   "ratingCount": 5,
    "daysOld": 41,
    "variants": [
     {
@@ -2452,7 +3506,39 @@
    "imageCredit": {
     "photographer": "Andrew Valdivia",
     "sourceUrl": "https://unsplash.com/photos/blue-textile-on-persons-lap-ywh72FJNHXI"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Tom H.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 11
+    },
+    {
+     "author": "Noah B.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 24
+    },
+    {
+     "author": "Omar S.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 30
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 65
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 71
+    }
+   ]
   },
   {
    "id": "item48",
@@ -2461,8 +3547,8 @@
    "category": "pants",
    "priceCents": 2999,
    "description": "Cotton-blend joggers with a cuffed ankle and deep pockets.",
-   "rating": 4.6,
-   "ratingCount": 369,
+   "rating": 4.0,
+   "ratingCount": 4,
    "daysOld": 42,
    "variants": [
     {
@@ -2525,6 +3611,32 @@
      "color": "Black",
      "stock": 26
     }
+   ],
+   "reviews": [
+    {
+     "author": "Yasmin F.",
+     "rating": 3,
+     "text": "Decent, but the fabric is thinner than I hoped.",
+     "daysOld": 33
+    },
+    {
+     "author": "Lina K.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 78
+    },
+    {
+     "author": "Hana T.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 80
+    },
+    {
+     "author": "Omar S.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 102
+    }
    ]
   },
   {
@@ -2534,8 +3646,8 @@
    "category": "pants",
    "priceCents": 3199,
    "description": "Joggers cut slim through the leg, with a smooth face that looks less like loungewear.",
-   "rating": 4.4,
-   "ratingCount": 451,
+   "rating": 3.7,
+   "ratingCount": 3,
    "daysOld": 43,
    "variants": [
     {
@@ -2604,7 +3716,27 @@
    "imageCredit": {
     "photographer": "saeed karimi",
     "sourceUrl": "https://unsplash.com/photos/a-pair-of-glasses-a-book-and-a-pair-of-pants-on-a-table-lBi04ECUJfw"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Omar S.",
+     "rating": 2,
+     "text": "The sizing was off for me, so I had to swap it.",
+     "daysOld": 14
+    },
+    {
+     "author": "Tom H.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 22
+    },
+    {
+     "author": "Sofia D.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 75
+    }
+   ]
   },
   {
    "id": "item50",
@@ -2613,8 +3745,8 @@
    "category": "pants",
    "priceCents": 3499,
    "description": "Brushed fleece joggers, warm and soft, with a zip pocket for your phone.",
-   "rating": 4.4,
-   "ratingCount": 17,
+   "rating": 5.0,
+   "ratingCount": 3,
    "daysOld": 44,
    "variants": [
     {
@@ -2677,6 +3809,26 @@
      "color": "Oatmeal",
      "stock": 31
     }
+   ],
+   "reviews": [
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 77
+    },
+    {
+     "author": "Sofia D.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 98
+    },
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 105
+    }
    ]
   },
   {
@@ -2686,8 +3838,8 @@
    "category": "hoodies",
    "priceCents": 4499,
    "description": "Sweat-wicking pullover hoodie with thumbholes and a fitted hood.",
-   "rating": 4.4,
-   "ratingCount": 260,
+   "rating": 4.0,
+   "ratingCount": 3,
    "daysOld": 45,
    "variants": [
     {
@@ -2750,6 +3902,26 @@
      "color": "Slate",
      "stock": 31
     }
+   ],
+   "reviews": [
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 3
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 9
+    },
+    {
+     "author": "Omar S.",
+     "rating": 3,
+     "text": "Decent, but the fabric is thinner than I hoped.",
+     "daysOld": 90
+    }
    ]
   },
   {
@@ -2759,8 +3931,8 @@
    "category": "hoodies",
    "priceCents": 3299,
    "description": "Everyday hoodie in 100% organic cotton with a classic fit.",
-   "rating": 3.9,
-   "ratingCount": 312,
+   "rating": 3.7,
+   "ratingCount": 3,
    "daysOld": 46,
    "variants": [
     {
@@ -2853,6 +4025,26 @@
      "color": "Black",
      "stock": 23
     }
+   ],
+   "reviews": [
+    {
+     "author": "Karim A.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 7
+    },
+    {
+     "author": "Hana T.",
+     "rating": 2,
+     "text": "The sizing was off for me, so I had to swap it.",
+     "daysOld": 29
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 84
+    }
    ]
   },
   {
@@ -2862,8 +4054,8 @@
    "category": "hoodies",
    "priceCents": 4899,
    "description": "Waffle-knit thermal hoodie for layering on cold mornings.",
-   "rating": 4.9,
-   "ratingCount": 61,
+   "rating": 4.5,
+   "ratingCount": 4,
    "daysOld": 47,
    "variants": [
     {
@@ -2926,6 +4118,32 @@
      "color": "Charcoal",
      "stock": 15
     }
+   ],
+   "reviews": [
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 19
+    },
+    {
+     "author": "Noah B.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 54
+    },
+    {
+     "author": "Leo M.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 97
+    },
+    {
+     "author": "Omar S.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 116
+    }
    ]
   },
   {
@@ -2935,8 +4153,8 @@
    "category": "hoodies",
    "priceCents": 5299,
    "description": "Boxy hoodie with a double-layer hood and tonal embroidery.",
-   "rating": 4.9,
-   "ratingCount": 40,
+   "rating": 4.3,
+   "ratingCount": 4,
    "daysOld": 48,
    "variants": [
     {
@@ -2999,6 +4217,32 @@
      "color": "Olive",
      "stock": 9
     }
+   ],
+   "reviews": [
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 38
+    },
+    {
+     "author": "Noah B.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 57
+    },
+    {
+     "author": "Hana T.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 62
+    },
+    {
+     "author": "Clara P.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 115
+    }
    ]
   },
   {
@@ -3008,8 +4252,8 @@
    "category": "hoodies",
    "priceCents": 4699,
    "description": "Heavyweight hoodie with a cropped body and wide sleeves.",
-   "rating": 3.9,
-   "ratingCount": 319,
+   "rating": 4.7,
+   "ratingCount": 3,
    "daysOld": 49,
    "variants": [
     {
@@ -3072,6 +4316,26 @@
      "color": "Black",
      "stock": 32
     }
+   ],
+   "reviews": [
+    {
+     "author": "Sofia D.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 48
+    },
+    {
+     "author": "Omar S.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 69
+    },
+    {
+     "author": "Elena V.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 111
+    }
    ]
   },
   {
@@ -3081,8 +4345,8 @@
    "category": "shoes",
    "priceCents": 7999,
    "description": "High-top canvas sneakers with a padded collar and rubber toe cap.",
-   "rating": 4.8,
-   "ratingCount": 399,
+   "rating": 4.2,
+   "ratingCount": 5,
    "daysOld": 50,
    "variants": [
     {
@@ -3171,7 +4435,39 @@
    "imageCredit": {
     "photographer": "Rohit Sharma",
     "sourceUrl": "https://unsplash.com/photos/a-white-and-red-shoe-s23VszJ-P9k"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 27
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 3,
+     "text": "Decent, but the fabric is thinner than I hoped.",
+     "daysOld": 75
+    },
+    {
+     "author": "Jonas W.",
+     "rating": 3,
+     "text": "It's fine for everyday use. Nothing special.",
+     "daysOld": 77
+    },
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 95
+    },
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 111
+    }
+   ]
   },
   {
    "id": "item57",
@@ -3180,8 +4476,8 @@
    "category": "shoes",
    "priceCents": 4599,
    "description": "Leather slip-on sneakers, no laces, with a cushioned footbed.",
-   "rating": 4.0,
-   "ratingCount": 256,
+   "rating": 4.4,
+   "ratingCount": 5,
    "daysOld": 51,
    "variants": [
     {
@@ -3270,7 +4566,39 @@
    "imageCredit": {
     "photographer": "Rauf Alvi",
     "sourceUrl": "https://unsplash.com/photos/a-pair-of-shoes-sitting-on-top-of-an-orange-background-l9tYt5Ck2v8"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 40
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 59
+    },
+    {
+     "author": "Omar S.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 64
+    },
+    {
+     "author": "Leo M.",
+     "rating": 3,
+     "text": "Decent, but the fabric is thinner than I hoped.",
+     "daysOld": 87
+    },
+    {
+     "author": "Nour E.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 101
+    }
+   ]
   },
   {
    "id": "item58",
@@ -3279,8 +4607,8 @@
    "category": "shoes",
    "priceCents": 9999,
    "description": "Trail runners with a grippy lugged outsole and a rock plate for rough ground.",
-   "rating": 4.2,
-   "ratingCount": 83,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 52,
    "variants": [
     {
@@ -3363,6 +4691,32 @@
      "color": "Black",
      "stock": 2
     }
+   ],
+   "reviews": [
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 5
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 20
+    },
+    {
+     "author": "Omar S.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 32
+    },
+    {
+     "author": "Elena V.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 64
+    }
    ]
   },
   {
@@ -3372,8 +4726,8 @@
    "category": "shoes",
    "priceCents": 12999,
    "description": "Leather oxfords with closed lacing and a stitched leather sole.",
-   "rating": 3.8,
-   "ratingCount": 105,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 53,
    "variants": [
     {
@@ -3462,7 +4816,33 @@
    "imageCredit": {
     "photographer": "Arturo Yair Ochoa Pineda",
     "sourceUrl": "https://unsplash.com/photos/blue-leather-dress-shoes-with-bee-embellishment-4NPkEaVkXWE"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 13
+    },
+    {
+     "author": "Tom H.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 81
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 97
+    },
+    {
+     "author": "Jonas W.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 117
+    }
+   ]
   },
   {
    "id": "item60",
@@ -3471,8 +4851,8 @@
    "category": "shoes",
    "priceCents": 8999,
    "description": "Suede penny loafers with a soft, unlined construction.",
-   "rating": 4.4,
-   "ratingCount": 462,
+   "rating": 4.3,
+   "ratingCount": 3,
    "daysOld": 54,
    "variants": [
     {
@@ -3561,7 +4941,27 @@
    "imageCredit": {
     "photographer": "Mattia Occhi",
     "sourceUrl": "https://unsplash.com/photos/a-pair-of-shoes-sitting-inside-of-a-box-avUyevopVlg"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Karim A.",
+     "rating": 3,
+     "text": "It's fine for everyday use. Nothing special.",
+     "daysOld": 50
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 68
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 100
+    }
+   ]
   },
   {
    "id": "item61",
@@ -3570,8 +4970,8 @@
    "category": "bags",
    "priceCents": 7099,
    "description": "A structured shoulder bag in smooth leather with a magnetic flap.",
-   "rating": 3.8,
-   "ratingCount": 246,
+   "rating": 4.3,
+   "ratingCount": 3,
    "daysOld": 55,
    "variants": [
     {
@@ -3590,7 +4990,27 @@
    "imageCredit": {
     "photographer": "Ugluk Potroshitel",
     "sourceUrl": "https://unsplash.com/photos/brown-leather-handbag-on-white-table-XwjrPFW7xw0"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 9
+    },
+    {
+     "author": "Nour E.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 46
+    },
+    {
+     "author": "Clara P.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 100
+    }
+   ]
   },
   {
    "id": "item62",
@@ -3599,8 +5019,8 @@
    "category": "bags",
    "priceCents": 11099,
    "description": "Water-resistant backpack with a padded laptop sleeve and a lot of organised pockets.",
-   "rating": 4.0,
-   "ratingCount": 122,
+   "rating": 4.3,
+   "ratingCount": 3,
    "daysOld": 56,
    "variants": [
     {
@@ -3619,7 +5039,27 @@
    "imageCredit": {
     "photographer": "I'M ZION",
     "sourceUrl": "https://unsplash.com/photos/black-backpack-on-white-box-d-BTL93LsGg"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Tom H.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 37
+    },
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 74
+    },
+    {
+     "author": "Noah B.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 76
+    }
+   ]
   },
   {
    "id": "item63",
@@ -3628,8 +5068,8 @@
    "category": "bags",
    "priceCents": 4999,
    "description": "Gym bag with a ventilated shoe pocket and a wipe-clean lining.",
-   "rating": 4.8,
-   "ratingCount": 351,
+   "rating": 4.3,
+   "ratingCount": 3,
    "daysOld": 57,
    "variants": [
     {
@@ -3648,7 +5088,27 @@
    "imageCredit": {
     "photographer": "Nik",
     "sourceUrl": "https://unsplash.com/photos/a-black-duffle-bag-sitting-on-top-of-a-bed-T0CoRaog7qM"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 64
+    },
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 101
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 114
+    }
+   ]
   },
   {
    "id": "item64",
@@ -3657,8 +5117,8 @@
    "category": "bags",
    "priceCents": 2999,
    "description": "A small canvas tote for the essentials, with a leather trim.",
-   "rating": 4.8,
-   "ratingCount": 53,
+   "rating": 4.7,
+   "ratingCount": 3,
    "daysOld": 58,
    "variants": [
     {
@@ -3677,7 +5137,27 @@
    "imageCredit": {
     "photographer": "Jennifer Chen",
     "sourceUrl": "https://unsplash.com/photos/white-and-black-tote-bag-bU1cnxkWbEg"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Noah B.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 5
+    },
+    {
+     "author": "Omar S.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 69
+    },
+    {
+     "author": "Elena V.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 97
+    }
+   ]
   },
   {
    "id": "item65",
@@ -3686,8 +5166,8 @@
    "category": "bags",
    "priceCents": 1999,
    "description": "Leather passport pouch with card slots and a zip pocket for coins.",
-   "rating": 4.5,
-   "ratingCount": 205,
+   "rating": 4.0,
+   "ratingCount": 3,
    "daysOld": 59,
    "variants": [
     {
@@ -3706,7 +5186,27 @@
    "imageCredit": {
     "photographer": "Rendy Risman",
     "sourceUrl": "https://unsplash.com/photos/black-crossbody-bag-with-adjustable-strap-tUM7OiBay54"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 45
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 73
+    },
+    {
+     "author": "Hana T.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 102
+    }
+   ]
   },
   {
    "id": "item66",
@@ -3715,8 +5215,8 @@
    "category": "watches",
    "priceCents": 13999,
    "description": "A 40 mm brushed steel watch on a matching link bracelet.",
-   "rating": 4.4,
-   "ratingCount": 394,
+   "rating": 3.8,
+   "ratingCount": 5,
    "daysOld": 60,
    "variants": [
     {
@@ -3730,7 +5230,39 @@
    "imageCredit": {
     "photographer": "VVS ™",
     "sourceUrl": "https://unsplash.com/photos/silver-link-bracelet-round-chronograph-watch--KRN2kU9e1s"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Noah B.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 26
+    },
+    {
+     "author": "Priya N.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 47
+    },
+    {
+     "author": "Omar S.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 49
+    },
+    {
+     "author": "Tom H.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 86
+    },
+    {
+     "author": "Nour E.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 103
+    }
+   ]
   },
   {
    "id": "item67",
@@ -3739,8 +5271,8 @@
    "category": "watches",
    "priceCents": 6499,
    "description": "Sport watch with a rotating bezel, luminous hands and a rubber strap.",
-   "rating": 4.0,
-   "ratingCount": 137,
+   "rating": 4.7,
+   "ratingCount": 3,
    "daysOld": 61,
    "variants": [
     {
@@ -3753,6 +5285,26 @@
      "color": "Navy",
      "stock": 8
     }
+   ],
+   "reviews": [
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 10
+    },
+    {
+     "author": "Nour E.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 43
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 60
+    }
    ]
   },
   {
@@ -3763,7 +5315,7 @@
    "priceCents": 10999,
    "description": "A classic 38 mm dial with Roman numerals on a leather strap.",
    "rating": 4.8,
-   "ratingCount": 110,
+   "ratingCount": 4,
    "daysOld": 62,
    "variants": [
     {
@@ -3782,7 +5334,33 @@
    "imageCredit": {
     "photographer": "Bruno van der Kraan",
     "sourceUrl": "https://unsplash.com/photos/round-silver-colored-tissot-chronograph-watch-VRERJ5Mjp4c"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Sofia D.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 38
+    },
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 80
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 106
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 115
+    }
+   ]
   },
   {
    "id": "item69",
@@ -3791,8 +5369,8 @@
    "category": "watches",
    "priceCents": 8999,
    "description": "A slim watch on a fine silver mesh bracelet with a sliding clasp.",
-   "rating": 4.9,
-   "ratingCount": 131,
+   "rating": 4.7,
+   "ratingCount": 3,
    "daysOld": 63,
    "variants": [
     {
@@ -3806,7 +5384,27 @@
    "imageCredit": {
     "photographer": "Alina Makhatyrova",
     "sourceUrl": "https://unsplash.com/photos/a-close-up-of-a-watch-phkFxdD_h34"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 2
+    },
+    {
+     "author": "Omar S.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 80
+    },
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 103
+    }
+   ]
   },
   {
    "id": "item70",
@@ -3815,8 +5413,8 @@
    "category": "watches",
    "priceCents": 15999,
    "description": "Shows two time zones at once, with a 24-hour subdial for the second.",
-   "rating": 3.8,
-   "ratingCount": 342,
+   "rating": 5.0,
+   "ratingCount": 3,
    "daysOld": 64,
    "variants": [
     {
@@ -3835,7 +5433,27 @@
    "imageCredit": {
     "photographer": "Ibrahim Yagublu",
     "sourceUrl": "https://unsplash.com/photos/a-watch-sitting-on-top-of-a-red-cloth-J6Mi8lcQXBM"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Jonas W.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 10
+    },
+    {
+     "author": "Hana T.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 28
+    },
+    {
+     "author": "Noah B.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 104
+    }
+   ]
   },
   {
    "id": "item71",
@@ -3844,8 +5462,8 @@
    "category": "hats",
    "priceCents": 1799,
    "description": "A lightweight cotton cap with a mesh back for warm days.",
-   "rating": 4.2,
-   "ratingCount": 69,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 65,
    "variants": [
     {
@@ -3868,6 +5486,32 @@
      "color": "Sky",
      "stock": 6
     }
+   ],
+   "reviews": [
+    {
+     "author": "Noah B.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 3
+    },
+    {
+     "author": "Nour E.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 33
+    },
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 94
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 104
+    }
    ]
   },
   {
@@ -3877,8 +5521,8 @@
    "category": "hats",
    "priceCents": 1999,
    "description": "Chunky cable-knit beanie, lined with fleece.",
-   "rating": 4.6,
-   "ratingCount": 50,
+   "rating": 4.7,
+   "ratingCount": 3,
    "daysOld": 66,
    "variants": [
     {
@@ -3907,7 +5551,27 @@
    "imageCredit": {
     "photographer": "charlesdeluvio",
     "sourceUrl": "https://unsplash.com/photos/orange-knit-cap-GsKf0FXVj3Y"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 17
+    },
+    {
+     "author": "Elena V.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 44
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 80
+    }
+   ]
   },
   {
    "id": "item73",
@@ -3917,7 +5581,7 @@
    "priceCents": 2399,
    "description": "A short, cuffed fisherman beanie in ribbed merino.",
    "rating": 4.3,
-   "ratingCount": 394,
+   "ratingCount": 4,
    "daysOld": 67,
    "variants": [
     {
@@ -3940,6 +5604,32 @@
      "color": "Navy",
      "stock": 22
     }
+   ],
+   "reviews": [
+    {
+     "author": "Yasmin F.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 19
+    },
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 83
+    },
+    {
+     "author": "Omar S.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 89
+    },
+    {
+     "author": "Sofia D.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 119
+    }
    ]
   },
   {
@@ -3949,8 +5639,8 @@
    "category": "hats",
    "priceCents": 1699,
    "description": "Technical cap with a moisture-wicking band and a reflective logo-free panel.",
-   "rating": 4.5,
-   "ratingCount": 138,
+   "rating": 3.8,
+   "ratingCount": 4,
    "daysOld": 68,
    "variants": [
     {
@@ -3979,7 +5669,33 @@
    "imageCredit": {
     "photographer": "Dmitry Kropachev",
     "sourceUrl": "https://unsplash.com/photos/a-baseball-cap-sitting-on-top-of-a-wooden-chair-AghiyL-DQaI"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Karim A.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 38
+    },
+    {
+     "author": "Hana T.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 57
+    },
+    {
+     "author": "Nour E.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 79
+    },
+    {
+     "author": "Maya R.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 89
+    }
+   ]
   },
   {
    "id": "item75",
@@ -3988,8 +5704,8 @@
    "category": "hats",
    "priceCents": 2799,
    "description": "A five-panel cap with a flat brim and a retro colour-blocked front.",
-   "rating": 4.3,
-   "ratingCount": 158,
+   "rating": 3.3,
+   "ratingCount": 3,
    "daysOld": 69,
    "variants": [
     {
@@ -4018,7 +5734,27 @@
    "imageCredit": {
     "photographer": "Rohit Tandon",
     "sourceUrl": "https://unsplash.com/photos/a-hat-sitting-on-top-of-a-white-bench-smzjPbRZcyk"
-   }
+   },
+   "reviews": [
+    {
+     "author": "Sofia D.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 25
+    },
+    {
+     "author": "Noah B.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 43
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 53
+    }
+   ]
   },
   {
    "id": "item76",
@@ -4027,8 +5763,8 @@
    "category": "shirts",
    "priceCents": 1899,
    "description": "A fitted V-neck tee in soft pima cotton.",
-   "rating": 4.7,
-   "ratingCount": 236,
+   "rating": 4.3,
+   "ratingCount": 3,
    "daysOld": 70,
    "variants": [
     {
@@ -4121,6 +5857,26 @@
      "color": "Grey",
      "stock": 16
     }
+   ],
+   "reviews": [
+    {
+     "author": "Jonas W.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 23
+    },
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 65
+    },
+    {
+     "author": "Karim A.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 92
+    }
    ]
   },
   {
@@ -4130,8 +5886,8 @@
    "category": "shirts",
    "priceCents": 2899,
    "description": "Pique cotton polo with a two-button placket and a ribbed collar.",
-   "rating": 3.9,
-   "ratingCount": 254,
+   "rating": 4.5,
+   "ratingCount": 4,
    "daysOld": 71,
    "variants": [
     {
@@ -4224,6 +5980,32 @@
      "color": "Forest",
      "stock": 42
     }
+   ],
+   "reviews": [
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 58
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 63
+    },
+    {
+     "author": "Noah B.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 70
+    },
+    {
+     "author": "Jonas W.",
+     "rating": 3,
+     "text": "It's fine for everyday use. Nothing special.",
+     "daysOld": 73
+    }
    ]
   },
   {
@@ -4233,8 +6015,8 @@
    "category": "shirts",
    "priceCents": 2699,
    "description": "Slub cotton henley with a three-button placket and long sleeves.",
-   "rating": 4.7,
-   "ratingCount": 120,
+   "rating": 4.3,
+   "ratingCount": 3,
    "daysOld": 72,
    "variants": [
     {
@@ -4297,6 +6079,26 @@
      "color": "Charcoal",
      "stock": 40
     }
+   ],
+   "reviews": [
+    {
+     "author": "Noah B.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 27
+    },
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 104
+    },
+    {
+     "author": "Priya N.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 118
+    }
    ]
   },
   {
@@ -4306,8 +6108,8 @@
    "category": "shirts",
    "priceCents": 1499,
    "description": "A sleeveless tee in breathable cotton with deep armholes.",
-   "rating": 4.7,
-   "ratingCount": 52,
+   "rating": 4.2,
+   "ratingCount": 5,
    "daysOld": 73,
    "variants": [
     {
@@ -4370,6 +6172,38 @@
      "color": "Black",
      "stock": 2
     }
+   ],
+   "reviews": [
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 13
+    },
+    {
+     "author": "Marcus J.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 15
+    },
+    {
+     "author": "Sofia D.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 65
+    },
+    {
+     "author": "Maya R.",
+     "rating": 3,
+     "text": "Decent, but the fabric is thinner than I hoped.",
+     "daysOld": 97
+    },
+    {
+     "author": "Clara P.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 99
+    }
    ]
   },
   {
@@ -4379,8 +6213,8 @@
    "category": "shirts",
    "priceCents": 3299,
    "description": "A waffle-knit thermal top to wear alone or under a shirt.",
-   "rating": 4.8,
-   "ratingCount": 208,
+   "rating": 4.0,
+   "ratingCount": 5,
    "daysOld": 74,
    "variants": [
     {
@@ -4443,6 +6277,38 @@
      "color": "Grey",
      "stock": 17
     }
+   ],
+   "reviews": [
+    {
+     "author": "Jonas W.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 27
+    },
+    {
+     "author": "Elena V.",
+     "rating": 3,
+     "text": "It's fine for everyday use. Nothing special.",
+     "daysOld": 32
+    },
+    {
+     "author": "Maya R.",
+     "rating": 3,
+     "text": "Decent, but the fabric is thinner than I hoped.",
+     "daysOld": 52
+    },
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 66
+    },
+    {
+     "author": "Nour E.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 93
+    }
    ]
   },
   {
@@ -4452,8 +6318,8 @@
    "category": "shoes",
    "priceCents": 13999,
    "description": "Leather Chelsea boots with elastic sides and a pull tab.",
-   "rating": 3.8,
-   "ratingCount": 106,
+   "rating": 4.4,
+   "ratingCount": 5,
    "daysOld": 75,
    "variants": [
     {
@@ -4536,6 +6402,38 @@
      "color": "Brown Suede",
      "stock": 35
     }
+   ],
+   "reviews": [
+    {
+     "author": "Priya N.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 10
+    },
+    {
+     "author": "Elena V.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 24
+    },
+    {
+     "author": "Omar S.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 25
+    },
+    {
+     "author": "Nour E.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 82
+    },
+    {
+     "author": "Jonas W.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 92
+    }
    ]
   },
   {
@@ -4545,8 +6443,8 @@
    "category": "shoes",
    "priceCents": 12999,
    "description": "A cushioned road runner with a carbon-plated midsole for faster miles.",
-   "rating": 4.4,
-   "ratingCount": 221,
+   "rating": 4.3,
+   "ratingCount": 4,
    "daysOld": 76,
    "variants": [
     {
@@ -4629,6 +6527,32 @@
      "color": "Black",
      "stock": 31
     }
+   ],
+   "reviews": [
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 62
+    },
+    {
+     "author": "Nour E.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 86
+    },
+    {
+     "author": "Elena V.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 103
+    },
+    {
+     "author": "Leo M.",
+     "rating": 3,
+     "text": "Decent, but the fabric is thinner than I hoped.",
+     "daysOld": 115
+    }
    ]
   },
   {
@@ -4638,8 +6562,8 @@
    "category": "shoes",
    "priceCents": 1299,
    "description": "Simple rubber flip flops with a soft toe post.",
-   "rating": 4.8,
-   "ratingCount": 385,
+   "rating": 4.6,
+   "ratingCount": 5,
    "daysOld": 77,
    "variants": [
     {
@@ -4722,6 +6646,38 @@
      "color": "Navy",
      "stock": 40
     }
+   ],
+   "reviews": [
+    {
+     "author": "Elena V.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 9
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 16
+    },
+    {
+     "author": "Noah B.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 50
+    },
+    {
+     "author": "Nour E.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 79
+    },
+    {
+     "author": "Hana T.",
+     "rating": 4,
+     "text": "Comfortable and well made. The colour is a touch darker in person.",
+     "daysOld": 86
+    }
    ]
   },
   {
@@ -4731,8 +6687,8 @@
    "category": "shoes",
    "priceCents": 11999,
    "description": "Polished leather derbies with open lacing and a rubber heel.",
-   "rating": 4.5,
-   "ratingCount": 287,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 78,
    "variants": [
     {
@@ -4815,6 +6771,32 @@
      "color": "Burgundy",
      "stock": 23
     }
+   ],
+   "reviews": [
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 41
+    },
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 64
+    },
+    {
+     "author": "Maya R.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 109
+    },
+    {
+     "author": "Noah B.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 115
+    }
    ]
   },
   {
@@ -4824,8 +6806,8 @@
    "category": "shoes",
    "priceCents": 14999,
    "description": "Waterproof hiking boots with ankle support and a grippy outsole.",
-   "rating": 3.8,
-   "ratingCount": 100,
+   "rating": 4.0,
+   "ratingCount": 4,
    "daysOld": 79,
    "variants": [
     {
@@ -4908,6 +6890,32 @@
      "color": "Grey",
      "stock": 0
     }
+   ],
+   "reviews": [
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 29
+    },
+    {
+     "author": "Elena V.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 51
+    },
+    {
+     "author": "Tom H.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 59
+    },
+    {
+     "author": "Sofia D.",
+     "rating": 3,
+     "text": "It's fine for everyday use. Nothing special.",
+     "daysOld": 78
+    }
    ]
   },
   {
@@ -4917,8 +6925,8 @@
    "category": "bags",
    "priceCents": 4999,
    "description": "An oversized tote in recycled canvas, big enough for a weekend.",
-   "rating": 4.5,
-   "ratingCount": 223,
+   "rating": 3.8,
+   "ratingCount": 4,
    "daysOld": 80,
    "variants": [
     {
@@ -4931,6 +6939,32 @@
      "color": "Olive",
      "stock": 32
     }
+   ],
+   "reviews": [
+    {
+     "author": "Hana T.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 28
+    },
+    {
+     "author": "Tom H.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 43
+    },
+    {
+     "author": "Elena V.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 58
+    },
+    {
+     "author": "Priya N.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 93
+    }
    ]
   },
   {
@@ -4940,8 +6974,8 @@
    "category": "accessories",
    "priceCents": 1999,
    "description": "A slim leather card wallet with four slots and a centre pocket.",
-   "rating": 4.9,
-   "ratingCount": 327,
+   "rating": 4.4,
+   "ratingCount": 5,
    "daysOld": 81,
    "variants": [
     {
@@ -4954,6 +6988,38 @@
      "color": "Tan",
      "stock": 43
     }
+   ],
+   "reviews": [
+    {
+     "author": "Marcus J.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 15
+    },
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 29
+    },
+    {
+     "author": "Elena V.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 35
+    },
+    {
+     "author": "Sofia D.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 47
+    },
+    {
+     "author": "Omar S.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 80
+    }
    ]
   },
   {
@@ -4963,8 +7029,8 @@
    "category": "accessories",
    "priceCents": 2999,
    "description": "A full-grain leather belt with a brushed nickel buckle.",
-   "rating": 4.6,
-   "ratingCount": 409,
+   "rating": 4.2,
+   "ratingCount": 5,
    "daysOld": 82,
    "variants": [
     {
@@ -4977,6 +7043,38 @@
      "color": "Brown",
      "stock": 13
     }
+   ],
+   "reviews": [
+    {
+     "author": "Omar S.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 6
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 7
+    },
+    {
+     "author": "Leo M.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 56
+    },
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 71
+    },
+    {
+     "author": "Maya R.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 74
+    }
    ]
   },
   {
@@ -4986,8 +7084,8 @@
    "category": "accessories",
    "priceCents": 5999,
    "description": "Acetate sunglasses with a rounded frame and UV400 lenses.",
-   "rating": 4.4,
-   "ratingCount": 139,
+   "rating": 4.5,
+   "ratingCount": 4,
    "daysOld": 83,
    "variants": [
     {
@@ -5000,6 +7098,32 @@
      "color": "Black",
      "stock": 35
     }
+   ],
+   "reviews": [
+    {
+     "author": "Priya N.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 5
+    },
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 77
+    },
+    {
+     "author": "Hana T.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 93
+    },
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 101
+    }
    ]
   },
   {
@@ -5009,8 +7133,8 @@
    "category": "accessories",
    "priceCents": 1299,
    "description": "A leather key holder with a snap loop and a brass ring.",
-   "rating": 4.2,
-   "ratingCount": 273,
+   "rating": 4.0,
+   "ratingCount": 4,
    "daysOld": 84,
    "variants": [
     {
@@ -5023,6 +7147,32 @@
      "color": "Black",
      "stock": 10
     }
+   ],
+   "reviews": [
+    {
+     "author": "Priya N.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 10
+    },
+    {
+     "author": "Nour E.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 40
+    },
+    {
+     "author": "Jonas W.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 89
+    },
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 99
+    }
    ]
   },
   {
@@ -5032,8 +7182,8 @@
    "category": "accessories",
    "priceCents": 2299,
    "description": "A long woven scarf in a soft cotton blend.",
-   "rating": 4.2,
-   "ratingCount": 278,
+   "rating": 4.5,
+   "ratingCount": 4,
    "daysOld": 85,
    "variants": [
     {
@@ -5046,6 +7196,32 @@
      "color": "Navy",
      "stock": 6
     }
+   ],
+   "reviews": [
+    {
+     "author": "Marcus J.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 23
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 33
+    },
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 37
+    },
+    {
+     "author": "Omar S.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 105
+    }
    ]
   },
   {
@@ -5055,8 +7231,8 @@
    "category": "accessories",
    "priceCents": 2999,
    "description": "A warm lambswool scarf with fringed ends.",
-   "rating": 4.3,
-   "ratingCount": 362,
+   "rating": 4.2,
+   "ratingCount": 5,
    "daysOld": 86,
    "variants": [
     {
@@ -5074,6 +7250,38 @@
      "color": "Red Check",
      "stock": 34
     }
+   ],
+   "reviews": [
+    {
+     "author": "Karim A.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 40
+    },
+    {
+     "author": "Nour E.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 67
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 69
+    },
+    {
+     "author": "Tom H.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 100
+    },
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 107
+    }
    ]
   },
   {
@@ -5083,8 +7291,8 @@
    "category": "accessories",
    "priceCents": 2499,
    "description": "Knit gloves with touchscreen fingertips.",
-   "rating": 4.9,
-   "ratingCount": 387,
+   "rating": 4.2,
+   "ratingCount": 5,
    "daysOld": 87,
    "variants": [
     {
@@ -5107,6 +7315,38 @@
      "color": "Black",
      "stock": 23
     }
+   ],
+   "reviews": [
+    {
+     "author": "Maya R.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 21
+    },
+    {
+     "author": "Clara P.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 24
+    },
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 47
+    },
+    {
+     "author": "Hana T.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 49
+    },
+    {
+     "author": "Elena V.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 79
+    }
    ]
   },
   {
@@ -5117,7 +7357,7 @@
    "priceCents": 3999,
    "description": "Lambskin gloves lined with cashmere.",
    "rating": 4.5,
-   "ratingCount": 358,
+   "ratingCount": 4,
    "daysOld": 88,
    "variants": [
     {
@@ -5140,6 +7380,32 @@
      "color": "Brown",
      "stock": 11
     }
+   ],
+   "reviews": [
+    {
+     "author": "Tom H.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 45
+    },
+    {
+     "author": "Maya R.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 83
+    },
+    {
+     "author": "Clara P.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 84
+    },
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 98
+    }
    ]
   },
   {
@@ -5149,8 +7415,8 @@
    "category": "accessories",
    "priceCents": 1899,
    "description": "A fleece neck warmer you can also pull up as a face cover.",
-   "rating": 4.9,
-   "ratingCount": 386,
+   "rating": 4.0,
+   "ratingCount": 5,
    "daysOld": 89,
    "variants": [
     {
@@ -5163,6 +7429,38 @@
      "color": "Grey",
      "stock": 7
     }
+   ],
+   "reviews": [
+    {
+     "author": "Clara P.",
+     "rating": 3,
+     "text": "It does the job. Nothing special.",
+     "daysOld": 10
+    },
+    {
+     "author": "Jonas W.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 11
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 4,
+     "text": "Well made. The finish is slightly darker in person.",
+     "daysOld": 48
+    },
+    {
+     "author": "Elena V.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 65
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 110
+    }
    ]
   },
   {
@@ -5172,8 +7470,8 @@
    "category": "hats",
    "priceCents": 1799,
    "description": "A close-fitting rib-knit beanie in merino wool.",
-   "rating": 4.8,
-   "ratingCount": 418,
+   "rating": 4.0,
+   "ratingCount": 5,
    "daysOld": 90,
    "variants": [
     {
@@ -5206,6 +7504,38 @@
      "color": "Oatmeal",
      "stock": 42
     }
+   ],
+   "reviews": [
+    {
+     "author": "Omar S.",
+     "rating": 2,
+     "text": "Not quite what I expected from the photos.",
+     "daysOld": 22
+    },
+    {
+     "author": "Yasmin F.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 39
+    },
+    {
+     "author": "Elena V.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 56
+    },
+    {
+     "author": "Clara P.",
+     "rating": 5,
+     "text": "Solidly made, and it goes with everything I own.",
+     "daysOld": 75
+    },
+    {
+     "author": "Noah B.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 119
+    }
    ]
   },
   {
@@ -5215,8 +7545,8 @@
    "category": "hats",
    "priceCents": 2199,
    "description": "A soft, unstructured cap in garment-washed cotton.",
-   "rating": 4.1,
-   "ratingCount": 33,
+   "rating": 4.3,
+   "ratingCount": 4,
    "daysOld": 91,
    "variants": [
     {
@@ -5239,6 +7569,32 @@
      "color": "Navy",
      "stock": 40
     }
+   ],
+   "reviews": [
+    {
+     "author": "Omar S.",
+     "rating": 4,
+     "text": "Really nice piece. A little smaller than I pictured.",
+     "daysOld": 15
+    },
+    {
+     "author": "Jonas W.",
+     "rating": 3,
+     "text": "Decent, though the finish marks easily.",
+     "daysOld": 70
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "Used it every day for a month and it still looks new.",
+     "daysOld": 90
+    },
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Looks far more expensive than it was.",
+     "daysOld": 104
+    }
    ]
   },
   {
@@ -5248,8 +7604,8 @@
    "category": "shirts",
    "priceCents": 3399,
    "description": "A boxy oversized shirt in brushed flannel.",
-   "rating": 4.1,
-   "ratingCount": 40,
+   "rating": 4.4,
+   "ratingCount": 5,
    "daysOld": 92,
    "variants": [
     {
@@ -5312,6 +7668,38 @@
      "color": "Brown Check",
      "stock": 28
     }
+   ],
+   "reviews": [
+    {
+     "author": "Hana T.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 16
+    },
+    {
+     "author": "Nour E.",
+     "rating": 3,
+     "text": "It's fine for everyday use. Nothing special.",
+     "daysOld": 33
+    },
+    {
+     "author": "Lina K.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 60
+    },
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 68
+    },
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 105
+    }
    ]
   },
   {
@@ -5321,8 +7709,8 @@
    "category": "pants",
    "priceCents": 4199,
    "description": "Relaxed-fit trousers with an elastic back waist and a straight leg.",
-   "rating": 4.5,
-   "ratingCount": 428,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 93,
    "variants": [
     {
@@ -5385,6 +7773,32 @@
      "color": "Black",
      "stock": 14
     }
+   ],
+   "reviews": [
+    {
+     "author": "Omar S.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 10
+    },
+    {
+     "author": "Jonas W.",
+     "rating": 4,
+     "text": "Really nice. The fit runs slightly large, so check your size.",
+     "daysOld": 34
+    },
+    {
+     "author": "Leo M.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 68
+    },
+    {
+     "author": "Nour E.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 101
+    }
    ]
   },
   {
@@ -5394,8 +7808,8 @@
    "category": "shirts",
    "priceCents": 1999,
    "description": "A lightweight running tank in quick-dry mesh.",
-   "rating": 4.6,
-   "ratingCount": 171,
+   "rating": 4.8,
+   "ratingCount": 4,
    "daysOld": 94,
    "variants": [
     {
@@ -5488,6 +7902,32 @@
      "color": "Volt",
      "stock": 26
     }
+   ],
+   "reviews": [
+    {
+     "author": "Omar S.",
+     "rating": 5,
+     "text": "Great fit and it still looks new after a month.",
+     "daysOld": 22
+    },
+    {
+     "author": "Tom H.",
+     "rating": 4,
+     "text": "Good quality for the price. Delivery was quick too.",
+     "daysOld": 43
+    },
+    {
+     "author": "Karim A.",
+     "rating": 5,
+     "text": "I keep reaching for it. Bought a second one in another colour.",
+     "daysOld": 69
+    },
+    {
+     "author": "Maya R.",
+     "rating": 5,
+     "text": "Exactly as pictured, and the quality is better than I expected.",
+     "daysOld": 115
+    }
    ]
   }
  ],
@@ -5551,7 +7991,7 @@
   {
    "slug": "picked-for-you",
    "title": "Picked for You",
-   "subtitle": "Based on what you browse",
+   "subtitle": "Chosen for your favourites",
    "sort": 3,
    "productIds": [
     "item41",
@@ -5587,6 +8027,22 @@
     "item60",
     "item61"
    ]
+  }
+ ],
+ "announcements": [
+  {
+   "slug": "free-shipping",
+   "title": "Free shipping over $75",
+   "message": "Standard delivery is on us when your bag reaches $75.",
+   "action_title": "Shop new in",
+   "link": "fakeshoppe://collection/new-in"
+  },
+  {
+   "slug": "welcome10",
+   "title": "10% off your first order",
+   "message": "Use the code WELCOME10 at checkout.",
+   "action_title": "See what's trending",
+   "link": "fakeshoppe://collection/trending"
   }
  ]
 }

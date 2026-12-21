@@ -7,6 +7,8 @@ import SwiftUI
 
 /// A horizontal rail of product cards. Shows `emptyMessage` when there are no items.
 struct ProductScroller: View {
+    /// Names the rail (see `ProductCard.sourceID`).
+    let id: String
     let items: [Item]
     var cardWidth: CGFloat = 150
     var emptyMessage: String = "Nothing here yet."
@@ -23,7 +25,7 @@ struct ProductScroller: View {
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: Spacing.md) {
                     ForEach(items) { item in
-                        ProductCard(item: item, style: .rail(width: cardWidth))
+                        ProductCard(item: item, style: .rail(width: cardWidth), sourceID: id)
                     }
                 }
                 .padding(.horizontal, Spacing.lg)

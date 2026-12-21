@@ -19,6 +19,7 @@ struct AppEnvironment {
     let avatars: any AvatarService
     let bag: any BagService
     let promotions: any PromotionService
+    let catalog: any CatalogService
     /// Where the stores keep their files.
     let storageDirectory: URL
     /// Where older versions kept app data, moved into files once; nil skips the move.
@@ -31,6 +32,7 @@ struct AppEnvironment {
                               avatars: SupabaseAvatarService(client: client),
                               bag: SupabaseBagService(client: client),
                               promotions: SupabasePromotionService(client: client),
+                              catalog: SupabaseCatalogService(client: client),
                               storageDirectory: CodableFile<Profile>.defaultDirectory,
                               legacyDefaults: .standard)
     }
@@ -40,9 +42,11 @@ struct AppEnvironment {
                          profiles: InMemoryProfileService = InMemoryProfileService(),
                          avatars: InMemoryAvatarService = InMemoryAvatarService(),
                          bag: InMemoryBagService = InMemoryBagService(),
-                         promotions: InMemoryPromotionService = InMemoryPromotionService()) -> AppEnvironment {
+                         promotions: InMemoryPromotionService = InMemoryPromotionService(),
+                         catalog: BundledCatalogService = BundledCatalogService()) -> AppEnvironment {
         auth.onUserSaved = { [weak profiles] user in profiles?.mirror(user) }
         return AppEnvironment(auth: auth, profiles: profiles, avatars: avatars, bag: bag, promotions: promotions,
+                       catalog: catalog,
                        storageDirectory: URL.temporaryDirectory.appending(path: "FakeShoppe-\(UUID().uuidString)"),
                        legacyDefaults: nil)
     }
@@ -75,6 +79,10 @@ struct AppEnvironment {
 
     func makeFlashSaleStore() -> FlashSaleStore {
         FlashSaleStore(service: promotions)
+    }
+
+    func makeServices(cacheDirectory: URL? = nil) -> ShopServices {
+        ShopServices(catalog: catalog, cacheDirectory: cacheDirectory ?? storageDirectory)
     }
 
     func makeShopStore() -> ShopStore {

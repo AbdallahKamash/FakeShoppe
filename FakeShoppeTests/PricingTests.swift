@@ -7,33 +7,35 @@ import Foundation
 import Testing
 @testable import FakeShoppe
 
-@Suite("Pricing")
+@MainActor
+@Suite("Prices")
 struct PricingTests {
-    @Test("Flash-sale items carry the discounted price")
-    func saleItemsAreDiscounted() throws {
-        let item = try #require(Catalog.flashSale.first)
-        let sale = try #require(item.salePrice)
-        #expect(abs(sale - item.price * (1 - Catalog.flashSaleDiscount)) < 0.01)
-        #expect(item.currentPrice == sale)
+    private let sale = FlashSale(productIDs: ["item4"], discountPercent: 20)
+
+    @Test("A sale item costs 20% less, rounded to the cent like the server")
+    func salePrice() throws {
+        let item = try #require(Catalog.item(id: "item4"))
+        // Half a cent rounds up, as Postgres does.
+        #expect(sale.salePriceCents(for: item) == Int((Double(item.priceCents) * 0.8).rounded()))
+        #expect(sale.currentPriceCents(for: item) < item.priceCents)
     }
 
-    @Test("Items not in the flash sale have no sale price")
-    func regularItemsAreNotDiscounted() throws {
-        let item = try #require(Catalog.all.first { !Catalog.flashSaleIDs.contains($0.id) })
-        #expect(item.salePrice == nil)
-        #expect(item.currentPrice == item.price)
+    @Test("An item outside the sale keeps its price")
+    func regularPrice() throws {
+        let item = try #require(Catalog.item(id: "item1"))
+        #expect(sale.salePriceCents(for: item) == nil)
+        #expect(sale.currentPriceCents(for: item) == item.priceCents)
     }
 
-    @Test("The cart total charges the sale price (finding F)")
-    @MainActor
-    func cartTotalUsesSalePrice() throws {
-        let store = ShopStore(directory: URL.temporaryDirectory.appending(path: UUID().uuidString),
-                              legacyDefaults: nil)
-        let item = try #require(Catalog.flashSale.first)
-
+    @Test("The bag total uses the sale price, and the list price once the sale ends")
+    func bagTotal() throws {
+        let item = try #require(Catalog.item(id: "item4"))
+        let store = ShopStore(directory: .temporaryDirectory.appending(path: UUID().uuidString), legacyDefaults: nil)
+        store.flashSale = sale
         store.addToCart(item.id)
-
-        #expect(abs(store.cartTotal - item.currentPrice) < 0.001)
-        #expect(store.cartTotal < item.price)
+        #expect(store.subtotalCents == sale.salePriceCents(for: item))
+        #expect(store.listTotalCents == item.priceCents)
+        store.flashSale.isRunning = false
+        #expect(store.subtotalCents == item.priceCents)
     }
 }

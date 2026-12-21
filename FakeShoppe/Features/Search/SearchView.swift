@@ -2,50 +2,40 @@
 //  SearchView.swift
 //  FakeShoppe
 //
-//  Created by Abdallah Kamash on 10/12/2025.
-//
 
 import SwiftUI
 
+/// Search: recent and popular searches and the categories, then results as you type.
 struct SearchView: View {
     @Environment(Router.self) private var router
+    @Environment(ShopStore.self) private var shop
+    @Environment(ShopServices.self) private var services
+    @State private var model = ProductGridModel(query: ProductQuery())
+    @State private var isScanning = false
 
-    private var results: [Item] { Catalog.search(router.searchQuery) }
-    private var trimmedQuery: String { router.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private static let popular = ["Denim", "Sneakers", "Leather", "Hoodie", "Watch", "Black"]
+
+    private var isSearching: Bool {
+        !router.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
 
     var body: some View {
         // The query lives in the router, so other screens can open a search and it is
         // restored after a relaunch.
         @Bindable var router = router
-        // A Group rather than a VStack, so the List is the screen's root scroll view
-        // and the large title collapses as it scrolls.
-        Group {
-            if trimmedQuery.isEmpty {
-                categoryList
-            } else if results.isEmpty {
-                ContentUnavailableView.search(text: trimmedQuery)
-                    .frame(maxHeight: .infinity)
-            } else {
-                List {
-                    Section {
-                        ForEach(results) { item in
-                            // A value link: native row highlight and chevron, same typed path.
-                            NavigationLink(value: TabRoute.product(id: item.id)) {
-                                ProductRow(item: item)
-                            }
-                        }
-                        .listRowBackground(Color.surfaceSunken)
-                    } header: {
-                        Text("\(results.count) \(results.count == 1 ? "result" : "results")")
-                    }
-                    .id(ScrollTop.id)
+        ScrollView {
+            Group {
+                if isSearching {
+                    ProductResults(model: model)
+                } else {
+                    home
                 }
-                .listStyle(.insetGrouped)
-                .scrollContentBackground(.hidden)
-                .scrollsToTop(on: .search)
-                .scrollDismissesKeyboard(.immediately)
             }
+            .id(ScrollTop.id)
         }
+        .background(Color.ground)
+        .scrollsToTop(on: .search)
+        .scrollDismissesKeyboard(.immediately)
         .navigationTitle("Search")
         .navigationBarTitleDisplayMode(.large)
         // The system search field, in the navigation bar's drawer and always shown:
@@ -54,48 +44,80 @@ struct SearchView: View {
         .searchable(text: $router.searchQuery,
                     placement: .navigationBarDrawer(displayMode: .always),
                     prompt: "Products or categories")
+        .searchScopes($model.query.scope, activation: .onTextEntry) {
+            ForEach(ProductQuery.Scope.allCases) { Text($0.rawValue).tag($0) }
+        }
         .autocorrectionDisabled()
         .textInputAutocapitalization(.never)
         .searchSuggestions {
-            // Categories that match what has been typed so far; picking one fills it in.
             ForEach(SearchSuggestions.categories(matching: router.searchQuery), id: \.self) { category in
-                Label(category, systemImage: "square.grid.2x2")
-                    .searchCompletion(category)
+                Label(category, systemImage: "square.grid.2x2").searchCompletion(category)
             }
+            ForEach(SearchSuggestions.products(matching: router.searchQuery)) { item in
+                Label(item.name, systemImage: "magnifyingglass").searchCompletion(item.name)
+            }
+        }
+        .onSubmit(of: .search) { shop.rememberSearch(router.searchQuery) }
+        .toolbar {
+            if isSearching {
+                ProductQueryToolbar(query: $model.query, total: model.total)
+            } else {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Scan a product code", systemImage: "barcode.viewfinder") { isScanning = true }
+                }
+            }
+        }
+        .sheet(isPresented: $isScanning) {
+            CodeScannerView { id in router.push(.product(id: id)) }
+        }
+        .onChange(of: router.searchQuery, initial: true) { _, text in model.query.text = text }
+        // Each keystroke cancels the search before it; only a 300 ms pause sends one.
+        .task(id: model.query) {
+            guard isSearching else { return }
+            await model.load(from: services.catalog, debounce: .milliseconds(300))
+            // Someone who stops and looks at the results meant this search.
+            try? await Task.sleep(for: .seconds(2))
+            if !Task.isCancelled, !model.items.isEmpty { shop.rememberSearch(model.query.text) }
         }
     }
 
-    /// Shown before the user types: browse by category.
-    private var categoryList: some View {
-        List {
-            Section("Browse categories") {
-                ForEach(Catalog.categories, id: \.self) { category in
-                    Button {
-                        router.searchQuery = category
-                    } label: {
-                        HStack {
-                            Text(category)
-                                .font(.callout)
-                                .foregroundStyle(Color.primary)
-                            Spacer()
-                            Text("\(Catalog.items(in: category).count)")
-                                .font(.footnote)
-                                .foregroundStyle(Color.secondary)
-                            Image(systemName: "chevron.right")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(Color(uiColor: .tertiaryLabel))
-                                .accessibilityHidden(true)
-                        }
-                    }
-                    .accessibilityLabel("\(category), \(Catalog.items(in: category).count) items")
+    private var home: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            if !shop.recentSearches.isEmpty {
+                SectionHeader(title: "Recent") {
+                    Button("Clear") { withMotion(.standard) { shop.clearRecentSearches() } }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.brand)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .padding(.trailing, Spacing.lg)
+                        .accessibilityLabel("Clear recent searches")
                 }
-                .listRowBackground(Color.surfaceSunken)
+                searchChips(shop.recentSearches)
             }
-            .id(ScrollTop.id)
+            SectionHeader(title: "Popular")
+            searchChips(Self.popular)
+            SectionHeader(title: "Categories")
+            AdaptiveGrid {
+                ForEach(Catalog.categories, id: \.self) { category in
+                    let items = Catalog.items(in: category)
+                    CategoryTile(name: category, itemCount: items.count, cover: items.first) {
+                        router.push(.products(.category(category)))
+                    }
+                }
+            }
+            .padding(.horizontal, Spacing.lg)
         }
-        .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
-        .scrollsToTop(on: .search)
+        .padding(.bottom, Spacing.xxl)
+    }
+
+    private func searchChips(_ searches: [String]) -> some View {
+        ChipFlow {
+            ForEach(searches, id: \.self) { text in
+                CategoryChip(title: text, isOn: false) { router.searchQuery = text }
+                    .accessibilityHint("Searches for \(text)")
+            }
+        }
+        .padding(.horizontal, Spacing.lg)
     }
 }
 

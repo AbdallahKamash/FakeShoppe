@@ -137,4 +137,50 @@ struct BagSyncTests {
         #expect(after.quantity(of: "item1") == 1)
         #expect(server.bags["ada"]?.count == 1)
     }
+
+    @Test("A change made offline is queued, kept over a relaunch, and sent later")
+    func offlineChangeIsSentLater() async {
+        let directory = URL.temporaryDirectory.appending(path: "BagSync-\(UUID().uuidString)")
+        let phone = ShopStore(catalog: .demo, bagService: server, directory: directory, legacyDefaults: nil)
+        await phone.connect(userId: "ada")
+        server.nextError = URLError(.notConnectedToInternet)
+        phone.toggleWishlist("item2")
+        await phone.waitForPushes()
+        #expect(phone.isWishlisted("item2"))
+        #expect(!phone.isSynced)
+
+        let relaunched = ShopStore(catalog: .demo, bagService: server, directory: directory, legacyDefaults: nil)
+        await relaunched.sync(userId: "ada")
+        #expect(relaunched.isWishlisted("item2"))
+        #expect(relaunched.isSynced)
+        #expect(server.wishlists["ada"] == ["item2"])
+    }
+
+    @Test("A change the server refuses is rolled back")
+    func refusedChangeRollsBack() async {
+        let phone = device()
+        await phone.connect(userId: "ada")
+        phone.addToCart("item1")
+        await phone.waitForPushes()
+        struct Refused: Error {}
+        server.nextError = Refused()
+        phone.toggleWishlist("item2")
+        #expect(phone.isWishlisted("item2"))
+        await phone.waitForPushes()
+        #expect(!phone.isWishlisted("item2"))
+        #expect(phone.quantity(of: "item1") == 1)
+    }
+
+    @Test("A guest's bag is added once, even when the connection drops halfway")
+    func interruptedMergeDoesNotDouble() async throws {
+        try await server.setQuantity(2, of: "item1", userId: "ada")
+        let phone = device()
+        phone.addToCart("item1")
+        phone.addToCart("item3")
+        await phone.connect(userId: "ada")
+        await phone.sync(userId: "ada")
+        await phone.sync(userId: "ada")
+        #expect(phone.quantity(of: "item1") == 3)
+        #expect(server.bags["ada"]?.first { $0.itemID == "item1" }?.quantity == 3)
+    }
 }

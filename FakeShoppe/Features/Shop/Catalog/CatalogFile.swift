@@ -35,6 +35,15 @@ nonisolated struct CatalogFile: Decodable, Sendable {
         let imageAlt: String?
         let imageCredit: PhotoCredit?
         let variants: [Variant]
+        let reviews: [Review]
+    }
+
+    /// A made-up review, so product pages have something to show.
+    struct Review: Decodable, Sendable {
+        let author: String
+        let rating: Int
+        let text: String
+        let daysOld: Int
     }
 
     /// Who took a product photo, and its page on Unsplash.
@@ -68,6 +77,7 @@ nonisolated struct CatalogFile: Decodable, Sendable {
     let products: [Product]
     let collections: [Collection]
     let promotions: [Promotion]
+    let announcements: [Announcement]
 
     /// The copy in the app bundle. A missing or broken file is a build mistake,
     /// caught by the catalog tests, so this stops the app rather than showing an empty shop.

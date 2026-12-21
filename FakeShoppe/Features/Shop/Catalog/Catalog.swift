@@ -38,11 +38,23 @@ nonisolated enum Catalog {
     static let mostPopular = collection("most-popular")
     static let justForYou = collection("picked-for-you")
 
-    /// "Picked for you": products from the categories chosen in onboarding first
-    /// (new and trending ones before the rest, taking turns between categories),
-    /// then the editors' picks. Without choices it is the editors' picks.
-    static func pickedForYou(favorites: [String], limit: Int = 12) -> [Item] {
-        let liked = favorites.filter { categories.contains($0) }
+    /// "Picked for you": products from the categories someone cares about, best first
+    /// (new and trending ones before the rest, taking turns between categories), then the
+    /// editors' picks. A favourite chosen in onboarding counts 3, each saved item 2, each
+    /// recently viewed item 1. With nothing to go on it is the editors' picks.
+    static func pickedForYou(favorites: [String], saved: [String] = [], viewed: [String] = [], limit: Int = 12) -> [Item] {
+        var scores: [String: Int] = [:]
+        var order: [String] = []
+        for (names, points) in [(favorites, 3), (saved, 2), (viewed, 1)] {
+            for name in names where categories.contains(name) {
+                if scores[name] == nil { order.append(name) }
+                scores[name, default: 0] += points
+            }
+        }
+        // Equal scores keep the order they came in: favourites, then saved, then viewed.
+        let liked = order.enumerated()
+            .sorted { (-scores[$0.element]!, $0.offset) < (-scores[$1.element]!, $1.offset) }
+            .map(\.element)
         guard !liked.isEmpty else { return justForYou }
         let featured = Set((newItems + topProducts + mostPopular).map(\.id))
         let queues = liked.map { category in
@@ -64,30 +76,72 @@ nonisolated enum Catalog {
         return picked
     }
 
-    private static func collection(_ slug: String) -> [Item] {
-        file.collections.first { $0.slug == slug }?.productIds.compactMap(item(id:)) ?? []
+    static func collection(_ slug: String) -> [Item] {
+        collections.first { $0.slug == slug }?.productIDs.compactMap(item(id:)) ?? []
     }
+
+    /// The bundled collections, in order.
+    static let collections: [ShopCollection] = file.collections.map {
+        ShopCollection(slug: $0.slug, title: $0.title, subtitle: $0.subtitle, productIDs: $0.productIds)
+    }
+
+    static let announcements: [Announcement] = file.announcements
+
+    /// What the product page needs beyond an `Item`.
+    struct Details: Sendable {
+        let slug: String
+        let description: String
+        let rating: Double
+        let ratingCount: Int
+        let imageAlt: String?
+        let variants: [VariantStock]
+        let reviews: [CatalogFile.Review]
+    }
+
+    private static let detailsByID = Dictionary(uniqueKeysWithValues: file.products.map { product in
+        (product.id, Details(slug: product.slug, description: product.description, rating: product.rating,
+                             ratingCount: product.ratingCount, imageAlt: product.imageAlt,
+                             variants: product.variants.map {
+                                 VariantStock(variant: ItemVariant(size: $0.size, color: $0.color), stock: $0.stock)
+                             }, reviews: product.reviews))
+    })
+
+    static func details(of id: String) -> Details {
+        detailsByID[id] ?? Details(slug: id, description: "", rating: 0, ratingCount: 0, imageAlt: nil, variants: [], reviews: [])
+    }
+
+    /// The demo reviews, newest first.
+    static func reviews(of id: String, now: Date = .now) -> [ProductReview] {
+        details(of: id).reviews.enumerated().map { index, review in
+            ProductReview(id: "\(id)-\(index)", author: review.author, rating: review.rating, text: review.text,
+                          date: now.addingTimeInterval(-Double(review.daysOld) * 86_400))
+        }
+    }
+
+    /// "You may also like": the same category, nearest in price first.
+    static func related(to item: Item, limit: Int = 8) -> [Item] {
+        Array(items(in: item.category)
+            .filter { $0.id != item.id }
+            .sorted { (abs($0.priceCents - item.priceCents), $0.id) < (abs($1.priceCents - item.priceCents), $1.id) }
+            .prefix(limit))
+    }
+
+    /// Every colour name in the catalog, once each.
+    static let colorNames: [String] = Set(file.products.flatMap { $0.variants.map(\.color) }).sorted()
 
     private static let flashSalePromotion = file.promotions.first { $0.slug == "flash-sale" }
     static let flashSale: [Item] = flashSalePromotion?.productIds.compactMap(item(id:)) ?? []
     static let flashSaleIDs = Set(flashSale.map(\.id))
 
-    /// The flash-sale discount shown on sale items.
-    static let flashSaleDiscount = Double(flashSalePromotion?.discountPercent ?? 0) / 100
+    static let flashSalePercent = flashSalePromotion?.discountPercent ?? 0
 }
 
 nonisolated extension Item {
     /// The price formatted as US dollars, e.g. "$19.99".
     var priceText: String { price.formatted(.currency(code: "USD")) }
 
-    /// The flash-sale price, rounded to the cent, or nil when the item isn't on sale.
-    var salePrice: Double? {
-        guard Catalog.flashSaleIDs.contains(id) else { return nil }
-        return (price * (1 - Catalog.flashSaleDiscount) * 100).rounded() / 100
-    }
-
-    /// What the shopper pays per unit: the sale price when there is one.
-    var currentPrice: Double { salePrice ?? price }
+    /// The list price in whole cents.
+    var priceCents: Int { Int((price * 100).rounded()) }
 
     /// SF Symbol used as the product picture (the demo image URLs don't resolve).
     var symbolName: String {

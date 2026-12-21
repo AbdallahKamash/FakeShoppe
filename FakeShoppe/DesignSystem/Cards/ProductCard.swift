@@ -20,8 +20,12 @@ struct ProductCard: View {
 
     let item: Item
     var style: Style = .rail(width: 150)
+    /// Names the rail or grid, so the zoom starts from this card when a product shows twice.
+    var sourceID = ""
 
     @Environment(Router.self) private var router
+    @Environment(\.flashSale) private var flashSale
+    @Environment(\.zoomNamespace) private var zoomNamespace
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var fixedWidth: CGFloat? {
@@ -31,11 +35,12 @@ struct ProductCard: View {
 
     var body: some View {
         Button {
-            router.push(.product(id: item.id))
+            router.openProduct(item.id, from: zoomID)
         } label: {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 ProductImage(item: item, cornerRadius: Radius.lg)
                     .aspectRatio(4 / 5, contentMode: .fit)
+                    .zoomSource(zoomID, in: zoomNamespace)
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(item.name)
                         .font(.subheadline.weight(.semibold))
@@ -57,11 +62,20 @@ struct ProductCard: View {
         .overlay(alignment: .topTrailing) {
             WishlistHeart(item: item)
         }
+        .overlay(alignment: .top) {
+            // Laid over the photo's bottom corner without covering the card's own button.
+            Color.clear
+                .aspectRatio(4 / 5, contentMode: .fit)
+                .allowsHitTesting(false)
+                .overlay(alignment: .bottomTrailing) { QuickAddButton(item: item) }
+        }
     }
 
+    private var zoomID: String { "\(sourceID)-\(item.id)" }
+
     private var accessibilityLabel: String {
-        var parts = [item.name, item.currentPrice.formatted(.currency(code: "USD"))]
-        if item.salePrice != nil { parts.append("on sale, was \(item.priceText)") }
+        var parts = [item.name, Money.text(flashSale.currentPriceCents(for: item))]
+        if flashSale.salePriceCents(for: item) != nil { parts.append("on sale, was \(item.priceText)") }
         return parts.joined(separator: ", ")
     }
 }
@@ -69,10 +83,10 @@ struct ProductCard: View {
 #Preview("Cards and rows") {
     ScrollView {
         VStack(alignment: .leading, spacing: Spacing.lg) {
-            ProductScroller(items: Catalog.newItems)
-            ProductScroller(items: Catalog.flashSale)
+            ProductScroller(id: "new", items: Catalog.newItems)
+            ProductScroller(id: "sale", items: Catalog.flashSale)
             ProductRow(item: Catalog.all[0]).padding(.horizontal)
-            ProductScroller(items: [], emptyMessage: "Items you view will show here.")
+            ProductScroller(id: "empty", items: [], emptyMessage: "Items you view will show here.")
         }
     }
     .background(Color.ground)

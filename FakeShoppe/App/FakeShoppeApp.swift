@@ -13,12 +13,14 @@ struct FakeShoppeApp: App {
     @State private var account: AccountStores
     @State private var shop: ShopStore
     @State private var flashSale: FlashSaleStore
+    @State private var services: ShopServices
 
     init() {
         let environment = AppEnvironment.forLaunch()
         _account = State(initialValue: environment.makeAccountStores())
         _shop = State(initialValue: environment.makeShopStore())
         _flashSale = State(initialValue: environment.makeFlashSaleStore())
+        _services = State(initialValue: environment.makeServices())
         KeyboardWatch.start()
     }
 
@@ -26,7 +28,9 @@ struct FakeShoppeApp: App {
         WindowGroup {
             AppWindow(account: account)
                 .environment(shop)
-                .environment(\.flashSaleEnd, flashSale.endsAt)
+                .environment(services)
+                .environment(\.flashSale, flashSale.sale)
+                .onChange(of: flashSale.sale, initial: true) { _, sale in shop.flashSale = sale }
                 .task { await flashSale.run() }
                 // Keeps the bag in step with the signed-in account; signing out
                 // (Settings) clears it on the device.

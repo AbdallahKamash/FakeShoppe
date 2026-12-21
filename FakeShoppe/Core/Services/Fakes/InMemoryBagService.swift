@@ -25,11 +25,12 @@ final class InMemoryBagService: BagService {
         return bags[userId] ?? []
     }
 
-    func setQuantity(_ quantity: Int, of itemID: String, userId: String) async throws {
+    func setQuantity(_ quantity: Int, of itemID: String, variant: ItemVariant?, userId: String) async throws {
         try failIfNeeded()
+        let line = CartLine(itemID: itemID, variant: variant, quantity: quantity)
         var bag = bags[userId] ?? []
-        bag.removeAll { $0.itemID == itemID }
-        if quantity > 0 { bag.insert(CartLine(itemID: itemID, quantity: quantity), at: 0) }
+        bag.removeAll { $0.id == line.id }
+        if quantity > 0 { bag.insert(line, at: 0) }
         bags[userId] = bag
     }
 

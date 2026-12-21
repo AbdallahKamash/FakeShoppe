@@ -23,12 +23,12 @@ struct HomepageView: View {
                 stack(for: .wishlist) { WishlistView() }
             }
 
-            Tab("Cart", systemImage: "cart", value: HomeTab.cart) {
+            Tab("Bag", systemImage: "bag", value: HomeTab.cart) {
                 stack(for: .cart) { CartView() }
             }
             // Shows the number of units in the cart; a zero badge is hidden.
             .badge(shop.cartCount)
-            // VoiceOver reads "Cart, 3 items" rather than a bare number.
+            // VoiceOver reads "Bag, 3 items" rather than a bare number.
             .accessibilityValue(CartBadge.accessibilityValue(count: shop.cartCount))
 
             Tab("Profile", systemImage: "person.crop.circle", value: HomeTab.profile) {
@@ -50,13 +50,29 @@ struct HomepageView: View {
 
     /// A tab's own navigation stack, bound to its history in the router.
     private func stack<Content: View>(for tab: HomeTab, @ViewBuilder content: () -> Content) -> some View {
+        TabStack(tab: tab, content: content())
+    }
+}
+
+/// A tab's navigation stack, bound to its history in the router, with the namespace its
+/// cards and product pages share for the zoom.
+private struct TabStack<Content: View>: View {
+    let tab: HomeTab
+    let content: Content
+    @Environment(Router.self) private var router
+    @Environment(ShopStore.self) private var shop
+    @Namespace private var zoom
+
+    var body: some View {
         @Bindable var router = router
-        return NavigationStack(path: $router.tabPaths[tab]) {
-            content()
+        NavigationStack(path: $router.tabPaths[tab]) {
+            content
                 .navigationDestination(for: TabRoute.self) { route in
                     screen(for: route)
+                        .environment(\.zoomNamespace, zoom)
                 }
         }
+        .environment(\.zoomNamespace, zoom)
     }
 
     @ViewBuilder
@@ -65,11 +81,14 @@ struct HomepageView: View {
         case .product(let id):
             if let item = shop.catalog.item(id: id) {
                 ProductDetailView(item: item)
+                    .zoomDestination(from: router.zoomSources[id], in: zoom)
             } else {
                 ContentUnavailableView("Item not found", systemImage: "shippingbox",
                                        description: Text("This product is no longer available."))
                     .navigationTitle("Not Found")
             }
+        case .products(let source):
+            ProductGridView(source: source)
         case .settings:
             SettingsView()
         case .photoCredits:

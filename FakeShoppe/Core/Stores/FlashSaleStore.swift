@@ -7,47 +7,57 @@ import Foundation
 import Observation
 import os
 
-/// When the flash sale ends, from the server, so the Shop's countdown is real.
-/// The server restarts the sale within 5 minutes of it ending, so after the end
-/// passes this asks again.
+/// The flash sale and when it ends, from the server, so the countdown and the sale
+/// prices are real. When the end passes the sale stops at once; the server restarts it
+/// within 5 minutes, so this keeps asking for the next one.
 @Observable
 final class FlashSaleStore {
-    /// nil until loaded, or when there's no sale (the countdown then falls back to
-    /// the top of the next hour).
-    private(set) var endsAt: Date?
+    private(set) var sale: FlashSale
+
+    /// nil until loaded, or when there's no sale.
+    var endsAt: Date? { sale.endsAt }
 
     @ObservationIgnored private let service: any PromotionService
     @ObservationIgnored private let retryDelay: Duration
 
-    init(service: any PromotionService, retryDelay: Duration = .seconds(60)) {
+    init(service: any PromotionService, sale: FlashSale = .bundled, retryDelay: Duration = .seconds(60)) {
         self.service = service
+        self.sale = sale
         self.retryDelay = retryDelay
     }
 
     /// Loads the end time once. Returns false if the server couldn't be reached.
     @discardableResult
-    func refresh() async -> Bool {
+    func refresh(now: Date = .now) async -> Bool {
         do {
-            endsAt = try await service.flashSaleEnd()
+            let end = try await service.flashSaleEnd()
+            sale.endsAt = end
+            sale.isRunning = end.map { $0 > now } ?? false
             return true
         } catch {
             Logger.app.error("Loading the flash sale failed: \(String(describing: error), privacy: .public)")
+            expireIfNeeded(now: now)
             return false
         }
     }
 
-    /// Keeps `endsAt` current for as long as the calling task runs (the app's root view):
-    /// loads it, waits for the sale to end, then loads the next one.
+    /// Ends the sale once its time has passed, with or without the network.
+    func expireIfNeeded(now: Date = .now) {
+        if let end = sale.endsAt, end <= now { sale.isRunning = false }
+    }
+
+    /// Keeps the sale current for as long as the calling task runs (the app's root view):
+    /// loads it, waits for it to end, stops it, then loads the next one.
     func run(now: () -> Date = Date.init) async {
         while !Task.isCancelled {
-            let loaded = await refresh()
-            let wait: Duration
-            if loaded, let endsAt, endsAt > now() {
-                wait = .seconds(endsAt.timeIntervalSince(now())) + .seconds(5)
+            let loaded = await refresh(now: now())
+            if loaded, sale.isRunning, let endsAt = sale.endsAt {
+                try? await Task.sleep(for: .seconds(max(0, endsAt.timeIntervalSince(now()))))
+                expireIfNeeded(now: now())
+                try? await Task.sleep(for: .seconds(5))
             } else {
-                wait = retryDelay
+                try? await Task.sleep(for: retryDelay)
             }
-            try? await Task.sleep(for: wait)
         }
     }
 }

@@ -10,28 +10,29 @@ import SwiftUI
 /// headline and a white button.
 struct PromoCard: View {
     let headline: String
+    var message: String? = nil
     var sticker: String? = "New in"
     var imageURL: URL? = nil
     var fallbackSymbol = "tshirt"
+    /// The card grows past this when large text needs more room.
+    var minHeight: CGFloat = 340
     let actionTitle: String
     let action: () -> Void
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            RemoteImage(url: imageURL, fallbackSymbol: fallbackSymbol)
-                .aspectRatio(4 / 5, contentMode: .fit)
-                .frame(maxWidth: .infinity)
-                .overlay {
-                    // A scrim so white text stays readable on any photo.
-                    LinearGradient(colors: [.clear, .black.opacity(0.55)], startPoint: .center, endPoint: .bottom)
+        VStack(alignment: .leading, spacing: Spacing.md) {
+                Spacer(minLength: Spacing.xxl)
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    Text(headline)
+                        .font(.hero)
+                    if let message, !message.isEmpty {
+                        Text(message)
+                            .font(.subheadline)
+                    }
                 }
-
-            VStack(alignment: .leading, spacing: Spacing.md) {
-                Text(headline)
-                    .font(.hero)
-                    .foregroundStyle(Color.onBrand)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
+                .foregroundStyle(Color.onBrand)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
                 Button(actionTitle, action: action)
                     .font(.body.weight(.semibold))
                     .foregroundStyle(Color.ink)
@@ -39,8 +40,15 @@ struct PromoCard: View {
                     .frame(minHeight: 44)
                     .background(Color.onBrand, in: Capsule())
                     .buttonStyle(.plain)
-            }
-            .padding(Spacing.lg)
+        }
+        .padding(Spacing.lg)
+        .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .bottomLeading)
+        .background {
+            RemoteImage(url: imageURL, fallbackSymbol: fallbackSymbol, maxPixels: nil)
+                .overlay {
+                    // A scrim so white text stays readable on any photo.
+                    LinearGradient(colors: [.black.opacity(0.05), .black.opacity(0.7)], startPoint: .top, endPoint: .bottom)
+                }
         }
         .overlay(alignment: .topLeading) {
             if let sticker {

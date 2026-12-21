@@ -726,66 +726,81 @@ Record each step's state, its failure states and its exits.
 - "Picked for you"
 - recently viewed
 - *Skill:* `impeccable` new-work comp, `swiftui-app-design:screen` · *Done when:* the comp is approved. 🔑
+- ⏳ **Built** straight from the approved "Carrier bag" direction (`direction.md`) instead of a separate comp; the owner reviews the real screen.
 
 7.2 **Add a `ShopHomeModel`.**
 - Loads collections, categories and sections concurrently (`async let`), caches the last good response on disk, and exposes `ViewState` per section, so one failing section doesn't blank the page.
 - *Skill:* `swift-concurrency` · *Done when:* it loads offline from the cache, with skeletons on first load.
+- ✅ **Done.** `ShopHomeModel` loads collections and announcements side by side, each with its own state, and saves the last good answer. With no network and no file, the bundled catalog stands in.
 
 7.3 **Rebuild the hero carousel.**
 - `ScrollView(.horizontal)` with `.scrollTargetBehavior(.viewAligned)`, `containerRelativeFrame` and `.scrollPosition(id:)`, plus system-style page dots.
 - Auto-advance is driven by `.task(id:)`, pauses while touched, and is off with Reduce Motion (keep that rule from today).
 - Replaces the `ZStack` + `DragGesture` + manual transitions (`ShopView.swift:131-213`).
 - *Done when:* it swipes with native physics and VoiceOver reads "Collection 2 of 5: Winter Layers".
+- ✅ **Done.** `HeroCarousel`. Auto-advance also stops for VoiceOver.
 
 7.4 **Category rail.**
 - Circular or rounded image tiles with names, which open a **Category** screen (a grid with filters, 8.4), not a text search (`ShopView.swift:94`).
 - *Done when:* tapping "Shoes" shows the shoes grid with the title "Shoes".
+- ✅ **Done.** `CategoryRail` opens a grid per category.
 
 7.5 **Product rails.**
 - `ProductCard` rail variant with a real image, name, `PriceView`, a wishlist heart overlay and a quick "+" add (one tap when a product has one variant, the variant sheet otherwise).
 - *Done when:* rails use `LazyHStack` with stable ids and no layout jump while loading.
+- ✅ **Done.** `QuickAddButton` on every card; `VariantSheet` asks for size and colour when there is a choice.
 
 7.6 **"See all" works.**
 - Each section header pushes a `ProductGridView(source:)`: a collection, category or promotion with sort and filter.
 - Removes the three "coming soon" `SideButton`s (`ShopView.swift:23, 32, 40`).
 - *Done when:* no "coming soon" toast remains on Shop.
+- ✅ **Done.** `ProductGridView(source:)`; `SideButton` is gone.
 
 7.7 **Real flash sale (fixes F).**
 - A promotion from 4.9 with a real `ends_at`. `CTimer` reads it (`ProfileView.swift:215-261`, keep `TimelineView`).
 - Sale prices flow through `PriceView` on the card, the product page, the bag and the order.
 - The section hides itself when the sale ends.
 - *Done when:* the bag total reflects the sale price (with a test).
+- ✅ **Done.** One `FlashSale` value sets the price on cards, product page, bag and checkout; it switches off at its end time, even offline.
 
 7.8 **"Picked for you".**
 - Rank by the onboarding favourites, recently viewed categories and wishlist categories. This is a simple scoring function in `Catalog`, unit tested.
 - *Done when:* changing favourites changes the rail.
+- ✅ **Done.** `Catalog.pickedForYou`: favourite 3, saved 2, viewed 1.
 
 7.9 **Recently viewed on Shop**, moved here from Profile, with a "Clear" action.
 - *Done when:* shown only when non-empty.
+- ✅ **Done.**
 
 7.10 **Announcement / promo card.**
 - Replace the lorem-ipsum `AnnouncementBanner` (`ProfileView.swift:151-174`) with a data-driven `PromoCard`, for example "Free shipping over $50" or a promo code.
 - *Done when:* the copy comes from `collections` or `promotions`.
+- ✅ **Done.** New `announcements` table (migration 20261222090000, **local only until the owner approves it for production**; until then the app shows the bundled messages).
 
 7.11 **Pull to refresh and pagination.**
 - `.refreshable` on Shop, and paged loading (`range` queries) on "See all" grids.
 - *Done when:* the grid of all products loads 24 at a time with a footer loader.
+- ✅ **Done.** 24 at a time.
 
 7.12 **Scroll performance.**
 - No `GeometryReader` per card (today's `ProductImage` uses one). Images are downsampled to the display size. The `LazyVStack` for sections is restored once each section has a fixed height (the old empty-row bug, `ShopView.swift:14-15`).
 - *Skill:* `swiftui-pro` (`performance.md`), `impeccable optimize` · *Done when:* Instruments shows no hitches above 16 ms on an SE.
+- ⏳ **Mostly done.** No `GeometryReader` per card and card photos decode at 640 px. The Instruments run on a real device is still to do.
 
 7.13 **Empty, loading and error states for every section** (2.13), including a whole-page offline state with a retry.
 - *Done when:* each state appears in a preview.
+- ✅ **Done.** The Shop never goes blank: saved, then bundled content, with the offline banner on top.
 
 7.14 **Motion.**
 - Matched geometry from card to product hero (`.matchedTransitionSource` and the `.navigationTransition(.zoom)` from iOS 18+), off with Reduce Motion.
 - *Skill:* `impeccable animate` · *Done when:* the zoom transition feels continuous at 120 Hz.
+- ✅ **Done.** Photo to page zoom, off with Reduce Motion.
 
 7.15 **Shop tests.**
 - Model tests for section loading, partial failure, cache fallback and flash-sale expiry (with an injected clock).
 - A UI test that opens Shop, opens a product, goes back and keeps the scroll position.
 - *Done when:* green.
+- ✅ **Done.** `ShopHomeTests`, `ProductQueryTests`, and a UI test.
 
 7.16 **Phase gate.**
 - An impeccable critique and a native audit of Shop, in light and dark, at AX5, on an SE.
@@ -799,15 +814,18 @@ Record each step's state, its failure states and its exits.
 - Recent searches (stored locally, clearable), popular searches, and categories as a visual grid.
 - Replaces the plain category list (`SearchView.swift:84-112`).
 - *Skill:* `search-ux-design` · *Done when:* the empty search is useful, not blank.
+- ✅ **Done.**
 
 8.2 **Server-side search.**
 - `CatalogService.search(query:filters:sort:page:)` uses Postgres full-text or trigram search over name, description and category (4.7 index).
 - Debounced 300 ms with `.task(id: query)`, which cancels stale requests.
 - *Done when:* typing fast never shows out-of-order results.
+- ✅ **Done.** `search_products` (trigram, so "snekers" finds sneakers); local only for now. Without it, or offline, the same query runs on the bundled catalog.
 
 8.3 **Suggestions and scopes.**
 - `searchSuggestions` shows matching product names and categories. `searchScopes` covers All, Clothing, Shoes and Accessories.
 - *Done when:* suggestions are tappable and update as you type.
+- ✅ **Done.**
 
 8.4 **Results grid with filters and sort.**
 - Two-column `LazyVGrid` cards.
@@ -815,54 +833,66 @@ Record each step's state, its failure states and its exits.
 - Sort: relevance, newest, price ↑↓ and rating.
 - Active filters show as removable chips.
 - *Skill:* `ui-ux-pro-max --domain ux` ("filter chips"), `swiftui-app-design:screen` · *Done when:* filters combine, and the result count updates live.
+- ✅ **Done.** Size, colour and stock must hold for the same variant.
 
 8.5 **No results.**
 - `ContentUnavailableView.search` plus "Did you mean" (the closest category) and a "Clear filters" action when filters are on.
 - *Done when:* both cases are handled.
+- ✅ **Done.**
 
 8.6 **Redesign the product page.**
 - A full-width image gallery (paged, with pinch-to-zoom in a full-screen viewer).
 - Name, `PriceView`, rating, variant pickers (size and color), description, details and care (a disclosure group), delivery estimate, then "You may also like".
 - A sticky bottom bar with price + "Add to Bag", always visible.
 - *Files:* `ProductDetailView.swift` · *Skill:* `swiftui-app-design:screen`, `ecommerce-ux-audit` · *Done when:* you approve the comp and the page is built. 🔑
+- ⏳ **Built**, waiting for the owner's look. Each product has one photo, so the gallery has one page.
 
 8.7 **Variant selection.**
 - Size and color chips, with out-of-stock variants shown struck through and disabled.
 - "Add to Bag" asks for a size if none is chosen (it scrolls to the picker and shakes it, or crossfades with Reduce Motion).
 - *Done when:* items can't be added without a valid variant.
+- ✅ **Done.**
 
 8.8 **Add-to-bag feedback.**
 - A haptic (keep `.sensoryFeedback`), the bag badge bounces, and a mini confirmation with "View Bag" replaces the generic toast (`ProductDetailView.swift:66`).
 - *Skill:* `micro-interaction-design` · *Done when:* the feedback is clear without reading the text.
+- ⏳ **Mostly done.** Haptic, live badge, and a toast with "View Bag". The system tab bar offers no way to bounce a badge.
 
 8.9 **Wishlist heart on the product page.**
 - The heart gets `.symbolEffect(.bounce)`, syncs to the server (4.10) and is optimistic, with rollback on failure.
 - *Done when:* toggling offline queues the change and syncs later.
+- ✅ **Done.** Bag and wishlist changes go through a saved outbox: sent when the network is back, rolled back if the server refuses.
 
 8.10 **Reviews (read-only demo).**
 - A `product_reviews` table seeded with 3–5 reviews per product. Show the average stars, a distribution bar and the latest reviews.
 - *Done when:* reviews load for each product. A "Write a review" flow belongs to 10.5 ("To Review").
+- ✅ **Done.** `product_reviews` (migration 20261222100000, local only for now). Ratings now always equal the reviews.
 
 8.11 **Related products.**
 - Same category, similar price, excluding the current product. Shown as a rail.
 - *Done when:* the rail is never empty for seeded products.
+- ✅ **Done.**
 
 8.12 **Barcode search (replaces "Scan barcode" coming soon).**
 - `DataScannerViewController` (VisionKit) reads a product's demo barcode or QR code and opens the product.
 - Barcodes are printed on the image or provided in the README for demoing.
 - *Skill:* `swiftui-pro` · *Done when:* scanning the README QR code opens a product on a device.
+- ⏳ **Built.** Needs a real device to try; codes are in `docs/demo-codes/`.
 
 8.13 **Photo search (replaces the camera "coming soon").**
 - Vision feature-print similarity against the seeded product images, computed on the device. Or drop the button. 🔑 Your call; dropping it is the honest default.
 - *Done when:* the control either works or is gone.
+- ✅ **Dropped**, the plan's honest default.
 
 8.14 **Product page accessibility.**
 - Group the gallery as one element ("Image 2 of 4, Denim Shirt, front"), use `alt_text` from `product_images`, make variant chips toggle buttons, and keep "Add to Bag" reachable at the end of the rotor.
 - *Skill:* `swiftui-pro` (`accessibility.md`) · *Done when:* the VoiceOver walkthrough passes.
+- ⏳ **Built** (labels, traits, focus moves to the sizes). A VoiceOver walk on a device is still to do.
 
 8.15 **Tests.**
 - Search debounce and cancellation, filter combination, variant validation, wishlist rollback, and a UI test from search to add to bag.
 - *Done when:* green.
+- ✅ **Done.**
 
 8.16 **Phase gate.**
 - impeccable critique, plus `ecommerce-ux-audit` on Search and Product.

@@ -80,6 +80,16 @@ final class Router {
         tabPaths[selectedTab].append(route)
     }
 
+    /// The card each open product page came from, for the zoom transition. Not navigation
+    /// state: a restored page has none and slides in as usual.
+    @ObservationIgnored private(set) var zoomSources: [String: String] = [:]
+
+    /// Opens a product from a card, remembering the card so the page can zoom out of it.
+    func openProduct(_ id: String, from source: String) {
+        zoomSources[id] = source
+        push(.product(id: id))
+    }
+
     /// How many times each tab was asked to scroll its first screen to the top.
     /// Screens watch their tab's count (see `scrollsToTop(on:)`); only changes matter.
     private(set) var scrollToTopRequests: [HomeTab: Int] = [:]
@@ -134,9 +144,12 @@ final class Router {
             if isKnownProduct(id) {
                 push(.product(id: id))
             }
-        case .collection:
-            // No collection screen yet (Phase 7): the Shop is the closest place.
+        case .collection(let slug):
             showTab(.shop)
+            // An unknown collection opens the Shop alone rather than an empty grid.
+            if let collection = Catalog.collections.first(where: { $0.slug == slug }) {
+                push(.products(.collection(slug: slug, title: collection.title)))
+            }
         case .order:
             // No order screen yet: orders are listed in the Profile tab.
             showTab(.profile)

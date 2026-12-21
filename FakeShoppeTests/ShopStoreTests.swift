@@ -33,7 +33,7 @@ struct ShopStoreTests {
         store.addToCart(item.id)
         #expect(store.quantity(of: item.id) == 2)
         #expect(store.cartCount == 2)
-        #expect(abs(store.cartTotal - item.price * 2) < 0.001)
+        #expect(store.subtotalCents == item.priceCents * 2)
     }
 
     @Test func newItemsGoToTheTop() {

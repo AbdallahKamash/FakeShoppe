@@ -12,9 +12,31 @@ import SwiftUI
 /// Prices use US dollars formatted for the shopper's locale.
 struct PriceView: View {
     let price: Double
-    var salePrice: Double? = nil
+    /// A fixed sale price. For an item, the running flash sale decides instead.
+    var fixedSalePrice: Double?
+    private var item: Item?
     var font: Font = .price
     var showsDiscount = true
+
+    @Environment(\.flashSale) private var flashSale
+
+    init(price: Double, salePrice: Double? = nil, font: Font = .price, showsDiscount: Bool = true) {
+        self.price = price
+        fixedSalePrice = salePrice
+        self.font = font
+        self.showsDiscount = showsDiscount
+    }
+
+    /// The item's price, with its sale price while it is on sale.
+    init(item: Item, font: Font = .price, showsDiscount: Bool = true) {
+        self.init(price: item.price, font: font, showsDiscount: showsDiscount)
+        self.item = item
+    }
+
+    private var salePrice: Double? {
+        guard let item else { return fixedSalePrice }
+        return flashSale.salePriceCents(for: item).map { Double($0) / 100 }
+    }
 
     private static let currency = FloatingPointFormatStyle<Double>.Currency(code: "USD")
 
@@ -83,13 +105,6 @@ struct PriceView: View {
         let now = (salePrice ?? price).formatted(Self.currency)
         guard salePrice != nil, let percentOff else { return now }
         return "\(now), was \(price.formatted(Self.currency)), \(percentOff)% off"
-    }
-}
-
-extension PriceView {
-    /// The item's price, with its sale price when it is on sale.
-    init(item: Item, font: Font = .price, showsDiscount: Bool = true) {
-        self.init(price: item.price, salePrice: item.salePrice, font: font, showsDiscount: showsDiscount)
     }
 }
 

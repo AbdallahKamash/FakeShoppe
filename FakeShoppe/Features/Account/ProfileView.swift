@@ -9,16 +9,12 @@ import SwiftUI
 
 struct ProfileView: View {
     @Environment(ProfileStore.self) private var profileStore
-    @Environment(ShopStore.self) private var shop
     @Environment(Router.self) private var router
     @Environment(\.toast) private var toast
 
     var body: some View {
         ScrollView {
             VStack {
-                AnnouncementBanner()
-                SectionHeader(title: "Recently Viewed")
-                ProductScroller(items: shop.recentlyViewedItems, emptyMessage: "Items you view will show here.")
                 SectionHeader(title: "My Orders")
                 MyOrdersButtons()
             }
@@ -62,5 +58,5 @@ struct ProfileView: View {
 }
 
 #Preview {
-    CTimer()
+    NavigationStack { ProfileView() }.previewEnvironment()
 }
