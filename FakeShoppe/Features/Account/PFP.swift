@@ -35,7 +35,7 @@ struct PFP: View {
         .onAppear {
             Task {
                 isLoading = true
-                if profileStore.profile.image == nil {
+                if profileStore.image == nil {
                     await profileStore.refresh()
                 }
                 isLoading = false

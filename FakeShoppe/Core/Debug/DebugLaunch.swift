@@ -29,7 +29,7 @@ enum DebugLaunch {
         id: "",
         name: "Ada Lovelace",
         email: "ada@example.com",
-        image: nil,
+        avatarPath: nil,
         firstTime: false,
         verified: true
     )

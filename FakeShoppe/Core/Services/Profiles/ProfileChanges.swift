@@ -5,16 +5,32 @@
 
 import Foundation
 
-/// The fields to change on a profile. Only the non-nil fields are sent: the
-/// synthesized `Encodable` leaves nil optionals out of the JSON, so changing the
-/// name can never clear the photo. `email` and `verified` aren't here: the server
-/// keeps them in step with the account, and clients can't write them.
+/// The fields to change on a profile. Only the fields that are set are sent, so
+/// changing the name can never clear the photo. `email` and `verified` aren't
+/// here: the server keeps them in step with the account, and clients can't write them.
 nonisolated struct ProfileChanges: Encodable, Equatable, Sendable {
     var name: String?
-    var image: String?
     var firstTime: Bool?
+    var avatarPath: String?
+    /// Sends `image: null`, removing a base64 photo once it has been moved to Storage.
+    var clearsLegacyImage = false
 
-    var isEmpty: Bool { name == nil && image == nil && firstTime == nil }
+    var isEmpty: Bool { name == nil && firstTime == nil && avatarPath == nil && !clearsLegacyImage }
+
+    enum CodingKeys: String, CodingKey {
+        case name, firstTime, image
+        case avatarPath = "avatar_path"
+    }
+
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(name, forKey: .name)
+        try container.encodeIfPresent(firstTime, forKey: .firstTime)
+        try container.encodeIfPresent(avatarPath, forKey: .avatarPath)
+        if clearsLegacyImage {
+            try container.encodeNil(forKey: .image)
+        }
+    }
 }
 
 extension Profile {
@@ -23,7 +39,7 @@ extension Profile {
         Profile(id: id,
                 name: changes.name ?? name,
                 email: email,
-                image: changes.image ?? image,
+                avatarPath: changes.avatarPath ?? avatarPath,
                 firstTime: changes.firstTime ?? firstTime,
                 verified: verified)
     }

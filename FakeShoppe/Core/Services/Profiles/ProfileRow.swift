@@ -6,27 +6,35 @@
 import Foundation
 
 /// A row of the `profiles` table. Booleans are real JSON booleans. The server creates
-/// the row at sign-up and owns `email` and `verified`.
+/// the row at sign-up and owns `email`, `verified` and `updated_at`.
 nonisolated struct ProfileRow: Codable, Equatable, Sendable {
     let id: String
     var name: String
     var email: String
-    /// The photo as a base64 JPEG (until Phase 4 moves photos to Storage).
+    /// The photo's path in the `avatars` bucket, or nil for no photo.
+    var avatarPath: String?
+    /// Deprecated: a base64 JPEG from before photos moved to Storage. Read only so
+    /// `ProfileStore` can move it into the bucket, then cleared.
     var image: String?
     var firstTime: Bool
     var verified: Bool
-}
+    /// When the row last changed, as the server wrote it. Used only to tell whether
+    /// the cached photo is current, so it is kept as the server's text.
+    var updatedAt: String?
 
-extension ProfileRow {
-    nonisolated init(_ profile: Profile) {
-        self.init(id: profile.id, name: profile.name, email: profile.email,
-                  image: profile.image, firstTime: profile.firstTime, verified: profile.verified)
+    enum CodingKeys: String, CodingKey {
+        case id, name, email, image, firstTime, verified
+        case avatarPath = "avatar_path"
+        case updatedAt = "updated_at"
     }
+
+    /// The columns the app reads.
+    static let columns = "id, name, email, avatar_path, image, firstTime, verified, updated_at"
 }
 
 extension Profile {
     nonisolated init(_ row: ProfileRow) {
-        self.init(id: row.id, name: row.name, email: row.email,
-                  image: row.image, firstTime: row.firstTime, verified: row.verified)
+        self.init(id: row.id, name: row.name, email: row.email, avatarPath: row.avatarPath,
+                  firstTime: row.firstTime, verified: row.verified)
     }
 }

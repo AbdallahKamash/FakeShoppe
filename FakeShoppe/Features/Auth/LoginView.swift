@@ -83,9 +83,9 @@ struct LoginView: View {
             let saved = profileStore.storedProfile
             await auth.signOut()
             if let saved, saved.email.caseInsensitiveCompare(vm.email) == .orderedSame {
-                profileStore.profile = Profile(id: "", name: saved.name, email: vm.email, image: nil, firstTime: saved.firstTime, verified: saved.verified)
+                profileStore.profile = Profile(id: "", name: saved.name, email: vm.email, avatarPath: nil, firstTime: saved.firstTime, verified: saved.verified)
             } else {
-                profileStore.profile = Profile(id: "", name: "", email: vm.email, image: nil, firstTime: true, verified: false)
+                profileStore.profile = Profile(id: "", name: "", email: vm.email, avatarPath: nil, firstTime: true, verified: false)
             }
             router.push(.password)
         }

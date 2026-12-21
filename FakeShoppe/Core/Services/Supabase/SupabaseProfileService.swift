@@ -16,7 +16,7 @@ final class SupabaseProfileService: ProfileService {
     func fetchProfile(id: String) async throws -> ProfileRow? {
         let response = try await client
             .from("profiles")
-            .select("id, name, email, image, firstTime, verified")
+            .select(ProfileRow.columns)
             .eq("id", value: id)
             .execute()
         return try JSONDecoder().decode([ProfileRow].self, from: response.data).first

@@ -7,34 +7,33 @@ import SwiftUI
 import os
 
 /// The signed-in user's profile: the value screens show, its copy saved on the
-/// device, the decoded photo, and loading and saving it through `ProfileService`.
+/// device, the photo, and loading and saving them through `ProfileService` and
+/// `AvatarService`.
 @MainActor
 @Observable
 final class ProfileStore {
     var profile: Profile = .empty {
-        didSet {
-            if profile.image != oldValue.image {
-                image = base64StringToImage(profile.image)
-            }
-            persist()
-        }
+        didSet { persist() }
     }
-    /// The decoded photo. Decoded once when the base64 string changes, so views
-    /// don't decode a multi-MB string on every render.
+    /// The photo, decoded once. Shown from the device's copy while the newest one loads.
     private(set) var image: UIImage?
 
     private let service: any ProfileService
+    private let avatars: any AvatarService
     private let directory: URL
     private let storedFile: CodableFile<Profile>
 
     /// - Parameters:
-    ///   - directory: where the saved profile and pending photo live; tests pass a temporary folder.
+    ///   - directory: where the saved profile, the photo cache and the pending photo
+    ///     live; tests pass a temporary folder.
     ///   - legacyDefaults: where older versions kept them, moved into files once;
     ///     nil skips the move.
     init(service: any ProfileService,
+         avatars: any AvatarService,
          directory: URL = CodableFile<Profile>.defaultDirectory,
          legacyDefaults: UserDefaults? = .standard) {
         self.service = service
+        self.avatars = avatars
         self.directory = directory
         storedFile = CodableFile("profile", in: directory)
         if let legacyDefaults {
@@ -44,34 +43,44 @@ final class ProfileStore {
 
     // MARK: Loading and saving
 
-    /// Loads `user`'s profile and uploads a photo chosen at sign-up. The server creates
-    /// the row when the account is made; if it's somehow missing, the profile is built
-    /// from the account so the app still works, and the next load picks the row up.
+    /// Loads `user`'s profile and its photo, and uploads a photo chosen at sign-up.
+    /// The server creates the row when the account is made; if it's somehow missing,
+    /// the profile is built from the account so the app still works, and the next
+    /// load picks the row up.
     func load(for user: AuthUser) async throws {
         let userId = user.id
-        let pendingImage = pendingImage(for: userId)
-
-        if let row = try await service.fetchProfile(id: userId) {
-            profile = Profile(row)
-            if let pendingImage {
-                try await update(ProfileChanges(image: pendingImage))
-            }
-            setPendingImage(nil, for: userId)
-        } else {
+        guard let row = try await service.fetchProfile(id: userId) else {
             Logger.profile.error("No profile row for the signed-in user; using the account's details")
             let name = user.name ?? (profile.id == userId ? profile.name : "")
-            profile = Profile(id: userId, name: name, email: user.email ?? "", image: pendingImage,
+            profile = Profile(id: userId, name: name, email: user.email ?? "", avatarPath: nil,
                               firstTime: true, verified: user.isEmailConfirmed)
+            image = pendingPhoto(for: userId).flatMap(UIImage.init(data:))
+            return
         }
+        profile = Profile(row)
+
+        if let pending = pendingPhoto(for: userId) {
+            try await setPhoto(pending)
+            setPendingPhoto(nil, for: userId)
+            return
+        }
+        if row.avatarPath == nil, let legacy = row.image {
+            // Shows the photo either way; if the move failed it is tried again next load.
+            await moveLegacyPhoto(legacy)
+            return
+        }
+        await loadPhoto(for: row)
     }
 
-    /// Fetches the profile again (photo included). Failures are logged; the screen keeps what it has.
+    /// Fetches the profile again, and the photo if it changed. Failures are logged;
+    /// the screen keeps what it has.
     func refresh() async {
         let id = profile.id
         guard !id.isEmpty else { return }
         do {
             if let row = try await service.fetchProfile(id: id), profile.id == id {
                 profile = Profile(row)
+                await loadPhoto(for: row)
             }
         } catch {
             Logger.profile.error("Refreshing the profile failed: \(String(describing: error), privacy: .public)")
@@ -94,32 +103,99 @@ final class ProfileStore {
         }
     }
 
+    /// Uploads `jpeg` as the photo, points the profile at it and shows it.
+    func setPhoto(_ jpeg: Data) async throws {
+        let id = profile.id
+        let path = try await avatars.upload(jpeg, forUser: id)
+        try await update(ProfileChanges(avatarPath: path, clearsLegacyImage: true))
+        guard profile.id == id else { return }
+        image = UIImage(data: jpeg)
+        // Saved without a version: the next load sees the new updated_at and
+        // downloads once, which also confirms the upload.
+        photoCacheFile(for: id).save(CachedPhoto(version: nil, jpeg: jpeg))
+    }
+
     func clear() {
         profile = .empty
+        image = nil
+    }
+
+    // MARK: Photo
+
+    /// The photo saved on the device, with the `updated_at` of the row it came from.
+    private struct CachedPhoto: Codable {
+        let version: String?
+        let jpeg: Data
+    }
+
+    private func photoCacheFile(for userId: String) -> CodableFile<CachedPhoto> {
+        CodableFile("photo-\(userId.lowercased())", in: directory)
+    }
+
+    /// Shows the cached photo at once, then downloads it if the row changed since.
+    private func loadPhoto(for row: ProfileRow) async {
+        let cache = photoCacheFile(for: row.id)
+        guard let path = row.avatarPath else {
+            image = nil
+            cache.remove()
+            return
+        }
+        let cached = cache.load()
+        if let cached, image == nil {
+            image = UIImage(data: cached.jpeg)
+        }
+        if let cached, cached.version != nil, cached.version == row.updatedAt { return }
+        do {
+            let jpeg = try await avatars.download(path: path)
+            guard profile.id == row.id else { return }
+            image = UIImage(data: jpeg)
+            cache.save(CachedPhoto(version: row.updatedAt, jpeg: jpeg))
+        } catch {
+            Logger.profile.error("Downloading the photo failed: \(String(describing: error), privacy: .public)")
+        }
+    }
+
+    /// Moves a photo kept as base64 in the row (before Storage) into the bucket,
+    /// resized like a new one. If anything fails the row is left as it was, the
+    /// photo is still shown, and the move is tried again on the next load.
+    private func moveLegacyPhoto(_ base64: String) async {
+        guard let decoded = Data(base64Encoded: base64).flatMap(UIImage.init(data:)) else { return }
+        image = decoded
+        guard let jpeg = AvatarImage.jpegData(from: decoded) else { return }
+        do {
+            try await setPhoto(jpeg)
+        } catch {
+            Logger.profile.error("Moving the photo to Storage failed: \(String(describing: error), privacy: .public)")
+        }
     }
 
     // MARK: Photo chosen at sign-up
 
     /// A photo picked on Create Account is uploaded once the user has a session,
     /// which may be after they confirm their email, possibly on a later launch.
-    /// Kept in a file until then; Phase 4 replaces this with an upload to Storage.
-    private func pendingImageFile(for userId: String) -> CodableFile<String> {
+    /// Kept in a file until then. Older versions saved it as a base64 string,
+    /// which `Data` decodes from as it is.
+    private func pendingPhotoFile(for userId: String) -> CodableFile<Data> {
         CodableFile("pending-photo-\(userId.lowercased())", in: directory)
     }
 
-    func setPendingImage(_ image: String?, for userId: String) {
-        let file = pendingImageFile(for: userId)
-        if let image { file.save(image) } else { file.remove() }
+    func setPendingPhoto(_ jpeg: Data?, for userId: String) {
+        let file = pendingPhotoFile(for: userId)
+        if let jpeg { file.save(jpeg) } else { file.remove() }
     }
 
-    func pendingImage(for userId: String) -> String? {
-        pendingImageFile(for: userId).load()
+    func pendingPhoto(for userId: String) -> Data? {
+        pendingPhotoFile(for: userId).load()
+    }
+
+    /// Shows a photo that isn't uploaded yet (the one picked at sign-up).
+    func showPhoto(_ jpeg: Data?) {
+        image = jpeg.flatMap(UIImage.init(data:))
     }
 
     // MARK: Saved on the device
 
-    /// The profile saved by the last session, without the photo (photos are large
-    /// and are fetched again when shown).
+    /// The profile saved by the last session. Its photo is cached separately.
     var storedProfile: Profile? { storedFile.load() }
 
     /// Shows the saved profile, e.g. when a stored session is restored at launch.
@@ -130,6 +206,7 @@ final class ProfileStore {
             return
         }
         profile = storedProfile
+        image = photoCacheFile(for: storedProfile.id).load().flatMap { UIImage(data: $0.jpeg) }
     }
 
     /// Saves the profile whenever it changes, and removes it when cleared.
@@ -137,7 +214,7 @@ final class ProfileStore {
         if profile.id.isEmpty {
             storedFile.remove()
         } else {
-            storedFile.save(profile.withoutImage)
+            storedFile.save(profile)
         }
     }
 
@@ -153,7 +230,7 @@ final class ProfileStore {
                 id: id,
                 name: defaults.string(forKey: "storedProfileName") ?? "",
                 email: defaults.string(forKey: "storedProfileEmail") ?? "",
-                image: nil,
+                avatarPath: nil,
                 firstTime: defaults.object(forKey: "storedProfileFirstTime") as? Bool ?? true,
                 verified: defaults.bool(forKey: "storedProfileVerified")
             ))
@@ -162,8 +239,8 @@ final class ProfileStore {
 
         let prefix = "pendingProfileImage."
         for key in defaults.dictionaryRepresentation().keys where key.hasPrefix(prefix) {
-            if let image = defaults.string(forKey: key) {
-                setPendingImage(image, for: String(key.dropFirst(prefix.count)))
+            if let base64 = defaults.string(forKey: key), let jpeg = Data(base64Encoded: base64) {
+                setPendingPhoto(jpeg, for: String(key.dropFirst(prefix.count)))
             }
             defaults.removeObject(forKey: key)
         }

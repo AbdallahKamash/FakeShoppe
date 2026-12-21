@@ -64,7 +64,7 @@ final class CreateAccountViewModel {
         state = .loading
         do {
             let signedIn = try await auth.signUp(email: email, password: password, name: name,
-                                                 image: imageToBase64String(profileImage))
+                                                 photo: AvatarImage.jpegData(from: profileImage))
             let outcome: Outcome = signedIn ? .signedIn : .mustConfirmEmail
             state = .loaded(outcome)
             return outcome

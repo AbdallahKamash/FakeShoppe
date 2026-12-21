@@ -33,7 +33,8 @@ final class InMemoryProfileService: ProfileService {
             rows[user.id] = row
         } else {
             rows[user.id] = ProfileRow(id: user.id, name: user.name ?? "", email: user.email ?? "",
-                                       image: nil, firstTime: true, verified: user.isEmailConfirmed)
+                                       avatarPath: nil, image: nil, firstTime: true,
+                                       verified: user.isEmailConfirmed, updatedAt: nil)
         }
     }
 
@@ -48,7 +49,9 @@ final class InMemoryProfileService: ProfileService {
         sentUpdates.append(try JSONEncoder().encode(changes))
         guard var row = rows[id] else { return }
         if let name = changes.name { row.name = name }
-        if let image = changes.image { row.image = image }
+        if let avatarPath = changes.avatarPath { row.avatarPath = avatarPath }
+        if changes.clearsLegacyImage { row.image = nil }
+        row.updatedAt = Date.now.formatted(.iso8601) + "-\(sentUpdates.count)"
         if let firstTime = changes.firstTime { row.firstTime = firstTime }
         rows[id] = row
     }

@@ -25,12 +25,13 @@ final class AuthCoordinator {
     /// - Returns: `true` if the user is signed in now; `false` if they must confirm their email first.
     /// - Throws: `AuthFailure.emailInUse` if the email already has an account.
     @discardableResult
-    func signUp(email: String, password: String, name: String, image: String? = nil) async throws -> Bool {
+    func signUp(email: String, password: String, name: String, photo: Data? = nil) async throws -> Bool {
         let result = try await session.signUp(email: email, password: password, name: name)
-        profiles.setPendingImage(image, for: result.user.id)
+        profiles.setPendingPhoto(photo, for: result.user.id)
         // Kept on the device so Verify Email can show the address and photo before sign-in.
-        profiles.profile = Profile(id: result.user.id, name: name, email: email, image: image,
+        profiles.profile = Profile(id: result.user.id, name: name, email: email, avatarPath: nil,
                                    firstTime: true, verified: false)
+        profiles.showPhoto(photo)
         guard result.isSignedIn else { return false }
         try await profiles.load(for: result.user)
         return true

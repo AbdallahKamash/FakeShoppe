@@ -19,7 +19,7 @@ struct ScreenModelTests {
     private func makeStores() async -> (session: SessionStore, profile: ProfileStore, flows: AuthCoordinator) {
         auth.onUserSaved = { [profiles] user in profiles.mirror(user) }
         let session = SessionStore(service: auth)
-        let profile = ProfileStore(service: profiles, directory: directory, legacyDefaults: nil)
+        let profile = ProfileStore(service: profiles, avatars: InMemoryAvatarService(), directory: directory, legacyDefaults: nil)
         await session.startup?.value
         return (session, profile, AuthCoordinator(session: session, profiles: profile))
     }
@@ -48,7 +48,7 @@ struct ScreenModelTests {
     func signInUnconfirmed() async {
         auth.addAccount(email: "ada@example.com", password: strong, confirmed: false)
         let (_, profile, flows) = await makeStores()
-        profile.profile = Profile(id: "", name: "", email: "ada@example.com", image: nil, firstTime: true, verified: false)
+        profile.profile = Profile(id: "", name: "", email: "ada@example.com", avatarPath: nil, firstTime: true, verified: false)
         let model = SignInModel()
         model.password = strong
         #expect(await model.signIn(email: "ada@example.com", using: flows) == .mustConfirmEmail)

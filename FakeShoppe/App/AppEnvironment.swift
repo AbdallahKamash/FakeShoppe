@@ -16,6 +16,7 @@ import Foundation
 struct AppEnvironment {
     let auth: any AuthService
     let profiles: any ProfileService
+    let avatars: any AvatarService
     /// Where the stores keep their files.
     let storageDirectory: URL
     /// Where older versions kept app data, moved into files once; nil skips the move.
@@ -25,15 +26,17 @@ struct AppEnvironment {
         let client = SupabaseClientProvider.makeClient()
         return AppEnvironment(auth: SupabaseAuthService(client: client),
                               profiles: SupabaseProfileService(client: client),
+                              avatars: SupabaseAvatarService(client: client),
                               storageDirectory: CodableFile<Profile>.defaultDirectory,
                               legacyDefaults: .standard)
     }
 
     /// Fakes, with files in a temporary folder, so the real app data is never read or changed.
     static func inMemory(auth: InMemoryAuthService = InMemoryAuthService(),
-                         profiles: InMemoryProfileService = InMemoryProfileService()) -> AppEnvironment {
+                         profiles: InMemoryProfileService = InMemoryProfileService(),
+                         avatars: InMemoryAvatarService = InMemoryAvatarService()) -> AppEnvironment {
         auth.onUserSaved = { [weak profiles] user in profiles?.mirror(user) }
-        return AppEnvironment(auth: auth, profiles: profiles,
+        return AppEnvironment(auth: auth, profiles: profiles, avatars: avatars,
                        storageDirectory: URL.temporaryDirectory.appending(path: "FakeShoppe-\(UUID().uuidString)"),
                        legacyDefaults: nil)
     }
@@ -59,7 +62,7 @@ struct AppEnvironment {
     /// The account stores, wired together.
     func makeAccountStores() -> AccountStores {
         let session = SessionStore(service: auth)
-        let profileStore = ProfileStore(service: profiles, directory: storageDirectory, legacyDefaults: legacyDefaults)
+        let profileStore = ProfileStore(service: profiles, avatars: avatars, directory: storageDirectory, legacyDefaults: legacyDefaults)
         return AccountStores(session: session, profiles: profileStore,
                              coordinator: AuthCoordinator(session: session, profiles: profileStore))
     }

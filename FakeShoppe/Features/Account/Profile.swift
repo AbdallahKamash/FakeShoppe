@@ -11,17 +11,13 @@ nonisolated struct Profile: Codable, Hashable, Equatable, Sendable {
     let id: String
     let name: String
     let email: String
-    let image: String?
+    /// The photo's path in the `avatars` bucket; the photo itself is `ProfileStore.image`.
+    let avatarPath: String?
     let firstTime: Bool
     let verified: Bool
 
     /// No profile loaded.
-    static let empty = Profile(id: "", name: "", email: "", image: nil, firstTime: true, verified: false)
-
-    /// A copy without the base64 photo, for saving on the device.
-    var withoutImage: Profile {
-        Profile(id: id, name: name, email: email, image: nil, firstTime: firstTime, verified: verified)
-    }
+    static let empty = Profile(id: "", name: "", email: "", avatarPath: nil, firstTime: true, verified: false)
 }
 
 /// The first word of a full name, capitalised ("ada lovelace" → "Ada").

@@ -36,15 +36,16 @@ struct PersistenceMigrationTests {
     @Test("The saved profile and pending photos move into files, and the keys are deleted")
     func profileMoves() throws {
         let defaults = try makeDefaults()
-        let saved = Profile(id: "user-1", name: "Ada", email: "ada@example.com", image: nil,
+        let saved = Profile(id: "user-1", name: "Ada", email: "ada@example.com", avatarPath: nil,
                             firstTime: false, verified: true)
         defaults.set(try JSONEncoder().encode(saved), forKey: "storedProfile")
-        defaults.set("PHOTO", forKey: "pendingProfileImage.user-1")
+        let photo = TestPhotos.jpeg()
+        defaults.set(photo.base64EncodedString(), forKey: "pendingProfileImage.user-1")
 
-        let store = ProfileStore(service: InMemoryProfileService(), directory: directory, legacyDefaults: defaults)
+        let store = ProfileStore(service: InMemoryProfileService(), avatars: InMemoryAvatarService(), directory: directory, legacyDefaults: defaults)
 
         #expect(store.storedProfile == saved)
-        #expect(store.pendingImage(for: "user-1") == "PHOTO")
+        #expect(store.pendingPhoto(for: "user-1") == photo)
         #expect(defaults.object(forKey: "storedProfile") == nil)
         #expect(defaults.object(forKey: "pendingProfileImage.user-1") == nil)
     }
@@ -57,20 +58,39 @@ struct PersistenceMigrationTests {
         defaults.set("ada@example.com", forKey: "storedProfileEmail")
         defaults.set(false, forKey: "storedProfileFirstTime")
 
-        let store = ProfileStore(service: InMemoryProfileService(), directory: directory, legacyDefaults: defaults)
+        let store = ProfileStore(service: InMemoryProfileService(), avatars: InMemoryAvatarService(), directory: directory, legacyDefaults: defaults)
 
         #expect(store.storedProfile?.name == "Ada")
         #expect(store.storedProfile?.firstTime == false)
         #expect(defaults.object(forKey: "storedProfileId") == nil)
     }
 
-    @Test("Clearing the profile deletes its file; the photo is never saved with it")
+    @Test("Clearing the profile deletes its file")
     func clearingRemovesFile() {
-        let store = ProfileStore(service: InMemoryProfileService(), directory: directory, legacyDefaults: nil)
-        store.profile = Profile(id: "user-1", name: "Ada", email: "ada@example.com", image: "BIG-PHOTO",
+        let store = ProfileStore(service: InMemoryProfileService(), avatars: InMemoryAvatarService(), directory: directory, legacyDefaults: nil)
+        store.profile = Profile(id: "user-1", name: "Ada", email: "ada@example.com", avatarPath: "user-1/avatar.jpg",
                                 firstTime: false, verified: true)
-        #expect(store.storedProfile?.image == nil)
+        #expect(store.storedProfile?.avatarPath == "user-1/avatar.jpg")
         store.clear()
         #expect(store.storedProfile == nil)
+        #expect(store.image == nil)
+    }
+
+    @Test("A pending photo saved as base64 by the last version still reads back")
+    func base64PendingPhotoReads() {
+        let photo = TestPhotos.jpeg()
+        CodableFile<String>("pending-photo-user-1", in: directory).save(photo.base64EncodedString())
+        let store = ProfileStore(service: InMemoryProfileService(), avatars: InMemoryAvatarService(), directory: directory, legacyDefaults: nil)
+        #expect(store.pendingPhoto(for: "user-1") == photo)
+    }
+
+    @Test("A profile saved by the last version (with an image field) still reads back")
+    func oldStoredProfileReads() throws {
+        let json = #"{"id":"user-1","name":"Ada","email":"ada@example.com","image":null,"firstTime":false,"verified":true}"#
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try Data(json.utf8).write(to: directory.appending(path: "profile.json"))
+        let store = ProfileStore(service: InMemoryProfileService(), avatars: InMemoryAvatarService(), directory: directory, legacyDefaults: nil)
+        #expect(store.storedProfile?.name == "Ada")
+        #expect(store.storedProfile?.avatarPath == nil)
     }
 }
