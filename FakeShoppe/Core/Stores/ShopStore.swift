@@ -28,6 +28,13 @@ final class ShopStore {
     /// What the bag's prices come from; the app's root keeps it in step with `FlashSaleStore`.
     var flashSale: FlashSale = .bundled
 
+    /// The code the shopper entered, for this visit.
+    var promo: PromoCode?
+
+    /// Sent with every try to order this bag, so a retry after a lost answer (even from a
+    /// reopened checkout) returns the first order instead of placing a second one.
+    @ObservationIgnored private(set) var checkoutKey = UUID()
+
     /// The products ids are checked and looked up against.
     @ObservationIgnored let catalog: CatalogSnapshot
     @ObservationIgnored private let file: CodableFile<Snapshot>
@@ -83,6 +90,11 @@ final class ShopStore {
         }
     }
 
+    /// The bag's cost with the promo code and `delivery`.
+    func totals(delivery: DeliveryOption = .standard) -> OrderTotals {
+        OrderTotals(subtotalCents: subtotalCents, listTotalCents: listTotalCents, promo: promo, delivery: delivery)
+    }
+
     /// Units of a product in the bag, in every size and colour.
     func quantity(of itemID: String) -> Int {
         cart.reduce(0) { $0 + ($1.itemID == itemID ? $1.quantity : 0) }
@@ -102,6 +114,17 @@ final class ShopStore {
             cart.insert(CartLine(itemID: itemID, variant: variant, quantity: 1), at: 0)
         }
         pushQuantity(of: itemID, variant: variant)
+    }
+
+    /// Puts an earlier order's items in the bag again, in the same sizes and amounts.
+    /// - Returns: how many units were still sold and fitted.
+    func addAgain(_ items: [OrderItem]) -> Int {
+        let before = cartCount
+        for item in items {
+            guard let id = item.productId else { continue }
+            for _ in 0..<item.quantity { addToCart(id, variant: item.variant) }
+        }
+        return cartCount - before
     }
 
     /// Sets a line's quantity, clamped to `maxQuantity`; zero or less removes the line.
@@ -133,9 +156,13 @@ final class ShopStore {
         removed.forEach { pushQuantity(of: $0.itemID, variant: $0.variant) }
     }
 
-    /// The order took the bag on the server; empties the device's copy without sending anything.
-    func bagWasOrdered() {
+    /// The order took the bag on the server; empties the device's copy without sending anything,
+    /// then shows whatever the server's bag still holds.
+    func bagWasOrdered() async {
+        promo = nil
+        checkoutKey = UUID()
         cart = []
+        if let connectedUserID { await rollBack(userId: connectedUserID, session: session) }
     }
 
     // MARK: Wishlist
@@ -156,6 +183,13 @@ final class ShopStore {
     func removeFromWishlist(_ itemID: String) {
         wishlist.removeAll { $0 == itemID }
         pushWishlisted(itemID)
+    }
+
+    /// Moves a bag line to the wishlist.
+    func saveForLater(_ lineID: CartLine.ID) {
+        guard let line = cart.first(where: { $0.id == lineID }) else { return }
+        if !isWishlisted(line.itemID) { toggleWishlist(line.itemID) }
+        removeFromCart(lineID)
     }
 
     /// Moves an item from the wishlist into the cart.
@@ -192,6 +226,8 @@ final class ShopStore {
         ownerIsKnown = true
         session += 1
         outbox = []
+        promo = nil
+        checkoutKey = UUID()
         isLoading = true
         recentSearches = []
         cart = []

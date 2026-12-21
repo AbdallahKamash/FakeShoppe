@@ -34,6 +34,11 @@ final class InMemoryBagService: BagService {
         bags[userId] = bag
     }
 
+    /// An order took the bag.
+    func empty(userId: String) {
+        bags[userId] = []
+    }
+
     func fetchWishlist(userId: String) async throws -> [String] {
         try failIfNeeded()
         return wishlists[userId] ?? []

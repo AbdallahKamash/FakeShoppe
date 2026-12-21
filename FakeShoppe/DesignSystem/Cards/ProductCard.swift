@@ -22,6 +22,7 @@ struct ProductCard: View {
     var style: Style = .rail(width: 150)
     /// Names the rail or grid, so the zoom starts from this card when a product shows twice.
     var sourceID = ""
+    var showsQuickAdd = true
 
     @Environment(Router.self) private var router
     @Environment(\.flashSale) private var flashSale
@@ -67,7 +68,7 @@ struct ProductCard: View {
             Color.clear
                 .aspectRatio(4 / 5, contentMode: .fit)
                 .allowsHitTesting(false)
-                .overlay(alignment: .bottomTrailing) { QuickAddButton(item: item) }
+                .overlay(alignment: .bottomTrailing) { if showsQuickAdd { QuickAddButton(item: item) } }
         }
     }
 

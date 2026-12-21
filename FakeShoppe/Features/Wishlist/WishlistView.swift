@@ -2,18 +2,39 @@
 //  WishlistView.swift
 //  FakeShoppe
 //
-//  Created by Abdallah Kamash on 10/12/2025.
-//
 
 import SwiftUI
 
 struct WishlistView: View {
+    enum Order: String, CaseIterable, Identifiable {
+        case recent = "Recently Added"
+        case priceUp = "Price: Low to High"
+        case priceDown = "Price: High to Low"
+        var id: Self { self }
+    }
+
     @Environment(ShopStore.self) private var shop
     @Environment(Router.self) private var router
+    @Environment(\.flashSale) private var flashSale
+    @AppStorage("wishlistOrder") private var order = Order.recent
+
+    private var items: [Item] {
+        let items = shop.wishlistItems
+        switch order {
+        case .recent: return items
+        case .priceUp: return items.sorted { flashSale.currentPriceCents(for: $0) < flashSale.currentPriceCents(for: $1) }
+        case .priceDown: return items.sorted { flashSale.currentPriceCents(for: $0) > flashSale.currentPriceCents(for: $1) }
+        }
+    }
+
+    /// The list as a message: a name, price and link per line.
+    static func shareText(_ items: [Item], sale: FlashSale) -> String {
+        (["My FakeShoppe wishlist"] + items.map {
+            "\($0.name), \(Money.text(sale.currentPriceCents(for: $0))): \(ProductLink.url(for: $0)?.absoluteString ?? "")"
+        }).joined(separator: "\n")
+    }
 
     var body: some View {
-        // A Group rather than a VStack, so the List is the screen's root scroll view
-        // and the large title collapses as it scrolls.
         Group {
             if shop.wishlistItems.isEmpty {
                 EmptyStateView(
@@ -23,35 +44,33 @@ struct WishlistView: View {
                     actionTitle: "Browse Products"
                 ) { router.showTab(.shop) }
             } else {
-                List {
-                    Section {
-                        ForEach(shop.wishlistItems) { item in
-                            NavigationLink(value: TabRoute.product(id: item.id)) {
-                                ProductRow(item: item)
-                            }
-                            .swipeActions(edge: .trailing) {
-                                Button("Remove", systemImage: "heart.slash", role: .destructive) {
-                                    shop.removeFromWishlist(item.id)
-                                }
-                            }
-                            .swipeActions(edge: .leading) {
-                                Button("Move to Cart", systemImage: "cart.badge.plus") {
-                                    shop.moveToCart(item.id)
-                                }
-                                .tint(Color.brand)
+                ScrollView {
+                    AdaptiveGrid {
+                        ForEach(items) { item in
+                            VStack(spacing: Spacing.sm) {
+                                ProductCard(item: item, style: .grid, sourceID: "wishlist", showsQuickAdd: false)
+                                MoveToBagButton(item: item) { Text("Move to Bag") }
+                                    .buttonStyle(.secondary)
                             }
                         }
-                        .listRowBackground(Color.surfaceSunken)
-                    } footer: {
-                        Text("Swipe right to move an item to your cart, or left to remove it.")
                     }
+                    .padding(Spacing.lg)
                     .id(ScrollTop.id)
                 }
-                .listStyle(.insetGrouped)
-                .scrollContentBackground(.hidden)
                 .scrollsToTop(on: .wishlist)
+                .toolbar {
+                    ToolbarItemGroup(placement: .topBarTrailing) {
+                        ShareLink(item: Self.shareText(items, sale: flashSale), subject: Text("My FakeShoppe wishlist"))
+                        Menu("Sort", systemImage: "arrow.up.arrow.down") {
+                            Picker("Sort", selection: $order) {
+                                ForEach(Order.allCases) { Text($0.rawValue).tag($0) }
+                            }
+                        }
+                    }
+                }
             }
         }
+        .background(Color.ground)
         .navigationTitle("Wishlist")
         .navigationBarTitleDisplayMode(.large)
     }

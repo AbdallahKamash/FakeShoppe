@@ -34,6 +34,8 @@ struct FormField<Field: Hashable>: View {
     var characterLimit: Int? = nil
     /// Overrides the AutoFill content type derived from `kind`.
     var contentType: UITextContentType? = nil
+    /// Overrides the keyboard derived from `kind`.
+    var keyboard: UIKeyboardType? = nil
     @Binding var error: String
     /// The screen's focus state and this field's value in it.
     var focus: FocusState<Field?>.Binding
@@ -100,7 +102,7 @@ struct FormField<Field: Hashable>: View {
             .focused(focus, equals: field)
             .font(.body)
             .foregroundStyle(Color.textPrimary)
-            .keyboardType(kind == .email ? .emailAddress : .default)
+            .keyboardType(keyboard ?? (kind == .email ? .emailAddress : .default))
             .textContentType(resolvedContentType)
             .textInputAutocapitalization(kind == .name ? .words : .never)
             .autocorrectionDisabled(kind != .text)

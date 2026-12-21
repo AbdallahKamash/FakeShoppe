@@ -1,0 +1,139 @@
+//
+//  OrderDetailView.swift
+//  FakeShoppe
+//
+
+import SwiftUI
+import os
+
+struct OrderDetailView: View {
+    let orderID: UUID
+
+    @Environment(OrderStore.self) private var store
+    @Environment(ShopServices.self) private var services
+    @Environment(ShopStore.self) private var shop
+    @Environment(Router.self) private var router
+    @Environment(\.toast) private var toast
+    @Environment(\.openURL) private var openURL
+    @State private var events: [OrderEvent] = []
+
+    var body: some View {
+        Group {
+            if let order = store.order(id: orderID) {
+                content(order)
+            } else if store.state.isLoading || store.state == .idle {
+                ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if let message = store.state.errorMessage {
+                ErrorStateView(title: "Couldn't load this order", message: message) { await store.load() }
+            } else {
+                EmptyStateView(title: "Order not found", systemImage: "shippingbox",
+                               message: "It isn't in the account you're signed in to.",
+                               actionTitle: "See Your Orders") {
+                    router.showTab(.profile)
+                    router.push(.orders)
+                }
+            }
+        }
+        .background(Color.ground)
+        .navigationTitle(store.order(id: orderID).map { "Order \($0.number)" } ?? "Order")
+        .navigationBarTitleDisplayMode(.inline)
+        .task(id: store.order(id: orderID)?.status) { await loadEvents() }
+    }
+
+    private func loadEvents() async {
+        do {
+            events = try await services.orders.events(of: orderID)
+        } catch {
+            // The timeline then only shows the dates the order itself carries.
+            Logger.app.error("Loading the order's history failed: \(String(describing: error), privacy: .public)")
+        }
+    }
+
+    private func content(_ order: Order) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.xl) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    Text(order.status.title).font(.hero).accessibilityAddTraits(.isHeader)
+                    Text(order.statusDetail).foregroundStyle(Color.textSecondary)
+                }
+                OrderTimeline(order: order, events: events)
+                card("Items") {
+                    ForEach(order.items ?? [], id: \.line) { line in
+                        if let item = line.productId.flatMap(Catalog.item(id:)) {
+                            Button { router.push(.product(id: item.id)) } label: {
+                                ProductRow(item: item, detail: detail(line), price: Money.text(line.priceCents * line.quantity))
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                        } else {
+                            // The product is gone from the shop; the order still says what it was.
+                            LabeledContent(line.name, value: Money.text(line.priceCents * line.quantity))
+                        }
+                    }
+                }
+                if let address = order.address {
+                    card(order.isPickup ? "Pickup" : "Delivery") {
+                        Text(address.name).font(.callout.weight(.semibold))
+                        Text(address.oneLine)
+                    }
+                }
+                card("Payment") {
+                    if let label = order.paymentLabel { Text(label) }
+                    row("Subtotal", order.subtotalCents)
+                    if order.discountCents > 0 { row("Code \(order.promoCode ?? "")", -order.discountCents) }
+                    row("Delivery", order.shippingCents)
+                    row("Total", order.totalCents).font(.headline)
+                }
+                VStack(spacing: Spacing.sm) {
+                    Button("Buy Again") { buyAgain(order) }.buttonStyle(.primary)
+                    Button("Get Help") { getHelp(order) }.buttonStyle(.secondary)
+                }
+            }
+            .padding(Spacing.lg)
+            .frame(maxWidth: 640)
+            .frame(maxWidth: .infinity)
+        }
+        .refreshable {
+            await store.load()
+            await loadEvents()
+        }
+    }
+
+    private func detail(_ line: OrderItem) -> String {
+        [line.variant?.label, "Qty \(line.quantity)"].compactMap(\.self).joined(separator: " · ")
+    }
+
+    private func row(_ title: String, _ cents: Int) -> some View {
+        LabeledContent(title) { Text(cents < 0 ? "−" + Money.text(-cents) : cents == 0 ? "Free" : Money.text(cents)).monospacedDigit() }
+            .foregroundStyle(Color.textPrimary)
+    }
+
+    private func card(_ title: String, @ViewBuilder content: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text(title).font(.section).accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: Spacing.sm, content: content)
+                .font(.callout)
+                .padding(Spacing.lg)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.surface, in: RoundedRectangle(Radius.lg))
+        }
+    }
+
+    /// Adds what is still sold, in the same sizes and amounts.
+    private func buyAgain(_ order: Order) {
+        let added = shop.addAgain(order.items ?? [])
+        guard added > 0 else {
+            toast("These items are no longer sold.", type: .error)
+            return
+        }
+        toast(added == order.unitCount ? "Added to your bag." : "Added what we still have to your bag.", type: .success,
+              action: ToastAction(title: "View Bag") { router.showTab(.cart) })
+    }
+
+    private func getHelp(_ order: Order) {
+        guard let url = Support.mailURL(subject: "Help with order \(order.number)") else { return }
+        openURL(url) { accepted in
+            if !accepted { toast("Set up Mail to write to us at \(Support.email).") }
+        }
+    }
+}

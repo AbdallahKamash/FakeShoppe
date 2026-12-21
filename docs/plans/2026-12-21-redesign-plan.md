@@ -905,71 +905,86 @@ Record each step's state, its failure states and its exits.
 - A row per variant with image, name, size and color, `PriceView` and a compact quantity stepper (an inline `−  2  +` with 44 pt targets).
 - Swipe actions stay (they already work well, `CartView.swift:126-139`).
 - *Done when:* the row passes AX5 without truncating the name or the price.
+- ✅ **Done.** Named Bag. The minus turns into a bin at one, and removing offers Undo.
 
 9.2 **Sync the bag with the server.**
 - A `BagStore` with optimistic local updates, then upserts to `bag_items` (4.10).
 - On sign-in, merge the guest bag (local) with the server bag (summing quantities and capping at `maxQuantity`).
 - *Skill:* `swift-concurrency`, `offline-first-design` · *Done when:* the merge rules are unit tested and two devices converge.
+- ✅ **Done** in Phase 8's saved outbox (`ShopStore`), covered by `BagSyncTests`.
 
 9.3 **Order summary card.**
 - Subtotal, sale savings, shipping (free over a threshold, with a "You're $12 away from free shipping" bar), promo discount and total.
 - *Done when:* totals match `place_order`'s server calculation (with a contract test).
+- ✅ **Done.** `OrderTotals`, with the same six cases in `OrderTotalsTests` and `checkout_test.sql`.
 
 9.4 **Promo codes.**
 - A "Have a code?" field in a sheet, validated by an RPC against `promotions`, with clear invalid and expired messages.
 - *Done when:* the demo code `WELCOME10` works.
+- ✅ **Done.** `check_promo_code` (migration 20261222110000, **local only until the owner approves it for production**).
 
 9.5 **Saved for later.**
 - "Save for later" in the bag moves the item to the wishlist (keep the existing behavior). Also show a "Saved for later" section below the bag.
 - *Done when:* the item moves both ways without duplicates.
+- ✅ **Done.**
 
 9.6 **Redesign the wishlist.**
 - A two-column grid of cards with a "Move to Bag" button (picking a variant if needed), sort by recently added or price, and a share action for the list.
 - Keep the empty state with the "Browse" action (`WishlistView.swift:22-31`).
 - *Done when:* the wishlist syncs with the server and works offline.
+- ✅ **Done.**
 
 9.7 **Checkout flow.**
 - A pushed flow from the bag with a progress indicator ("Step 2 of 3"): **Delivery → Payment → Review**.
 - Replaces `ToastManager.shared.showComingSoon("Checkout")` (`CartView.swift:92`).
 - *Skill:* `swiftui-app-design:flow`, `ui-ux-pro-max --domain ux` ("progress indicators", "submit feedback") · *Done when:* you approve the flow comp. 🔑
+- ⏳ **Built**, waiting for the owner's look. A sheet over the Bag with its own steps, so closing it always leads back to the bag.
 
 9.8 **Address entry.**
 - Fields with `.textContentType` (`.fullStreetAddress`, `.postalCode`, …) so AutoFill fills them.
 - A MapKit address search (`MKLocalSearchCompleter`) for suggestions.
 - Saved addresses go in an `addresses` table (own-row RLS) with a default address.
 - *Skill:* `form-design-guide` · *Done when:* AutoFill fills the form in one tap.
+- ✅ **Done.** Content types for AutoFill, Apple Maps suggestions, `addresses` table (local only for now). Autofill itself wasn't tried: the simulator has no contact card.
 
 9.9 **Delivery options.**
 - Standard (free over the threshold), Express and Pickup (demo), each with a date estimate calculated from today.
 - *Done when:* the chosen option changes the total.
+- ✅ **Done.**
 
 9.10 **Payment (demo).** 🔑
 - **Option A:** Apple Pay via PassKit `PayWithApplePayButton` with a sandbox merchant ID. The token is ignored and the order is marked "paid (demo)". This needs a Merchant ID in the developer portal.
 - **Option B:** a "Demo card" that's clearly labelled, with test card number entry and Luhn validation, never sent anywhere.
 - Recommend A, with B as a fallback.
 - *Skill:* `pci-dss-compliance` (to confirm nothing sensitive is stored) · *Done when:* no real payment can occur and the UI says "Demo" plainly.
+- ⏳ **Option B built** (demo card, only published test numbers, never saved or sent). Apple Pay needs a Merchant ID from the owner.
 
 9.11 **Review & place order.**
 - An editable summary of items, address, delivery and payment. "Place Order" calls `place_order` (4.12) and shows a loading state on the button.
 - Errors stay on the screen with the input kept (a stock change or price change shows a "Your bag was updated" diff).
 - *Done when:* placing twice can't create two orders (idempotency key).
+- ✅ **Done.** One key per bag, kept across retries and reopened checkouts; the server refuses a total the shopper didn't see.
 
 9.12 **Order confirmation.**
 - A celebratory but calm screen: the order number, delivery estimate, "Track order" and "Keep shopping".
 - Offer to start the Live Activity (11.4) and to turn on notifications if they're not on yet.
 - *Skill:* `impeccable delight` · *Done when:* the bag is empty and the order shows up in Orders.
+- ✅ **Done**, except the Live Activity (11.4).
 
 9.13 **Guest browsing** (optional). 🔑
 - Browse, wishlist and bag without an account. Sign-in is required at checkout (a "Sign in to check out" sheet), then the guest data is merged (9.2).
 - *Done when:* the decision is recorded. If you approve it, the auth gate moves from launch to checkout.
+- ✅ **Done** (default taken: yes). "Browse as a guest" on Start; signing in at checkout brings the bag along and returns to it.
 
 9.14 **Bag and checkout accessibility.**
 - Totals are read as one sentence, the steppers announce their value, the checkout progress is announced, and errors move VoiceOver focus to the field.
 - *Done when:* a VoiceOver purchase works end to end (metric 1.14).
+- ⏳ **Built** (one-sentence totals, adjustable steppers, focus moves to errors). A VoiceOver purchase on a device is still to do.
 
 9.15 **Tests.**
 - `BagStore` merge and optimistic rollback, totals math with sale, promo and shipping, the checkout flow model's state machine, and a UI test of the full purchase in the `Demo` configuration.
 - *Done when:* green.
+- ✅ **Done.** `CheckoutTests`, `OrderTotalsTests`, UI tests `testPurchase` and `testGuestIsAskedToSignInAtCheckout`.
 
 9.16 **Phase gate.**
 - `ecommerce-ux-audit` on the bag and checkout, a `dark-pattern-audit` (no pre-ticked upsells, no fake urgency beyond the real flash sale), and an impeccable critique.

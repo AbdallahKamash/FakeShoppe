@@ -56,6 +56,9 @@ struct StartView: View {
                         .buttonStyle(.onBand)
                     Button("I have an account") { router.push(.signIn) }
                         .buttonStyle(.onBandText)
+                    // An account is only needed to check out; the guest's bag then moves into it.
+                    Button("Browse as a guest") { router.replaceWith(.homepage) }
+                        .buttonStyle(.onBandText)
                 }
                 .padding(.horizontal, Spacing.lg)
                 .padding(.bottom, Spacing.lg)

@@ -30,6 +30,8 @@ struct ProductRow: View {
                     .font(.footnote)
                     .foregroundStyle(Color.textSecondary)
             }
+            // Wrap instead of cutting the name or size off.
+            .fixedSize(horizontal: false, vertical: true)
             if !dynamicTypeSize.isAccessibilitySize {
                 Spacer(minLength: Spacing.sm)
             }
@@ -37,6 +39,9 @@ struct ProductRow: View {
                 Text(price)
                     .font(.price.weight(.semibold))
                     .foregroundStyle(Color.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .layoutPriority(1)
             } else {
                 PriceView(item: item, showsDiscount: false)
             }

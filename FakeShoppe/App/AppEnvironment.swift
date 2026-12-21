@@ -20,6 +20,8 @@ struct AppEnvironment {
     let bag: any BagService
     let promotions: any PromotionService
     let catalog: any CatalogService
+    let orders: any OrderService
+    let addresses: any AddressService
     /// Where the stores keep their files.
     let storageDirectory: URL
     /// Where older versions kept app data, moved into files once; nil skips the move.
@@ -33,6 +35,8 @@ struct AppEnvironment {
                               bag: SupabaseBagService(client: client),
                               promotions: SupabasePromotionService(client: client),
                               catalog: SupabaseCatalogService(client: client),
+                              orders: SupabaseOrderService(client: client),
+                              addresses: SupabaseAddressService(client: client),
                               storageDirectory: CodableFile<Profile>.defaultDirectory,
                               legacyDefaults: .standard)
     }
@@ -43,10 +47,14 @@ struct AppEnvironment {
                          avatars: InMemoryAvatarService = InMemoryAvatarService(),
                          bag: InMemoryBagService = InMemoryBagService(),
                          promotions: InMemoryPromotionService = InMemoryPromotionService(),
-                         catalog: BundledCatalogService = BundledCatalogService()) -> AppEnvironment {
+                         catalog: BundledCatalogService = BundledCatalogService(),
+                         orders: InMemoryOrderService? = nil,
+                         addresses: InMemoryAddressService = InMemoryAddressService()) -> AppEnvironment {
         auth.onUserSaved = { [weak profiles] user in profiles?.mirror(user) }
         return AppEnvironment(auth: auth, profiles: profiles, avatars: avatars, bag: bag, promotions: promotions,
                        catalog: catalog,
+                       orders: orders ?? InMemoryOrderService(bag: bag, catalog: catalog) { [weak auth] in auth?.sessionUser?.id },
+                       addresses: addresses,
                        storageDirectory: URL.temporaryDirectory.appending(path: "FakeShoppe-\(UUID().uuidString)"),
                        legacyDefaults: nil)
     }
@@ -65,7 +73,9 @@ struct AppEnvironment {
         #if DEMO
         demo()
         #else
-        DebugLaunch.screen == nil ? live() : inMemory()
+        guard let screen = DebugLaunch.screen else { return live() }
+        // The shop's screens open signed in, so checkout and orders can be used too.
+        return inMemory(auth: InMemoryAuthService(sessionUser: DebugLaunch.isShopScreen(screen) ? DebugLaunch.demoUser : nil))
         #endif
     }
 
@@ -82,7 +92,11 @@ struct AppEnvironment {
     }
 
     func makeServices(cacheDirectory: URL? = nil) -> ShopServices {
-        ShopServices(catalog: catalog, cacheDirectory: cacheDirectory ?? storageDirectory)
+        ShopServices(catalog: catalog, orders: orders, addresses: addresses, cacheDirectory: cacheDirectory ?? storageDirectory)
+    }
+
+    func makeOrderStore() -> OrderStore {
+        OrderStore(service: orders, directory: storageDirectory)
     }
 
     func makeShopStore() -> ShopStore {

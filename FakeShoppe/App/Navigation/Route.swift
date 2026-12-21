@@ -35,13 +35,17 @@ nonisolated enum TabRoute: Hashable, Codable, Sendable {
     /// so it's a screen with a back button rather than a sheet.
     case settings
     case photoCredits
+    case orders
+    case order(id: UUID)
+    case addresses
 
     /// Whether a saved route can be shown again after a relaunch. Products must still
     /// be in the catalog; screens that don't depend on data are always kept.
     func isRestorable(isKnownProduct: (String) -> Bool) -> Bool {
         switch self {
         case .product(let id): isKnownProduct(id)
-        case .products, .settings, .photoCredits: true
+        // An order that no longer loads says so on its own screen.
+        default: true
         }
     }
 }

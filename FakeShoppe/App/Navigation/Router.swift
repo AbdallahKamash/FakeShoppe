@@ -61,6 +61,16 @@ final class Router {
         authPath = [route]
     }
 
+    /// Where a guest was when they went to sign in, to bring them back there afterwards.
+    private(set) var tabAfterSignIn: HomeTab?
+
+    /// Moves a guest from the shop to `route` in the sign-in area.
+    func signIn(with route: AuthRoute, returningTo tab: HomeTab) {
+        replaceWith(.start)
+        tabAfterSignIn = tab
+        authPath = [route]
+    }
+
     /// Makes `root` the whole app, with nothing pushed in either area. Signing in or out
     /// clears every tab's history and the search, so one account never sees another's.
     func replaceWith(_ root: AppRoot) {
@@ -69,7 +79,8 @@ final class Router {
         tabPaths = TabPaths()
         searchQuery = ""
         if root == .homepage {
-            selectedTab = .shop
+            selectedTab = tabAfterSignIn ?? .shop
+            tabAfterSignIn = nil
         }
     }
 
@@ -150,9 +161,10 @@ final class Router {
             if let collection = Catalog.collections.first(where: { $0.slug == slug }) {
                 push(.products(.collection(slug: slug, title: collection.title)))
             }
-        case .order:
-            // No order screen yet: orders are listed in the Profile tab.
+        case .order(let id):
             showTab(.profile)
+            // Anything that isn't an order's id opens the list instead.
+            push(UUID(uuidString: id).map(TabRoute.order(id:)) ?? .orders)
         case .bag:
             showTab(.cart)
         case .search(let query):

@@ -26,7 +26,7 @@ enum DeepLink: Equatable {
     case product(id: String)
     /// A collection, by slug.
     case collection(slug: String)
-    /// An order, by id. There is no order screen yet.
+    /// An order, by id.
     case order(id: String)
     /// The bag (cart) tab.
     case bag

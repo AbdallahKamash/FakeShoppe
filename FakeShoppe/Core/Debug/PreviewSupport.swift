@@ -15,6 +15,8 @@ extension View {
             .environment(environment.makeAccountStores())
             .environment(environment.makeShopStore())
             .environment(environment.makeServices())
+            .environment(environment.makeFlashSaleStore())
+            .environment(environment.makeOrderStore())
             .addGlobalToastSupport()
     }
 }

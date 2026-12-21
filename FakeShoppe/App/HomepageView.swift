@@ -89,6 +89,9 @@ private struct TabStack<Content: View>: View {
             }
         case .products(let source):
             ProductGridView(source: source)
+        case .orders: OrdersView()
+        case .order(let id): OrderDetailView(orderID: id)
+        case .addresses: AddressesView()
         case .settings:
             SettingsView()
         case .photoCredits:

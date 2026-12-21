@@ -124,10 +124,21 @@ struct RouterDeepLinkTests {
         #expect(router.tabPaths.shop.isEmpty)
     }
 
-    @Test("Bag, collection and order links open their tabs on the first screen", arguments: [
+    @Test("An order link opens the order, or the list when the id isn't one")
+    func orderLinks() {
+        let router = Router()
+        router.replaceWith(.homepage)
+        let id = UUID()
+        router.open(.order(id: id.uuidString))
+        #expect(router.selectedTab == .profile)
+        #expect(router.tabPaths.profile == [.order(id: id)])
+        router.open(.order(id: "A1B2"))
+        #expect(router.tabPaths.profile == [.orders])
+    }
+
+    @Test("Bag and unknown collection links open their tabs on the first screen", arguments: [
         (DeepLink.bag, HomeTab.cart),
         (.collection(slug: "summer-sale"), .shop),
-        (.order(id: "A1B2"), .profile),
     ])
     func tabLinks(link: DeepLink, tab: HomeTab) {
         let router = signedIn()

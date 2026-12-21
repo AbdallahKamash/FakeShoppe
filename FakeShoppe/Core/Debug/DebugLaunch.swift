@@ -43,14 +43,28 @@ enum DebugLaunch {
         verified: true
     )
 
+    /// Who the shop's screens are signed in as.
+    static let demoUser = AuthUser(id: "demo-ada", email: demoProfile.email, isEmailConfirmed: true, name: demoProfile.name)
+
+    private static let tabs: [String: HomeTab] = [
+        "shop": .shop, "search": .search, "wishlist": .wishlist,
+        "cart": .cart, "profile": .profile, "settings": .profile, "product": .shop,
+    ]
+
+    static func isShopScreen(_ screen: String) -> Bool { tabs[screen] != nil }
+
     /// Fills the cart, wishlist and history so the shopping screens aren't empty.
     @MainActor
     static func seed(_ shop: ShopStore) {
         shop.reset()
-        for id in ["item4", "item6", "item11"] { shop.addToCart(id) }
-        shop.addToCart("item4")
+        for id in ["item4", "item6", "item11"] { shop.addToCart(id, variant: firstInStock(id)) }
+        shop.addToCart("item4", variant: firstInStock("item4"))
         for id in ["item2", "item13", "item7"] { shop.toggleWishlist(id) }
         for id in ["item1", "item12", "item8", "item3", "item9"] { shop.markViewed(id) }
+    }
+
+    private static func firstInStock(_ id: String) -> ItemVariant? {
+        Catalog.details(of: id).variants.first { $0.stock > 1 }?.variant
     }
 
     /// Sets up the router, profile and shop for `screen`. Returns false for an unknown name.
@@ -65,11 +79,6 @@ enum DebugLaunch {
             "verifyEmail": .verifyEmail,
             "forgotPassword": .forgotPassword(email: demoProfile.email),
         ]
-        let tabs: [String: HomeTab] = [
-            "shop": .shop, "search": .search, "wishlist": .wishlist,
-            "cart": .cart, "profile": .profile, "settings": .profile, "product": .shop,
-        ]
-
         switch (screen, authScreens[screen], tabs[screen]) {
         case ("start", _, _):
             router.replaceWith(.start)

@@ -20,6 +20,7 @@ struct NavigationRootView: View {
     @Environment(ProfileStore.self) private var profileStore
     @Environment(AuthCoordinator.self) private var auth
     @Environment(ShopStore.self) private var shop
+    @Environment(OrderStore.self) private var orders
     @State private var didFinishAuthCheck = false
     /// Whether the network is reachable, for the offline banner over the tabs.
     @Environment(\.scenePhase) private var scenePhase
@@ -27,6 +28,8 @@ struct NavigationRootView: View {
     /// The tab open when the app was last left, restored on a warm launch. App-wide
     /// rather than per window: iOS drops window state when the app is force-quit.
     @AppStorage("lastTab") private var lastTab = HomeTab.shop.rawValue
+    /// Whether the app was left while browsing without an account.
+    @AppStorage("isGuest") private var isGuest = false
     /// Each tab's history, restored with the tab. Kept for the same reason as `lastTab`.
     @AppStorage("tabPaths") private var savedTabPaths = Data()
     /// The Search tab's text, so a relaunch shows the same results.
@@ -104,6 +107,7 @@ struct NavigationRootView: View {
         .task(id: SyncMoment(isOnline: connectivity.isOnline, isActive: scenePhase == .active, userID: session.currentUser?.id)) {
             guard connectivity.isOnline, scenePhase == .active, let userId = session.currentUser?.id else { return }
             await shop.sync(userId: userId)
+            await orders.load()
         }
         // The session is shared by every window (iPad, iPhone Duo): signing out in one
         // sends the others back to Start too, instead of leaving them in the shop.
@@ -128,13 +132,20 @@ struct NavigationRootView: View {
                DebugLaunch.prepare(debugScreen, router: router, profiles: profileStore, shop: shop) {
                 didFinishAuthCheck = true
                 router.markReady()
+                // The seeded bag goes to the fake server, which prices orders from it.
+                if let userId = session.currentUser?.id { await shop.sync(userId: userId) }
                 return
             }
 
             await session.refresh()
 
             guard case .authenticated = session.authState else {
-                forgetSavedPlace()
+                if isGuest {
+                    router.replaceWith(.homepage)
+                    restoreSavedPlace()
+                } else {
+                    forgetSavedPlace()
+                }
                 finishLaunch()
                 return
             }
@@ -159,6 +170,10 @@ struct NavigationRootView: View {
                 forgetSavedPlace()
                 router.replaceWith(.start)
             }
+        }
+        .onChange(of: router.root) { _, root in
+            guard DebugLaunch.screen == nil else { return }
+            isGuest = root == .homepage && session.currentUser == nil
         }
         .onChange(of: router.selectedTab) { _, tab in lastTab = tab.rawValue }
         .onChange(of: router.searchQuery) { _, query in savedSearchQuery = query }

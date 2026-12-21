@@ -140,6 +140,64 @@ final class FakeShoppeUITests: XCTestCase {
         wait(for: [changed], timeout: 5)
     }
 
+    /// Bag → code → Delivery → Payment → Review → placed → the order's own page.
+    @MainActor
+    func testPurchase() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-DebugScreen", "cart"]
+        app.launch()
+
+        let checkout = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Checkout'")).firstMatch
+        XCTAssertTrue(checkout.waitForExistence(timeout: 10), "The bag has no Checkout button")
+        checkout.tap()
+
+        let street = app.textFields["Street and number"]
+        XCTAssertTrue(street.waitForExistence(timeout: 5), "Checkout did not open")
+        // An empty form says what is missing instead of going on.
+        app.buttons["Continue to Payment"].tap()
+        XCTAssertTrue(app.staticTexts["Enter the city."].waitForExistence(timeout: 5), "Empty fields were accepted")
+        for (field, text) in [("Street and number", "1 Way"), ("City", "London"), ("Postcode", "N1 1AA")] {
+            app.textFields[field].tap()
+            app.textFields[field].typeText(text)
+        }
+        app.buttons["Continue to Payment"].tap()
+
+        let demoCard = app.buttons["Fill In the Demo Card"]
+        XCTAssertTrue(demoCard.waitForExistence(timeout: 5), "Payment did not open")
+        demoCard.tap()
+        app.buttons["Review Order"].tap()
+
+        let place = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Place Order'")).firstMatch
+        XCTAssertTrue(place.waitForExistence(timeout: 5), "Review did not open")
+        place.tap()
+        let track = app.buttons["Track Order"]
+        XCTAssertTrue(track.waitForExistence(timeout: 10), "The order was not placed")
+        track.tap()
+        XCTAssertTrue(app.buttons["Buy Again"].waitForExistence(timeout: 5), "The order's page did not open")
+        XCTAssertEqual(app.tabBars.buttons["Bag"].value as? String ?? "", "", "The bag was not emptied")
+    }
+
+    /// A guest can browse, and is asked to sign in only at checkout.
+    @MainActor
+    func testGuestIsAskedToSignInAtCheckout() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-DebugScreen", "start"]
+        app.launch()
+
+        let guest = app.buttons["Browse as a guest"]
+        XCTAssertTrue(guest.waitForExistence(timeout: 10), "Start has no guest option")
+        guest.tap()
+        let bag = app.tabBars.buttons["Bag"]
+        XCTAssertTrue(bag.waitForExistence(timeout: 5), "The shop did not open")
+        bag.tap()
+        let checkout = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Checkout'")).firstMatch
+        XCTAssertTrue(checkout.waitForExistence(timeout: 5), "The guest's bag is empty")
+        checkout.tap()
+        XCTAssertTrue(app.staticTexts["Sign in to check out"].waitForExistence(timeout: 5), "The guest was not asked to sign in")
+        app.buttons["Sign In"].tap()
+        XCTAssertTrue(app.textFields["Email"].waitForExistence(timeout: 5), "Sign in did not open")
+    }
+
     /// Start → Sign in.
     @MainActor
     func testStartToSignIn() throws {
