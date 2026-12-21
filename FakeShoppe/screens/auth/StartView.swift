@@ -16,30 +16,31 @@ struct StartView: View {
                 Spacer()
                 Spacer()
                 Spacer()
-                Image(systemName: "bag.circle.fill").resizable().frame(width: 128, height: 128).foregroundStyle(Color.brandPrimary)
+                Image(systemName: "bag.circle.fill").font(.system(size: 120)).foregroundStyle(Color.brand)
                     .accessibilityHidden(true)
                 Text("FakeShoppe")
-                    .font(Font.raleway(52).bold())
+                    .font(Font.screenTitle)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 Text("A demo shopping app\nby Abdallah Kamash")
-                    .font(Font.nunitoSans(19).weight(.light))
+                    .font(Font.body)
                     .multilineTextAlignment(.center)
                 Spacer()
                 Spacer()
                 
                
-                LongButton(text: "Let's Get Started") {
+                Button("Let's Get Started") {
                     router.push(.createAccount)
                 }
+                .buttonStyle(.primary)
        
                 Button{
                     router.push(.login)
                 } label: {
                     HStack(alignment: .center) {
                         Text("I already have an account")
-                            .font(Font.nunitoSans(15).weight(.light)).foregroundStyle(Color.primary)
-                        Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brandPrimary)
+                            .font(Font.subheadline).foregroundStyle(Color.primary)
+                        Image(systemName: "arrow.forward.circle.fill").font(.title).foregroundStyle(Color.brand)
                             .accessibilityHidden(true)
                     }
                 }

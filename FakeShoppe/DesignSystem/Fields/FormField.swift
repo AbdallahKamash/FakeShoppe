@@ -1,0 +1,201 @@
+//
+//  FormField.swift
+//  FakeShoppe
+//
+
+import SwiftUI
+
+/// A labelled text field (see DESIGN.md → Components).
+///
+/// The label sits above the field, so it stays visible while typing. Helper
+/// text or an inline error sits below it. Email and new-password fields check
+/// themselves while the user types and write the message into `error`.
+struct FormField<Field: Hashable>: View {
+    enum Kind: Equatable {
+        case text
+        case name
+        case email
+        /// `validatesStrength` checks a new password against the strength rule.
+        /// Turn it off where the user types an existing password (sign-in).
+        case password(validatesStrength: Bool)
+    }
+
+    let label: String
+    @Binding var text: String
+    var kind: Kind = .text
+    var prompt: String? = nil
+    var helper: String? = nil
+    /// Shows a "12/50" counter and stops input at the limit.
+    var characterLimit: Int? = nil
+    /// Overrides the AutoFill content type derived from `kind`.
+    var contentType: UITextContentType? = nil
+    @Binding var error: String
+    /// The screen's focus state and this field's value in it.
+    var focus: FocusState<Field?>.Binding
+    var field: Field
+
+    @State private var isSecure = true
+
+    private var isFocused: Bool { focus.wrappedValue == field }
+
+    /// Only fields that validate themselves show their error inline; screen-level
+    /// errors (network, wrong password) are shown by the screen.
+    private var showsError: Bool {
+        guard !error.isEmpty else { return false }
+        switch kind {
+        case .email, .password(validatesStrength: true): return true
+        default: return false
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Text(label)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Color.textPrimary)
+                .accessibilityHidden(true)
+
+            inputRow
+
+            footer
+        }
+        .animation(Motion.quick, value: showsError)
+        .onChange(of: text) { _, newValue in
+            if let characterLimit, newValue.count > characterLimit {
+                text = String(newValue.prefix(characterLimit))
+            }
+            validate()
+        }
+        .onChange(of: showsError) { _, isShowing in
+            if isShowing {
+                AccessibilityNotification.Announcement(error).post()
+            }
+        }
+        // Give up focus when the screen goes away, so going back doesn't reopen the keyboard.
+        .onDisappear {
+            if isFocused { focus.wrappedValue = nil }
+        }
+    }
+
+    private var inputRow: some View {
+        HStack(spacing: Spacing.sm) {
+            Group {
+                if case .password = kind, isSecure {
+                    SecureField(label, text: $text, prompt: Text(resolvedPrompt))
+                } else {
+                    TextField(label, text: $text, prompt: Text(resolvedPrompt))
+                }
+            }
+            .focused(focus, equals: field)
+            .font(.body)
+            .foregroundStyle(Color.textPrimary)
+            .keyboardType(kind == .email ? .emailAddress : .default)
+            .textContentType(resolvedContentType)
+            .textInputAutocapitalization(kind == .name ? .words : .never)
+            .autocorrectionDisabled(kind != .text)
+            .accessibilityLabel(label)
+            .accessibilityHint(showsError ? error : (helper ?? ""))
+
+            if case .password = kind {
+                Button(isSecure ? "Show password" : "Hide password", systemImage: isSecure ? "eye.slash" : "eye") {
+                    isSecure.toggle()
+                }
+                .labelStyle(.iconOnly)
+                .foregroundStyle(Color.textSecondary)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+            }
+        }
+        .padding(.leading, Spacing.md)
+        .padding(.trailing, kind.isPassword ? Spacing.xs : Spacing.md)
+        .frame(minHeight: 50)
+        .background(Color.surface, in: RoundedRectangle(Radius.md))
+        .overlay {
+            RoundedRectangle(Radius.md)
+                .strokeBorder(borderColor, lineWidth: isFocused || showsError ? 2 : 1)
+        }
+        .animation(Motion.quick, value: isFocused)
+    }
+
+    @ViewBuilder
+    private var footer: some View {
+        let message = showsError ? error : helper
+        if message != nil || characterLimit != nil {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
+                if let message {
+                    if showsError {
+                        Image(systemName: "exclamationmark.circle.fill")
+                            .accessibilityHidden(true)
+                    }
+                    Text(message)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                if let characterLimit {
+                    Text("\(text.count)/\(characterLimit)")
+                        .monospacedDigit()
+                        .accessibilityLabel("\(text.count) of \(characterLimit) characters")
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(showsError ? Color.danger : Color.textSecondary)
+            .transition(.opacity)
+        }
+    }
+
+    /// The label is always visible, so the placeholder only shows a format hint.
+    private var resolvedPrompt: String {
+        prompt ?? (kind == .email ? "name@example.com" : "")
+    }
+
+    private var borderColor: Color {
+        if showsError { return .danger }
+        return isFocused ? .brand : .hairline
+    }
+
+    private func validate() {
+        switch kind {
+        case .email:
+            error = text.isEmpty || Validation.isValidEmail(text) ? "" : Validation.invalidEmailMessage
+        case .password(validatesStrength: true):
+            error = text.isEmpty || Validation.isStrongPassword(text) ? "" : Validation.weakPasswordMessage
+        default:
+            break
+        }
+    }
+
+    /// Lets AutoFill and the Passwords app recognise the field. Email fields are
+    /// `.username` because they are the account's login; a strength-checked
+    /// password is a new password, so iOS can suggest a strong one.
+    private var resolvedContentType: UITextContentType? {
+        if let contentType { return contentType }
+        switch kind {
+        case .text: return nil
+        case .name: return .name
+        case .email: return .username
+        case .password(let validatesStrength): return validatesStrength ? .newPassword : .password
+        }
+    }
+}
+
+private extension FormField.Kind {
+    var isPassword: Bool {
+        if case .password = self { true } else { false }
+    }
+}
+
+#Preview("Form fields") {
+    @Previewable @State var name = "Ada"
+    @Previewable @State var email = "ada@"
+    @Previewable @State var emailError = "Enter a valid email address."
+    @Previewable @State var password = ""
+    @Previewable @FocusState var focus: Int?
+
+    VStack(spacing: Spacing.lg) {
+        FormField(label: "Name", text: $name, kind: .name, characterLimit: 40, error: .constant(""), focus: $focus, field: 0)
+        FormField(label: "Email", text: $email, kind: .email, error: $emailError, focus: $focus, field: 1)
+        FormField(label: "Password", text: $password, kind: .password(validatesStrength: true), helper: "At least 8 characters, with a number.", error: .constant(""), focus: $focus, field: 2)
+    }
+    .padding()
+    .background(Color.ground)
+}

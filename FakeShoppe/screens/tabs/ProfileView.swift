@@ -39,15 +39,16 @@ struct CapsuleText: View {
     var fill: Bool = false
     var notif: Bool = false
     var body: some View {
-        Text(title).font(.raleway(16).weight(.medium)).foregroundStyle(fill ? Color.invertedPrimary : Color.brandPrimary).frame(minHeight: 35).padding(.horizontal, 20).background(fill ? Color.brandPrimary : Color.brandSecondary).clipShape(Capsule()).overlay(alignment: .topTrailing) {
+        Text(title).font(.callout.weight(.semibold)).foregroundStyle(fill ? Color.surface : Color.brand).frame(minHeight: 35).padding(.horizontal, 20).background(fill ? Color.brand : Color.brandSoft).clipShape(Capsule()).overlay(alignment: .topTrailing) {
             if notif {
-                Circle().fill(Color.notif).stroke(Color.invertedPrimary, style: StrokeStyle(lineWidth: 2, lineJoin: .miter)).frame(width: 10, height: 10)
+                Circle().fill(Color.success).stroke(Color.surface, style: StrokeStyle(lineWidth: 2, lineJoin: .miter)).frame(width: 10, height: 10)
             }
         }
     }
 }
 
 struct CircleButton: View {
+    @Environment(\.toast) private var toast
     let icon: String
     /// Spoken by VoiceOver, and used in the "coming soon" message.
     let label: String
@@ -55,10 +56,10 @@ struct CircleButton: View {
 
     var body: some View {
         Button {
-            if let action { action() } else { ToastManager.shared.showComingSoon(label) }
+            if let action { action() } else { toast.comingSoon(label) }
         } label: {
-            Circle().frame(width: 35, height: 35).foregroundStyle(Color.neutralSubtle).overlay {
-                Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.brandPrimary)
+            Circle().frame(width: 35, height: 35).foregroundStyle(Color.surfaceSunken).overlay {
+                Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.brand)
             }
             // The circle stays 35 pt; the tappable area is 44 pt.
             .frame(minWidth: 44, minHeight: 44)
@@ -71,6 +72,7 @@ struct CircleButton: View {
 
 /// A CapsuleText that acts as a button (shows "coming soon" until its screen exists).
 struct CapsuleButton: View {
+    @Environment(\.toast) private var toast
     let title: String
     var fill: Bool = false
     var notif: Bool = false
@@ -78,7 +80,7 @@ struct CapsuleButton: View {
 
     var body: some View {
         Button {
-            if let action { action() } else { ToastManager.shared.showComingSoon(title) }
+            if let action { action() } else { toast.comingSoon(title) }
         } label: {
             CapsuleText(title: title, fill: fill, notif: notif)
                 .frame(minHeight: 44)
@@ -149,10 +151,11 @@ struct PFP: View {
 }
 
 struct AnnouncementBanner: View {
+    @Environment(\.toast) private var toast
     //--------------TODO: ADD TITLE AND SUB AS VARS
     var body: some View {
         Button {
-            ToastManager.shared.showComingSoon("Announcements")
+            toast.comingSoon("Announcements")
         } label: {
             content
         }
@@ -161,14 +164,14 @@ struct AnnouncementBanner: View {
 
     private var content: some View {
         VStack {
-                Text("Announcement").font(.raleway(14).bold()).frame(maxWidth: .infinity, alignment: .leading)
+                Text("Announcement").font(.footnote.weight(.semibold)).frame(maxWidth: .infinity, alignment: .leading)
             Spacer()
             HStack {
-                Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas hendrerit luctus libero ac vulputate.").font(.nunitoSans(10)).frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brandPrimary)
+                Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas hendrerit luctus libero ac vulputate.").font(.caption2).frame(maxWidth: .infinity, alignment: .leading)
+                Image(systemName: "arrow.forward.circle.fill").font(.title).foregroundStyle(Color.brand)
                     .accessibilityHidden(true)
             }
-        }.padding(12).background(Color.neutralSubtle).clipShape(RoundedRectangle(cornerRadius: 10))
+        }.padding(12).background(Color.surfaceSunken).clipShape(RoundedRectangle(Radius.md))
             .padding(.horizontal)
     }
 }
@@ -179,7 +182,7 @@ struct SideTitle: View {
     
     var body: some View {
         Text(title)
-            .font(.raleway(size).bold())
+            .font(size >= 28 ? .screenTitle : .section)
             .frame(alignment: .leading)
             .padding(.leading)
             .padding(.vertical)
@@ -187,6 +190,7 @@ struct SideTitle: View {
 }
 
 struct SideButton: View {
+    @Environment(\.toast) private var toast
     let title: String
     let size: CGFloat
     /// What the button opens, e.g. "All categories"; used for VoiceOver and the "coming soon" message.
@@ -195,12 +199,12 @@ struct SideButton: View {
     
     var body: some View {
         Button {
-            if let action { action() } else { ToastManager.shared.showComingSoon(destination.isEmpty ? title : destination) }
+            if let action { action() } else { toast.comingSoon(destination.isEmpty ? title : destination) }
         } label: {
             HStack {
                 Text(title)
-                    .font(.raleway(size).bold())
-                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brandPrimary)
+                    .font(.subheadline.weight(.semibold))
+                Image(systemName: "arrow.forward.circle.fill").font(.title).foregroundStyle(Color.brand)
                     .accessibilityHidden(true)
             }
             .frame(minHeight: 44)
@@ -223,14 +227,14 @@ struct CTimer: View {
             let remaining = Self.remaining(until: endDate ?? Self.nextHour(after: context.date), from: context.date)
             HStack(spacing: 10) {
                 if showIcon {
-                    Image(systemName: "stopwatch").font(Font.system(size: 20, weight: .bold, design: .default)).foregroundStyle(Color.brandPrimary)
+                    Image(systemName: "stopwatch").font(Font.system(size: 20, weight: .bold, design: .default)).foregroundStyle(Color.brand)
                         .accessibilityHidden(true)
                 }
                 HStack(spacing: 2) {
                     digitBox(remaining.hours)
                     digitBox(remaining.minutes)
                     digitBox(remaining.seconds)
-                }.foregroundStyle(Color.neutralSubtle).font(.nunitoSans(15).weight(.black))
+                }.foregroundStyle(Color.surfaceSunken).font(.subheadline.weight(.heavy))
             }
             .padding(.trailing)
             .accessibilityElement(children: .ignore)
@@ -245,7 +249,7 @@ struct CTimer: View {
             .foregroundStyle(Color.primary)
             .padding(.horizontal, 4)
             .frame(minWidth: 30, minHeight: 27)
-            .background(RoundedRectangle(cornerRadius: 7).fill(Color.neutralSubtle))
+            .background(RoundedRectangle(Radius.sm).fill(Color.surfaceSunken))
     }
 
     private static func nextHour(after date: Date) -> Date {

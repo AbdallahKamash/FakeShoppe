@@ -19,16 +19,12 @@ struct WishlistView: View {
             }
 
             if shop.wishlistItems.isEmpty {
-                ContentUnavailableView {
-                    Label("No saved items yet", systemImage: "heart")
-                } description: {
-                    Text("Tap the heart on a product to save it here.")
-                } actions: {
-                    Button("Browse Products") { router.showTab(.shop) }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Color.brandPrimary)
-                }
-                .frame(maxHeight: .infinity)
+                EmptyStateView(
+                    title: "No saved items yet",
+                    systemImage: "heart",
+                    message: "Tap the heart on a product to save it here.",
+                    actionTitle: "Browse Products"
+                ) { router.showTab(.shop) }
             } else {
                 List {
                     Section {
@@ -47,10 +43,10 @@ struct WishlistView: View {
                                 Button("Move to Cart", systemImage: "cart.badge.plus") {
                                     shop.moveToCart(item.id)
                                 }
-                                .tint(Color.brandPrimary)
+                                .tint(Color.brand)
                             }
                         }
-                        .listRowBackground(Color.neutralSubtle)
+                        .listRowBackground(Color.surfaceSunken)
                     } footer: {
                         Text("Swipe right to move an item to your cart, or left to remove it.")
                     }

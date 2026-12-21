@@ -9,6 +9,7 @@ import SwiftUI
 import Supabase
 
 struct ResetPasswordView: View {
+    @Environment(\.toast) private var toast
     enum Field {
         case newPassword
         case repeatPassword
@@ -45,15 +46,14 @@ struct ResetPasswordView: View {
     var body: some View {
         Group {
             ZStack(alignment: .top) {
-                BackgroundIslands(count: 3)
+                Color.ground.ignoresSafeArea()
                 // A scroll view keeps both fields reachable above the keyboard;
                 // the bottom anchor keeps the form at the bottom when it fits.
                 ScrollView {
                     VStack(spacing: 20) {
                         Circle()
                             .frame(width: 105, height: 105)
-                            .foregroundStyle(Color.invertedPrimary)
-                            .shadow(radius: 2)
+                            .foregroundStyle(Color.surface)
                             .overlay {
                                 Image("artist21")
                                     .resizable()
@@ -63,20 +63,20 @@ struct ResetPasswordView: View {
                     
                         // The recovery link signed this user in, so the session has their email.
                         Text(authManager.currentUser()?.email ?? "")
-                            .font(.raleway(21).weight(.bold))
+                            .font(.section)
                             .padding(.top, 10)
                     
                         Text("Please set up a new password\nfor your account")
-                            .font(.nunitoSans(19).weight(.light))
+                            .font(.body)
                             .multilineTextAlignment(.center)
                             .padding(.vertical, 20)
                     
-                        RoundedTextField(
-                            fieldText: $newPassword,
-                            hintText: "New Password",
-                            type: .password,
-                            errorText: $passwordError,
-                            focusedField: $focusedField,
+                        FormField(
+                            label: "New Password",
+                            text: $newPassword,
+                            kind: .password(validatesStrength: true),
+                            error: $passwordError,
+                            focus: $focusedField,
                             field: .newPassword
                         )
                         .onChange(of: newPassword) { _, _ in
@@ -88,12 +88,12 @@ struct ResetPasswordView: View {
                             submitNext(from: .newPassword)
                         }
                     
-                        RoundedTextField(
-                            fieldText: $newPasswordRepeat,
-                            hintText: "Repeat Password",
-                            type: .password,
-                            errorText: .constant(""),
-                            focusedField: $focusedField,
+                        FormField(
+                            label: "Repeat Password",
+                            text: $newPasswordRepeat,
+                            kind: .password(validatesStrength: true),
+                            error: .constant(""),
+                            focus: $focusedField,
                             field: .repeatPassword
                         )
                         .onChange(of: newPasswordRepeat) { _, _ in
@@ -106,13 +106,13 @@ struct ResetPasswordView: View {
                     
                         if !errorText.isEmpty {
                             Text(errorText)
-                                .font(.nunitoSans(13))
-                                .foregroundStyle(Color.statusError)
+                                .font(.footnote)
+                                .foregroundStyle(Color.danger)
                                 .padding(.top, 4)
                         }
                     
                         Group {
-                            LongButton(text: "Save") {
+                            Button("Save") {
                                 Task {
                                     isLoading = true
                                     errorText = ""
@@ -120,25 +120,26 @@ struct ResetPasswordView: View {
                                     if let validationError = validatePasswords() {
                                         errorText = validationError
                                         isLoading = false
-                                        ToastManager.shared.showToast(message: errorText, type: .error)
+                                        toast(errorText, type: .error)
                                         return
                                     }
                                 
                                     do {
                                         try await authManager.resetPasswordFromRecoveryLink(newPassword: newPassword)
-                                        ToastManager.shared.showToast(message: "Password reset successfully", type: .success)
+                                        toast("Password reset successfully", type: .success)
                                         await authManager.signOut()
                                         authManager.clearProfile()
                                         router.replaceWith(.start)
                                         isLoading = false
                                     } catch {
                                         errorText = error.localizedDescription
-                                        ToastManager.shared.showToast(message: errorText, type: .error)
+                                        toast(errorText, type: .error)
                                         isLoading = false
                                     }
                                 }
-                            }.padding(.horizontal, 50)
-                            LongButton(text: "Cancel", fill: false) {
+                            }
+                            .buttonStyle(.primary).padding(.horizontal, 50)
+                            Button("Cancel") {
                                 // The recovery link signed the user in; end that session so
                                 // the next launch doesn't skip straight to the homepage.
                                 Task {
@@ -147,6 +148,7 @@ struct ResetPasswordView: View {
                                     router.replaceWith(.start)
                                 }
                             }
+                            .buttonStyle(.tertiary)
                         }
                     }.padding(.horizontal)
                 }

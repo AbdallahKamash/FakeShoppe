@@ -44,8 +44,8 @@ struct CropViewControllerWrapper: UIViewControllerRepresentable {
         vc.delegate = context.coordinator
         vc.resetButtonHidden = true
         vc.doneButtonColor = .white
-        vc.cropView.backgroundColor = UIColor(Color.invertedPrimary)
-        vc.cropView.foregroundContainerView.backgroundColor = UIColor(Color.invertedPrimary)
+        vc.cropView.backgroundColor = UIColor(Color.surface)
+        vc.cropView.foregroundContainerView.backgroundColor = UIColor(Color.surface)
         return vc
     }
     

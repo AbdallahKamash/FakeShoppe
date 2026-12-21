@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct VerifyEmailView: View {
+    @Environment(\.toast) private var toast
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
     
@@ -35,11 +36,11 @@ struct VerifyEmailView: View {
             defer { isLoading = false }
             do {
                 try await authManager.confirmEmail(code: code)
-                ToastManager.shared.showToast(message: "Email confirmed", type: .success)
+                toast("Email confirmed", type: .success)
                 router.replaceWith(authManager.currentProfile.firstTime ? .welcome : .homepage)
             } catch {
                 codeError = AuthFailure(error).localizedDescription
-                ToastManager.shared.showToast(message: codeError, type: .error)
+                toast(codeError, type: .error)
             }
         }
     }
@@ -53,7 +54,7 @@ struct VerifyEmailView: View {
     private var codeField: some View {
         VStack(spacing: 6) {
             TextField("", text: $code, prompt: Text(String(repeating: "–", count: Self.codeLength)))
-                .font(.raleway(28).weight(.bold).monospacedDigit())
+                .font(.hero.monospacedDigit())
                 .kerning(8)
                 .multilineTextAlignment(.center)
                 .keyboardType(.numberPad)
@@ -61,7 +62,7 @@ struct VerifyEmailView: View {
                 .textContentType(.oneTimeCode)
                 .focused($codeFocused)
                 .frame(minHeight: 60)
-                .background(RoundedRectangle(cornerRadius: 20).fill(Color.neutralSubtle))
+                .background(RoundedRectangle(Radius.xl).fill(Color.surfaceSunken))
                 .accessibilityLabel("Confirmation code")
                 .onChange(of: code) { _, newValue in
                     let digits = String(newValue.filter(\.isNumber).prefix(Self.codeLength))
@@ -72,8 +73,8 @@ struct VerifyEmailView: View {
                 }
             if !codeError.isEmpty {
                 Text(codeError)
-                    .font(.nunitoSans(13))
-                    .foregroundStyle(Color.statusError)
+                    .font(.footnote)
+                    .foregroundStyle(Color.danger)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -99,13 +100,13 @@ struct VerifyEmailView: View {
     var body: some View {
         Group {
             ZStack(alignment: .top) {
-                BackgroundIslands(count: 3)
+                Color.ground.ignoresSafeArea()
                 VStack {
                     Spacer()
                     Group {
                         if let img = authManager.profileImage {
                             Image(uiImage: img).resizable().scaledToFill()
-                                .foregroundStyle(Color.brandPrimary)
+                                .foregroundStyle(Color.brand)
                                 .frame(width: 105, height: 105).clipShape(Circle())
                             
                         } else {
@@ -118,38 +119,38 @@ struct VerifyEmailView: View {
                     }
                     
                     Text( "Verify Email")
-                        .font(.raleway(21).weight(.bold))
+                        .font(.section)
                         .padding(.top, 10)
                     
                     Text("Enter the code we sent to")
-                        .font(.nunitoSans(19).weight(.light))
+                        .font(.body)
                         .multilineTextAlignment(.center)
                         .padding(.vertical, 20)
                     
                     
                     
-                    Text(authManager.currentProfile.email).font(.nunitoSans(16).bold())
+                    Text(authManager.currentProfile.email).font(.callout.weight(.semibold))
 
                     codeField
                         .padding(.horizontal)
                         .padding(.top, 20)
 
                     Text("Or tap the button in the email on this phone.")
-                        .font(.nunitoSans(14).weight(.light))
+                        .font(.footnote)
                         .foregroundStyle(Color.secondary)
                         .multilineTextAlignment(.center)
                         .padding(.vertical, 12)
                     
                     
                     VStack(spacing: 16) {
-                        LongButton(text: "Verify") {
+                        Button("Verify") {
                             submitCode()
                         }
+                        .buttonStyle(.primary)
                         .disabled(!canSubmitCode)
-                        .opacity(canSubmitCode ? 1 : 0.5)
 
                         if canResend {
-                            LongButton(text: "Send Again") {
+                            Button("Send Again") {
                                 Task {
                                     do {
                                         isLoading = true
@@ -157,22 +158,24 @@ struct VerifyEmailView: View {
                                         isLoading = false
                                         code = ""
                                         codeError = ""
-                                        ToastManager.shared.showToast(message: "New code sent. Use the latest email.", type: .info)
+                                        toast("New code sent. Use the latest email.", type: .info)
                                         startResendTimer()
                                     } catch {
                                         isLoading = false
-                                        ToastManager.shared.showToast(message: AuthFailure(error).localizedDescription, type: .error)
+                                        toast(AuthFailure(error).localizedDescription, type: .error)
                                     }
                                 }
                             }
+                            .buttonStyle(.primary)
                         } else {
                             ProgressView("Resend available in \(remainingSeconds)s")
                                 .progressViewStyle(CircularProgressViewStyle())
                         }
                         
-                        LongButton(text: "Back to start", fill: false) {
+                        Button("Back to start") {
                             router.replaceWith(.start)
                         }
+                        .buttonStyle(.tertiary)
                     }
                     .padding(.horizontal)
                 }

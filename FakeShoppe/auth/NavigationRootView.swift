@@ -52,6 +52,19 @@ struct NavigationRootView: View {
     }
 
     var body: some View {
+        #if DEBUG
+        // `-DebugScreen gallery` opens the design-system gallery instead of the app.
+        if DebugLaunch.screen == "gallery" {
+            DesignSystemGalleryView()
+        } else {
+            app
+        }
+        #else
+        app
+        #endif
+    }
+
+    private var app: some View {
         Group {
             if didFinishAuthCheck {
                 NavigationStack(path: $router.path) {
@@ -102,7 +115,7 @@ struct NavigationRootView: View {
                 }
             }
 
-            withAnimation(.snappy) {
+            withMotion(.quick) {
                 didFinishAuthCheck = true
             }
             router.markReady()
@@ -115,14 +128,13 @@ private struct LaunchView: View {
     var body: some View {
         VStack(spacing: 16) {
             Image(systemName: "bag.circle.fill")
-                .resizable()
-                .frame(width: 128, height: 128)
-                .foregroundStyle(Color.brandPrimary)
+                .font(.system(size: 120))
+                .foregroundStyle(Color.brand)
                 .accessibilityHidden(true)
             ProgressView()
                 .accessibilityLabel("Loading")
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.invertedPrimary)
+        .background(Color.surface)
     }
 }

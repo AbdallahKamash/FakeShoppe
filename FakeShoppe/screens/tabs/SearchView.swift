@@ -39,7 +39,7 @@ struct SearchView: View {
                                 ProductRow(item: item)
                             }
                         }
-                        .listRowBackground(Color.neutralSubtle)
+                        .listRowBackground(Color.surfaceSunken)
                     } header: {
                         Text("\(results.count) \(results.count == 1 ? "result" : "results")")
                     }
@@ -57,7 +57,7 @@ struct SearchView: View {
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             TextField("Products or categories", text: $router.searchQuery)
-                .font(.raleway(16).weight(.medium))
+                .font(.callout.weight(.semibold))
                 .focused($isSearchFocused)
                 .submitLabel(.search)
                 .autocorrectionDisabled()
@@ -77,7 +77,7 @@ struct SearchView: View {
         }
         .padding(.leading, 14)
         .frame(minHeight: 44)
-        .background(RoundedRectangle(cornerRadius: 20).fill(Color.neutralSubtle))
+        .background(RoundedRectangle(Radius.xl).fill(Color.surfaceSunken))
     }
 
     /// Shown before the user types: browse by category.
@@ -90,11 +90,11 @@ struct SearchView: View {
                     } label: {
                         HStack {
                             Text(category)
-                                .font(.nunitoSans(16))
+                                .font(.callout)
                                 .foregroundStyle(Color.primary)
                             Spacer()
                             Text("\(Catalog.items(in: category).count)")
-                                .font(.nunitoSans(14))
+                                .font(.footnote)
                                 .foregroundStyle(Color.secondary)
                             Image(systemName: "chevron.right")
                                 .font(.footnote.weight(.semibold))
@@ -104,7 +104,7 @@ struct SearchView: View {
                     }
                     .accessibilityLabel("\(category), \(Catalog.items(in: category).count) items")
                 }
-                .listRowBackground(Color.neutralSubtle)
+                .listRowBackground(Color.surfaceSunken)
             }
         }
         .listStyle(.insetGrouped)

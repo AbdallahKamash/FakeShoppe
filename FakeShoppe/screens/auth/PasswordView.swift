@@ -8,6 +8,7 @@ import SwiftUI
 import Combine
 
 struct PasswordView: View {
+    @Environment(\.toast) private var toast
     enum Field {
         case password
     }
@@ -27,7 +28,7 @@ struct PasswordView: View {
         errorText = errorText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !password.isEmpty else {
             errorText = "Password can't be empty."
-            ToastManager.shared.showToast(message: errorText, type: .error)
+            toast(errorText, type: .error)
             return
         }
         isLoading = true
@@ -36,49 +37,48 @@ struct PasswordView: View {
             defer { isLoading = false }
             do {
                 try await authManager.signIn(email: authManager.currentProfile.email, password: password)
-                ToastManager.shared.showToast(message: "Signed in successfully", type: .success)
+                toast("Signed in successfully", type: .success)
                 router.replaceWith(authManager.currentProfile.firstTime ? .welcome : .homepage)
             } catch AuthFailure.emailNotConfirmed {
                 do {
                     try await authManager.sendEmailVerification()
-                    ToastManager.shared.showToast(message: "Verification email sent. Please verify to continue.", type: .info)
+                    toast("Verification email sent. Please verify to continue.", type: .info)
                     router.backHomeThen(.verifyEmail)
                 } catch {
                     errorText = AuthFailure(error).localizedDescription
-                    ToastManager.shared.showToast(message: errorText, type: .error)
+                    toast(errorText, type: .error)
                 }
             } catch {
                 errorText = AuthFailure(error).localizedDescription
-                ToastManager.shared.showToast(message: errorText, type: .error)
+                toast(errorText, type: .error)
             }
         }
     }
     
     var body: some View {
         ZStack(alignment: .top) {
-            BackgroundIslands(count: 3)
+            Color.ground.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .center) {
                     if let i = authManager.profileImage {
                         Image(uiImage: i).resizable().scaledToFill().frame(width: 91, height: 91).clipShape(
                             Circle())
                     } else {
-                        Circle().frame(width: 105, height: 105).foregroundStyle(Color.invertedPrimary).shadow(radius: 2)
+                        Circle().frame(width: 105, height: 105).foregroundStyle(Color.surface)
                             .overlay {
                                 Image("artist21").resizable().scaledToFill().frame(width: 91, height: 91).clipShape(
                                     Circle())
                             }
                     }
-                    Text(authManager.currentProfile.name.isEmpty ? "Welcome back!" : "Hello, \(firstName(authManager.currentProfile.name))!").font(.raleway(25).weight(.bold)).padding(.top, 10)
-                    Text("Type your password").font(.nunitoSans(19).weight(.light)).padding(.top, 10)
+                    Text(authManager.currentProfile.name.isEmpty ? "Welcome back!" : "Hello, \(firstName(authManager.currentProfile.name))!").font(.hero).padding(.top, 10)
+                    Text("Type your password").font(.body).padding(.top, 10)
                     
-                    RoundedTextField(
-                        fieldText: $password,
-                        hintText: "Password",
-                        type: .password,
-                        validatesStrength: false,
-                        errorText: .constant(""),
-                        focusedField: $focusedField,
+                    FormField(
+                        label: "Password",
+                        text: $password,
+                        kind: .password(validatesStrength: false),
+                        error: .constant(""),
+                        focus: $focusedField,
                         field: .password
                     )
                     .onChange(of: password) { _, _ in
@@ -93,8 +93,8 @@ struct PasswordView: View {
                     
                     if !errorText.isEmpty {
                         Text(errorText)
-                            .font(.nunitoSans(13))
-                            .foregroundStyle(Color.statusError)
+                            .font(.footnote)
+                            .foregroundStyle(Color.danger)
                             .frame(maxWidth: .infinity, alignment: .center)
                             .padding(.bottom, 8)
                     }
@@ -104,22 +104,23 @@ struct PasswordView: View {
                         router.push(.forgotPassword(email: authManager.currentProfile.email))
                     } label: {
                         Text("Forgot your password?")
-                            .font(.nunitoSans(15).weight(.light))
+                            .font(.subheadline)
                     }
                     
-                    LongButton(text: "Sign in") {
+                    Button("Sign in") {
                         attemptSignIn()
                     }
+                    .buttonStyle(.primary)
                     
                     Button {
                         UIApplication.shared.closeKeyboard()
                         router.pop()
                     } label: {
                         HStack(alignment: .center) {
-                            Image(systemName: "arrow.backward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brandPrimary)
+                            Image(systemName: "arrow.backward.circle.fill").font(.title).foregroundStyle(Color.brand)
                                 .accessibilityHidden(true)
                             Text("  Not you?")
-                                .font(Font.nunitoSans(15).weight(.light))
+                                .font(Font.subheadline)
                         }
                     }
                     .buttonStyle(.plain)

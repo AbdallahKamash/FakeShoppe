@@ -32,7 +32,7 @@ All sizes are at the default text size (Large). Every style scales with Dynamic 
 | Headline | SF Pro | semibold | 17 / 22 | `.headline` | Product title on the product page, list row titles |
 | Body | SF Pro | regular | 17 / 22 | `.body` | Descriptions, forms |
 | Product name | SF Pro | semibold | 15 / 20 | `.subheadline` | Product cards |
-| Price | SF Pro | regular, `monospacedDigit()` | 15 / 20 | `.subheadline` | Cards, Bag rows (sale price in cobalt, old price struck through in secondary) |
+| Price | SF Pro | regular (sale: semibold), `monospacedDigit()` | 15 / 20 | `.subheadline` | Cards, Bag rows (sale price in primary text, old price struck through in secondary, plus a yellow percent-off sticker; see DESIGN.md) |
 | Meta | SF Pro | regular | 13 / 18 | `.footnote` | Size range, delivery date, counts |
 | Caption | SF Pro | regular | 12 / 16 | `.caption` | Legal, photo credits |
 

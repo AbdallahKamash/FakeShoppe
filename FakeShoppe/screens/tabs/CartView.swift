@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct CartView: View {
+    @Environment(\.toast) private var toast
     @Environment(ShopStore.self) private var shop
     @EnvironmentObject private var router: Router
     @State private var confirmClear = false
@@ -19,7 +20,7 @@ struct CartView: View {
                 Spacer()
                 if !shop.cart.isEmpty {
                     Button("Clear", role: .destructive) { confirmClear = true }
-                        .font(.nunitoSans(16).weight(.semibold))
+                        .font(.callout.weight(.semibold))
                         .frame(minHeight: 44)
                         // Attached to the button so the popover points at it.
                         .confirmationDialog("Remove everything from your cart?", isPresented: $confirmClear, titleVisibility: .visible) {
@@ -30,16 +31,12 @@ struct CartView: View {
             }
 
             if shop.cart.isEmpty {
-                ContentUnavailableView {
-                    Label("Your cart is empty", systemImage: "cart")
-                } description: {
-                    Text("Items you add to your cart will show up here.")
-                } actions: {
-                    Button("Start Shopping") { router.showTab(.shop) }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Color.brandPrimary)
-                }
-                .frame(maxHeight: .infinity)
+                EmptyStateView(
+                    title: "Your cart is empty",
+                    systemImage: "cart",
+                    message: "Items you add to your cart will show up here.",
+                    actionTitle: "Start Shopping"
+                ) { router.showTab(.shop) }
             } else {
                 List {
                     Section {
@@ -48,7 +45,7 @@ struct CartView: View {
                                 CartRow(item: item, quantity: line.quantity)
                             }
                         }
-                        .listRowBackground(Color.neutralSubtle)
+                        .listRowBackground(Color.surfaceSunken)
                     } footer: {
                         Text("Swipe left on an item to remove it or save it for later.")
                     }
@@ -64,12 +61,12 @@ struct CartView: View {
 
     private var totalLabel: some View {
         Text("Total (\(shop.cartCount) \(shop.cartCount == 1 ? "item" : "items"))")
-            .font(.nunitoSans(16))
+            .font(.callout)
     }
 
     private var totalAmount: some View {
         Text(shop.cartTotal.formatted(.currency(code: "USD")))
-            .font(.raleway(20).bold())
+            .font(.section)
     }
 
     private var checkoutBar: some View {
@@ -88,9 +85,10 @@ struct CartView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .accessibilityElement(children: .combine)
-            LongButton(text: "Checkout") {
-                ToastManager.shared.showComingSoon("Checkout")
+            Button("Checkout") {
+                toast.comingSoon("Checkout")
             }
+            .buttonStyle(.primary)
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
@@ -109,8 +107,8 @@ private struct CartRow: View {
         VStack(alignment: .leading, spacing: 8) {
             ProductRow(
                 item: item,
-                detail: "\(item.priceText) each · Qty \(quantity)",
-                price: (item.price * Double(quantity)).formatted(.currency(code: "USD"))
+                detail: "\(item.currentPrice.formatted(.currency(code: "USD"))) each · Qty \(quantity)",
+                price: (item.currentPrice * Double(quantity)).formatted(.currency(code: "USD"))
             )
             Stepper(
                 "Quantity of \(item.name)",
@@ -131,7 +129,7 @@ private struct CartRow: View {
                 if !shop.isWishlisted(item.id) { shop.toggleWishlist(item.id) }
                 shop.removeFromCart(item.id)
             }
-            .tint(Color.brandPrimary)
+            .tint(Color.brand)
         }
         .contextMenu {
             Button("View Product", systemImage: "eye") { router.push(.product(id: item.id)) }

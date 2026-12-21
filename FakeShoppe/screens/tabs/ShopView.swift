@@ -31,7 +31,7 @@ struct ShopView: View {
                 SectionHeader(title: "New Items") {
                     SideButton(title: "See All", size: 15, destination: "All new items")
                 }
-                ProductScroller(items: Catalog.newItems, cardWidth: 140)
+                ProductScroller(items: Catalog.newItems)
                 SectionHeader(title: "Flash Sale") {
                     CTimer(showIcon: true)
                 }
@@ -42,7 +42,7 @@ struct ShopView: View {
                 ProductScroller(items: Catalog.mostPopular)
                 HStack(spacing: 5) {
                     SideTitle(title: "Just For You", size: 21)
-                    Image(systemName: "star.fill").foregroundStyle(Color.brandPrimary)
+                    Image(systemName: "star.fill").foregroundStyle(Color.brand)
                         .accessibilityHidden(true)
                     Spacer()
                 }
@@ -83,44 +83,16 @@ struct CategoriesGrid: View {
 
     /// Two tiles per row, or one at accessibility text sizes so category names aren't cut off.
     private var columns: [GridItem] {
-        Array(repeating: GridItem(.flexible(), spacing: 12), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
+        Array(repeating: GridItem(.flexible(), spacing: Spacing.md), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
     }
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: 12) {
+        LazyVGrid(columns: columns, spacing: Spacing.lg) {
             ForEach(Catalog.categories.prefix(6), id: \.self) { category in
                 let items = Catalog.items(in: category)
-                Button {
+                CategoryTile(name: category, itemCount: items.count, cover: items.first) {
                     router.search(for: category)
-                } label: {
-                    VStack(spacing: 6) {
-                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6)], spacing: 6) {
-                            ForEach(items.prefix(4)) { item in
-                                ProductImage(item: item, cornerRadius: 6)
-                                    .aspectRatio(1, contentMode: .fit)
-                            }
-                        }
-                        HStack {
-                            Text(category).font(.raleway(17).bold())
-                                .foregroundStyle(Color.primary)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.8)
-                            Spacer()
-                            Text("\(items.count)").font(.raleway(12).bold())
-                                .foregroundStyle(Color.primary)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 2)
-                                .background(RoundedRectangle(cornerRadius: 6).fill(Color.brandSecondary.opacity(0.5)))
-                        }
-                    }
-                    .padding(6)
-                    .background(RoundedRectangle(cornerRadius: 9).fill(Color.invertedPrimary).shadow(color: Color.neutralSubtle, radius: 10))
-                    .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(category), \(items.count) items")
-                .accessibilityAddTraits(.isButton)
                 .accessibilityHint("Shows products in this category")
             }
         }
@@ -149,8 +121,8 @@ struct BannerSlide: View {
             ZStack {
                 ForEach(0..<5) { i in
                     if i == currentIndex {
-                        RoundedRectangle(cornerRadius: 20)
-                            .transition(slideTransition).padding(.horizontal).frame(maxWidth: .infinity).frame(height: 130).foregroundStyle(Color.neutralStrong).overlay {
+                        RoundedRectangle(Radius.xl)
+                            .transition(slideTransition).padding(.horizontal).frame(maxWidth: .infinity).frame(height: 130).foregroundStyle(Color.textSecondary).overlay {
                                 Text(i.description)
                             }
                     }
@@ -164,7 +136,7 @@ struct BannerSlide: View {
                 try? await Task.sleep(for: .seconds(3))
                 guard !Task.isCancelled else { return }
                 showPrevious = false
-                withAnimation(.snappy) {
+                withMotion(.quick) {
                     currentIndex = (currentIndex + 1) % 5
                 }
             }
@@ -177,13 +149,13 @@ struct BannerSlide: View {
                         let threshold = 100.0
                         if v.translation.width > threshold {
                             showPrevious = true
-                            withAnimation(.snappy) {
+                            withMotion(.quick) {
                                 currentIndex = (currentIndex - 1 + 5) % 5
                             }
                         }
                         if v.translation.width < -threshold {
                             showPrevious = false
-                            withAnimation(.bouncy) {
+                            withMotion(.quick) {
                                 currentIndex = (currentIndex + 1) % 5
                             }
                         }
@@ -193,11 +165,11 @@ struct BannerSlide: View {
             HStack(spacing: 0) {
                 ForEach(0..<5) { i in
                     Button {
-                        withAnimation(.bouncy) {
+                        withMotion(.quick) {
                             currentIndex = i
                         }
                     } label: {
-                        Capsule().frame(width: i == currentIndex ? 40 : 10, height: 10).foregroundStyle(i == currentIndex ? Color.brandPrimary : Color.brandSecondary)
+                        Capsule().frame(width: i == currentIndex ? 40 : 10, height: 10).foregroundStyle(i == currentIndex ? Color.brand : Color.brandSoft)
                             // The dot stays small; the tappable area is 44 pt high.
                             .frame(minWidth: 28, minHeight: 44)
                             .contentShape(Rectangle())
@@ -219,12 +191,13 @@ private struct AutoAdvanceKey: Equatable {
 }
 
 struct SearchField: View {
+    @Environment(\.toast) private var toast
     @EnvironmentObject private var router: Router
     @State private var query = ""
 
     var body: some View {
         HStack {
-            TextField("Search", text: $query).font(.raleway(16).weight(.medium))
+            TextField("Search", text: $query).font(.callout.weight(.semibold))
                 .padding(.vertical, 8)
                 .padding(.horizontal, 15)
                 .submitLabel(.search)
@@ -237,7 +210,7 @@ struct SearchField: View {
                 }
             
             Button {
-                ToastManager.shared.showComingSoon("Search by photo")
+                toast.comingSoon("Search by photo")
             } label: {
                 Image(systemName: "camera")
                     .frame(minWidth: 44, minHeight: 44)
@@ -247,8 +220,8 @@ struct SearchField: View {
             .padding(.trailing, 2)
         }
         .background(
-            RoundedRectangle(cornerRadius: 20)
-                .fill(Color.neutralSubtle)
+            RoundedRectangle(Radius.xl)
+                .fill(Color.surfaceSunken)
         )
         .frame(maxWidth: .infinity)
         .padding(.trailing)

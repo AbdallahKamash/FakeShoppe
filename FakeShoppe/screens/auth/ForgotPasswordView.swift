@@ -14,6 +14,7 @@ enum RecoveryMethod {
 }
 
 struct ForgotPasswordView: View {
+    @Environment(\.toast) private var toast
     /// The account to send the recovery link to.
     let email: String
     @State private var selectedMethod: RecoveryMethod = .email
@@ -56,13 +57,13 @@ struct ForgotPasswordView: View {
     var body: some View {
         GeometryReader { gm in
             ZStack(alignment: .top) {
-                BackgroundIslands(count: 3)
+                Color.ground.ignoresSafeArea()
                 VStack {
                     Spacer()
                     Group {
                         if let img = authManager.profileImage {
                             Image(uiImage: img).resizable().scaledToFill()
-                                .foregroundStyle(Color.brandPrimary)
+                                .foregroundStyle(Color.brand)
                                 .frame(width: 105, height: 105).clipShape(Circle())
                             
                         } else {
@@ -76,11 +77,11 @@ struct ForgotPasswordView: View {
                     }
                     
                     Text( "Password Recovery")
-                        .font(.raleway(21).weight(.bold))
+                        .font(.section)
                         .padding(.top, 10)
                     
                     Text(tabText[min(currentPage ?? 0, tabText.count - 1)])
-                        .font(.nunitoSans(19).weight(.light))
+                        .font(.body)
                         .multilineTextAlignment(.center)
                         .padding(.vertical, 20)
                     ScrollView(.horizontal) {
@@ -108,7 +109,7 @@ struct ForgotPasswordView: View {
                             
                             VStack(spacing: 12) {
                                 
-                                Text(email).font(.nunitoSans(16).bold())
+                                Text(email).font(.callout.weight(.semibold))
                             }
                             .frame(width: gm.size.width)
                             .id(1)
@@ -122,7 +123,7 @@ struct ForgotPasswordView: View {
                     VStack(spacing: 16) {
                         if currentPage == 1 {
                             if canResend {
-                                LongButton(text: "Send Again") {
+                                Button("Send Again") {
                                     Task {
                                         do {
                                             isLoading = true
@@ -131,34 +132,36 @@ struct ForgotPasswordView: View {
                                             startResendTimer()
                                         } catch {
                                             isLoading = false
-                                            ToastManager.shared.showToast(message: error.localizedDescription, type: .error)
+                                            toast(error.localizedDescription, type: .error)
                                         }
                                     }
                                 }
+                                .buttonStyle(.primary)
                             } else {
                                 ProgressView("Resend available in \(remainingSeconds)s")
                                     .progressViewStyle(CircularProgressViewStyle())
                             }
                         } else {
-                            LongButton(text: "Next") {
+                            Button("Next") {
                                 Task {
                                     do {
                                         isLoading = true
                                         try await authManager.sendPasswordRecoveryEmail(email: email)
-                                        withAnimation(.snappy) {
+                                        withMotion(.quick) {
                                             currentPage = 1
                                         }
                                         isLoading = false
                                         startResendTimer()
                                     } catch {
                                         isLoading = false
-                                        ToastManager.shared.showToast(message: error.localizedDescription, type: .error)
+                                        toast(error.localizedDescription, type: .error)
                                     }
                                 }
                             }
+                            .buttonStyle(.primary)
                         }
 
-                        LongButton(text: currentPage == 0 ? "Cancel" : "Back to start", fill: false) {
+                        Button(currentPage == 0 ? "Cancel" : "Back to start") {
                             if currentPage == 0 {
                                 // Cancel: back to the password screen this was pushed from.
                                 router.pop()
@@ -166,6 +169,7 @@ struct ForgotPasswordView: View {
                                 router.replaceWith(.start)
                             }
                         }
+                        .buttonStyle(.tertiary)
                     }
                     .padding(.horizontal)
                 }

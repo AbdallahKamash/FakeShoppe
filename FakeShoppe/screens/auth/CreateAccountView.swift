@@ -29,6 +29,7 @@ final class CreateAccountViewModel: ObservableObject {
 }
 
 struct CreateAccountView: View {
+    @Environment(\.toast) private var toast
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
     
@@ -42,34 +43,33 @@ struct CreateAccountView: View {
     
     var body: some View {
             ZStack(alignment: .top) {
-                BackgroundIslands(count: 3)
+                Color.ground.ignoresSafeArea()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         HStack {
                             Text("Create\nAccount")
-                                .font(.raleway(50).bold())
+                                .font(.screenTitle)
                             Spacer()
                             ImagePickerWithCrop(finalImage: $vm.profileImage)
                         }
                         VStack(spacing: 15) {
-                            RoundedTextField(
-                                fieldText: $vm.name,
-                                hintText: "Name",
-                                type: .normal,
-                                contentType: .name,
-                                errorText: $vm.generalError,
-                                focusedField: $focusedField,
+                            FormField(
+                                label: "Name",
+                                text: $vm.name,
+                                kind: .name,
+                                error: $vm.generalError,
+                                focus: $focusedField,
                                 field: .name
                             )
                             .submitLabel(.next)
                             .onSubmit { focusedField = .email }
                             
-                            RoundedTextField(
-                                fieldText: $vm.email,
-                                hintText: "Email",
-                                type: .email,
-                                errorText: $vm.emailError,
-                                focusedField: $focusedField,
+                            FormField(
+                                label: "Email",
+                                text: $vm.email,
+                                kind: .email,
+                                error: $vm.emailError,
+                                focus: $focusedField,
                                 field: .email
                             )
                             .submitLabel(.next)
@@ -78,22 +78,24 @@ struct CreateAccountView: View {
                             }
                             .onSubmit { focusedField = .password }
                             
-                            RoundedTextField(
-                                fieldText: $vm.password,
-                                hintText: "Password",
-                                type: .password,
-                                errorText: $vm.passwordError,
-                                focusedField: $focusedField,
+                            FormField(
+                                label: "Password",
+                                text: $vm.password,
+                                kind: .password(validatesStrength: true),
+                                error: $vm.passwordError,
+                                focus: $focusedField,
                                 field: .password
                             )
                             .submitLabel(.done)
                             .onSubmit { submit() }
                         }
-                        LongButton(text: "Done", fill: true, action: submit)
-                            .disabled(vm.isLoading)
-                        LongButton(text: "Cancel", fill: false) {
+                        Button("Done", action: submit)
+                            .buttonStyle(.primary)
+                            .isLoading(vm.isLoading)
+                        Button("Cancel") {
                             router.pop()
                         }
+                        .buttonStyle(.tertiary)
                         .disabled(vm.isLoading)
                     }
                     .padding(.horizontal)
@@ -109,9 +111,9 @@ struct CreateAccountView: View {
         private func submit() {
         Task {
             vm.resetErrors()
-            if vm.name.isEmpty { focusedField = .name; ToastManager.shared.showToast(message: "Name is required", type: .error); return }
-            if vm.email.isEmpty || !vm.emailError.isEmpty { focusedField = .email; ToastManager.shared.showToast(message: vm.email.isEmpty ? "Email is required" : vm.emailError, type: .error); return }
-            if vm.password.isEmpty || !vm.passwordError.isEmpty { focusedField = .password; ToastManager.shared.showToast(message: vm.password.isEmpty ? "Password is required" : vm.passwordError, type: .error); return }
+            if vm.name.isEmpty { focusedField = .name; toast("Name is required", type: .error); return }
+            if vm.email.isEmpty || !vm.emailError.isEmpty { focusedField = .email; toast(vm.email.isEmpty ? "Email is required" : vm.emailError, type: .error); return }
+            if vm.password.isEmpty || !vm.passwordError.isEmpty { focusedField = .password; toast(vm.password.isEmpty ? "Password is required" : vm.passwordError, type: .error); return }
             
             UIApplication.shared.closeKeyboard()
             vm.isLoading = true
@@ -133,11 +135,11 @@ struct CreateAccountView: View {
                     focusedField = .email
                 }
                 vm.isLoading = false
-                ToastManager.shared.showToast(message: vm.generalError, type: .error)
+                toast(vm.generalError, type: .error)
                 return
             }
             
-            ToastManager.shared.showToast(message: "Account created successfully", type: .success)
+            toast("Account created successfully", type: .success)
             if signedIn {
                 // "Confirm email" is off in Supabase, so there is nothing to verify.
                 router.replaceWith(.welcome)

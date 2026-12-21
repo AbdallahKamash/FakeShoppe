@@ -42,6 +42,7 @@ private enum LoginField: Hashable {
 }
 
 struct LoginView: View {
+    @Environment(\.toast) private var toast
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
     @Environment(\.bgNamespace) private var bgNamespace
@@ -51,37 +52,39 @@ struct LoginView: View {
     
     var body: some View {
         ZStack(alignment: .top) {
-            BackgroundIslands(count: 3)
+            Color.ground.ignoresSafeArea()
             
             // A scroll view keeps the fields reachable above the keyboard;
             // the bottom anchor keeps the form at the bottom when it fits.
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Login")
-                        .font(.raleway(50).bold())
+                        .font(.screenTitle)
                     Text("Welcome Back!")
-                        .font(.nunitoSans(19).weight(.light))
+                        .font(.body)
                         .padding(.top, 4)
                 
-                    RoundedTextField(
-                        fieldText: $vm.email,
-                        hintText: "Email",
-                        type: .email,
-                        errorText: .constant(""),
-                        focusedField: $focusedField,
+                    FormField(
+                        label: "Email",
+                        text: $vm.email,
+                        kind: .email,
+                        error: .constant(""),
+                        focus: $focusedField,
                         field: .email
                     )
                     .submitLabel(.go)
                     .onSubmit(handleSubmit)
                     .onChange(of: vm.email) { _, _ in vm.resetError() }
                                 
-                    LongButton(text: "Next", fill: true) { handleSubmit() }
-                        .disabled(vm.isLoading)
+                    Button("Next") { handleSubmit() }
+                        .buttonStyle(.primary)
+                        .isLoading(vm.isLoading)
                 
-                    LongButton(text: "Cancel", fill: false) {
+                    Button("Cancel") {
                         dismissKeyboard()
                         router.pop()
                     }
+                    .buttonStyle(.tertiary)
                     .disabled(vm.isLoading)
                 }
                 .padding(.horizontal)
@@ -105,7 +108,7 @@ struct LoginView: View {
         dismissKeyboard()
         guard vm.validateEmail() else {
             focusedField = .email
-            ToastManager.shared.showToast(message: vm.errorText, type: .error)
+            toast(vm.errorText, type: .error)
             return
         }
         

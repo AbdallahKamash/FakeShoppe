@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct WelcomeCardView: View {
+    @Environment(\.toast) private var toast
     let text: String
     let i: Int
     @Binding var isLoading: Bool
@@ -16,16 +17,16 @@ struct WelcomeCardView: View {
     
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 30)
+            RoundedRectangle(Radius.band)
                 .fill(Color.clear)
             VStack {
                 Text(text)
                     .font(.title)
                     .multilineTextAlignment(.center)
                     .fontWeight(.semibold)
-                    .foregroundColor(Color.primary)
+                    .foregroundStyle(Color.textPrimary)
                 if i == 3 {
-                    LongButton(text: "Get Started") {
+                    Button("Get Started") {
                         guard !isLoading else { return }
                         isLoading = true
                         Task {
@@ -33,16 +34,17 @@ struct WelcomeCardView: View {
                             do {
                                 try await authManager.updateProfile(userId: authManager.currentProfile.id, name: nil, image: nil, verified: nil, firstTime: false)
                             } catch {
-                                ToastManager.shared.showToast(message: "There was a problem, try again.", type: .error)
+                                toast("There was a problem, try again.", type: .error)
                                 return
                             }
                             if let p = await authManager.fetchProfileByID(authManager.currentProfile.id), !p.firstTime {
                                 router.replaceWith(.homepage)
                             } else {
-                                ToastManager.shared.showToast(message: "There was a problem, try again.", type: .error)
+                                toast("There was a problem, try again.", type: .error)
                             }
                         }
                     }
+                    .buttonStyle(.primary)
                 }
             }
         }
@@ -65,7 +67,7 @@ struct WelcomeView: View {
     var body: some View {
         Group {
             ZStack(alignment: .center) {
-                BackgroundIslands(count: 3)
+                Color.ground.ignoresSafeArea()
                 VStack(spacing: 20) {
                     // Paging Scroll View
                     TabView(selection: $currentPage) {
@@ -85,8 +87,8 @@ struct WelcomeView: View {
                         ForEach(texts.indices, id: \.self) { index in
                             Circle()
                                 .frame(width: 20, height: 20)
-                                .foregroundColor(
-                                    currentPage == index ? Color.brandPrimary : Color.inactiveIndicator
+                                .foregroundStyle(
+                                    currentPage == index ? Color.brand : Color.textSecondary
                                 )
                         }
                     }

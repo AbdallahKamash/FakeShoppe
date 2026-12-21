@@ -8,6 +8,7 @@ import os
 
 /// Account settings, shown as a sheet from the Profile tab.
 struct SettingsView: View {
+    @Environment(\.toast) private var toast
     @EnvironmentObject private var authManager: AuthManager
     @EnvironmentObject private var router: Router
     @Environment(ShopStore.self) private var shop
@@ -36,10 +37,10 @@ struct SettingsView: View {
                         avatar
                         VStack(alignment: .leading, spacing: 2) {
                             Text(profile.name.isEmpty ? "Your account" : profile.name)
-                                .font(.raleway(18).bold())
+                                .font(.headline)
                             if !profile.email.isEmpty {
                                 Text(profile.email)
-                                    .font(.nunitoSans(14))
+                                    .font(.footnote)
                                     .foregroundStyle(.secondary)
                                     .textSelection(.enabled)
                             }
@@ -51,7 +52,7 @@ struct SettingsView: View {
                     LabeledContent("Email verified") {
                         Label(profile.verified ? "Yes" : "No",
                               systemImage: profile.verified ? "checkmark.seal.fill" : "exclamationmark.circle")
-                            .foregroundStyle(profile.verified ? Color.statusSuccess : Color.secondary)
+                            .foregroundStyle(profile.verified ? Color.success : Color.secondary)
                     }
                 }
 
@@ -94,7 +95,7 @@ struct SettingsView: View {
                     ProgressView()
                         .controlSize(.large)
                         .padding(24)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                        .background(.regularMaterial, in: RoundedRectangle(Radius.lg))
                 }
             }
             .confirmationDialog("Sign out of FakeShoppe?", isPresented: $confirmSignOut, titleVisibility: .visible) {
@@ -150,7 +151,7 @@ struct SettingsView: View {
             do {
                 try await authManager.deleteAccount()
                 leave()
-                ToastManager.shared.showToast(message: "Your account was deleted.", type: .success)
+                toast("Your account was deleted.", type: .success)
             } catch {
                 isWorking = false
                 Logger.auth.error("Deleting the account failed: \(String(describing: error), privacy: .public)")
