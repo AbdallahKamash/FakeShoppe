@@ -23,6 +23,11 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 | `20261221100300_avatars_bucket.sql` | Private `avatars` bucket; each user reads and writes only `<their id>/avatar.jpg` | No |
 | `20261221110000_catalog_tables.sql` | `categories`, `products`, `product_images`, `product_variants`; read by anyone, written only by the service role | No |
 | `20261221110100_merchandising.sql` | `collections` and `promotions` behind the shop's rails and flash sale; `product_prices` view | No |
+| `20261221120000_bag_and_wishlist.sql` | `bag_items` and `wishlist_items`, own rows only | No |
+| `20261221120100_orders.sql` | `orders` and `order_items` (read own, never written directly) and `promo_codes` | No |
+| `20261221120200_place_order.sql` | `place_order(address, promo_code)`: prices, stock, promo, shipping and the order in one transaction | No |
+| `20261221120300_order_progression.sql` | A `pg_cron` job moves demo orders to delivered over 15 minutes | No |
+| `20261221120400_harden_delete_user.sql` | `delete_user()` also clears the bag, wishlist and order addresses | No |
 
 ## Seed
 
@@ -32,6 +37,18 @@ in step: `python3 scripts/generate_seed.py && git diff --exit-code supabase/seed
 reads the same JSON, so the two catalogs can't drift apart. Product photos aren't
 in the seed yet (the licensed stock from `docs/redesign/imagery.md` isn't
 downloaded); the app shows category symbols until they are.
+
+## Accepted advisor warnings
+
+The security advisor flags two `SECURITY DEFINER` functions that signed-in users
+can call. Both are deliberate:
+
+- `delete_user()` must delete from `auth.users`, which needs the owner's rights.
+- `place_order()` must write orders, which clients can't, so an order's prices
+  always come from the catalog and never from the app.
+
+Both act only on `auth.uid()`, take no user id, set `search_path = ''` and use
+schema-qualified names. `anon` can't call either.
 
 ## Local stack
 
