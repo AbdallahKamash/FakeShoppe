@@ -259,6 +259,28 @@ struct AuthFlowTests {
         #expect(String(data: nameOnly, encoding: .utf8) == #"{"name":"Ada"}"#)
     }
 
+    @Test("Removing the photo sends avatar_path: null and forgets it on the device")
+    func removePhoto() async throws {
+        let directory = URL.temporaryDirectory.appending(path: "RemovePhoto-\(UUID().uuidString)")
+        let rows = InMemoryProfileService()
+        let avatars = InMemoryAvatarService()
+        let store = ProfileStore(service: rows, avatars: avatars, directory: directory, legacyDefaults: nil)
+        let user = AuthUser(id: "u1", email: "ada@example.com", isEmailConfirmed: true, name: "Ada")
+        rows.mirror(user)
+        try await store.load(for: user)
+        let jpeg = try #require(AvatarImage.jpegData(from: TestPhotos.image(width: 40, height: 40)))
+        try await store.setPhoto(jpeg)
+        #expect(store.profile.avatarPath != nil)
+
+        try await store.removePhoto()
+        #expect(store.profile.avatarPath == nil)
+        #expect(store.image == nil)
+        #expect(rows.rows["u1"]?.avatarPath == nil)
+        let body = try #require(rows.sentUpdates.last)
+        let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
+        #expect(json["avatar_path"] is NSNull)
+    }
+
     @Test("Avatars are scaled to fit 512 px and never scaled up")
     func avatarResize() throws {
         let wide = try #require(AvatarImage.jpegData(from: TestPhotos.image(width: 3000, height: 1500)).flatMap(UIImage.init(data:)))

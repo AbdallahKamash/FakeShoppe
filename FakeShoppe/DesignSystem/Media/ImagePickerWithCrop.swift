@@ -12,6 +12,8 @@ import TOCropViewController
 struct ImagePickerWithCrop: View {
     @State private var selectedItem: PhotosPickerItem?
     @Binding var finalImage: UIImage?
+    /// The circle's diameter.
+    var size: CGFloat = 100
     @State private var imageToCropWrapper: CropImageWrapper?
     @State private var showPhotosPicker: Bool = false
     @State private var showEditSheet: Bool = false
@@ -30,12 +32,12 @@ struct ImagePickerWithCrop: View {
                 if let img = finalImage {
                     // scaledToFill keeps the photo's proportions instead of stretching it.
                     Image(uiImage: img).resizable().scaledToFill()
-                        .frame(width: 100, height: 100).clipShape(Circle())
-                
+                        .frame(width: size, height: size).clipShape(Circle())
+
                 } else {
                     Circle()
                         .foregroundStyle(.thinMaterial)
-                        .frame(width: 100, height: 100).overlay{
+                        .frame(width: size, height: size).overlay{
                             Image(systemName: "camera.fill").font(.title)
                                 .foregroundStyle(Color.primary)
                         }

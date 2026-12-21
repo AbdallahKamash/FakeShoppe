@@ -65,6 +65,7 @@ final class InMemoryAuthService: AuthService {
     }
 
     func signUp(email: String, password: String, name: String) async throws -> SignUpResult {
+        try failIfAsked()
         guard accounts[email] == nil else { throw AuthFailure.emailInUse }
         guard Validation.isStrongPassword(password) else { throw AuthFailure.weakPassword }
         let user = AuthUser(id: UUID().uuidString, email: email,

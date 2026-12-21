@@ -19,6 +19,9 @@ struct SettingsView: View {
     @State private var confirmDelete = false
     @State private var confirmClearHistory = false
     @State private var model = SettingsModel()
+    /// The photo in the picker; changing it uploads or removes it.
+    @State private var photo: UIImage?
+    @State private var isSavingPhoto = false
 
     private var isWorking: Bool { model.state.isLoading }
 
@@ -36,7 +39,9 @@ struct SettingsView: View {
             Form {
                 Section {
                     HStack(spacing: 14) {
-                        avatar
+                        ImagePickerWithCrop(finalImage: $photo, size: 56)
+                            .overlay { if isSavingPhoto { ProgressView() } }
+                            .disabled(isSavingPhoto)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(profile.name.isEmpty ? "Your account" : profile.name)
                                 .font(.headline)
@@ -47,9 +52,9 @@ struct SettingsView: View {
                                     .textSelection(.enabled)
                             }
                         }
+                        .accessibilityElement(children: .combine)
                     }
                     .padding(.vertical, 4)
-                    .accessibilityElement(children: .combine)
 
                     LabeledContent("Email verified") {
                         Label(profile.verified ? "Yes" : "No",
@@ -87,6 +92,8 @@ struct SettingsView: View {
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear { photo = profileStore.image }
+            .onChange(of: photo) { _, newPhoto in savePhoto(newPhoto) }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
@@ -123,17 +130,25 @@ struct SettingsView: View {
     }
 
     @ViewBuilder
-    private var avatar: some View {
-        Group {
-            if let image = profileStore.image {
-                Image(uiImage: image).resizable().scaledToFill()
-            } else {
-                Image(.artist21).resizable().scaledToFill()
+    /// Uploads a new photo or removes it, then shows what the server has.
+    private func savePhoto(_ newPhoto: UIImage?) {
+        guard newPhoto !== profileStore.image else { return }
+        isSavingPhoto = true
+        Task {
+            defer {
+                isSavingPhoto = false
+                photo = profileStore.image
+            }
+            do {
+                if let jpeg = AvatarImage.jpegData(from: newPhoto) {
+                    try await profileStore.setPhoto(jpeg)
+                } else {
+                    try await profileStore.removePhoto()
+                }
+            } catch {
+                toast(AppError(error, log: .profile).message, type: .error)
             }
         }
-        .frame(width: 56, height: 56)
-        .clipShape(Circle())
-        .accessibilityHidden(true)
     }
 
     private func signOut() {

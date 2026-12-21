@@ -123,7 +123,35 @@ struct ScreenModelTests {
         model.name = "Ada"; model.email = "ada@example.com"; model.password = strong
         #expect(await model.submit(using: flows) == nil)
         #expect(model.fieldToFix == .email)
-        #expect(model.state.errorMessage == AuthFailure.emailInUse.localizedDescription)
+        #expect(model.emailError == AuthFailure.emailInUse.localizedDescription)
+        // Nothing typed is lost.
+        #expect(model.name == "Ada" && model.password == strong)
+    }
+
+    @Test("Each empty or bad field gets its own error, and the first one is focused")
+    func createAccountFieldErrors() async {
+        let (session, _, flows) = await makeStores()
+        let model = CreateAccountViewModel()
+        model.email = "ada@"; model.password = "short"
+        #expect(await model.submit(using: flows) == nil)
+        #expect(model.fieldToFix == .name)
+        #expect(model.nameError == "Enter your name.")
+        #expect(model.emailError == Validation.invalidEmailMessage)
+        #expect(model.passwordError == Validation.weakPasswordMessage)
+        #expect(session.currentUser == nil)
+        model.name = "Ada"
+        #expect(model.nameError.isEmpty)
+    }
+
+    @Test("A network failure is shown for the whole form and keeps the input")
+    func createAccountOffline() async {
+        let (_, _, flows) = await makeStores()
+        auth.nextError = URLError(.notConnectedToInternet)
+        let model = CreateAccountViewModel()
+        model.name = "Ada"; model.email = "ada@example.com"; model.password = strong
+        #expect(await model.submit(using: flows) == nil)
+        #expect(model.formError != nil)
+        #expect(model.email == "ada@example.com")
     }
 
     @Test("A new account goes to Verify Email, or straight in when confirmation is off", arguments: [true, false])

@@ -14,8 +14,10 @@ nonisolated struct ProfileChanges: Encodable, Equatable, Sendable {
     var avatarPath: String?
     /// Sends `image: null`, removing a base64 photo once it has been moved to Storage.
     var clearsLegacyImage = false
+    /// Sends `avatar_path: null`, after the photo is removed from Storage.
+    var clearsAvatar = false
 
-    var isEmpty: Bool { name == nil && firstTime == nil && avatarPath == nil && !clearsLegacyImage }
+    var isEmpty: Bool { name == nil && firstTime == nil && avatarPath == nil && !clearsLegacyImage && !clearsAvatar }
 
     enum CodingKeys: String, CodingKey {
         case name, firstTime, image
@@ -26,7 +28,11 @@ nonisolated struct ProfileChanges: Encodable, Equatable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(firstTime, forKey: .firstTime)
-        try container.encodeIfPresent(avatarPath, forKey: .avatarPath)
+        if clearsAvatar {
+            try container.encodeNil(forKey: .avatarPath)
+        } else {
+            try container.encodeIfPresent(avatarPath, forKey: .avatarPath)
+        }
         if clearsLegacyImage {
             try container.encodeNil(forKey: .image)
         }
@@ -39,7 +45,7 @@ extension Profile {
         Profile(id: id,
                 name: changes.name ?? name,
                 email: email,
-                avatarPath: changes.avatarPath ?? avatarPath,
+                avatarPath: changes.clearsAvatar ? nil : (changes.avatarPath ?? avatarPath),
                 firstTime: changes.firstTime ?? firstTime,
                 verified: verified)
     }

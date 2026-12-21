@@ -134,6 +134,16 @@ final class ProfileStore {
         photoCacheFile(for: id).save(CachedPhoto(version: nil, jpeg: jpeg))
     }
 
+    /// Removes the photo from Storage, then from the profile and the device.
+    func removePhoto() async throws {
+        let id = profile.id
+        guard !id.isEmpty else { return }
+        try await avatars.removePhoto(forUser: id)
+        try await update(ProfileChanges(clearsAvatar: true))
+        photoCacheFile(for: id).remove()
+        image = nil
+    }
+
     func clear() {
         profile = .empty
         image = nil

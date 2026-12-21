@@ -2,106 +2,75 @@
 //  CreateAccountView.swift
 //  FakeShoppe
 //
-//  Created by Abdallah Kamash on 3/12/2025.
-//
+
 import SwiftUI
 
+/// Sign-up on one screen: name, email and password (step 5.5). The photo is added
+/// later, in Settings.
 struct CreateAccountView: View {
-    @Environment(\.toast) private var toast
-    @Environment(Router.self) var router
+    @Environment(Router.self) private var router
     @Environment(AuthCoordinator.self) private var auth
-    
-    @State private var vm = CreateAccountViewModel()
-    
-    @FocusState private var focusedField: CreateAccountViewModel.Field?
-    
+
+    @State private var model = CreateAccountViewModel()
+    @FocusState private var focus: CreateAccountViewModel.Field?
+
     var body: some View {
-            ZStack(alignment: .top) {
-                Color.ground.ignoresSafeArea()
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
-                        HStack {
-                            Text("Create\nAccount")
-                                .font(.screenTitle)
-                            Spacer()
-                            ImagePickerWithCrop(finalImage: $vm.profileImage)
-                        }
-                        VStack(spacing: 15) {
-                            FormField(
-                                label: "Name",
-                                text: $vm.name,
-                                kind: .name,
-                                error: .constant(""),
-                                focus: $focusedField,
-                                field: .name
-                            )
-                            .submitLabel(.next)
-                            .onSubmit { focusedField = .email }
-                            
-                            FormField(
-                                label: "Email",
-                                text: $vm.email,
-                                kind: .email,
-                                error: $vm.emailError,
-                                focus: $focusedField,
-                                field: .email
-                            )
-                            .submitLabel(.next)
-                            .onChange(of: vm.email) { _, _ in
-                                vm.resetErrors()
-                            }
-                            .onSubmit { focusedField = .password }
-                            
-                            FormField(
-                                label: "Password",
-                                text: $vm.password,
-                                kind: .password(validatesStrength: true),
-                                error: $vm.passwordError,
-                                focus: $focusedField,
-                                field: .password
-                            )
-                            .submitLabel(.done)
-                            .onSubmit { submit() }
-                        }
-                        Button("Done", action: submit)
-                            .buttonStyle(.primary)
-                            .isLoading(vm.state.isLoading)
-                        Button("Cancel") {
-                            router.pop()
-                        }
-                        .buttonStyle(.tertiary)
-                        .disabled(vm.state.isLoading)
-                    }
-                    .padding(.horizontal)
+        AuthScaffold(title: "Create your account",
+                     subtitle: "Takes a minute. Your bag follows you to any device.") {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                FormField(label: "Name", text: $model.name, kind: .name, characterLimit: 50,
+                          error: $model.nameError, focus: $focus, field: .name)
+                    .submitLabel(.next)
+                    .onSubmit { focus = .email }
+
+                FormField(label: "Email", text: $model.email, kind: .email,
+                          error: $model.emailError, focus: $focus, field: .email)
+                    .submitLabel(.next)
+                    .onSubmit { focus = .password }
+
+                FormField(label: "Password", text: $model.password, kind: .password(validatesStrength: true),
+                          error: $model.passwordError, focus: $focus, field: .password)
+                    .submitLabel(.join)
+                    .onSubmit(submit)
+
+                if let formError = model.formError {
+                    FormErrorText(message: formError)
                 }
-                .scrollIndicators(.hidden)
-                .defaultScrollAnchor(.bottom)
-                .scrollDismissesKeyboard(.interactively)
-            if vm.state.isLoading {
-                ProgressInWorkView(val: true)
+
+                Button("Create account", action: submit)
+                    .buttonStyle(.primary)
+                    .isLoading(model.isLoading)
+                    .padding(.top, Spacing.sm)
+
+                HStack(spacing: Spacing.xs) {
+                    Text("Already have one?").foregroundStyle(Color.textSecondary)
+                    Button("Sign in") { router.push(.signIn) }
+                        .fontWeight(.semibold)
+                }
+                .font(.subheadline)
+                .frame(maxWidth: .infinity, minHeight: 44)
             }
         }
+        .onAppear { if model.name.isEmpty { focus = .name } }
     }
 
     private func submit() {
-        focusedField = nil
         Task {
-            switch await vm.submit(using: auth) {
+            switch await model.submit(using: auth) {
             case .signedIn:
-                toast("Account created successfully", type: .success)
-                // "Confirm email" is off in Supabase, so there is nothing to verify.
+                focus = nil
+                // "Confirm email" is off in this Supabase project, so there is nothing to verify.
                 router.replaceWith(.welcome)
             case .mustConfirmEmail:
-                toast("Account created successfully", type: .success)
+                focus = nil
                 router.showOnTopOfRoot(.verifyEmail)
             case nil:
-                focusedField = vm.fieldToFix
-                toast.failure(vm.state)
+                focus = model.fieldToFix
             }
         }
     }
 }
 
 #Preview {
-    CreateAccountView().previewEnvironment()
+    NavigationStack { CreateAccountView() }.previewEnvironment()
 }

@@ -50,6 +50,7 @@ final class InMemoryProfileService: ProfileService {
         guard var row = rows[id] else { return }
         if let name = changes.name { row.name = name }
         if let avatarPath = changes.avatarPath { row.avatarPath = avatarPath }
+        if changes.clearsAvatar { row.avatarPath = nil }
         if changes.clearsLegacyImage { row.image = nil }
         row.updatedAt = Date.now.formatted(.iso8601) + "-\(sentUpdates.count)"
         if let firstTime = changes.firstTime { row.firstTime = firstTime }
