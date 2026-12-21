@@ -1,6 +1,6 @@
 # Phase 3 gate — Architecture & Swift 6 modernization
 
-**Status:** in progress. Branch `redesign/phase-03-architecture`. This record is filled in as steps land, and closed at 3.17.
+**Status:** gate passed on 2026-12-21, at `2722803` on branch `redesign/phase-03-architecture`. Not yet merged to main.
 
 ## Steps done
 
@@ -15,6 +15,13 @@
 | 3.9 No singletons in Features | `9b9bd00` | Unit tests (64) |
 | 3.10 Typed, Codable navigation path | `d056764` | Unit tests (69) and UI tests (4) |
 | 3.11 Screen models with ViewState | `b518198` | Unit tests (90) and UI tests (4) |
+| 3.12 Deprecated API | `b122f37` | Unit tests (90) and UI tests (4); no deprecation warnings |
+| 3.13 AppError and logger categories | `39eaa4c` | Unit tests (96) |
+| 3.14 App data in files, not UserDefaults | `70794a6` | Unit tests (100), including migration tests, and UI tests (4) |
+| 3.15 Catalog injected into ShopStore | `13b52bc` | Unit tests (100); the store tests use their own fixture |
+| 3.16 xcconfig files and an offline Demo configuration | `c916804` | Each configuration's resolved settings, plus an offline Demo sign-up on the 17e |
+| Release build fix | `56aff8b` | The Release build had been failing since before Phase 3 (Debug-only preview helper) |
+| 3.17 Review fixes | `2722803` | Full suite 103/103 |
 
 Findings A (an update cleared the photo) and B (booleans sent as strings) are fixed and covered by tests, **against the in-memory fake only**. They have not been checked against the live Supabase project.
 
@@ -25,3 +32,33 @@ Findings A (an update cleared the photo) and B (booleans sent as strings) are fi
 - **Per-tab typed paths → Phase 6.1.** 3.10 made the single path a `[Route]` (Codable), but kept one stack. The plan's `[AuthRoute]`, `[ShopRoute]` and so on arrive with the per-tab stacks.
 - **Phase 5.8 was done early in 3.10.** Marked in the plan.
 - **Resend countdowns stay in Verify Email and Forgot Password.** They are screen timing, not business logic, and the two copies go when Phase 5 rebuilds both screens.
+
+## Gate checks (3.17)
+
+| Check | Result |
+|---|---|
+| Swift 6, zero warnings | Pass. A clean Debug build-for-testing, the Release build and the Demo build all have zero compiler warnings. |
+| Tests | Pass. The full suite is 103/103: 99 unit tests and 4 UI tests, run once on the iPhone 17e with parallel testing off. The plan's "41 existing tests" all still run, with a number of new ones added. |
+| No `do`/`catch` in views | Pass. Nothing matches in `*View.swift` or `App/`. |
+| swiftui-pro review, no high findings | Pass after fixes, **but the review was partial** (see below). |
+
+### The swiftui-pro review: what it covered
+
+Phase 3 changed architecture, not visual design, so the review applied the **data-flow, navigation, Swift and hygiene** references. It checked the Phase 3 files by reading them and the whole app by searching for each rule. The design, views, accessibility, localization, performance and resizability references were **not** applied. They belong to the screen redesigns in Phases 5 to 10 and the audit in Phase 12.
+
+Fixed in `2722803`:
+- **High:** `Router` and `ToastManager` were owned by the `App`, so every window shared them (iPad, and iPhone Duo's inner display). Each window now owns its own.
+- **Medium:** a `Binding(get:set:)` built inside Settings' view for its alert.
+- **Medium:** a non-private `@State` in Forgot Password.
+- **Low:** `String(format:)` in CTimer; force unwraps in DebugLaunch.
+
+Left open, each with an owner:
+- `CartRow`'s custom quantity binding → Phase 9 (the Bag redesign).
+- `ForEach(texts.indices, id: \.self)` on Welcome, over a fixed array → Phase 5.13 (Welcome rebuild).
+- The Supabase publishable key is committed in `Config/Shared.xcconfig`. It's meant to ship in the app and row-level security protects the data, so this is not a secret. Phase 4 reviews the RLS policies.
+
+## Not verified
+
+- Findings A and B are checked against the in-memory fake only, not the live Supabase project.
+- The move from UserDefaults to files is unit-tested, but hasn't been run on an install that has real old data. Every run here used `-DebugScreen` or Demo, which skip the move, because a live launch reaches the real project.
+- The live service's new error mapping (rate limits on resend and reset, `URLError` passing through) is compiled but not exercised. The fakes stand in for Supabase.
