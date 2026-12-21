@@ -63,7 +63,7 @@ The only fake part is payment, and it says so plainly.
 
 **Works today**
 - Email + password accounts with email confirmation (6-digit code or link) and password recovery by email link.
-- A demo catalog of about 60 items in 8 categories (Shirts, Pants, Hoodies, Shoes, Bags, Watches, Hats, Accessories). The data is hard-coded and the pictures are SF Symbols.
+- A demo catalog of 95 items in 8 categories (Shirts, Pants, Hoodies, Shoes, Bags, Watches, Hats, Accessories). The data is hard-coded and the pictures are SF Symbols.
 - A device-only cart, wishlist and recently viewed list.
 - Settings with sign-out and account deletion.
 
@@ -92,7 +92,7 @@ The only fake part is payment, and it says so plainly.
 
 ## Evidence on Hand
 
-- **Catalog:** `FakeShoppe/FakeData.swift`, about 60 items with names, prices and categories. The `imageUrl` values point at `example.com` and don't resolve.
+- **Catalog:** `FakeShoppe/FakeData.swift`, 95 items with names, prices and categories. The `imageUrl` values point at `example.com` and don't resolve.
 - **Product photos:** none yet. They will come from **licensed stock** under a commercial-use license (for example Unsplash), credited in About (confirmed 2026-12-21; the sourcing list is step 1.13).
 - **"Before" screenshots:** every screen, in `docs/redesign/before/`.
 - **Email template:** `docs/email-templates/confirm-signup.html`.
