@@ -31,7 +31,7 @@ struct HomepageView: View {
             // VoiceOver reads "Bag, 3 items" rather than a bare number.
             .accessibilityValue(CartBadge.accessibilityValue(count: shop.cartCount))
 
-            Tab("Profile", systemImage: "person.crop.circle", value: HomeTab.profile) {
+            Tab("Account", systemImage: "person.crop.circle", value: HomeTab.profile) {
                 stack(for: .profile) { ProfileView() }
             }
 
@@ -92,6 +92,14 @@ private struct TabStack<Content: View>: View {
         case .orders: OrdersView()
         case .order(let id): OrderDetailView(orderID: id)
         case .addresses: AddressesView()
+        case .toReview: ToReviewView()
+        case .editProfile: EditProfileView()
+        case .payment: PaymentInfoView()
+        case .notifications: NotificationSettingsView()
+        case .appearance: AppearanceView()
+        case .help: HelpView()
+        case .legal(let text): LegalTextView(text: text)
+        case .licenses: LicensesView()
         case .settings:
             SettingsView()
         case .photoCredits:

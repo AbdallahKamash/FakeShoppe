@@ -14,10 +14,4 @@ struct ShowToastAction {
     func callAsFunction(_ message: String, type: ToastType = .info, action: ToastAction? = nil) {
         manager?.show(message, type: type, action: action)
     }
-
-    /// Feedback for controls whose feature isn't built yet. Every caller is
-    /// scheduled for removal (docs/redesign/inventory.md).
-    func comingSoon(_ feature: String) {
-        callAsFunction("\(feature) is coming soon.")
-    }
 }

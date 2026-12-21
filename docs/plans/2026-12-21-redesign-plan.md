@@ -999,67 +999,82 @@ Record each step's state, its failure states and its exits.
 - Then lists: Orders, Addresses, Payment (demo), Notifications, Appearance, Help, About and Sign out.
 - Replaces `TopBar`, `CircleButton`s and the capsule row (`ProfileView.swift:92-109, 263-275`).
 - *Skill:* `settings-page-design`, `swiftui-app-design:screen` · *Done when:* no "coming soon" remains on Account.
+- ✅ **Done.** The tab is now called Account. "To Pay" became "Preparing": orders are paid when placed.
 
 10.2 **Fix the avatar loading flicker.**
 - `PFP` starts with `isLoading = true` and fetches on every appear (`ProfileView.swift:113, 138-146`).
 - Replace it with a `ProfileStore.avatar` loaded once through the cached loader, showing initials, not a stock artist photo (`artist21`), while loading or when there's no photo.
 - *Done when:* no spinner shows on tab switches, and `artist21` is deleted.
+- ✅ **Done.** `Avatar` shows the photo or initials; `PFP` and `artist21` are gone.
 
 10.3 **Orders list.**
 - Grouped by status, with `OrderCard` (thumbnails, number, date, total, status pill) and pull to refresh.
 - Realtime updates via a Supabase Realtime channel on `orders` (own rows).
 - *Done when:* a status change from the 4.13 job appears live.
+- ⏳ **Built** in `OrderStore` and `OrdersView`: reloads on every Realtime change. Only checked against the fake service; a live status change on the real server is still to be seen.
 
 10.4 **Order detail.**
 - A status timeline (placed → delivered with timestamps), items, address, delivery and payment summary, "Buy again" (adds the items to the bag) and "Get help".
 - *Done when:* a deep link to `/orders/<id>` opens it (6.6).
+- ✅ **Done.** Migration 20261222110000 adds `order_events` for the dates (local only for now).
 
 10.5 **"To Review" → write a review.**
 - For delivered items: a star rating plus optional text, saved to `product_reviews` (own-row insert, one per order item).
 - *Done when:* the review appears on the product page (8.10).
+- ⏳ **Built.** The rules are tested in the database; the whole path from the app against the real server is still to be tried.
 
 10.6 **Edit profile.**
 - Name, photo (choose, crop or remove; keep TOCropViewController's circular crop) and email change (Supabase `update(user: email)` with re-verification).
 - The password change asks for the current password via reauthentication.
 - *Done when:* each change shows a confirmation and handles errors inline.
+- ⏳ **Built.** Changing the email or password against the real server wasn't tried.
 
 10.7 **Saved addresses screen.**
 - Add, edit, delete and set default (the `addresses` table from 9.8), with swipe to delete and an undo toast.
 - *Done when:* checkout uses the default.
+- ✅ **Done.**
 
 10.8 **Notifications settings.**
 - Toggles for order updates, sale alerts and back-in-stock, saved to the profile. It shows the system permission state, with a "Turn on in Settings" deep link if denied.
 - *Skill:* `notification-ux-design` · *Done when:* the toggles reflect the real system state.
+- ⏳ **Built.** `notification_preferences` (migration 20261222120000, local only for now). Nothing is sent until push exists (11.3).
 
 10.9 **Appearance.**
 - System, Light or Dark (`preferredColorScheme`), stored in preferences.
 - An optional alternate app icon (`setAlternateIconName`) if the direction supplies one.
 - *Done when:* the choice survives relaunch.
+- ✅ **Done.** No alternate icon: the direction doesn't have one.
 
 10.10 **Help & About.**
 - An FAQ (static), a "Contact us" `mailto:`, the privacy policy and terms (hosted pages, 6.5 domain), open-source licenses (supabase-swift, TOCropViewController), the app version, and "Built by Abdallah Kamash" with your portfolio link. 🔑 Wording.
 - *Done when:* every row opens something real.
+- ⏳ **Built.** Policies are in the app until there is a domain (6.5); the contact address is a placeholder. The owner checks the wording and adds a portfolio link.
 
 10.11 **Sign out.**
 - Keep the confirmation dialog (`SettingsView.swift:100-104`).
 - Because the bag and wishlist now live on the server (4.10), signing out clears only the local cache. Update the dialog copy: "Your bag is saved to your account".
 - *Done when:* signing back in restores the bag.
+- ✅ **Done.** Warns when bag changes haven't reached the account yet.
 
 10.12 **Delete account.**
 - Keep the confirmation, add a typed "DELETE" for safety, show what gets removed (profile, photo, bag, wishlist, order history anonymised), and call the hardened `delete_user` (4.14).
 - *Skill:* `ios-app-review-prep` (guideline 5.1.1(v)) · *Done when:* the account and all related data are gone (verified in the database).
+- ✅ **Done.** `account_test.sql` checks that everything personal is gone.
 
 10.13 **Data export (privacy).**
 - "Download my data" builds a JSON of the profile, orders, addresses and reviews and offers it via `ShareLink`.
 - *Skill:* `privacy-by-design` · *Done when:* the export opens in Files.
+- ✅ **Done.** Fails out loud rather than leaving a part out.
 
 10.14 **Account accessibility and copy pass.**
 - Every row is a `NavigationLink` or `Button` with a label. Status counts are read as values. Copy is clarified ("To Receive", not "To Recieve", and so on).
 - *Skill:* `impeccable clarify`, `accessibility-audit-ux` · *Done when:* there are zero unlabeled controls.
+- ⏳ **Built** (labels and values). A VoiceOver walk is still to do.
 
 10.15 **Tests.**
 - Orders model (realtime merge), review submission rules, address CRUD, the sign-out cache clear, and a UI test for delete account against the fake service.
 - *Done when:* green.
+- ✅ **Done.** `AccountTests`, `CheckoutTests` (orders, addresses) and UI test `testAccountAndDeleteAccount`.
 
 10.16 **Phase gate.**
 - `settings-page-design` review and an impeccable critique of Account, Orders and Order detail.

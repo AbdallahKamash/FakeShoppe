@@ -121,9 +121,9 @@ final class InMemoryOrderService: OrderService {
                 continuation.yield()
             }
         }
-        continuation.onTermination = { _ in
+        continuation.onTermination = { [weak self] _ in
             clock.cancel()
-            Task { @MainActor [weak self] in self?.listeners[id] = nil }
+            Task { @MainActor in self?.listeners[id] = nil }
         }
         return stream
     }

@@ -107,6 +107,19 @@ final class SessionStore {
         try await service.updatePassword(password)
     }
 
+    func updateEmail(_ email: String) async throws {
+        try await service.updateEmail(email)
+    }
+
+    /// Changes the password after checking the current one, so someone holding an
+    /// unlocked phone can't take the account.
+    /// - Throws: `AuthFailure.wrongCredentials` if `current` is wrong.
+    func changePassword(from current: String, to new: String) async throws {
+        guard let email = currentUser?.email else { throw AuthFailure.sessionEnded }
+        authState = .authenticated(try await service.signIn(email: email, password: current))
+        try await service.updatePassword(new)
+    }
+
     func resendConfirmation(to email: String) async throws {
         try await service.resendConfirmation(to: email)
     }

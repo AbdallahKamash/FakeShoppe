@@ -108,6 +108,12 @@ final class SupabaseAuthService: AuthService {
         }
     }
 
+    func updateEmail(_ email: String) async throws {
+        try await mappingAuthErrors {
+            _ = try await client.auth.update(user: UserAttributes(email: email), redirectTo: DeepLink.signupRedirect)
+        }
+    }
+
     func resendConfirmation(to email: String) async throws {
         try await mappingAuthErrors {
             try await client.auth.resend(email: email, type: .signup, emailRedirectTo: DeepLink.signupRedirect)

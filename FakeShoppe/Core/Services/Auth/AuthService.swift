@@ -33,6 +33,8 @@ protocol AuthService: AnyObject {
     func openSession(from url: URL) async throws -> AuthUser
     func signOut() async throws
     func updatePassword(_ password: String) async throws
+    /// Asks for a new email. It only changes once the link sent to it is opened.
+    func updateEmail(_ email: String) async throws
     func resendConfirmation(to email: String) async throws
     func sendPasswordReset(to email: String) async throws
     /// Permanently deletes the signed-in account (the `delete_user` database function).

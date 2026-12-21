@@ -198,6 +198,33 @@ final class FakeShoppeUITests: XCTestCase {
         XCTAssertTrue(app.textFields["Email"].waitForExistence(timeout: 5), "Sign in did not open")
     }
 
+    /// Account → every row opens a screen → deleting asks for a typed word, then leads to Start.
+    @MainActor
+    func testAccountAndDeleteAccount() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-DebugScreen", "profile"]
+        app.launch()
+
+        XCTAssertTrue(app.navigationBars["Account"].waitForExistence(timeout: 10), "Account did not open")
+        for (row, title) in [("Addresses", "Addresses"), ("Notifications", "Notifications"), ("Appearance", "Appearance"),
+                             ("Help & About", "Help & About"), ("Privacy & Data", "Privacy & Data")] {
+            let button = app.buttons[row]
+            for _ in 0..<4 where !button.isHittable { app.swipeUp() }
+            button.tap()
+            XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 5), "\(row) did not open")
+            if row != "Privacy & Data" { app.navigationBars[title].buttons.firstMatch.tap() }
+        }
+        app.buttons["Delete Account"].tap()
+        let delete = app.buttons["Delete My Account"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 5))
+        XCTAssertFalse(delete.isEnabled, "The account could be deleted without typing DELETE")
+        let field = app.textFields["Type DELETE to confirm"]
+        field.tap()
+        field.typeText("DELETE")
+        delete.tap()
+        XCTAssertTrue(app.buttons["Create account"].waitForExistence(timeout: 5), "Deleting did not lead to Start")
+    }
+
     /// Start → Sign in.
     @MainActor
     func testStartToSignIn() throws {

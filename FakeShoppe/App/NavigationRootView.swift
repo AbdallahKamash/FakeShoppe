@@ -27,6 +27,7 @@ struct NavigationRootView: View {
     @State private var connectivity = ConnectivityStore.forLaunch()
     /// The tab open when the app was last left, restored on a warm launch. App-wide
     /// rather than per window: iOS drops window state when the app is force-quit.
+    @AppStorage(Appearance.key) private var appearance = Appearance.system
     @AppStorage("lastTab") private var lastTab = HomeTab.shop.rawValue
     /// Whether the app was left while browsing without an account.
     @AppStorage("isGuest") private var isGuest = false
@@ -101,6 +102,7 @@ struct NavigationRootView: View {
                 }
             }
         }
+        .preferredColorScheme(appearance.colorScheme)
         .environment(connectivity)
         .onAppear { connectivity.start() }
         // Sends bag and wishlist changes made offline once the network, or the app, is back.

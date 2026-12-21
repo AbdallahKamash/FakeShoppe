@@ -33,6 +33,7 @@ final class InMemoryAuthService: AuthService {
 
     private(set) var passwordResetsSent: [String] = []
     private(set) var confirmationsResent: [String] = []
+    private(set) var emailChangesSent: [String] = []
     private(set) var isAccountDeleted = false
     private var listeners: [AsyncStream<AuthEvent>.Continuation] = []
 
@@ -126,6 +127,12 @@ final class InMemoryAuthService: AuthService {
         try failIfAsked()
         guard let email = sessionUser?.email else { throw AuthFailure.other("No session.") }
         accounts[email]?.password = password
+    }
+
+    func updateEmail(_ email: String) async throws {
+        try failIfAsked()
+        guard accounts[email] == nil else { throw AuthFailure.emailInUse }
+        emailChangesSent.append(email)
     }
 
     func resendConfirmation(to email: String) async throws {

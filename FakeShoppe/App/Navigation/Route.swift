@@ -31,13 +31,20 @@ nonisolated enum TabRoute: Hashable, Codable, Sendable {
     case product(id: String)
     /// A grid of products: a collection, category or the flash sale.
     case products(GridSource)
-    /// Account settings, pushed on the Profile tab. A place to browse, not a task,
-    /// so it's a screen with a back button rather than a sheet.
+    /// Privacy and data: shopping history, data export, deleting the account.
     case settings
     case photoCredits
     case orders
     case order(id: UUID)
     case addresses
+    case toReview
+    case editProfile
+    case payment
+    case notifications
+    case appearance
+    case help
+    case legal(LegalText)
+    case licenses
 
     /// Whether a saved route can be shown again after a relaunch. Products must still
     /// be in the catalog; screens that don't depend on data are always kept.
