@@ -7,11 +7,11 @@
 import SwiftUI
 
 extension View {
-    /// Injects the environment objects screens expect (Router, AuthManager) and
-    /// toast support, so #Previews don't crash on a missing environment object.
+    /// Injects the stores screens expect (Router, AuthManager, ShopStore) and toast
+    /// support. The services are in-memory fakes, so previews never reach the network.
     func previewEnvironment() -> some View {
         environment(Router())
-            .environment(AuthManager(auth: InMemoryAuthService(), profiles: InMemoryProfileService()))
+            .environment(AppEnvironment.inMemory().makeAuthManager())
             .environment(ShopStore(defaults: UserDefaults(suiteName: "previews") ?? .standard))
             .addGlobalToastSupport()
     }

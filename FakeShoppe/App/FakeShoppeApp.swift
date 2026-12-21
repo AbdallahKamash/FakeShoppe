@@ -13,11 +13,8 @@ struct FakeShoppeApp: App {
     @State private var authManager: AuthManager
 
     init() {
-        let client = SupabaseClientProvider.makeClient()
-        _authManager = State(initialValue: AuthManager(
-            auth: SupabaseAuthService(client: client),
-            profiles: SupabaseProfileService(client: client)
-        ))
+        let environment = AppEnvironment.forLaunch()
+        _authManager = State(initialValue: environment.makeAuthManager())
     }
     @State private var shop = ShopStore()
     
