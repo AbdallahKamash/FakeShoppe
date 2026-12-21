@@ -173,6 +173,8 @@ def main():
     parser.add_argument("--provider", choices=["unsplash", "pexels"], default="unsplash")
     parser.add_argument("--only", default="", help="comma-separated product ids")
     parser.add_argument("--skip-photo", default="", help="comma-separated photo ids to avoid, for example rejected ones")
+    parser.add_argument("--plain", action="store_true",
+                        help="search for plain product shots on a white ground, then flat lays")
     args = parser.parse_args()
 
     unsplash = args.provider == "unsplash"
@@ -196,7 +198,18 @@ def main():
             continue
         query = f'{product["name"]} {HINTS.get(product["category"], "")}'.strip()
         find = (lambda q: unsplash_search(key, q)) if unsplash else (lambda q: search(key, q))
-        photo = pick(find(query), used, skipped) or pick(find(product["name"]), used, skipped)
+        if args.plain:
+            # Plain product shots carry fewer logos and fewer people than lifestyle photos.
+            kind = HINTS.get(product["category"]) or product["category"]
+            queries = [f'plain {product["name"]} white background', f'{product["name"]} flat lay',
+                       f'plain {kind} product photo white background']
+        else:
+            queries = [query, product["name"]]
+        photo = None
+        for q in queries:
+            photo = pick(find(q), used, skipped)
+            if photo:
+                break
         if not photo:
             print(f'{product["id"]}: nothing suitable for "{query}"')
             continue
