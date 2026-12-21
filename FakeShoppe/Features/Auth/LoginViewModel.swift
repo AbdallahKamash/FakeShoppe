@@ -4,13 +4,13 @@
 //
 
 import SwiftUI
-import Combine
 
 @MainActor
-final class LoginViewModel: ObservableObject {
-    @Published var email: String = ""
-    @Published var errorText: String = ""
-    @Published var isLoading: Bool = false
+@Observable
+final class LoginViewModel {
+    var email: String = ""
+    var errorText: String = ""
+    var isLoading: Bool = false
     
     private static let emptyEmailMessage = "Email is required."
     

@@ -7,7 +7,7 @@ import SwiftUI
 
 struct SearchField: View {
     @Environment(\.toast) private var toast
-    @EnvironmentObject private var router: Router
+    @Environment(Router.self) private var router
     @State private var query = ""
 
     var body: some View {

@@ -10,7 +10,7 @@ struct CartRow: View {
     let item: Item
     let quantity: Int
     @Environment(ShopStore.self) private var shop
-    @EnvironmentObject private var router: Router
+    @Environment(Router.self) private var router
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {

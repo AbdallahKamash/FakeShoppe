@@ -5,7 +5,6 @@
 //  Created by Abdallah Kamash on 3/12/2025.
 //
 import SwiftUI
-import Combine
 
 struct PasswordView: View {
     @Environment(\.toast) private var toast
@@ -15,8 +14,8 @@ struct PasswordView: View {
     
     @FocusState private var focusedField: Field?
     
-    @EnvironmentObject var router: Router
-    @EnvironmentObject var authManager: AuthManager
+    @Environment(Router.self) var router
+    @Environment(AuthManager.self) var authManager
     
     @State private var errorText = ""
     @State private var password = ""

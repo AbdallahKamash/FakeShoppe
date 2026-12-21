@@ -9,8 +9,8 @@ import SwiftUI
 
 struct VerifyEmailView: View {
     @Environment(\.toast) private var toast
-    @EnvironmentObject var router: Router
-    @EnvironmentObject var authManager: AuthManager
+    @Environment(Router.self) var router
+    @Environment(AuthManager.self) var authManager
     
     @State private var isLoading: Bool = false
     @State private var canResend: Bool = false

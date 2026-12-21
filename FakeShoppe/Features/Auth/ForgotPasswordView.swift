@@ -13,8 +13,8 @@ struct ForgotPasswordView: View {
     let email: String
     @State private var selectedMethod: RecoveryMethod = .email
     @State var currentPage: Int? = 0
-    @EnvironmentObject var router: Router
-    @EnvironmentObject var authManager: AuthManager
+    @Environment(Router.self) var router
+    @Environment(AuthManager.self) var authManager
     
     @State private var isLoading = false
     

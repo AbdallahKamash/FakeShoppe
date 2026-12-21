@@ -9,8 +9,8 @@ import os
 /// Account settings, shown as a sheet from the Profile tab.
 struct SettingsView: View {
     @Environment(\.toast) private var toast
-    @EnvironmentObject private var authManager: AuthManager
-    @EnvironmentObject private var router: Router
+    @Environment(AuthManager.self) private var authManager
+    @Environment(Router.self) private var router
     @Environment(ShopStore.self) private var shop
     @Environment(\.dismiss) private var dismiss
 

@@ -8,10 +8,10 @@ import SwiftUI
 
 extension View {
     /// Injects the environment objects screens expect (Router, AuthManager) and
-    /// toast support, so #Previews don't crash on a missing EnvironmentObject.
+    /// toast support, so #Previews don't crash on a missing environment object.
     func previewEnvironment() -> some View {
-        environmentObject(Router())
-            .environmentObject(AuthManager())
+        environment(Router())
+            .environment(AuthManager())
             .environment(ShopStore(defaults: UserDefaults(suiteName: "previews") ?? .standard))
             .addGlobalToastSupport()
     }

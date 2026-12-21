@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct SearchView: View {
-    @EnvironmentObject private var router: Router
+    @Environment(Router.self) private var router
     @FocusState private var isSearchFocused: Bool
 
     private var results: [Item] { Catalog.search(router.searchQuery) }
@@ -51,7 +51,9 @@ struct SearchView: View {
         }
     }
 
+    @ViewBuilder
     private var searchField: some View {
+        @Bindable var router = router
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(.secondary)

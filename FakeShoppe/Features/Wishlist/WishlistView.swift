@@ -9,7 +9,7 @@ import SwiftUI
 
 struct WishlistView: View {
     @Environment(ShopStore.self) private var shop
-    @EnvironmentObject private var router: Router
+    @Environment(Router.self) private var router
 
     var body: some View {
         VStack(spacing: 0) {

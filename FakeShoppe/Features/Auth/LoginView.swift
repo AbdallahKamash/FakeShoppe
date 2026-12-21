@@ -5,15 +5,14 @@
 //  Created by Abdallah Kamash on 3/12/2025.
 //
 import SwiftUI
-import Combine
 
 struct LoginView: View {
     @Environment(\.toast) private var toast
-    @EnvironmentObject var router: Router
-    @EnvironmentObject var authManager: AuthManager
+    @Environment(Router.self) var router
+    @Environment(AuthManager.self) var authManager
     @Environment(\.bgNamespace) private var bgNamespace
     
-    @StateObject private var vm = LoginViewModel()
+    @State private var vm = LoginViewModel()
     @FocusState private var focusedField: LoginField?
     
     var body: some View {

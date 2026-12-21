@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct HomepageView: View {
-    @EnvironmentObject private var router: Router
+    @Environment(Router.self) private var router
     @Environment(ShopStore.self) private var shop
 
     var body: some View {
+        @Bindable var router = router
         TabView(selection: $router.selectedTab) {
             Tab("Shop", systemImage: "house", value: HomeTab.shop) {
                 ShopView()

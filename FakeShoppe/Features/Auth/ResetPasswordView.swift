@@ -17,8 +17,8 @@ struct ResetPasswordView: View {
     
     @FocusState private var focusedField: Field?
     
-    @EnvironmentObject var router: Router
-    @EnvironmentObject var authManager: AuthManager
+    @Environment(Router.self) var router
+    @Environment(AuthManager.self) var authManager
     
     @State private var newPassword = ""
     @State private var newPasswordRepeat = ""

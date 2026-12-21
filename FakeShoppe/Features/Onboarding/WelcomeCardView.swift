@@ -10,8 +10,8 @@ struct WelcomeCardView: View {
     let text: String
     let i: Int
     @Binding var isLoading: Bool
-    @EnvironmentObject var router: Router
-    @EnvironmentObject var authManager: AuthManager
+    @Environment(Router.self) var router
+    @Environment(AuthManager.self) var authManager
     
     var body: some View {
         ZStack {

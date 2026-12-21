@@ -5,18 +5,18 @@
 //  Created by Abdallah Kamash on 3/12/2025.
 //
 
-import Combine
 import SwiftUI
 
 @MainActor
-final class Router: ObservableObject {
+@Observable
+final class Router {
     
-    @Published var path = NavigationPath()
-    @Published var root: Route = .start
+    var path = NavigationPath()
+    var root: Route = .start
     /// The selected tab on the homepage.
-    @Published var selectedTab: HomeTab = .shop
+    var selectedTab: HomeTab = .shop
     /// The Search tab's query; set by other screens to open a search.
-    @Published var searchQuery = ""
+    var searchQuery = ""
 
     /// False until the launch auth check has picked the root screen.
     private(set) var isReady = false

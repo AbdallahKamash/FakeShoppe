@@ -10,15 +10,15 @@ import Supabase
 
 @main
 struct FakeShoppeApp: App {
-    @StateObject private var router = Router()
-    @StateObject private var authManager = AuthManager()
+    @State private var router = Router()
+    @State private var authManager = AuthManager()
     @State private var shop = ShopStore()
     
     var body: some Scene {
         WindowGroup {
             NavigationRootView()
-                .environmentObject(authManager)
-                .environmentObject(router)
+                .environment(authManager)
+                .environment(router)
                 .environment(shop)
                 .addGlobalToastSupport()
                 .onOpenURL { url in

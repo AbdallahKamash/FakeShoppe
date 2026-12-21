@@ -5,15 +5,14 @@
 //  Created by Abdallah Kamash on 3/12/2025.
 //
 import SwiftUI
-import Combine
 import Supabase
 
 struct CreateAccountView: View {
     @Environment(\.toast) private var toast
-    @EnvironmentObject var router: Router
-    @EnvironmentObject var authManager: AuthManager
+    @Environment(Router.self) var router
+    @Environment(AuthManager.self) var authManager
     
-    @StateObject private var vm = CreateAccountViewModel()
+    @State private var vm = CreateAccountViewModel()
     
     @FocusState private var focusedField: Field?
     

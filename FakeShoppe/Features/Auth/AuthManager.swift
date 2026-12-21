@@ -6,18 +6,18 @@
 //
 
 import SwiftUI
-import Combine
 import Supabase
 import os
 
 @MainActor
-final class AuthManager: ObservableObject {
+@Observable
+final class AuthManager {
     
-    @Published var authState: AuthState = .loading
+    var authState: AuthState = .loading
     /// Set when a password-recovery link has signed the user in; the root view
     /// routes to Reset Password and clears it.
-    @Published var pendingPasswordRecovery = false
-    @Published var currentProfile: Profile = .empty {
+    var pendingPasswordRecovery = false
+    var currentProfile: Profile = .empty {
         didSet {
             if currentProfile.image != oldValue.image {
                 profileImage = base64StringToImage(currentProfile.image)
@@ -27,7 +27,7 @@ final class AuthManager: ObservableObject {
     }
     /// The decoded profile photo. Decoded once when the base64 string changes,
     /// so views don't decode a multi-MB string on every render.
-    @Published private(set) var profileImage: UIImage?
+    private(set) var profileImage: UIImage?
     private var startupTask: Task<Void, Never>?
 
     init() {

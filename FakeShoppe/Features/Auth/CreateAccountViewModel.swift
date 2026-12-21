@@ -4,20 +4,20 @@
 //
 
 import SwiftUI
-import Combine
 
 @MainActor
-final class CreateAccountViewModel: ObservableObject {
-    @Published var name = ""
-    @Published var email = ""
-    @Published var password = ""
+@Observable
+final class CreateAccountViewModel {
+    var name = ""
+    var email = ""
+    var password = ""
 
-    @Published var generalError = ""
-    @Published var emailError = ""
-    @Published var passwordError = ""
-    @Published var isLoading = false
-    @Published var profileImage: UIImage?
-    @Published var showLogin = false
+    var generalError = ""
+    var emailError = ""
+    var passwordError = ""
+    var isLoading = false
+    var profileImage: UIImage?
+    var showLogin = false
 
     func resetErrors() {
         generalError = ""

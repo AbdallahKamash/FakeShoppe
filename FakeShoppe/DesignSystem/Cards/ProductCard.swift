@@ -21,7 +21,7 @@ struct ProductCard: View {
     let item: Item
     var style: Style = .rail(width: 150)
 
-    @EnvironmentObject private var router: Router
+    @Environment(Router.self) private var router
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var fixedWidth: CGFloat? {

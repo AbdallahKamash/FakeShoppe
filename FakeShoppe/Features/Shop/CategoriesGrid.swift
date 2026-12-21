@@ -6,7 +6,7 @@
 import SwiftUI
 
 struct CategoriesGrid: View {
-    @EnvironmentObject private var router: Router
+    @Environment(Router.self) private var router
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// Two tiles per row, or one at accessibility text sizes so category names aren't cut off.

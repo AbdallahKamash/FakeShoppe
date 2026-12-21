@@ -10,7 +10,7 @@ import SwiftUI
 struct CartView: View {
     @Environment(\.toast) private var toast
     @Environment(ShopStore.self) private var shop
-    @EnvironmentObject private var router: Router
+    @Environment(Router.self) private var router
     @State private var confirmClear = false
 
     var body: some View {

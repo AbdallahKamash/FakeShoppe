@@ -12,7 +12,7 @@ struct ProductDetailView: View {
     let item: Item
 
     @Environment(ShopStore.self) private var shop
-    @EnvironmentObject private var router: Router
+    @Environment(Router.self) private var router
     /// Bumped on each add, to trigger the success haptic.
     @State private var addCount = 0
 

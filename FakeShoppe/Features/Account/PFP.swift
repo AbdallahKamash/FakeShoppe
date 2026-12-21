@@ -6,7 +6,7 @@
 import SwiftUI
 
 struct PFP: View {
-    @EnvironmentObject var authManager: AuthManager
+    @Environment(AuthManager.self) var authManager
     @State private var isLoading: Bool = true
     /// Opens account settings (sign out lives there, behind a confirmation).
     var action: () -> Void = { }

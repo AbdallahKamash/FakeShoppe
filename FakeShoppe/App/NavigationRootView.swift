@@ -10,8 +10,8 @@ import Supabase
 
 struct NavigationRootView: View {
     @Namespace private var bgNamespace
-    @EnvironmentObject var router: Router
-    @EnvironmentObject var authManager: AuthManager
+    @Environment(Router.self) var router
+    @Environment(AuthManager.self) var authManager
     @Environment(ShopStore.self) private var shop
     @State private var didFinishAuthCheck = false
     
@@ -64,7 +64,9 @@ struct NavigationRootView: View {
         #endif
     }
 
+    @ViewBuilder
     private var app: some View {
+        @Bindable var router = router
         Group {
             if didFinishAuthCheck {
                 NavigationStack(path: $router.path) {
