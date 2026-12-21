@@ -3210,7 +3210,13 @@
      "color": "Black",
      "stock": 17
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1631542245680-3bc3aeb813be?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8U2xpcC1PbiUyMFNuZWFrZXJzJTIwc2hvZXN8ZW58MXwxfHx8MTc5Nzg1Njg3OHww&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "a pair of shoes sitting on top of an orange background",
+   "imageCredit": {
+    "photographer": "Rauf Alvi",
+    "sourceUrl": "https://unsplash.com/photos/a-pair-of-shoes-sitting-on-top-of-an-orange-background-l9tYt5Ck2v8"
+   }
   },
   {
    "id": "item58",
@@ -3396,7 +3402,13 @@
      "color": "Dark Brown",
      "stock": 25
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1770198408387-7f45e5d6c056?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8Rm9ybWFsJTIwT3hmb3JkcyUyMHNob2VzfGVufDF8MXx8fDE3OTc4NTY4ODJ8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "Blue leather dress shoes with bee embellishment",
+   "imageCredit": {
+    "photographer": "Arturo Yair Ochoa Pineda",
+    "sourceUrl": "https://unsplash.com/photos/blue-leather-dress-shoes-with-bee-embellishment-4NPkEaVkXWE"
+   }
   },
   {
    "id": "item60",
@@ -3489,7 +3501,13 @@
      "color": "Navy",
      "stock": 27
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1678784973551-f38208de2529?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8TG9hZmVycyUyMHNob2VzfGVufDF8MXx8fDE3OTc4NTY4ODR8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "a pair of shoes sitting inside of a box",
+   "imageCredit": {
+    "photographer": "Mattia Occhi",
+    "sourceUrl": "https://unsplash.com/photos/a-pair-of-shoes-sitting-inside-of-a-box-avUyevopVlg"
+   }
   },
   {
    "id": "item61",
@@ -3512,7 +3530,13 @@
      "color": "Cognac",
      "stock": 0
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1624687943971-e86af76d57de?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8TGVhdGhlciUyMFNob3VsZGVyJTIwQmFnJTIwYmFnfGVufDF8MXx8fDE3OTc4NTY4ODZ8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "brown leather handbag on white table",
+   "imageCredit": {
+    "photographer": "Ugluk Potroshitel",
+    "sourceUrl": "https://unsplash.com/photos/brown-leather-handbag-on-white-table-XwjrPFW7xw0"
+   }
   },
   {
    "id": "item62",
@@ -3535,7 +3559,13 @@
      "color": "Grey",
      "stock": 0
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1594299447935-e5b840f54b9b?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8VGVjaCUyMEJhY2twYWNrJTIwYmFnfGVufDF8MXx8fDE3OTc4NTY4ODh8MA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "black backpack on white box",
+   "imageCredit": {
+    "photographer": "I'M ZION",
+    "sourceUrl": "https://unsplash.com/photos/black-backpack-on-white-box-d-BTL93LsGg"
+   }
   },
   {
    "id": "item63",
@@ -3874,7 +3904,13 @@
      "color": "Navy/Red",
      "stock": 7
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1725398807874-948f9721aad9?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MXx8UmV0cm8lMjBIYXQlMjBoYXR8ZW58MXwxfHx8MTc5Nzg1NjkxNHww&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "A hat sitting on top of a white bench",
+   "imageCredit": {
+    "photographer": "Rohit Tandon",
+    "sourceUrl": "https://unsplash.com/photos/a-hat-sitting-on-top-of-a-white-bench-smzjPbRZcyk"
+   }
   },
   {
    "id": "item76",
