@@ -24,7 +24,7 @@ Branch `redesign/phase-02-design-system`, 2026-12-21. Every step was committed a
 
 ## Checks
 
-- **Tests:** a full run (UI tests included) passed 56/56 on iPhone 17e (iOS 27.2), but it started at `a43df0e` and files were edited while it compiled, so it does **not** cover HEAD. The later gate commits ran the unit tests only (passing). **A full run at HEAD is still to do before merging.** New suites: `ColorTokenTests` (13 text pairs ≥ 4.5:1 in all four appearances), `ImagePipelineTests`, `PricingTests`, `ToastManagerTests`.
+- **Tests:** full suite (unit and UI) at `a70233b` on iPhone 17e (iOS 27.2), parallel testing off: **56 passed, 0 failed, 0 skipped**. New suites: `ColorTokenTests` (13 text pairs ≥ 4.5:1 in all four appearances), `ImagePipelineTests`, `PricingTests`, `ToastManagerTests`.
 - **Contrast:** enforced by `ColorTokenTests`. Sticker text uses `ink` in every appearance, so it stays dark on yellow in dark mode.
 - **Touch targets:** buttons 52 pt (tertiary 44 pt), wishlist heart 44 pt, toast action 44 pt, search clear 44 pt. Taken from the code, not measured by a tool.
 - **Gallery by eye:** light and dark at the default size, and AX5 (`accessibility-extra-extra-extra-large`). It found four bugs, all fixed: sale prices truncated in narrow cards; the rail skeleton widened its parent; at AX5 the empty and error state buttons (`.fixedSize()`) pushed the whole screen wider than the display; and cards reserved blank name lines at accessibility sizes.
