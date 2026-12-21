@@ -53,6 +53,7 @@ struct ShopView: View {
             }.padding(.bottom, 50)
         }
         .scrollIndicators(.hidden)
+        .scrollsToTop(on: .shop)
     }
 }
 

@@ -146,6 +146,20 @@ struct RouterTests {
         #expect(router.tabPaths.shop.isEmpty)
     }
 
+    @Test("Tapping the open tab on its first screen asks that screen to scroll to the top")
+    func selectingTheOpenTabAtRootScrollsToTop() {
+        let router = signedIn()
+        router.push(.product(id: "item4"))
+        router.select(.shop)
+        #expect(router.scrollToTopRequests[.shop] == nil, "popping back should not also scroll")
+        router.select(.shop)
+        #expect(router.scrollToTopRequests[.shop] == 1)
+        router.select(.shop)
+        #expect(router.scrollToTopRequests[.shop] == 2)
+        router.select(.cart)
+        #expect(router.scrollToTopRequests[.cart] == nil, "switching tabs should not scroll")
+    }
+
     @Test func resetKeepsRoot() {
         let router = signedIn()
         router.push(.product(id: "item4"))

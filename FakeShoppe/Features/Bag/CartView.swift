@@ -49,9 +49,11 @@ struct CartView: View {
                     } footer: {
                         Text("Swipe left on an item to remove it or save it for later.")
                     }
+                    .id(ScrollTop.id)
                 }
                 .listStyle(.insetGrouped)
                 .scrollContentBackground(.hidden)
+                .scrollsToTop(on: .cart)
                 .safeAreaInset(edge: .bottom) {
                     checkoutBar
                 }

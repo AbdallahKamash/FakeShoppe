@@ -31,6 +31,7 @@ struct ProfileView: View {
                 MyOrdersButtons()
             }
         }
+        .scrollsToTop(on: .profile)
     }
 }
 

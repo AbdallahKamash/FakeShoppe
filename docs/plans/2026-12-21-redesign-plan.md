@@ -648,7 +648,7 @@ Record each step's state, its failure states and its exits.
 6.3 **Tap the active tab to go home.**
 - Tapping the selected tab pops to root, then scrolls to top (system behavior).
 - *Done when:* it matches Photos and the App Store.
-- ⏳ Pop to root done (`Router.select`). Scroll to top does not happen yet: the custom tab binding takes the reselect from the system. Needs each tab's first screen to scroll itself.
+- ✅ *Done (2026-12-21).* Tapping the open tab pops to its first screen; tapping again there scrolls it to the top (`Router.scrollToTopRequests`, `scrollsToTop(on:)` on each tab's scroll view; Lists scroll to their first section, marked `ScrollTop.id`). Checked on the iPhone 17e in Shop and Search. Lists stop at their first row, so a small section header such as "15 results" stays just out of view.
 
 6.4 **Restore state.**
 - Persist the selected tab and the stack paths (Codable) in `@SceneStorage`.

@@ -50,9 +50,11 @@ struct WishlistView: View {
                     } footer: {
                         Text("Swipe right to move an item to your cart, or left to remove it.")
                     }
+                    .id(ScrollTop.id)
                 }
                 .listStyle(.insetGrouped)
                 .scrollContentBackground(.hidden)
+                .scrollsToTop(on: .wishlist)
             }
         }
     }

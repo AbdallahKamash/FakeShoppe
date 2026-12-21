@@ -80,11 +80,20 @@ final class Router {
         tabPaths[selectedTab].append(route)
     }
 
+    /// How many times each tab was asked to scroll its first screen to the top.
+    /// Screens watch their tab's count (see `scrollsToTop(on:)`); only changes matter.
+    private(set) var scrollToTopRequests: [HomeTab: Int] = [:]
+
     /// Selects `tab`, keeping its history. Selecting the tab that is already open
-    /// goes back to its first screen, as tab bars do across iOS.
+    /// goes back to its first screen, and on that first screen scrolls to the top,
+    /// as tab bars do across iOS.
     func select(_ tab: HomeTab) {
         if tab == selectedTab {
-            tabPaths[tab] = []
+            if tabPaths[tab].isEmpty {
+                scrollToTopRequests[tab, default: 0] += 1
+            } else {
+                tabPaths[tab] = []
+            }
         } else {
             selectedTab = tab
         }

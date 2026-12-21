@@ -43,9 +43,11 @@ struct SearchView: View {
                     } header: {
                         Text("\(results.count) \(results.count == 1 ? "result" : "results")")
                     }
+                    .id(ScrollTop.id)
                 }
                 .listStyle(.insetGrouped)
                 .scrollContentBackground(.hidden)
+                .scrollsToTop(on: .search)
                 .scrollDismissesKeyboard(.immediately)
             }
         }
@@ -108,9 +110,11 @@ struct SearchView: View {
                 }
                 .listRowBackground(Color.surfaceSunken)
             }
+            .id(ScrollTop.id)
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
+        .scrollsToTop(on: .search)
     }
 }
 
