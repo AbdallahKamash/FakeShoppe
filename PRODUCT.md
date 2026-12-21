@@ -80,7 +80,6 @@ The only fake part is payment, and it says so plainly.
 - Orders use the statuses placed → packed → shipped → out for delivery → delivered.
 
 **Still undecided** (each has a plan step that decides it)
-- Sign-in methods: step 1.11.
 - Checkout depth: step 1.12.
 - Guest browsing: step 9.13.
 - Second language: step 12.8.
@@ -136,4 +135,24 @@ These were made in auto mode on 2026-12-21, as the plan recommended. Abdallah ca
 - Prices and stock are checked on the server when an order is placed.
 - The app is read-mostly with an offline cache.
 - Schema changes ship as migration files in the repo, applied only after Abdallah approves them.
+
+### Sign-in methods (step 1.11)
+
+**Decision:**
+- **Email + password on one screen.** This replaces today's two-step email → password flow, and works with password AutoFill and passkey-style suggestions.
+- **Email confirmation by 6-digit code or link**, kept.
+- **Password reset by email link**, kept.
+- **Sign in with Apple** added.
+- **Passkeys** are a stretch goal only.
+- **SMS is removed** (there is no SMS provider, and it costs money).
+
+**Setup only Abdallah can do (listed in Phase 5):**
+- Apple Developer: enable the Sign in with Apple capability and create a Services ID and key.
+- Supabase dashboard: enable the Apple provider.
+- Supabase: turn on leaked-password protection (an advisor warning today).
+
+**Auth rules:**
+- The session lives in the Keychain (the supabase-swift default).
+- No email is shared with third parties.
+- Account deletion stays in the app, and it also deletes the user's Storage objects.
 
