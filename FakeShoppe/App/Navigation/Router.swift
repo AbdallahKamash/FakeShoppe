@@ -11,7 +11,8 @@ import SwiftUI
 @Observable
 final class Router {
     
-    var path = NavigationPath()
+    /// The screens pushed on the root, as data: equatable, testable and Codable.
+    var path: [Route] = []
     var root: Route = .start
     /// The selected tab on the homepage.
     var selectedTab: HomeTab = .shop
@@ -46,32 +47,22 @@ final class Router {
     }
     
     func reset() {
-        path = NavigationPath()
+        path = []
     }
-    
-    func backHomeThen(_ route: Route) {
-        self.reset()
-        Task {
-            try? await Task.sleep(for: .milliseconds(200))
-            self.push(route)
-        }
-    }
-    
+
     func pop() {
-        // A root screen has nothing to pop; removeLast() on an empty path crashes.
-        guard !path.isEmpty else { return }
-        path.removeLast()
+        _ = path.popLast()
     }
     
-    /// Shows `route` directly on top of the current root. Safe to call more than once:
-    /// repeating it doesn't stack another copy of the screen.
+    /// Shows `route` directly on top of the current root, in one change (no
+    /// pop-then-push delay). Safe to call more than once: it never stacks a second copy.
     func showOnTopOfRoot(_ route: Route) {
-        path = NavigationPath([route])
+        path = [route]
     }
 
     func replaceWith(_ route: Route) {
         root = route
-        path = NavigationPath()
+        path = []
         if route == .homepage {
             selectedTab = .shop
         }
@@ -79,7 +70,7 @@ final class Router {
 
     /// Closes any pushed screens and switches the homepage to `tab`.
     func showTab(_ tab: HomeTab) {
-        path = NavigationPath()
+        path = []
         selectedTab = tab
     }
 

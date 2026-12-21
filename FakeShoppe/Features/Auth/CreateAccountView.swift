@@ -122,7 +122,7 @@ struct CreateAccountView: View {
                 // "Confirm email" is off in Supabase, so there is nothing to verify.
                 router.replaceWith(.welcome)
             } else {
-                router.backHomeThen(.verifyEmail)
+                router.showOnTopOfRoot(.verifyEmail)
             }
             
             vm.isLoading = false

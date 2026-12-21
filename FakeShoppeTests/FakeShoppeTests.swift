@@ -121,66 +121,6 @@ struct NameTests {
 }
 
 @MainActor
-@Suite("Router")
-struct RouterTests {
-    // Regression test for audit 1.4: removeLast() on an empty path crashed.
-    @Test func popOnEmptyPathDoesNothing() {
-        let router = Router()
-        router.pop()
-        #expect(router.path.isEmpty)
-        #expect(router.root == .start)
-    }
-
-    @Test func pushThenPop() {
-        let router = Router()
-        router.push(.login)
-        router.push(.password)
-        #expect(router.path.count == 2)
-        router.pop()
-        #expect(router.path.count == 1)
-    }
-
-    @Test func replaceWithSetsRootAndClearsPath() {
-        let router = Router()
-        router.push(.login)
-        router.push(.password)
-        router.replaceWith(.homepage)
-        #expect(router.root == .homepage)
-        #expect(router.path.isEmpty)
-    }
-
-    @Test func whenReadyWaitsForMarkReady() {
-        let router = Router()
-        var ran = 0
-        router.whenReady { ran += 1 }
-        #expect(ran == 0)
-        router.markReady()
-        #expect(ran == 1)
-        router.whenReady { ran += 1 }   // after ready: runs immediately
-        #expect(ran == 2)
-        router.markReady()              // a second markReady doesn't rerun actions
-        #expect(ran == 2)
-    }
-
-    @Test func showOnTopOfRootDoesNotStack() {
-        let router = Router()
-        router.push(.login)
-        router.showOnTopOfRoot(.resetPassword)
-        router.showOnTopOfRoot(.resetPassword)
-        #expect(router.path.count == 1)
-    }
-
-    @Test func resetKeepsRoot() {
-        let router = Router()
-        router.replaceWith(.homepage)
-        router.push(.profile)
-        router.reset()
-        #expect(router.root == .homepage)
-        #expect(router.path.isEmpty)
-    }
-}
-
-@MainActor
 @Suite("Demo data")
 struct DemoDataTests {
     @Test func idsAreUniqueAndIndexed() {

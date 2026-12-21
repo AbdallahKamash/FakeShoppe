@@ -3,9 +3,10 @@
 //  FakeShoppe
 //
 
-import SwiftUI
+import Foundation
 
-nonisolated enum Route: Hashable, Equatable, Sendable {
+/// Codable, so a navigation path can be saved and restored (Phase 6 adds per-tab paths).
+nonisolated enum Route: Hashable, Codable, Sendable {
     case start
     case login
     case createAccount

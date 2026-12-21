@@ -43,7 +43,7 @@ struct PasswordView: View {
                 do {
                     try await auth.resendConfirmation()
                     toast("Verification email sent. Please verify to continue.", type: .info)
-                    router.backHomeThen(.verifyEmail)
+                    router.showOnTopOfRoot(.verifyEmail)
                 } catch {
                     errorText = AuthFailure(error).localizedDescription
                     toast(errorText, type: .error)
