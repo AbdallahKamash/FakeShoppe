@@ -80,7 +80,6 @@ The only fake part is payment, and it says so plainly.
 - Orders use the statuses placed → packed → shipped → out for delivery → delivered.
 
 **Still undecided** (each has a plan step that decides it)
-- Checkout depth: step 1.12.
 - Guest browsing: step 9.13.
 - Second language: step 12.8.
 - Domain for email, universal links and legal pages: steps 6.5 and 11.1.
@@ -155,4 +154,25 @@ These were made in auto mode on 2026-12-21, as the plan recommended. Abdallah ca
 - The session lives in the Keychain (the supabase-swift default).
 - No email is shared with third parties.
 - Account deletion stays in the app, and it also deletes the user's Storage objects.
+
+### Checkout depth (step 1.12)
+
+**Decision:** a full checkout flow with demo payment:
+1. Address: saved, or new with system AutoFill.
+2. Delivery option: Standard (free over $75) or Express ($9.95). Both are demo options.
+3. Payment: an **Apple Pay sheet** in demo mode, using a sandbox merchant ID with no capture, or a **"Demo card"** fallback. Both are labelled "Demo, no charge" on the screen.
+4. Review.
+5. Place order.
+
+**What happens on the server:**
+- Placing an order writes an `orders` row and its `order_items` through one server function.
+- The function re-checks price and stock and takes an idempotency key, so a retry can never create two orders.
+- A server-side job moves the order through placed → packed → shipped → out for delivery → delivered on a demo clock. That drives push notifications and the Live Activity (Phase 11).
+
+**What is never done:**
+- No payment processor.
+- No real card numbers, stored or accepted.
+- No real charges.
+
+**Apple Pay needs (Phase 9, Abdallah):** a merchant ID and the Apple Pay capability in the developer account. Without them, only the "Demo card" path ships.
 
