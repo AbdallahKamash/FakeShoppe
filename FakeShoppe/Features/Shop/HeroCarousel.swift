@@ -8,7 +8,7 @@ import SwiftUI
 /// The collections, one card at a time, with native swiping. It moves on by itself every
 /// 6 seconds, but never while touched, and not at all with Reduce Motion or VoiceOver on.
 struct HeroCarousel: View {
-    static let height: CGFloat = 340
+    static let height: CGFloat = 420
 
     let collections: [ShopCollection]
     let open: (ShopCollection) -> Void
@@ -38,6 +38,9 @@ struct HeroCarousel: View {
                     ForEach(Array(collections.enumerated()), id: \.element.slug) { position, collection in
                         card(collection, position: position)
                             .containerRelativeFrame(.horizontal) { width, _ in min(width, 640) }
+                            .scrollTransition(.interactive) { [reduceMotion] content, phase in
+                                content.scaleEffect(phase.isIdentity || reduceMotion ? 1 : 0.92)
+                            }
                     }
                 }
                 .scrollTargetLayout()

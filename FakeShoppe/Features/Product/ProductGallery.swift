@@ -10,6 +10,7 @@ import SwiftUI
 struct ProductGallery: View {
     let item: Item
     let photos: [URL]
+    var cornerRadius: CGFloat = Radius.xl
     @State private var page: Int? = 0
     @State private var isFullScreen = false
 
@@ -32,7 +33,7 @@ struct ProductGallery: View {
             .scrollPosition(id: $page)
             .scrollIndicators(.hidden)
             .scrollDisabled(photos.count < 2)
-            .clipShape(RoundedRectangle(Radius.xl))
+            .clipShape(RoundedRectangle(cornerRadius))
             .contentShape(Rectangle())
             .onTapGesture { if !photos.isEmpty { isFullScreen = true } }
             if photos.count > 1 { PageDots(count: photos.count, current: page ?? 0) }

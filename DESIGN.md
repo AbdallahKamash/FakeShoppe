@@ -15,12 +15,12 @@ Every colour is a named colour set in `Assets.xcassets/Colors/`, with Any, Dark,
 | Token | Light | Dark | Increase Contrast (light / dark) | Use |
 |---|---|---|---|---|
 | `brand` | `#1D3BFF` | `#8FA0FF` | `#0A24D6` / `#B3BFFF` | The single interactive tint: buttons, links, selected states, active tab, your Bag, order progress. 6.7:1 on white; 8.1:1 on the dark ground. |
-| `brandBand` | `#1D3BFF` | `#1A30CC` | `#0A24D6` / `#1426A8` | The brand band behind large titles and heroes. **The only non-interactive use of cobalt.** |
+| `brandBand` | `#1D3BFF` | `#1A30CC` | `#0A24D6` / `#1426A8` | The brand band behind the Shop title, the flash sale, the Account header and the order confirmation. **The only non-interactive use of cobalt.** |
 | `brandSoft` | `#E6EAFF` | `#1B2266` | `#D6DCFF` / `#222B80` | Tinted fills behind selected chips and info toasts (never behind text that needs `brand` contrast) |
 | `onBrand` | `#FFFFFF` | `#FFFFFF` | same | Text and icons on `brandBand` and on filled primary buttons in light mode (6.7:1, dark 9.0:1) |
 | `onBrandSecondary` | `#D2D9FF` | `#D2D9FF` | `#FFFFFF` | Secondary text on the band (≥ 4.6:1) |
 | `onBrandTint` | `#FFFFFF` | `#0B0B0D` | same | Label on a filled `brand` button (in dark mode the button is light cobalt, so its label is ink, 8.1:1) |
-| `sticker` | `#FFD84D` | `#FFD84D` | `#FFCE1F` | Seals and labels only: "New in", sale percentage, order sticker. Always with `ink` text (13.7:1). |
+| `sticker` | `#FFD84D` | `#FFD84D` | `#FFCE1F` | Seals, labels and coupons (`Ticket`): "New in", sale percentage, order sticker, shop announcements. Always with `ink` text (13.7:1). |
 | `ink` | `#111111` | `#111111` | `#000000` | Text on `sticker` |
 | `ground` | `#F4F4F2` | `#0B0B0D` | `#FFFFFF` / `#000000` | Screen background |
 | `surface` | `#FFFFFF` | `#1C1C1F` | same | Cards, rows, sheets |
@@ -43,6 +43,7 @@ Details are in `docs/redesign/typography.md`. Swift: `DesignSystem/Theme/Typogra
 
 | Token | Face | Weight | Default size | Scales with |
 |---|---|---|---|---|
+| `display` | Bricolage Grotesque | 800, −1 tracking | 44 | `.largeTitle` |
 | `screenTitle` | Bricolage Grotesque | 800 | 34 | `.largeTitle` |
 | `hero` | Bricolage Grotesque | 800 | 28 | `.title` |
 | `section` | Bricolage Grotesque | 700 | 22 | `.title2` |
@@ -99,7 +100,8 @@ Defined in `DesignSystem/Theme/Motion.swift`:
 
 **Reduce Motion:** `withMotion(_:)` swaps every token for a 0.2 s opacity crossfade. Fills and stickers then appear without scale or bounce.
 
-- No drifting background shapes. No entrance animation on scroll.
+- No drifting background shapes. Nothing waits to appear on scroll: content is always there.
+- **Depth follows the finger** (all off with Reduce Motion): hero photos slide slower than their card, cards settle back slightly at a rail's edge, a pulled-down product photo stretches, and pressed cards give a little (`.buttonStyle(.card)`).
 - One authored moment per flow.
 
 ## Iconography

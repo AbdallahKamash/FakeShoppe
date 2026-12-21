@@ -20,18 +20,23 @@ struct OrderConfirmationView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.xl) {
-                Sticker(text: "Order placed")
-                    .scaleEffect(2)
-                    .rotationEffect(.degrees(-6))
-                    // The sticker is pressed onto the bag, once.
-                    .scaleEffect(isStamped || reduceMotion ? 1 : 1.6)
-                    .opacity(isStamped ? 1 : 0)
-                    .padding(.top, Spacing.xxl * 2)
+                photos
+                    .overlay(alignment: .bottom) {
+                        Sticker(text: "Order placed")
+                            .scaleEffect(2)
+                            .rotationEffect(.degrees(-6))
+                            // The sticker is pressed onto the order, once.
+                            .scaleEffect(isStamped || reduceMotion ? 1 : 1.8)
+                            .opacity(isStamped ? 1 : 0)
+                            .offset(y: Spacing.sm)
+                    }
+                    .padding(.top, Spacing.xxl)
                     .padding(.bottom, Spacing.lg)
                     .accessibilityHidden(true)
                 VStack(spacing: Spacing.sm) {
                     Text("Thank you!")
-                        .font(.hero)
+                        .font(.display)
+                        .tracking(-1)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityFocused($isTitleFocused)
                     Text("Order \(order.number)").font(.title3.weight(.semibold))
@@ -72,8 +77,25 @@ struct OrderConfirmationView: View {
         .task {
             withAnimation(reduceMotion ? nil : Motion.emphasized.animation.delay(0.15)) { isStamped = true }
             isTitleFocused = true
+            OrderActivities.start(for: order)
             canAskForNotifications = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .notDetermined
         }
+    }
+
+    /// What was ordered, dealt out like cards.
+    private var photos: some View {
+        let items = Array((order.items ?? []).compactMap { $0.productId.flatMap(Catalog.item(id:)) }.prefix(3))
+        return ZStack {
+            ForEach(items.indices, id: \.self) { index in
+                let place = Double(index) - Double(items.count - 1) / 2
+                ProductImage(item: items[index], cornerRadius: Radius.xl)
+                    .frame(width: 150, height: 188)
+                    .overlay { RoundedRectangle(Radius.xl).strokeBorder(Color.onBrand, lineWidth: 4) }
+                    .rotationEffect(.degrees(isStamped || reduceMotion ? place * 10 : 0))
+                    .offset(x: isStamped || reduceMotion ? place * 74 : 0, y: abs(place) * 14)
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: 210)
     }
 
     private func askForNotifications() async {

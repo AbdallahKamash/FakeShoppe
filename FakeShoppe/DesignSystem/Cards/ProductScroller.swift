@@ -10,7 +10,8 @@ struct ProductScroller: View {
     /// Names the rail (see `ProductCard.sourceID`).
     let id: String
     let items: [Item]
-    var cardWidth: CGFloat = 150
+    var cardWidth: CGFloat = 168
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var emptyMessage: String = "Nothing here yet."
 
     var body: some View {
@@ -26,6 +27,10 @@ struct ProductScroller: View {
                 LazyHStack(alignment: .top, spacing: Spacing.md) {
                     ForEach(items) { item in
                         ProductCard(item: item, style: .rail(width: cardWidth), sourceID: id)
+                            // Cards settle back a little as they leave the edge.
+                            .scrollTransition(.interactive, axis: .horizontal) { [reduceMotion] content, phase in
+                                content.scaleEffect(phase.isIdentity || reduceMotion ? 1 : 0.93)
+                            }
                     }
                 }
                 .padding(.horizontal, Spacing.lg)

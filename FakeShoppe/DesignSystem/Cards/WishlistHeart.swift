@@ -9,6 +9,7 @@ import SwiftUI
 struct WishlistHeart: View {
     let item: Item
     @Environment(ShopStore.self) private var shop
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let isSaved = shop.isWishlisted(item.id)
@@ -17,6 +18,8 @@ struct WishlistHeart: View {
             withMotion(.quick) { shop.toggleWishlist(item.id) }
         }
         .labelStyle(.iconOnly)
+        .contentTransition(.symbolEffect(.replace))
+        .symbolEffect(.bounce, options: reduceMotion ? .speed(100) : .default, value: isSaved)
         .font(.subheadline.weight(.semibold))
         .foregroundStyle(isSaved ? Color.brand : Color.textPrimary)
         .frame(width: 32, height: 32)

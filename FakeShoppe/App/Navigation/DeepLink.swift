@@ -30,6 +30,12 @@ enum DeepLink: Equatable {
     case order(id: String)
     /// The bag (cart) tab.
     case bag
+    /// The Shop's first screen.
+    case shop
+    /// Everything in the flash sale.
+    case sale
+    /// The code scanner.
+    case scan
     /// The Search tab with `query` filled in. Never empty.
     case search(query: String)
 
@@ -45,7 +51,7 @@ enum DeepLink: Equatable {
     var isEmailLink: Bool {
         switch self {
         case .passwordRecovery, .signupConfirmation: true
-        case .product, .collection, .order, .bag, .search: false
+        case .product, .collection, .order, .bag, .shop, .sale, .scan, .search: false
         }
     }
 
@@ -79,6 +85,9 @@ enum DeepLink: Equatable {
         case "collection": return single(path).map { .collection(slug: $0) }
         case "order": return single(path).map { .order(id: $0) }
         case "bag", "cart": return path.isEmpty ? .bag : nil
+        case "shop": return path.isEmpty ? .shop : nil
+        case "sale": return path.isEmpty ? .sale : nil
+        case "scan": return path.isEmpty ? .scan : nil
         case "search":
             guard path.isEmpty else { return nil }
             let text = URLComponents(url: url, resolvingAgainstBaseURL: false)?

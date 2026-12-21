@@ -11,7 +11,6 @@ struct SearchView: View {
     @Environment(ShopStore.self) private var shop
     @Environment(ShopServices.self) private var services
     @State private var model = ProductGridModel(query: ProductQuery())
-    @State private var isScanning = false
 
     private static let popular = ["Denim", "Sneakers", "Leather", "Hoodie", "Watch", "Black"]
 
@@ -63,11 +62,11 @@ struct SearchView: View {
                 ProductQueryToolbar(query: $model.query, total: model.total)
             } else {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Scan a product code", systemImage: "barcode.viewfinder") { isScanning = true }
+                    Button("Scan a product code", systemImage: "barcode.viewfinder") { router.isScanning = true }
                 }
             }
         }
-        .sheet(isPresented: $isScanning) {
+        .sheet(isPresented: $router.isScanning) {
             CodeScannerView { id in router.push(.product(id: id)) }
         }
         .onChange(of: router.searchQuery, initial: true) { _, text in model.query.text = text }

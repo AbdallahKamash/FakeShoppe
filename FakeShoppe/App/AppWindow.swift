@@ -23,6 +23,14 @@ struct AppWindow: View {
             .onOpenURL { url in
                 Task { await handleDeepLink(url) }
             }
+            .onShopActivity { url in
+                Task { await handleDeepLink(url) }
+            }
+            // Siri, Shortcuts and Control Center leave their link here.
+            .onChange(of: LinkInbox.shared.url, initial: true) {
+                if let url = LinkInbox.shared.take() { Task { await handleDeepLink(url) } }
+            }
+            .modifier(SystemIntegrations(account: account))
     }
 
     /// Handles a link that opened the app (see `DeepLink`): email links sign in through

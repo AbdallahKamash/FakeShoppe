@@ -15,6 +15,7 @@
 		15B855EF2EE1D8BF006D3463 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 15B855EE2EE1D8BF006D3463 /* Supabase */; };
 		15B855FB2EE2DFCF006D3463 /* CropViewController in Frameworks */ = {isa = PBXBuildFile; productRef = 15B855FA2EE2DFCF006D3463 /* CropViewController */; };
 		15B855FD2EE2DFCF006D3463 /* TOCropViewController in Frameworks */ = {isa = PBXBuildFile; productRef = 15B855FC2EE2DFCF006D3463 /* TOCropViewController */; };
+		DE0C0F00000000000000001A /* FakeShoppeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DE0C0F000000000000000011 /* FakeShoppeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -32,7 +33,28 @@
 			remoteGlobalIDString = 151572152EE017E4001EAFC9;
 			remoteInfo = FakeShoppe;
 		};
+		DE0C0F00000000000000001C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1515720E2EE017E4001EAFC9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DE0C0F000000000000000010;
+			remoteInfo = FakeShoppeWidgets;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DE0C0F000000000000000019 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DE0C0F00000000000000001A /* FakeShoppeWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		151572162EE017E4001EAFC9 /* FakeShoppe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FakeShoppe.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -42,6 +64,7 @@
 		DE0C0F000000000000000002 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		DE0C0F000000000000000003 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		DE0C0F000000000000000004 /* Demo.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Demo.xcconfig; sourceTree = "<group>"; };
+		DE0C0F000000000000000011 /* FakeShoppeWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FakeShoppeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -52,6 +75,26 @@
 			);
 			target = 151572152EE017E4001EAFC9 /* FakeShoppe */;
 		};
+		DE0C0F000000000000000014 /* Exceptions for "FakeShoppe" folder in "FakeShoppeWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+				DesignSystem/Commerce/Sticker.swift,
+				DesignSystem/Theme/Metrics.swift,
+				DesignSystem/Theme/Radius.swift,
+				DesignSystem/Theme/Spacing.swift,
+				DesignSystem/Theme/Typography.swift,
+				fonts/BricolageGrotesque.ttf,
+			);
+			target = DE0C0F000000000000000010 /* FakeShoppeWidgets */;
+		};
+		DE0C0F000000000000000015 /* Exceptions for "FakeShoppeWidgets" folder in "FakeShoppeWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = DE0C0F000000000000000010 /* FakeShoppeWidgets */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -59,6 +102,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				151572452EE021C1001EAFC9 /* Exceptions for "FakeShoppe" folder in "FakeShoppe" target */,
+				DE0C0F000000000000000014 /* Exceptions for "FakeShoppe" folder in "FakeShoppeWidgets" target */,
 			);
 			path = FakeShoppe;
 			sourceTree = "<group>";
@@ -71,6 +115,19 @@
 		151572302EE017E5001EAFC9 /* FakeShoppeUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = FakeShoppeUITests;
+			sourceTree = "<group>";
+		};
+		DE0C0F000000000000000012 /* FakeShoppeWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DE0C0F000000000000000015 /* Exceptions for "FakeShoppeWidgets" folder in "FakeShoppeWidgets" target */,
+			);
+			path = FakeShoppeWidgets;
+			sourceTree = "<group>";
+		};
+		DE0C0F000000000000000013 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -105,6 +162,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DE0C0F000000000000000017 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -114,6 +178,8 @@
 				151572182EE017E4001EAFC9 /* FakeShoppe */,
 				151572262EE017E5001EAFC9 /* FakeShoppeTests */,
 				151572302EE017E5001EAFC9 /* FakeShoppeUITests */,
+				DE0C0F000000000000000012 /* FakeShoppeWidgets */,
+				DE0C0F000000000000000013 /* Shared */,
 				DE0C0F000000000000000005 /* Config */,
 				151572172EE017E4001EAFC9 /* Products */,
 			);
@@ -125,6 +191,7 @@
 				151572162EE017E4001EAFC9 /* FakeShoppe.app */,
 				151572232EE017E5001EAFC9 /* FakeShoppeTests.xctest */,
 				1515722D2EE017E5001EAFC9 /* FakeShoppeUITests.xctest */,
+				DE0C0F000000000000000011 /* FakeShoppeWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -150,13 +217,16 @@
 				151572122EE017E4001EAFC9 /* Sources */,
 				151572132EE017E4001EAFC9 /* Frameworks */,
 				151572142EE017E4001EAFC9 /* Resources */,
+				DE0C0F000000000000000019 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				DE0C0F00000000000000001B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				151572182EE017E4001EAFC9 /* FakeShoppe */,
+				DE0C0F000000000000000013 /* Shared */,
 			);
 			name = FakeShoppe;
 			packageProductDependencies = (
@@ -219,6 +289,27 @@
 			productReference = 1515722D2EE017E5001EAFC9 /* FakeShoppeUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		DE0C0F000000000000000010 /* FakeShoppeWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DE0C0F00000000000000001D /* Build configuration list for PBXNativeTarget "FakeShoppeWidgets" */;
+			buildPhases = (
+				DE0C0F000000000000000016 /* Sources */,
+				DE0C0F000000000000000017 /* Frameworks */,
+				DE0C0F000000000000000018 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DE0C0F000000000000000012 /* FakeShoppeWidgets */,
+				DE0C0F000000000000000013 /* Shared */,
+			);
+			name = FakeShoppeWidgets;
+			productName = FakeShoppeWidgets;
+			productReference = DE0C0F000000000000000011 /* FakeShoppeWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -239,6 +330,9 @@
 					1515722C2EE017E5001EAFC9 = {
 						CreatedOnToolsVersion = 26.1.1;
 						TestTargetID = 151572152EE017E4001EAFC9;
+					};
+					DE0C0F000000000000000010 = {
+						CreatedOnToolsVersion = 27.1;
 					};
 				};
 			};
@@ -263,6 +357,7 @@
 				151572152EE017E4001EAFC9 /* FakeShoppe */,
 				151572222EE017E5001EAFC9 /* FakeShoppeTests */,
 				1515722C2EE017E5001EAFC9 /* FakeShoppeUITests */,
+				DE0C0F000000000000000010 /* FakeShoppeWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -283,6 +378,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		1515722B2EE017E5001EAFC9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE0C0F000000000000000018 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -313,6 +415,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DE0C0F000000000000000016 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -325,6 +434,11 @@
 			isa = PBXTargetDependency;
 			target = 151572152EE017E4001EAFC9 /* FakeShoppe */;
 			targetProxy = 1515722E2EE017E5001EAFC9 /* PBXContainerItemProxy */;
+		};
+		DE0C0F00000000000000001B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DE0C0F000000000000000010 /* FakeShoppeWidgets */;
+			targetProxy = DE0C0F00000000000000001C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -458,6 +572,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/FakeShoppe.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = J9VVK84L9D;
@@ -492,6 +607,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/FakeShoppe.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = J9VVK84L9D;
@@ -675,6 +791,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/FakeShoppe.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = J9VVK84L9D;
@@ -745,6 +862,93 @@
 			};
 			name = Demo;
 		};
+		DE0C0F00000000000000001E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/FakeShoppeWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = J9VVK84L9D;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FakeShoppeWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FakeShoppe;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FakeShoppe.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DE0C0F00000000000000001F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/FakeShoppeWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = J9VVK84L9D;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FakeShoppeWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FakeShoppe;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FakeShoppe.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		DE0C0F000000000000000020 /* Demo */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/FakeShoppeWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = J9VVK84L9D;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FakeShoppeWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = FakeShoppe;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kamash.FakeShoppe.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Demo;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -784,6 +988,16 @@
 				1515723E2EE017E5001EAFC9 /* Debug */,
 				1515723F2EE017E5001EAFC9 /* Release */,
 				DE0C0F000000000000000009 /* Demo */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DE0C0F00000000000000001D /* Build configuration list for PBXNativeTarget "FakeShoppeWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE0C0F00000000000000001E /* Debug */,
+				DE0C0F00000000000000001F /* Release */,
+				DE0C0F000000000000000020 /* Demo */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

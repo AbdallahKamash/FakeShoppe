@@ -89,7 +89,7 @@ final class AuthCoordinator {
                 Logger.auth.error("Saving the profile after confirmation failed: \(String(describing: error), privacy: .public)")
                 return .emailConfirmed(firstTime: profiles.profile.firstTime, profileSaved: false)
             }
-        case .product, .collection, .order, .bag, .search:
+        case .product, .collection, .order, .bag, .shop, .sale, .scan, .search:
             return .linkFailed(link) // Ruled out by the guard above.
         }
     }

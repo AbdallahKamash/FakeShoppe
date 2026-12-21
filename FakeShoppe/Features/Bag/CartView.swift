@@ -85,7 +85,7 @@ struct CartView: View {
                     CartRow(item: item, line: line)
                 }
             }
-            .listRowBackground(Color.surfaceSunken)
+            .listRowBackground(Color.surface)
         }
         .id(ScrollTop.id)
 
@@ -109,7 +109,7 @@ struct CartView: View {
         } footer: {
             Text("You choose how it's delivered in the next step.")
         }
-        .listRowBackground(Color.surfaceSunken)
+        .listRowBackground(Color.surface)
     }
 
     @ViewBuilder
@@ -134,7 +134,7 @@ struct CartView: View {
                     Button("See All \(saved.count) Saved Items") { router.showTab(.wishlist) }
                 }
             }
-            .listRowBackground(Color.surfaceSunken)
+            .listRowBackground(Color.surface)
         }
     }
 

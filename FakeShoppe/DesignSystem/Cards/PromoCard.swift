@@ -16,18 +16,22 @@ struct PromoCard: View {
     var fallbackSymbol = "tshirt"
     /// The card grows past this when large text needs more room.
     var minHeight: CGFloat = 340
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let actionTitle: String
     let action: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
+                if let sticker { Sticker(text: sticker) }
                 Spacer(minLength: Spacing.xxl)
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(headline)
-                        .font(.hero)
+                        .font(.display)
+                        .tracking(-1)
+                        .minimumScaleFactor(0.6)
                     if let message, !message.isEmpty {
                         Text(message)
-                            .font(.subheadline)
+                            .font(.body)
                     }
                 }
                 .foregroundStyle(Color.onBrand)
@@ -39,22 +43,23 @@ struct PromoCard: View {
                     .padding(.horizontal, Spacing.lg)
                     .frame(minHeight: 44)
                     .background(Color.onBrand, in: Capsule())
-                    .buttonStyle(.plain)
+                    .buttonStyle(.card)
         }
         .padding(Spacing.lg)
         .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .bottomLeading)
         .background {
             RemoteImage(url: imageURL, fallbackSymbol: fallbackSymbol, maxPixels: nil)
+                // Wider than the card and sliding slower than it, so the photo has depth.
+                .visualEffect { [reduceMotion] content, proxy in
+                    let x = proxy.frame(in: .scrollView(axis: .horizontal)).minX
+                    return content
+                        .scaleEffect(reduceMotion ? 1 : 1.16)
+                        .offset(x: reduceMotion ? 0 : max(-1, min(1, x / max(proxy.size.width, 1))) * -proxy.size.width * 0.08)
+                }
                 .overlay {
                     // A scrim so white text stays readable on any photo.
-                    LinearGradient(colors: [.black.opacity(0.05), .black.opacity(0.7)], startPoint: .top, endPoint: .bottom)
+                    LinearGradient(colors: [.black.opacity(0), .black.opacity(0.25), .black.opacity(0.78)], startPoint: .top, endPoint: .bottom)
                 }
-        }
-        .overlay(alignment: .topLeading) {
-            if let sticker {
-                Sticker(text: sticker)
-                    .padding(Spacing.lg)
-            }
         }
         .clipShape(RoundedRectangle(Radius.xl))
         .accessibilityElement(children: .contain)

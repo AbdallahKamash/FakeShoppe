@@ -102,6 +102,7 @@ struct NavigationRootView: View {
                 }
             }
         }
+        .tint(Color.brand)
         .preferredColorScheme(appearance.colorScheme)
         .environment(connectivity)
         .onAppear { connectivity.start() }

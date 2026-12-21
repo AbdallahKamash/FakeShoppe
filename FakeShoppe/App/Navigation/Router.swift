@@ -23,6 +23,8 @@ final class Router {
     var selectedTab: HomeTab = .shop
     /// The Search tab's query; set by other screens to open a search.
     var searchQuery = ""
+    /// Whether the code scanner is open over the Search tab.
+    var isScanning = false
 
     /// False until the launch auth check has picked the root screen.
     private(set) var isReady = false
@@ -167,6 +169,14 @@ final class Router {
             push(UUID(uuidString: id).map(TabRoute.order(id:)) ?? .orders)
         case .bag:
             showTab(.cart)
+        case .shop:
+            showTab(.shop)
+        case .sale:
+            showTab(.shop)
+            push(.products(.flashSale))
+        case .scan:
+            search(for: "")
+            isScanning = true
         case .search(let query):
             search(for: query)
         case .passwordRecovery, .signupConfirmation:

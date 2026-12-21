@@ -19,7 +19,7 @@ struct ProductCard: View {
     }
 
     let item: Item
-    var style: Style = .rail(width: 150)
+    var style: Style = .rail(width: 168)
     /// Names the rail or grid, so the zoom starts from this card when a product shows twice.
     var sourceID = ""
     var showsQuickAdd = true
@@ -46,19 +46,17 @@ struct ProductCard: View {
                     Text(item.name)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Color.textPrimary)
-                        // Two lines reserved so grid rows line up; at accessibility sizes cards stack, so no reserve.
-                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2, reservesSpace: !dynamicTypeSize.isAccessibilitySize)
+                        // Two lines reserved so grid rows line up (a rail has no rows); at accessibility sizes cards stack, so no reserve.
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2, reservesSpace: style == .grid && !dynamicTypeSize.isAccessibilitySize)
                         .multilineTextAlignment(.leading)
                     PriceView(item: item)
                 }
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
+        .buttonStyle(.card)
         .accessibilityLabel(accessibilityLabel)
         .accessibilityHint("Opens the product page")
-        .accessibilityAddTraits(.isButton)
         .frame(width: fixedWidth, alignment: .leading)
         .overlay(alignment: .topTrailing) {
             WishlistHeart(item: item)

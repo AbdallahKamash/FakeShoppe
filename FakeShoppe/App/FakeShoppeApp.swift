@@ -24,6 +24,7 @@ struct FakeShoppeApp: App {
         _services = State(initialValue: environment.makeServices())
         _orders = State(initialValue: environment.makeOrderStore())
         KeyboardWatch.start()
+        LargeTitleFont.install()
     }
 
     var body: some Scene {
@@ -49,5 +50,16 @@ struct FakeShoppeApp: App {
                     }
                 }
         }
+        .backgroundTask(.appRefresh(BackgroundRefresh.id)) { await refreshInBackground() }
+    }
+
+    /// Brings the orders and the sale up to date for the widgets while the app is closed.
+    private func refreshInBackground() async {
+        BackgroundRefresh.schedule()
+        _ = await flashSale.refresh()
+        if account.session.currentUser != nil { await orders.load() }
+        let snapshot = WidgetSync.snapshot(shop: shop, favorites: account.profiles.profile.favoriteCategories, orders: orders.orders, sale: flashSale.sale)
+        await WidgetSync.write(snapshot)
+        if orders.state.value != nil { await OrderActivities.update(with: orders.orders) }
     }
 }

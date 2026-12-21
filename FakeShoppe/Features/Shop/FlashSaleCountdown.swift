@@ -9,15 +9,16 @@ import SwiftUI
 /// has said when the sale ends, rather than inventing a deadline.
 struct FlashSaleCountdown: View {
     @Environment(\.flashSale) private var flashSale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         if let end = flashSale.endsAt {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 let left = Self.remaining(until: end, from: context.date)
-                HStack(spacing: Spacing.xxs) {
-                    digits(left.hours)
-                    digits(left.minutes)
-                    digits(left.seconds)
+                HStack(alignment: .top, spacing: Spacing.sm) {
+                    digits(left.hours, "hours")
+                    digits(left.minutes, "min")
+                    digits(left.seconds, "sec")
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Sale ends in \(left.hours) hours, \(left.minutes) minutes")
@@ -26,13 +27,23 @@ struct FlashSaleCountdown: View {
     }
 
     /// Grows with the text, so the digits stay inside their box at large text sizes.
-    private func digits(_ value: Int) -> some View {
-        Text(value, format: .number.precision(.integerLength(2)).grouping(.never))
-            .font(.footnote.weight(.bold).monospacedDigit())
-            .foregroundStyle(Color.textPrimary)
-            .padding(.horizontal, Spacing.xs)
-            .frame(minWidth: 28, minHeight: 26)
-            .background(Color.surfaceSunken, in: RoundedRectangle(Radius.sm))
+    private func digits(_ value: Int, _ unit: String) -> some View {
+        VStack(spacing: Spacing.xs) {
+            // At least two digits: a long sale can have more than 99 hours left.
+            Text(value, format: .number.precision(.integerLength(2...)).grouping(.never))
+                .font(.hero.monospacedDigit())
+                .contentTransition(reduceMotion ? .identity : .numericText(countsDown: true))
+                .animation(Motion.standard, value: value)
+                .foregroundStyle(Color.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .padding(.horizontal, Spacing.md)
+                .frame(minWidth: 64, minHeight: 56)
+                .background(Color.onBrand, in: RoundedRectangle(Radius.md))
+            Text(unit)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Color.onBrandSecondary)
+        }
     }
 
     nonisolated static func remaining(until end: Date, from now: Date) -> (hours: Int, minutes: Int, seconds: Int) {

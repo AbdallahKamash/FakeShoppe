@@ -20,9 +20,14 @@ struct ProfileView: View {
 
     var body: some View {
         List {
+            if isGuest {
+                guestSection.listRowBackground(Color.surface).id(ScrollTop.id)
+            } else {
+                // The shopper's own corner of the shop, so it wears the shop's colour.
+                headerSection.listRowBackground(Color.brandBand).id(ScrollTop.id)
+            }
             Group {
-                if isGuest { guestSection } else {
-                    headerSection
+                if !isGuest {
                     ordersSection
                     Section("Account") {
                         row("Addresses", "house", .addresses)
@@ -38,7 +43,6 @@ struct ProfileView: View {
                 if !isGuest { signOutSection }
             }
             .listRowBackground(Color.surface)
-            .id(ScrollTop.id)
         }
         .scrollContentBackground(.hidden)
         .background(Color.ground)
@@ -74,15 +78,18 @@ struct ProfileView: View {
         Section {
             NavigationLink(value: TabRoute.editProfile) {
                 HStack(spacing: Spacing.md) {
-                    Avatar(size: 60)
+                    Avatar(size: 72)
+                        .overlay { Circle().strokeBorder(Color.onBrand, lineWidth: 3) }
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(profiles.profile.name.isEmpty ? "Your account" : profiles.profile.name).font(.section)
-                        Text(profiles.profile.email).font(.footnote).foregroundStyle(Color.textSecondary)
-                        Text("Edit profile").font(.footnote.weight(.semibold)).foregroundStyle(Color.brand)
+                        Text(profiles.profile.name.isEmpty ? "Your account" : profiles.profile.name).font(.hero)
+                        Text(profiles.profile.email).font(.footnote).foregroundStyle(Color.onBrandSecondary)
+                        Text("Edit profile").font(.footnote.weight(.semibold)).underline()
                     }
                 }
-                .padding(.vertical, Spacing.xs)
+                .foregroundStyle(Color.onBrand)
+                .padding(.vertical, Spacing.md)
             }
+            .navigationLinkIndicatorVisibility(.hidden)
             .accessibilityElement(children: .combine)
         }
     }

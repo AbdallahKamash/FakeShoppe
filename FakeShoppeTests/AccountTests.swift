@@ -89,6 +89,13 @@ struct AccountTests {
         #expect(SoftwareLicense.all.allSatisfy { !$0.text.isEmpty })
     }
 
+    @Test("Only a missing table or function falls back; real errors don't", arguments: [
+        ("PGRST205", true), ("PGRST202", true), ("42501", false), ("PGRST301", false), (nil, false),
+    ] as [(String?, Bool)])
+    func notDeployed(_ code: String?, _ expected: Bool) {
+        #expect(SupabaseAccountService.isNotDeployed(code: code) == expected)
+    }
+
     @Test("Only orders are announced unless asked for")
     func notificationDefaults() {
         #expect(NotificationPreferences() == NotificationPreferences(orderUpdates: true, saleAlerts: false, backInStock: false))

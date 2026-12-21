@@ -21,6 +21,9 @@ struct OrderDetailView: View {
         Group {
             if let order = store.order(id: orderID) {
                 content(order)
+                    .userActivity(ShopUserActivity.viewOrder) { activity in
+                        ShopUserActivity.fill(activity, title: "Order \(order.number)", link: ShopLink.order(order.id), isPublicProduct: false)
+                    }
             } else if store.state.isLoading || store.state == .idle {
                 ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let message = store.state.errorMessage {

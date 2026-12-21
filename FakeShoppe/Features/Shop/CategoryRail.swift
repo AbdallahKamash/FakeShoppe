@@ -8,7 +8,7 @@ import SwiftUI
 /// The categories as round pictures with names; each opens that category's grid.
 struct CategoryRail: View {
     @Environment(Router.self) private var router
-    @ScaledMetric(relativeTo: .footnote) private var diameter: CGFloat = 76
+    @ScaledMetric(relativeTo: .footnote) private var diameter: CGFloat = 88
 
     var body: some View {
         ScrollView(.horizontal) {
@@ -31,7 +31,7 @@ struct CategoryRail: View {
                         .frame(minWidth: 44)
                         .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.card)
                     .accessibilityLabel("\(category), \(items.count) items")
                 }
             }

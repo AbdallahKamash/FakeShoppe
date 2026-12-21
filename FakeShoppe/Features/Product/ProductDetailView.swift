@@ -15,6 +15,7 @@ struct ProductDetailView: View {
     @Environment(ShopServices.self) private var services
     @Environment(Router.self) private var router
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var model: ProductModel
     /// Bumped on each add, to trigger the success haptic.
     @State private var addCount = 0
@@ -23,6 +24,10 @@ struct ProductDetailView: View {
     /// The width the page is given (not the device's), which picks the layout.
     @State private var width: CGFloat = 0
     @State private var visibleHeight: CGFloat = .infinity
+    /// Whether the name has scrolled up out of sight, so the bar takes over showing it.
+    @State private var showsTitle = false
+    /// Briefly true after an add, while the button says so.
+    @State private var justAdded = false
     @AccessibilityFocusState private var isPickerFocused: Bool
 
     init(item: Item) {
@@ -45,6 +50,7 @@ struct ProductDetailView: View {
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
+                if !sideBySide { heroPhoto }
                 VStack(alignment: .leading, spacing: Spacing.xl) {
                     if sideBySide {
                         // Wide space (iPad, landscape iPhone): picture beside the details, so
@@ -58,7 +64,6 @@ struct ProductDetailView: View {
                             }
                         }
                     } else {
-                        picture
                         details
                     }
                     if let reviews = model.reviews.value {
@@ -70,10 +75,20 @@ struct ProductDetailView: View {
                 .padding(Spacing.lg)
                 .frame(maxWidth: ProductDetailLayout.maxContentWidth)
                 .frame(maxWidth: .infinity)
+                // On a phone the details are a sheet drawn up over the photo.
+                .background(Color.ground, in: UnevenRoundedRectangle(topLeadingRadius: Radius.band, topTrailingRadius: Radius.band))
+                .padding(.top, sideBySide ? 0 : -(Radius.band + Spacing.lg))
 
                 SectionHeader(title: "You May Also Like")
                 ProductScroller(id: "related-\(item.id)", items: Catalog.related(to: item))
                     .padding(.bottom, Spacing.xl)
+            }
+            // The photo runs up behind the status bar and the glass buttons.
+            .ignoresSafeArea(.container, edges: sideBySide ? [] : .top)
+            // No bar behind the buttons until the name moves up into it.
+            .scrollEdgeEffectHidden(!showsTitle && !sideBySide, for: .top)
+            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y > $0.containerSize.width } action: { _, isPast in
+                withMotion(.quick) { showsTitle = isPast }
             }
             .safeAreaInset(edge: .bottom) {
                 // Side by side, the button sits under the details instead: a bar across a
@@ -98,7 +113,15 @@ struct ProductDetailView: View {
         }
         .scrollIndicators(.hidden)
         .background(Color.ground)
+        .toolbarBackgroundVisibility(showsTitle || sideBySide ? .automatic : .hidden, for: .navigationBar)
         .toolbar {
+            ToolbarItem(placement: .principal) {
+                Text(item.name)
+                    .font(.headline)
+                    .lineLimit(1)
+                    .opacity(showsTitle || sideBySide ? 1 : 0)
+                    .accessibilityHidden(!showsTitle && !sideBySide)
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 ProductShareLink(item: item)
             }
@@ -121,10 +144,24 @@ struct ProductDetailView: View {
         .sensoryFeedback(.error, trigger: nudge)
         .sensoryFeedback(.selection, trigger: isWishlisted)
         .onAppear { shop.markViewed(item.id) }
+        .userActivity(ShopUserActivity.viewProduct) { activity in
+            ShopUserActivity.fill(activity, title: item.name, link: ShopLink.product(item.id), isPublicProduct: true)
+        }
         .task { await model.load(from: services.catalog) }
     }
 
     // MARK: Parts
+
+    /// The photo from edge to edge. Pulling the page down stretches it rather than
+    /// opening a gap above it.
+    private var heroPhoto: some View {
+        ProductGallery(item: item, photos: [item.imageUrl].compactMap(\.self), cornerRadius: 0)
+            .aspectRatio(4 / 5, contentMode: .fit)
+            .visualEffect { [reduceMotion] content, proxy in
+                let pull = max(0, proxy.frame(in: .scrollView).minY)
+                return content.scaleEffect(reduceMotion ? 1 : 1 + pull / max(proxy.size.height, 1), anchor: .bottom)
+            }
+    }
 
     private var picture: some View {
         ProductGallery(item: item, photos: [item.imageUrl].compactMap(\.self))
@@ -137,10 +174,12 @@ struct ProductDetailView: View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 Text(item.name)
-                    .font(.hero)
+                    .font(.screenTitle)
+                    .tracking(-0.5)
                     .accessibilityAddTraits(.isHeader)
-                PriceView(item: item, font: .title3)
-                HStack(spacing: Spacing.xs) {
+                PriceView(item: item, font: .title2.weight(.semibold))
+                let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: Spacing.xs))
+                layout {
                     StarRating(rating: model.rating)
                     Text("\(model.reviews.value?.count ?? Catalog.details(of: item.id).ratingCount) reviews")
                         .font(.footnote)
@@ -187,7 +226,8 @@ struct ProductDetailView: View {
 
     private func actions(_ proxy: ScrollViewProxy) -> some View {
         HStack(spacing: Spacing.lg) {
-            VStack(alignment: .leading, spacing: 0) {
+            // At the largest sizes the button needs the whole width; the price is above.
+            if !dynamicTypeSize.isAccessibilitySize { VStack(alignment: .leading, spacing: 0) {
                 PriceView(item: item, font: .headline, showsDiscount: false)
                 if quantityInBag > 0 {
                     Button("\(quantityInBag) in bag") { router.showTab(.cart) }
@@ -196,14 +236,31 @@ struct ProductDetailView: View {
                         .accessibilityHint("Opens your bag")
                 }
             }
-            .layoutPriority(1)
-            Button(model.selection.isSoldOut ? "Sold Out" : canAddMore ? "Add to Bag" : "Maximum in Bag") {
+            .layoutPriority(1) }
+            Button {
                 add(proxy)
+            } label: {
+                if justAdded {
+                    Label("Added", systemImage: "checkmark").transition(.scale(scale: 0.6).combined(with: .opacity))
+                } else {
+                    Text(buttonTitle).transition(.opacity)
+                }
             }
             .buttonStyle(.primary)
+            .accessibilityLabel(buttonTitle)
+            .task(id: addCount) {
+                guard addCount > 0 else { return }
+                withMotion(.emphasized) { justAdded = true }
+                try? await Task.sleep(for: .seconds(1.4))
+                if !Task.isCancelled { withMotion(.standard) { justAdded = false } }
+            }
             .disabled(model.selection.isSoldOut || !canAddMore)
         }
         .frame(maxWidth: ProductDetailLayout.maxButtonWidth)
+    }
+
+    private var buttonTitle: String {
+        model.selection.isSoldOut ? "Sold Out" : canAddMore ? "Add to Bag" : "Maximum in Bag"
     }
 
     private func add(_ proxy: ScrollViewProxy) {

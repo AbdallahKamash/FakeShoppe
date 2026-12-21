@@ -34,13 +34,8 @@ struct ShopView: View {
                 rail("new-in")
 
                 if flashSale.isRunning {
-                    SectionHeader(title: "Flash Sale") {
-                        HStack(spacing: Spacing.md) {
-                            FlashSaleCountdown()
-                            SeeAllButton(title: "Flash Sale") { router.push(.products(.flashSale)) }
-                        }
-                    }
-                    ProductScroller(id: "flash-sale", items: Catalog.all.filter { flashSale.productIDs.contains($0.id) })
+                    FlashSaleSection(items: Catalog.all.filter { flashSale.productIDs.contains($0.id) })
+                        .padding(.top, Spacing.xl)
                 }
 
                 if let announcement = model.announcements.value?.first {
@@ -106,7 +101,8 @@ struct ShopView: View {
     private var band: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             Text("Shop")
-                .font(.screenTitle)
+                .font(.display)
+                .tracking(-1)
                 .foregroundStyle(Color.onBrand)
                 .padding(.horizontal, Spacing.lg)
                 .accessibilityAddTraits(.isHeader)
