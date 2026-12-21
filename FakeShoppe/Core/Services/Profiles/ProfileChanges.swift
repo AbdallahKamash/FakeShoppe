@@ -7,14 +7,14 @@ import Foundation
 
 /// The fields to change on a profile. Only the non-nil fields are sent: the
 /// synthesized `Encodable` leaves nil optionals out of the JSON, so changing the
-/// name can never clear the photo.
+/// name can never clear the photo. `email` and `verified` aren't here: the server
+/// keeps them in step with the account, and clients can't write them.
 nonisolated struct ProfileChanges: Encodable, Equatable, Sendable {
     var name: String?
     var image: String?
     var firstTime: Bool?
-    var verified: Bool?
 
-    var isEmpty: Bool { name == nil && image == nil && firstTime == nil && verified == nil }
+    var isEmpty: Bool { name == nil && image == nil && firstTime == nil }
 }
 
 extension Profile {
@@ -25,6 +25,6 @@ extension Profile {
                 email: email,
                 image: changes.image ?? image,
                 firstTime: changes.firstTime ?? firstTime,
-                verified: changes.verified ?? verified)
+                verified: verified)
     }
 }

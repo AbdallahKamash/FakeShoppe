@@ -17,6 +17,7 @@ struct ScreenModelTests {
     private let strong = "Str0ng!pass"
 
     private func makeStores() async -> (session: SessionStore, profile: ProfileStore, flows: AuthCoordinator) {
+        auth.onUserSaved = { [profiles] user in profiles.mirror(user) }
         let session = SessionStore(service: auth)
         let profile = ProfileStore(service: profiles, directory: directory, legacyDefaults: nil)
         await session.startup?.value

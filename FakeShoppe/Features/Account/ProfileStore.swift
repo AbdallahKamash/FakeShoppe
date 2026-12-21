@@ -44,8 +44,9 @@ final class ProfileStore {
 
     // MARK: Loading and saving
 
-    /// Loads `user`'s profile, creating the row if it doesn't exist yet (the first
-    /// sign-in after sign-up), and uploads a photo chosen at sign-up.
+    /// Loads `user`'s profile and uploads a photo chosen at sign-up. The server creates
+    /// the row when the account is made; if it's somehow missing, the profile is built
+    /// from the account so the app still works, and the next load picks the row up.
     func load(for user: AuthUser) async throws {
         let userId = user.id
         let pendingImage = pendingImage(for: userId)
@@ -55,14 +56,13 @@ final class ProfileStore {
             if let pendingImage {
                 try await update(ProfileChanges(image: pendingImage))
             }
+            setPendingImage(nil, for: userId)
         } else {
+            Logger.profile.error("No profile row for the signed-in user; using the account's details")
             let name = user.name ?? (profile.id == userId ? profile.name : "")
-            let row = ProfileRow(id: userId, name: name, email: user.email ?? "", image: pendingImage,
-                                 firstTime: true, verified: user.isEmailConfirmed)
-            try await service.createProfile(row)
-            profile = Profile(row)
+            profile = Profile(id: userId, name: name, email: user.email ?? "", image: pendingImage,
+                              firstTime: true, verified: user.isEmailConfirmed)
         }
-        setPendingImage(nil, for: userId)
     }
 
     /// Fetches the profile again (photo included). Failures are logged; the screen keeps what it has.

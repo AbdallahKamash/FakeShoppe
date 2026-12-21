@@ -32,7 +32,8 @@ struct AppEnvironment {
     /// Fakes, with files in a temporary folder, so the real app data is never read or changed.
     static func inMemory(auth: InMemoryAuthService = InMemoryAuthService(),
                          profiles: InMemoryProfileService = InMemoryProfileService()) -> AppEnvironment {
-        AppEnvironment(auth: auth, profiles: profiles,
+        auth.onUserSaved = { [weak profiles] user in profiles?.mirror(user) }
+        return AppEnvironment(auth: auth, profiles: profiles,
                        storageDirectory: URL.temporaryDirectory.appending(path: "FakeShoppe-\(UUID().uuidString)"),
                        legacyDefaults: nil)
     }

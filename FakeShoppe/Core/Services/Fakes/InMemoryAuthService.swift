@@ -26,6 +26,10 @@ final class InMemoryAuthService: AuthService {
     var linkUser: AuthUser?
     /// Thrown once by the next resend, reset, password update or delete call.
     var nextError: Error?
+    /// Called whenever an account is created or changes, as the database triggers on
+    /// `auth.users` run on the server. `AppEnvironment.inMemory` points it at the fake
+    /// profiles, so they get their rows the way the real ones do.
+    var onUserSaved: ((AuthUser) -> Void)?
 
     private(set) var passwordResetsSent: [String] = []
     private(set) var confirmationsResent: [String] = []
@@ -40,6 +44,7 @@ final class InMemoryAuthService: AuthService {
     func addAccount(email: String, password: String, name: String = "Test User", confirmed: Bool = true) {
         let user = AuthUser(id: UUID().uuidString, email: email, isEmailConfirmed: confirmed, name: name)
         accounts[email] = Account(password: password, user: user)
+        onUserSaved?(user)
     }
 
     /// Delivers `event` to every listener, as the backend's auth listener would.
@@ -65,6 +70,7 @@ final class InMemoryAuthService: AuthService {
         let user = AuthUser(id: UUID().uuidString, email: email,
                             isEmailConfirmed: !requiresEmailConfirmation, name: name)
         accounts[email] = Account(password: password, user: user)
+        onUserSaved?(user)
         if !requiresEmailConfirmation { sessionUser = user }
         return SignUpResult(user: user, isSignedIn: !requiresEmailConfirmation)
     }
@@ -82,6 +88,7 @@ final class InMemoryAuthService: AuthService {
         guard code == confirmationCode, let account = accounts[email] else { throw AuthFailure.invalidCode }
         let user = AuthUser(id: account.user.id, email: email, isEmailConfirmed: true, name: account.user.name)
         accounts[email]?.user = user
+        onUserSaved?(user)
         sessionUser = user
         return user
     }
@@ -94,6 +101,7 @@ final class InMemoryAuthService: AuthService {
 
     func openSession(from url: URL) async throws -> AuthUser {
         guard let linkUser else { throw AuthFailure.other("Invalid link.") }
+        onUserSaved?(linkUser)
         sessionUser = linkUser
         return linkUser
     }

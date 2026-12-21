@@ -36,7 +36,7 @@ final class AuthCoordinator {
         return true
     }
 
-    /// Signs in, then loads (or first creates) the profile.
+    /// Signs in, then loads the profile.
     /// - Returns: the signed-in user's profile.
     /// - Throws: an `AuthFailure`.
     @discardableResult
@@ -56,13 +56,10 @@ final class AuthCoordinator {
         return profiles.profile
     }
 
-    /// Runs after the email is confirmed, by code or by the link: creates the profile
-    /// row (and uploads the sign-up photo), then marks the profile as verified.
+    /// Runs after the email is confirmed, by code or by the link: loads the profile
+    /// (the server has already marked it verified) and uploads the sign-up photo.
     func finishEmailConfirmation(for user: AuthUser) async throws {
         try await profiles.load(for: user)
-        if !profiles.profile.verified {
-            try await profiles.update(ProfileChanges(verified: true))
-        }
     }
 
     /// Opens an email link (see `DeepLink`): signs in with it, then either flags a

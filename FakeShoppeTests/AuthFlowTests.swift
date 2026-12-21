@@ -16,6 +16,7 @@ struct AuthFlowTests {
 
     /// The stores as the app wires them, with the session's startup finished.
     private func makeStores() async -> (session: SessionStore, profile: ProfileStore, flows: AuthCoordinator) {
+        auth.onUserSaved = { [profiles] user in profiles.mirror(user) }
         let session = SessionStore(service: auth)
         let profile = ProfileStore(service: profiles, directory: directory, legacyDefaults: nil)
         await session.startup?.value
@@ -94,13 +95,17 @@ struct AuthFlowTests {
         }
     }
 
-    @Test("Confirming the email creates the row with the sign-up photo, then forgets the photo")
-    func confirmationCreatesRowWithPendingPhoto() async throws {
+    @Test("Confirming the email saves the sign-up photo to the server's row, then forgets it")
+    func confirmationSavesPendingPhoto() async throws {
         let (_, profile, flows) = await makeStores()
         let signedIn = try await flows.signUp(email: "new@example.com", password: "Str0ng!pass",
                                                 name: "New User", image: "PHOTO")
         #expect(signedIn == false)
         let id = profile.profile.id
+        // The server made the row at sign-up, unverified and without the photo.
+        #expect(profiles.rows[id]?.verified == false)
+        #expect(profiles.rows[id]?.image == nil)
+        #expect(profiles.rows[id]?.name == "New User")
 
         try await flows.confirmEmail(code: auth.confirmationCode)
 

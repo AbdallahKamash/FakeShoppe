@@ -22,15 +22,6 @@ final class SupabaseProfileService: ProfileService {
         return try JSONDecoder().decode([ProfileRow].self, from: response.data).first
     }
 
-    func createProfile(_ row: ProfileRow) async throws {
-        // Does nothing if the row appeared meanwhile (the launch check and the email link
-        // can both get here on a cold launch from the link).
-        try await client
-            .from("profiles")
-            .upsert(row, onConflict: "id", ignoreDuplicates: true)
-            .execute()
-    }
-
     func updateProfile(id: String, _ changes: ProfileChanges) async throws {
         guard !changes.isEmpty else { return }
         try await client

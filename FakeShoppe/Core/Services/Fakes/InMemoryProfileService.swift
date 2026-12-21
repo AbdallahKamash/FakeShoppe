@@ -24,14 +24,22 @@ final class InMemoryProfileService: ProfileService {
         }
     }
 
+    /// Does what the database triggers on `auth.users` do: creates the row for a new
+    /// account, and keeps `email` and `verified` in step with the account after that.
+    func mirror(_ user: AuthUser) {
+        if var row = rows[user.id] {
+            row.email = user.email ?? ""
+            row.verified = user.isEmailConfirmed
+            rows[user.id] = row
+        } else {
+            rows[user.id] = ProfileRow(id: user.id, name: user.name ?? "", email: user.email ?? "",
+                                       image: nil, firstTime: true, verified: user.isEmailConfirmed)
+        }
+    }
+
     func fetchProfile(id: String) async throws -> ProfileRow? {
         try failIfNeeded()
         return rows[id]
-    }
-
-    func createProfile(_ row: ProfileRow) async throws {
-        try failIfNeeded()
-        if rows[row.id] == nil { rows[row.id] = row }
     }
 
     func updateProfile(id: String, _ changes: ProfileChanges) async throws {
@@ -42,7 +50,6 @@ final class InMemoryProfileService: ProfileService {
         if let name = changes.name { row.name = name }
         if let image = changes.image { row.image = image }
         if let firstTime = changes.firstTime { row.firstTime = firstTime }
-        if let verified = changes.verified { row.verified = verified }
         rows[id] = row
     }
 }

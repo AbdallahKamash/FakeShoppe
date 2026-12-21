@@ -5,7 +5,8 @@
 
 import Foundation
 
-/// A row of the `profiles` table. Booleans are real JSON booleans.
+/// A row of the `profiles` table. Booleans are real JSON booleans. The server creates
+/// the row at sign-up and owns `email` and `verified`.
 nonisolated struct ProfileRow: Codable, Equatable, Sendable {
     let id: String
     var name: String

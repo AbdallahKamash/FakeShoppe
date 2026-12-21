@@ -17,8 +17,21 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 |---|---|---|
 | `20261220225900_baseline_profiles.sql` | The `profiles` table and its policies as they were before migrations existed | Yes (made in the dashboard; not in the migration history) |
 | `20261220225906_create_delete_user_function.sql` | `delete_user()` for Settings > Delete Account | Yes |
+| `20261221100000_profile_columns.sql` | `name`/`email` not null; `avatar_path`, `created_at`, `updated_at` | No |
+| `20261221100100_profiles_from_auth.sql` | The server creates profile rows and keeps `email` and `verified` in step with the account | No |
+| `20261221100200_profiles_rls.sql` | Own row only; clients may update just `name`, `firstTime`, `avatar_path`, `image` | No |
 
 ## Local stack
 
-Running a local stack needs the Supabase CLI and Docker, which aren't installed
-yet.
+Needs the Supabase CLI (`brew install supabase/tap/supabase`) and Docker Desktop
+with at least 4 GB of memory (Settings > Resources; on 1 GB the database stalls).
+
+```bash
+supabase start          # first run downloads about 3 GB of images
+supabase db reset       # rebuild the local database from migrations/
+docker exec -i supabase_db_FakeShoppe psql -U postgres -v ON_ERROR_STOP=1 -qtA < supabase/tests/profiles_test.sql
+supabase stop
+```
+
+The tests in `tests/` run in a transaction that is rolled back, and raise on
+the first failed check.
