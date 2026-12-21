@@ -5,24 +5,15 @@
 
 import SwiftUI
 
-/// The product "photo": the category symbol on a soft tile. Decorative, so hidden from VoiceOver.
+/// The product photo, or the category symbol until photos exist. Decorative
+/// (the card or page names the product), so hidden from VoiceOver.
 struct ProductImage: View {
     let item: Item
     var cornerRadius: CGFloat = Radius.sm
 
     var body: some View {
-        RoundedRectangle(cornerRadius)
-            .fill(Color.surfaceSunken)
-            .overlay {
-                GeometryReader { proxy in
-                    Image(systemName: item.symbolName)
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundStyle(Color.brand)
-                        .padding(proxy.size.width * 0.25)
-                        .frame(width: proxy.size.width, height: proxy.size.height)
-                }
-            }
+        RemoteImage(url: item.imageUrl, fallbackSymbol: item.symbolName)
+            .clipShape(RoundedRectangle(cornerRadius))
             .accessibilityHidden(true)
     }
 }
