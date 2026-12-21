@@ -13,11 +13,7 @@ struct CreateAccountView: View {
     
     @State private var vm = CreateAccountViewModel()
     
-    @FocusState private var focusedField: Field?
-    
-    enum Field: Hashable {
-        case name, email, password
-    }
+    @FocusState private var focusedField: CreateAccountViewModel.Field?
     
     var body: some View {
             ZStack(alignment: .top) {
@@ -35,7 +31,7 @@ struct CreateAccountView: View {
                                 label: "Name",
                                 text: $vm.name,
                                 kind: .name,
-                                error: $vm.generalError,
+                                error: .constant(""),
                                 focus: $focusedField,
                                 field: .name
                             )
@@ -69,63 +65,39 @@ struct CreateAccountView: View {
                         }
                         Button("Done", action: submit)
                             .buttonStyle(.primary)
-                            .isLoading(vm.isLoading)
+                            .isLoading(vm.state.isLoading)
                         Button("Cancel") {
                             router.pop()
                         }
                         .buttonStyle(.tertiary)
-                        .disabled(vm.isLoading)
+                        .disabled(vm.state.isLoading)
                     }
                     .padding(.horizontal)
                 }
                 .scrollIndicators(.hidden)
                 .defaultScrollAnchor(.bottom)
                 .scrollDismissesKeyboard(.interactively)
-            if vm.isLoading {
-                ProgressInWorkView(val: vm.isLoading)
+            if vm.state.isLoading {
+                ProgressInWorkView(val: true)
             }
         }
     }
-        private func submit() {
+
+    private func submit() {
+        focusedField = nil
         Task {
-            vm.resetErrors()
-            if vm.name.isEmpty { focusedField = .name; toast("Name is required", type: .error); return }
-            if vm.email.isEmpty || !vm.emailError.isEmpty { focusedField = .email; toast(vm.email.isEmpty ? "Email is required" : vm.emailError, type: .error); return }
-            if vm.password.isEmpty || !vm.passwordError.isEmpty { focusedField = .password; toast(vm.password.isEmpty ? "Password is required" : vm.passwordError, type: .error); return }
-            
-            focusedField = nil
-            vm.isLoading = true
-            vm.showLogin = false
-            
-            let signedIn: Bool
-            do {
-                signedIn = try await auth.signUp(
-                    email: vm.email,
-                    password: vm.password,
-                    name: vm.name,
-                    image: imageToBase64String(vm.profileImage)
-                )
-            } catch {
-                let failure = AuthFailure(error)
-                vm.generalError = failure.localizedDescription
-                if failure == .emailInUse {
-                    vm.showLogin = true
-                    focusedField = .email
-                }
-                vm.isLoading = false
-                toast(vm.generalError, type: .error)
-                return
-            }
-            
-            toast("Account created successfully", type: .success)
-            if signedIn {
+            switch await vm.submit(using: auth) {
+            case .signedIn:
+                toast("Account created successfully", type: .success)
                 // "Confirm email" is off in Supabase, so there is nothing to verify.
                 router.replaceWith(.welcome)
-            } else {
+            case .mustConfirmEmail:
+                toast("Account created successfully", type: .success)
                 router.showOnTopOfRoot(.verifyEmail)
+            case nil:
+                focusedField = vm.fieldToFix
+                toast.failure(vm.state)
             }
-            
-            vm.isLoading = false
         }
     }
 }

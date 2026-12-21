@@ -18,8 +18,9 @@ struct SettingsView: View {
     @State private var confirmSignOut = false
     @State private var confirmDelete = false
     @State private var confirmClearHistory = false
-    @State private var isWorking = false
-    @State private var errorMessage: String?
+    @State private var model = SettingsModel()
+
+    private var isWorking: Bool { model.state.isLoading }
 
     private var profile: Profile { profileStore.profile }
 
@@ -113,12 +114,12 @@ struct SettingsView: View {
                 Button("Clear", role: .destructive) { shop.clearRecentlyViewed() }
             }
             .alert("Couldn't Delete Account", isPresented: Binding(
-                get: { errorMessage != nil },
-                set: { if !$0 { errorMessage = nil } }
+                get: { model.state.errorMessage != nil },
+                set: { if !$0 { model.dismissError() } }
             )) {
                 Button("OK", role: .cancel) { }
             } message: {
-                Text(errorMessage ?? "")
+                Text(model.state.errorMessage ?? "")
             }
         }
         .interactiveDismissDisabled(isWorking)
@@ -139,33 +140,23 @@ struct SettingsView: View {
     }
 
     private func signOut() {
-        isWorking = true
         Task {
-            await auth.signOut()
+            await model.signOut(auth: auth, shop: shop)
             leave()
         }
     }
 
     private func deleteAccount() {
-        isWorking = true
         Task {
-            do {
-                try await auth.deleteAccount()
+            if await model.deleteAccount(auth: auth, shop: shop) {
                 leave()
                 toast("Your account was deleted.", type: .success)
-            } catch {
-                isWorking = false
-                Logger.auth.error("Deleting the account failed: \(String(describing: error), privacy: .public)")
-                errorMessage = "Something went wrong. Check your connection and try again."
             }
         }
     }
 
-    /// Clears local data and returns to the start screen.
+    /// Closes Settings and returns to the start screen.
     private func leave() {
-        profileStore.clear()
-        shop.reset()
-        isWorking = false
         dismiss()
         router.replaceWith(.start)
     }

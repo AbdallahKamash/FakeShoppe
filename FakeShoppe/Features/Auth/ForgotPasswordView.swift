@@ -17,7 +17,7 @@ struct ForgotPasswordView: View {
     @Environment(SessionStore.self) private var session
     @Environment(ProfileStore.self) private var profileStore
     
-    @State private var isLoading = false
+    @State private var model = ForgotPasswordModel()
     
     @State private var canResend: Bool = false
     @State private var remainingSeconds: Int = 120
@@ -47,6 +47,22 @@ struct ForgotPasswordView: View {
         }
     }
     
+    /// Sends the reset email; on the first page, then moves to the "sent" page.
+    private func sendReset() {
+        Task {
+            if await model.sendReset(to: email, using: session) {
+                if currentPage != 1 {
+                    withMotion(.quick) {
+                        currentPage = 1
+                    }
+                }
+                startResendTimer()
+            } else {
+                toast.failure(model.state)
+            }
+        }
+    }
+
     let tabText:[String] = ["How would you like to\nreset your password?", "We sent you a recovery link\nto your email:"]
     
     var body: some View {
@@ -118,41 +134,14 @@ struct ForgotPasswordView: View {
                     VStack(spacing: 16) {
                         if currentPage == 1 {
                             if canResend {
-                                Button("Send Again") {
-                                    Task {
-                                        do {
-                                            isLoading = true
-                                            try await session.sendPasswordReset(to: email)
-                                            isLoading = false
-                                            startResendTimer()
-                                        } catch {
-                                            isLoading = false
-                                            toast(error.localizedDescription, type: .error)
-                                        }
-                                    }
-                                }
+                                Button("Send Again", action: sendReset)
                                 .buttonStyle(.primary)
                             } else {
                                 ProgressView("Resend available in \(remainingSeconds)s")
                                     .progressViewStyle(CircularProgressViewStyle())
                             }
                         } else {
-                            Button("Next") {
-                                Task {
-                                    do {
-                                        isLoading = true
-                                        try await session.sendPasswordReset(to: email)
-                                        withMotion(.quick) {
-                                            currentPage = 1
-                                        }
-                                        isLoading = false
-                                        startResendTimer()
-                                    } catch {
-                                        isLoading = false
-                                        toast(error.localizedDescription, type: .error)
-                                    }
-                                }
-                            }
+                            Button("Next", action: sendReset)
                             .buttonStyle(.primary)
                         }
 
@@ -168,8 +157,8 @@ struct ForgotPasswordView: View {
                     }
                     .padding(.horizontal)
                 }
-                if isLoading {
-                    ProgressInWorkView(val: isLoading)
+                if model.state.isLoading {
+                    ProgressInWorkView(val: true)
                 }
             }
         }

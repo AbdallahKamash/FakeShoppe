@@ -37,17 +37,23 @@ final class AuthCoordinator {
     }
 
     /// Signs in, then loads (or first creates) the profile.
+    /// - Returns: the signed-in user's profile.
     /// - Throws: an `AuthFailure`.
-    func signIn(email: String, password: String) async throws {
+    @discardableResult
+    func signIn(email: String, password: String) async throws -> Profile {
         let user = try await session.signIn(email: email, password: password)
         try await profiles.load(for: user)
+        return profiles.profile
     }
 
     /// Confirms the email with the emailed code, which also signs in.
+    /// - Returns: the confirmed user's profile.
     /// - Throws: an `AuthFailure` (`.invalidCode` for a wrong or expired code).
-    func confirmEmail(code: String) async throws {
+    @discardableResult
+    func confirmEmail(code: String) async throws -> Profile {
         let user = try await session.verifyEmail(profiles.profile.email, code: code)
         try await finishEmailConfirmation(for: user)
+        return profiles.profile
     }
 
     /// Runs after the email is confirmed, by code or by the link: creates the profile
@@ -56,6 +62,33 @@ final class AuthCoordinator {
         try await profiles.load(for: user)
         if !profiles.profile.verified {
             try await profiles.update(ProfileChanges(verified: true))
+        }
+    }
+
+    /// Opens an email link (see `DeepLink`): signs in with it, then either flags a
+    /// password reset or finishes confirming the email.
+    func openEmailLink(_ link: DeepLink, url: URL) async -> EmailLinkOutcome {
+        let user: AuthUser
+        do {
+            user = try await session.openSession(from: url)
+        } catch {
+            Logger.auth.error("Opening an email link failed: \(String(describing: error), privacy: .public)")
+            return .linkFailed(link)
+        }
+        switch link {
+        case .passwordRecovery:
+            // The root view routes to Reset Password once it is ready. Supabase also
+            // emits .passwordRecovery for implicit-flow links; PKCE links don't, so set it here.
+            session.pendingPasswordRecovery = true
+            return .passwordRecovery
+        case .signupConfirmation:
+            do {
+                try await finishEmailConfirmation(for: user)
+                return .emailConfirmed(firstTime: profiles.profile.firstTime, profileSaved: true)
+            } catch {
+                Logger.auth.error("Saving the profile after confirmation failed: \(String(describing: error), privacy: .public)")
+                return .emailConfirmed(firstTime: profiles.profile.firstTime, profileSaved: false)
+            }
         }
     }
 

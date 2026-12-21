@@ -13,35 +13,34 @@ struct VerifyEmailView: View {
     @Environment(ProfileStore.self) private var profileStore
     @Environment(AuthCoordinator.self) private var auth
     
-    @State private var isLoading: Bool = false
+    @State private var model = VerifyEmailModel()
     @State private var canResend: Bool = false
     @State private var remainingSeconds: Int = 120
     /// When "Send Again" becomes available. A deadline (rather than a counter)
     /// keeps the countdown right after backgrounding or leaving the screen.
     @State private var resendDeadline: Date?
-    @State private var code = ""
-    @State private var codeError = ""
     @FocusState private var codeFocused: Bool
 
-    /// Supabase's default code length. If you change "Email OTP Length" in Supabase, change this too.
-    static let codeLength = 6
-
-    private var canSubmitCode: Bool { code.count == Self.codeLength && !isLoading }
-
     private func submitCode() {
-        guard canSubmitCode else { return }
+        guard model.canSubmit else { return }
         codeFocused = false
-        codeError = ""
-        isLoading = true
         Task {
-            defer { isLoading = false }
-            do {
-                try await auth.confirmEmail(code: code)
+            if let firstTime = await model.confirm(using: auth) {
                 toast("Email confirmed", type: .success)
-                router.replaceWith(profileStore.profile.firstTime ? .welcome : .homepage)
-            } catch {
-                codeError = AuthFailure(error).localizedDescription
-                toast(codeError, type: .error)
+                router.replaceWith(firstTime ? .welcome : .homepage)
+            } else {
+                toast.failure(model.confirmation)
+            }
+        }
+    }
+
+    private func resendCode() {
+        Task {
+            if await model.resendCode(using: auth) {
+                toast("New code sent. Use the latest email.", type: .info)
+                startResendTimer()
+            } else {
+                toast.failure(model.resend)
             }
         }
     }
@@ -54,7 +53,7 @@ struct VerifyEmailView: View {
     
     private var codeField: some View {
         VStack(spacing: 6) {
-            TextField("", text: $code, prompt: Text(String(repeating: "–", count: Self.codeLength)))
+            TextField("", text: $model.code, prompt: Text(String(repeating: "–", count: VerifyEmailModel.codeLength)))
                 .font(.hero.monospacedDigit())
                 .kerning(8)
                 .multilineTextAlignment(.center)
@@ -65,14 +64,11 @@ struct VerifyEmailView: View {
                 .frame(minHeight: 60)
                 .background(RoundedRectangle(Radius.xl).fill(Color.surfaceSunken))
                 .accessibilityLabel("Confirmation code")
-                .onChange(of: code) { _, newValue in
-                    let digits = String(newValue.filter(\.isNumber).prefix(Self.codeLength))
-                    if digits != newValue { code = digits }
-                    codeError = ""
+                .onChange(of: model.code) { _, code in
                     // A full code (typed or filled in by iOS) is sent straight away.
-                    if digits.count == Self.codeLength { submitCode() }
+                    if code.count == VerifyEmailModel.codeLength { submitCode() }
                 }
-            if !codeError.isEmpty {
+            if let codeError = model.confirmation.errorMessage {
                 Text(codeError)
                     .font(.footnote)
                     .foregroundStyle(Color.danger)
@@ -148,25 +144,10 @@ struct VerifyEmailView: View {
                             submitCode()
                         }
                         .buttonStyle(.primary)
-                        .disabled(!canSubmitCode)
+                        .disabled(!model.canSubmit)
 
                         if canResend {
-                            Button("Send Again") {
-                                Task {
-                                    do {
-                                        isLoading = true
-                                        try await auth.resendConfirmation()
-                                        isLoading = false
-                                        code = ""
-                                        codeError = ""
-                                        toast("New code sent. Use the latest email.", type: .info)
-                                        startResendTimer()
-                                    } catch {
-                                        isLoading = false
-                                        toast(AuthFailure(error).localizedDescription, type: .error)
-                                    }
-                                }
-                            }
+                            Button("Send Again", action: resendCode)
                             .buttonStyle(.primary)
                         } else {
                             ProgressView("Resend available in \(remainingSeconds)s")
@@ -180,8 +161,8 @@ struct VerifyEmailView: View {
                     }
                     .padding(.horizontal)
                 }
-                if isLoading {
-                    ProgressInWorkView(val: isLoading)
+                if model.isWorking {
+                    ProgressInWorkView(val: true)
                 }
             }
         }

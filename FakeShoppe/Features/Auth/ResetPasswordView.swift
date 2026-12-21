@@ -20,17 +20,25 @@ struct ResetPasswordView: View {
     @Environment(SessionStore.self) private var session
     @Environment(AuthCoordinator.self) private var auth
     
-    @State private var newPassword = ""
-    @State private var newPasswordRepeat = ""
-    @State private var errorText = ""
-    @State private var passwordError = ""
-    @State private var isLoading = false
-    
-    private func validatePasswords() -> String? {
-        if !passwordError.isEmpty { return passwordError }
-        if newPassword.isEmpty { return "Password can't be empty" }
-        if newPassword != newPasswordRepeat { return "Passwords do not match" }
-        return nil
+    @State private var model = ResetPasswordModel()
+
+    private func save() {
+        focusedField = nil
+        Task {
+            if await model.save(session: session, auth: auth) {
+                toast("Password reset successfully", type: .success)
+                router.replaceWith(.start)
+            } else {
+                toast.failure(model.state)
+            }
+        }
+    }
+
+    private func cancel() {
+        Task {
+            await model.cancel(using: auth)
+            router.replaceWith(.start)
+        }
     }
     
     private func submitNext(from field: Field) {
@@ -72,16 +80,12 @@ struct ResetPasswordView: View {
                     
                         FormField(
                             label: "New Password",
-                            text: $newPassword,
+                            text: $model.newPassword,
                             kind: .password(validatesStrength: true),
-                            error: $passwordError,
+                            error: $model.passwordError,
                             focus: $focusedField,
                             field: .newPassword
                         )
-                        .onChange(of: newPassword) { _, _ in
-                            // passwordError belongs to the field's strength check; only clear the general error.
-                            errorText = ""
-                        }
                         .submitLabel(.next)
                         .onSubmit {
                             submitNext(from: .newPassword)
@@ -89,21 +93,18 @@ struct ResetPasswordView: View {
                     
                         FormField(
                             label: "Repeat Password",
-                            text: $newPasswordRepeat,
+                            text: $model.repeatPassword,
                             kind: .password(validatesStrength: true),
                             error: .constant(""),
                             focus: $focusedField,
                             field: .repeatPassword
                         )
-                        .onChange(of: newPasswordRepeat) { _, _ in
-                            errorText = ""
-                        }
                         .submitLabel(.done)
                         .onSubmit {
                             submitNext(from: .repeatPassword)
                         }
                     
-                        if !errorText.isEmpty {
+                        if let errorText = model.state.errorMessage {
                             Text(errorText)
                                 .font(.footnote)
                                 .foregroundStyle(Color.danger)
@@ -111,40 +112,9 @@ struct ResetPasswordView: View {
                         }
                     
                         Group {
-                            Button("Save") {
-                                Task {
-                                    isLoading = true
-                                    errorText = ""
-                                
-                                    if let validationError = validatePasswords() {
-                                        errorText = validationError
-                                        isLoading = false
-                                        toast(errorText, type: .error)
-                                        return
-                                    }
-                                
-                                    do {
-                                        try await session.updatePassword(newPassword)
-                                        toast("Password reset successfully", type: .success)
-                                        await auth.signOut()
-                                        router.replaceWith(.start)
-                                        isLoading = false
-                                    } catch {
-                                        errorText = error.localizedDescription
-                                        toast(errorText, type: .error)
-                                        isLoading = false
-                                    }
-                                }
-                            }
+                            Button("Save", action: save)
                             .buttonStyle(.primary).padding(.horizontal, 50)
-                            Button("Cancel") {
-                                // The recovery link signed the user in; end that session so
-                                // the next launch doesn't skip straight to the homepage.
-                                Task {
-                                    await auth.signOut()
-                                    router.replaceWith(.start)
-                                }
-                            }
+                            Button("Cancel", action: cancel)
                             .buttonStyle(.tertiary)
                         }
                     }.padding(.horizontal)
@@ -152,8 +122,8 @@ struct ResetPasswordView: View {
                 .scrollIndicators(.hidden)
                 .defaultScrollAnchor(.bottom)
                 .scrollDismissesKeyboard(.interactively)
-                if isLoading {
-                    ProgressInWorkView(val: isLoading)
+                if model.state.isLoading {
+                    ProgressInWorkView(val: true)
                 }
             }
             .contentShape(Rectangle())

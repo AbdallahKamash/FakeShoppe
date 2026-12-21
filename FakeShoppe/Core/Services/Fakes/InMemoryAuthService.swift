@@ -24,6 +24,8 @@ final class InMemoryAuthService: AuthService {
     var remoteUserError: Error?
     /// The user an email link signs in, or nil for an invalid link.
     var linkUser: AuthUser?
+    /// Thrown once by the next resend, reset, password update or delete call.
+    var nextError: Error?
 
     private(set) var passwordResetsSent: [String] = []
     private(set) var confirmationsResent: [String] = []
@@ -100,20 +102,32 @@ final class InMemoryAuthService: AuthService {
         sessionUser = nil
     }
 
+    /// Throws `nextError` once, if set.
+    private func failIfAsked() throws {
+        if let error = nextError {
+            nextError = nil
+            throw error
+        }
+    }
+
     func updatePassword(_ password: String) async throws {
+        try failIfAsked()
         guard let email = sessionUser?.email else { throw AuthFailure.other("No session.") }
         accounts[email]?.password = password
     }
 
     func resendConfirmation(to email: String) async throws {
+        try failIfAsked()
         confirmationsResent.append(email)
     }
 
     func sendPasswordReset(to email: String) async throws {
+        try failIfAsked()
         passwordResetsSent.append(email)
     }
 
     func deleteAccount() async throws {
+        try failIfAsked()
         if let email = sessionUser?.email { accounts[email] = nil }
         isAccountDeleted = true
     }

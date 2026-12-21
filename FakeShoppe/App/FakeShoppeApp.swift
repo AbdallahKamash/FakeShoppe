@@ -32,39 +32,26 @@ struct FakeShoppeApp: App {
     }
 
     /// Handles the email links Supabase sends (see `DeepLink`).
-    @MainActor
     private func handleDeepLink(_ url: URL) async {
         guard let link = DeepLink(url: url) else { return }
-
-        let user: AuthUser
-        do {
-            user = try await account.session.openSession(from: url)
-        } catch {
+        switch await account.coordinator.openEmailLink(link, url: url) {
+        case .passwordRecovery:
+            break // The root view routes to Reset Password once it is ready.
+        case .emailConfirmed(let firstTime, let profileSaved):
+            if !profileSaved {
+                toasts.show("Your email is confirmed, but we couldn't update your profile. Please try again.", type: .error)
+            }
+            // Wait for the launch check on a cold launch, so it can't replace this with Homepage.
+            router.whenReady {
+                router.replaceWith(firstTime ? .welcome : .homepage)
+            }
+        case .linkFailed(let link):
             // A confirmation link only signs in on the device that signed up, since it needs a
             // key saved there. Opened elsewhere it may still have confirmed the email.
             let message = link == .signupConfirmation
                 ? "Couldn't finish signing in from this link. Enter the code from the email, or log in."
                 : "This link is invalid or has expired. Please request a new one."
             toasts.show(message, type: .error)
-            return
-        }
-
-        switch link {
-        case .passwordRecovery:
-            // The root view routes to Reset Password once it is ready. Supabase also
-            // emits .passwordRecovery for implicit-flow links; PKCE links don't, so set it here.
-            account.session.pendingPasswordRecovery = true
-        case .signupConfirmation:
-            do {
-                try await account.coordinator.finishEmailConfirmation(for: user)
-            } catch {
-                toasts.show("Your email is confirmed, but we couldn't update your profile. Please try again.", type: .error)
-            }
-            let destination: Route = account.profiles.profile.firstTime ? .welcome : .homepage
-            // Wait for the launch check on a cold launch, so it can't replace this with Homepage.
-            router.whenReady {
-                router.replaceWith(destination)
-            }
         }
     }
 }

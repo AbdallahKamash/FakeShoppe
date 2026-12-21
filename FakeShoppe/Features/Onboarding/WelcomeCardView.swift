@@ -6,12 +6,10 @@
 import SwiftUI
 
 struct WelcomeCardView: View {
-    @Environment(\.toast) private var toast
     let text: String
     let i: Int
-    @Binding var isLoading: Bool
-    @Environment(Router.self) var router
-    @Environment(ProfileStore.self) private var profileStore
+    /// Runs when the last card's "Get Started" is tapped.
+    let onGetStarted: () -> Void
     
     var body: some View {
         ZStack {
@@ -24,19 +22,7 @@ struct WelcomeCardView: View {
                     .fontWeight(.semibold)
                     .foregroundStyle(Color.textPrimary)
                 if i == 3 {
-                    Button("Get Started") {
-                        guard !isLoading else { return }
-                        isLoading = true
-                        Task {
-                            defer { isLoading = false }
-                            do {
-                                try await profileStore.update(ProfileChanges(firstTime: false))
-                                router.replaceWith(.homepage)
-                            } catch {
-                                toast("There was a problem, try again.", type: .error)
-                            }
-                        }
-                    }
+                    Button("Get Started", action: onGetStarted)
                     .buttonStyle(.primary)
                 }
             }

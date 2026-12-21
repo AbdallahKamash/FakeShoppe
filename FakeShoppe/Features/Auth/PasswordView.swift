@@ -18,39 +18,20 @@ struct PasswordView: View {
     @Environment(ProfileStore.self) private var profileStore
     @Environment(AuthCoordinator.self) private var auth
     
-    @State private var errorText = ""
-    @State private var password = ""
-    @State private var isLoading = false
-    
-    func attemptSignIn() {
-        errorText = ""
+    @State private var model = SignInModel()
+
+    private func attemptSignIn() {
         focusedField = nil
-        errorText = errorText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !password.isEmpty else {
-            errorText = "Password can't be empty."
-            toast(errorText, type: .error)
-            return
-        }
-        isLoading = true
-        
         Task {
-            defer { isLoading = false }
-            do {
-                try await auth.signIn(email: profileStore.profile.email, password: password)
+            switch await model.signIn(email: profileStore.profile.email, using: auth) {
+            case .signedIn(let firstTime):
                 toast("Signed in successfully", type: .success)
-                router.replaceWith(profileStore.profile.firstTime ? .welcome : .homepage)
-            } catch AuthFailure.emailNotConfirmed {
-                do {
-                    try await auth.resendConfirmation()
-                    toast("Verification email sent. Please verify to continue.", type: .info)
-                    router.showOnTopOfRoot(.verifyEmail)
-                } catch {
-                    errorText = AuthFailure(error).localizedDescription
-                    toast(errorText, type: .error)
-                }
-            } catch {
-                errorText = AuthFailure(error).localizedDescription
-                toast(errorText, type: .error)
+                router.replaceWith(firstTime ? .welcome : .homepage)
+            case .mustConfirmEmail:
+                toast("Verification email sent. Please verify to continue.", type: .info)
+                router.showOnTopOfRoot(.verifyEmail)
+            case nil:
+                toast.failure(model.state)
             }
         }
     }
@@ -75,15 +56,12 @@ struct PasswordView: View {
                     
                     FormField(
                         label: "Password",
-                        text: $password,
+                        text: $model.password,
                         kind: .password(validatesStrength: false),
                         error: .constant(""),
                         focus: $focusedField,
                         field: .password
                     )
-                    .onChange(of: password) { _, _ in
-                        errorText = ""
-                    }
                     .submitLabel(.done)
                     .onSubmit {
                         focusedField = nil
@@ -91,7 +69,7 @@ struct PasswordView: View {
                     }
                     .padding(.bottom, 6)
                     
-                    if !errorText.isEmpty {
+                    if let errorText = model.state.errorMessage {
                         Text(errorText)
                             .font(.footnote)
                             .foregroundStyle(Color.danger)
@@ -127,8 +105,8 @@ struct PasswordView: View {
                     .padding(.bottom, 20)
                 }.padding(.horizontal)
             }.defaultScrollAnchor(.bottom).scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
-            if isLoading {
-                ProgressInWorkView(val: isLoading)
+            if model.state.isLoading {
+                ProgressInWorkView(val: true)
             }
         }
         .contentShape(Rectangle())

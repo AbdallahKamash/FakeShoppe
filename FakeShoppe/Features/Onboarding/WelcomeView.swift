@@ -11,7 +11,20 @@ import SwiftUI
 struct WelcomeView: View {
     @State private var currentPage: Int = 0
     
-    @State private var isLoading: Bool = false
+    @State private var model = WelcomeModel()
+    @Environment(\.toast) private var toast
+    @Environment(Router.self) private var router
+    @Environment(ProfileStore.self) private var profileStore
+
+    private func getStarted() {
+        Task {
+            if await model.finish(using: profileStore) {
+                router.replaceWith(.homepage)
+            } else {
+                toast.failure(model.state)
+            }
+        }
+    }
     
     private let texts = [
         "Welcome to FakeShoppe",
@@ -29,7 +42,7 @@ struct WelcomeView: View {
                     TabView(selection: $currentPage) {
                         ForEach(texts.indices, id: \.self) { index in
                             VStack {
-                                WelcomeCardView(text: texts[index], i: index, isLoading: $isLoading)
+                                WelcomeCardView(text: texts[index], i: index, onGetStarted: getStarted)
                                     .padding(.horizontal, 24)
                             }
                             .padding(.horizontal)
@@ -49,8 +62,8 @@ struct WelcomeView: View {
                         }
                     }
                 }
-                if isLoading {
-                    ProgressInWorkView(val: isLoading)
+                if model.state.isLoading {
+                    ProgressInWorkView(val: true)
                 }
             }
         }
