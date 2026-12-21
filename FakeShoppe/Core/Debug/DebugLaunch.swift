@@ -62,20 +62,20 @@ enum DebugLaunch {
             "cart": .cart, "profile": .profile, "settings": .profile, "product": .shop,
         ]
 
-        switch screen {
-        case "start":
+        switch (screen, authScreens[screen], tabs[screen]) {
+        case ("start", _, _):
             router.replaceWith(.start)
-        case "welcome":
+        case ("welcome", _, _):
             router.replaceWith(.welcome)
-        case "resetPassword":
+        case ("resetPassword", _, _):
             router.replaceWith(.start)
             router.showOnTopOfRoot(.resetPassword)
-        case let name where authScreens[name] != nil:
+        case (_, let route?, _):
             router.replaceWith(.start)
-            router.push(authScreens[name]!)
-        case let name where tabs[name] != nil:
+            router.push(route)
+        case (let name, _, let tab?):
             router.replaceWith(.homepage)
-            router.selectedTab = tabs[name]!
+            router.selectedTab = tab
             if name == "product" { router.push(.product(id: "item4")) }
         default:
             return false

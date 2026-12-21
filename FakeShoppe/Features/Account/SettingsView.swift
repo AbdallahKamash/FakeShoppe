@@ -113,10 +113,7 @@ struct SettingsView: View {
             .confirmationDialog("Clear recently viewed items?", isPresented: $confirmClearHistory, titleVisibility: .visible) {
                 Button("Clear", role: .destructive) { shop.clearRecentlyViewed() }
             }
-            .alert("Couldn't Delete Account", isPresented: Binding(
-                get: { model.state.errorMessage != nil },
-                set: { if !$0 { model.dismissError() } }
-            )) {
+            .alert("Couldn't Delete Account", isPresented: $model.isShowingError) {
                 Button("OK", role: .cancel) { }
             } message: {
                 Text(model.state.errorMessage ?? "")

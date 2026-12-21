@@ -12,7 +12,7 @@ struct ForgotPasswordView: View {
     /// The account to send the recovery link to.
     let email: String
     @State private var selectedMethod: RecoveryMethod = .email
-    @State var currentPage: Int? = 0
+    @State private var currentPage: Int? = 0
     @Environment(Router.self) var router
     @Environment(SessionStore.self) private var session
     @Environment(ProfileStore.self) private var profileStore

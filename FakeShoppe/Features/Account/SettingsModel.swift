@@ -40,4 +40,10 @@ final class SettingsModel {
     func dismissError() {
         if state.errorMessage != nil { state = .idle }
     }
+
+    /// Whether the error alert is up; setting it to false dismisses the error.
+    var isShowingError: Bool {
+        get { state.errorMessage != nil }
+        set { if !newValue { dismissError() } }
+    }
 }

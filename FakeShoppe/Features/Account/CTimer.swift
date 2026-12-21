@@ -33,7 +33,7 @@ struct CTimer: View {
 
     /// Grows with the text, so the digits stay inside their box at large text sizes.
     private func digitBox(_ value: Int) -> some View {
-        Text(String(format: "%02d", value))
+        Text(value, format: .number.precision(.integerLength(2)).grouping(.never))
             .monospacedDigit()
             .foregroundStyle(Color.primary)
             .padding(.horizontal, 4)
