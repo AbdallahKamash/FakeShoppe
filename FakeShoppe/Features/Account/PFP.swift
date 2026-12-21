@@ -36,7 +36,7 @@ struct PFP: View {
             Task {
                 isLoading = true
                 if authManager.currentProfile.image == nil {
-                    _ = await authManager.fetchProfileImage(userId: authManager.currentProfile.id)
+                    await authManager.refreshProfile()
                 }
                 isLoading = false
             }

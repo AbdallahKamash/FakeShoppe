@@ -1,5 +1,5 @@
 //
-//  SupabaseClient+Config.swift
+//  SupabaseClientProvider.swift
 //  FakeShoppe
 //
 //  Created by Abdallah Kamash on 4/12/2025.
@@ -33,12 +33,16 @@ enum SupabaseConfig {
     }()
 }
 
-let supabase = SupabaseClient(
-    supabaseURL: SupabaseConfig.url,
-    supabaseKey: SupabaseConfig.publishableKey,
-    options: SupabaseClientOptions(
-        auth: .init(
-            emitLocalSessionAsInitialSession: true
+/// Builds the one Supabase client the app uses. Created at app start by
+/// `AppEnvironment.live` and handed to the live services; nothing else holds it.
+enum SupabaseClientProvider {
+    static func makeClient() -> SupabaseClient {
+        SupabaseClient(
+            supabaseURL: SupabaseConfig.url,
+            supabaseKey: SupabaseConfig.publishableKey,
+            options: SupabaseClientOptions(
+                auth: .init(emitLocalSessionAsInitialSession: true)
+            )
         )
-    )
-)
+    }
+}

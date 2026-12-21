@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Supabase
 
 struct ResetPasswordView: View {
     @Environment(\.toast) private var toast
@@ -62,7 +61,7 @@ struct ResetPasswordView: View {
                             }
                     
                         // The recovery link signed this user in, so the session has their email.
-                        Text(authManager.currentUser()?.email ?? "")
+                        Text(authManager.currentUser?.email ?? "")
                             .font(.section)
                             .padding(.top, 10)
                     

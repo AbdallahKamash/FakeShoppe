@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Supabase
 
 struct NavigationRootView: View {
     @Namespace private var bgNamespace

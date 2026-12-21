@@ -11,7 +11,7 @@ extension View {
     /// toast support, so #Previews don't crash on a missing environment object.
     func previewEnvironment() -> some View {
         environment(Router())
-            .environment(AuthManager())
+            .environment(AuthManager(auth: InMemoryAuthService(), profiles: InMemoryProfileService()))
             .environment(ShopStore(defaults: UserDefaults(suiteName: "previews") ?? .standard))
             .addGlobalToastSupport()
     }

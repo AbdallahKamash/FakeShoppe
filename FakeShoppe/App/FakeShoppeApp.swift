@@ -6,12 +6,19 @@
 //
 
 import SwiftUI
-import Supabase
 
 @main
 struct FakeShoppeApp: App {
     @State private var router = Router()
-    @State private var authManager = AuthManager()
+    @State private var authManager: AuthManager
+
+    init() {
+        let client = SupabaseClientProvider.makeClient()
+        _authManager = State(initialValue: AuthManager(
+            auth: SupabaseAuthService(client: client),
+            profiles: SupabaseProfileService(client: client)
+        ))
+    }
     @State private var shop = ShopStore()
     
     var body: some Scene {
@@ -32,7 +39,10 @@ struct FakeShoppeApp: App {
     private func handleDeepLink(_ url: URL) async {
         guard let link = DeepLink(url: url) else { return }
 
-        guard (try? await supabase.auth.session(from: url)) != nil else {
+        let user: AuthUser
+        do {
+            user = try await authManager.openSession(from: url)
+        } catch {
             // A confirmation link only signs in on the device that signed up, since it needs a
             // key saved there. Opened elsewhere it may still have confirmed the email.
             let message = link == .signupConfirmation
@@ -44,14 +54,11 @@ struct FakeShoppeApp: App {
 
         switch link {
         case .passwordRecovery:
-            await authManager.refreshSession()
             // The root view routes to Reset Password once it is ready. Supabase also
             // emits .passwordRecovery for implicit-flow links; PKCE links don't, so set it here.
             authManager.pendingPasswordRecovery = true
         case .signupConfirmation:
-            await authManager.refreshSession()
             do {
-                guard let user = authManager.currentUser() else { throw AuthError.sessionMissing }
                 try await authManager.finishEmailConfirmation(for: user)
             } catch {
                 ToastManager.shared.show("Your email is confirmed, but we couldn't update your profile. Please try again.", type: .error)

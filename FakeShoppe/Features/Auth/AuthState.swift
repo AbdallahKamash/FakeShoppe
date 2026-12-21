@@ -3,11 +3,10 @@
 //  FakeShoppe
 //
 
-import SwiftUI
-import Supabase
+import Foundation
 
 nonisolated enum AuthState: Equatable, Sendable {
     case loading
-    case authenticated(User)
+    case authenticated(AuthUser)
     case unauthenticated
 }

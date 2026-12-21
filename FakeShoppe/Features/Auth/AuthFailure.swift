@@ -3,11 +3,10 @@
 //  FakeShoppe
 //
 
-import SwiftUI
-import Supabase
+import Foundation
 
-/// Sign-in and sign-up errors the screens show differently, matched on Supabase's error codes.
-enum AuthFailure: Error, Equatable, LocalizedError {
+/// Sign-in and sign-up errors the screens show differently.
+nonisolated enum AuthFailure: Error, Equatable, LocalizedError {
     case wrongCredentials
     case emailNotConfirmed
     case emailInUse
@@ -17,21 +16,9 @@ enum AuthFailure: Error, Equatable, LocalizedError {
     case tooManyRequests
     case other(String)
 
+    /// Wraps any error; the live service maps backend errors first (`AuthFailure(supabase:)`).
     init(_ error: Error) {
-        if let failure = error as? AuthFailure { self = failure; return }
-        guard let authError = error as? AuthError else {
-            self = .other(error.localizedDescription)
-            return
-        }
-        switch authError.errorCode {
-        case .invalidCredentials: self = .wrongCredentials
-        case .emailNotConfirmed: self = .emailNotConfirmed
-        case .userAlreadyExists, .emailExists: self = .emailInUse
-        case .otpExpired: self = .invalidCode
-        case .weakPassword: self = .weakPassword
-        case .overEmailSendRateLimit, .overRequestRateLimit: self = .tooManyRequests
-        default: self = .other(authError.message)
-        }
+        self = error as? AuthFailure ?? .other(error.localizedDescription)
     }
 
     var errorDescription: String? {

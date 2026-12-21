@@ -1,0 +1,120 @@
+//
+//  InMemoryAuthService.swift
+//  FakeShoppe
+//
+
+import Foundation
+
+/// An `AuthService` that keeps accounts in memory, for previews, demo launches and tests.
+/// Never touches the network.
+final class InMemoryAuthService: AuthService {
+    struct Account {
+        var password: String
+        var user: AuthUser
+    }
+
+    private(set) var accounts: [String: Account] = [:]
+    /// The user of the current session, if any.
+    var sessionUser: AuthUser?
+    /// The code `verifyEmail` accepts.
+    var confirmationCode = "123456"
+    /// When true, a new account has no session until its email is confirmed.
+    var requiresEmailConfirmation = true
+    /// Thrown by `remoteUser()` when set, e.g. `URLError(.notConnectedToInternet)`.
+    var remoteUserError: Error?
+    /// The user an email link signs in, or nil for an invalid link.
+    var linkUser: AuthUser?
+
+    private(set) var passwordResetsSent: [String] = []
+    private(set) var confirmationsResent: [String] = []
+    private(set) var isAccountDeleted = false
+    private var listeners: [AsyncStream<AuthEvent>.Continuation] = []
+
+    init(sessionUser: AuthUser? = nil) {
+        self.sessionUser = sessionUser
+    }
+
+    /// Adds a confirmed account, e.g. to sign in to in a test.
+    func addAccount(email: String, password: String, name: String = "Test User", confirmed: Bool = true) {
+        let user = AuthUser(id: UUID().uuidString, email: email, isEmailConfirmed: confirmed, name: name)
+        accounts[email] = Account(password: password, user: user)
+    }
+
+    /// Delivers `event` to every listener, as the backend's auth listener would.
+    func send(_ event: AuthEvent) {
+        listeners.forEach { $0.yield(event) }
+    }
+
+    // MARK: AuthService
+
+    func currentSessionUser() async -> AuthUser? { sessionUser }
+
+    var currentUser: AuthUser? { sessionUser }
+
+    func events() -> AsyncStream<AuthEvent> {
+        let (stream, continuation) = AsyncStream<AuthEvent>.makeStream()
+        listeners.append(continuation)
+        return stream
+    }
+
+    func signUp(email: String, password: String, name: String) async throws -> SignUpResult {
+        guard accounts[email] == nil else { throw AuthFailure.emailInUse }
+        guard Validation.isStrongPassword(password) else { throw AuthFailure.weakPassword }
+        let user = AuthUser(id: UUID().uuidString, email: email,
+                            isEmailConfirmed: !requiresEmailConfirmation, name: name)
+        accounts[email] = Account(password: password, user: user)
+        if !requiresEmailConfirmation { sessionUser = user }
+        return SignUpResult(user: user, isSignedIn: !requiresEmailConfirmation)
+    }
+
+    func signIn(email: String, password: String) async throws -> AuthUser {
+        guard let account = accounts[email], account.password == password else {
+            throw AuthFailure.wrongCredentials
+        }
+        guard account.user.isEmailConfirmed else { throw AuthFailure.emailNotConfirmed }
+        sessionUser = account.user
+        return account.user
+    }
+
+    func verifyEmail(_ email: String, code: String) async throws -> AuthUser {
+        guard code == confirmationCode, let account = accounts[email] else { throw AuthFailure.invalidCode }
+        let user = AuthUser(id: account.user.id, email: email, isEmailConfirmed: true, name: account.user.name)
+        accounts[email]?.user = user
+        sessionUser = user
+        return user
+    }
+
+    func remoteUser() async throws -> AuthUser {
+        if let remoteUserError { throw remoteUserError }
+        guard let sessionUser else { throw AuthFailure.other("No session.") }
+        return sessionUser
+    }
+
+    func openSession(from url: URL) async throws -> AuthUser {
+        guard let linkUser else { throw AuthFailure.other("Invalid link.") }
+        sessionUser = linkUser
+        return linkUser
+    }
+
+    func signOut() async throws {
+        sessionUser = nil
+    }
+
+    func updatePassword(_ password: String) async throws {
+        guard let email = sessionUser?.email else { throw AuthFailure.other("No session.") }
+        accounts[email]?.password = password
+    }
+
+    func resendConfirmation(to email: String) async throws {
+        confirmationsResent.append(email)
+    }
+
+    func sendPasswordReset(to email: String) async throws {
+        passwordResetsSent.append(email)
+    }
+
+    func deleteAccount() async throws {
+        if let email = sessionUser?.email { accounts[email] = nil }
+        isAccountDeleted = true
+    }
+}
