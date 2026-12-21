@@ -40,6 +40,6 @@ These are the three journeys the redesign must make flawless. Every step lists:
 
 ## Cross-cutting rules
 
-- **Errors say what happened and what to do next.** They never show a raw `Error.localizedDescription` (Phase 3, step 3.9 maps errors).
+- **Errors say what happened and what to do next.** They never show a raw `Error.localizedDescription` (step 3.13 maps errors).
 - **Nothing destructive happens without a way back.** Remove-from-Bag gets an Undo toast. Delete account, sign out and clear Bag keep their confirmation dialogs.
 - **Every journey is a UI test** (step 12.11), launched through `-DebugScreen` and the seeded fakes. All three journeys are also run once with VoiceOver and at AX5.

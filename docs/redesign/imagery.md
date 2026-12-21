@@ -8,7 +8,7 @@ The catalog has **95 products** in 8 categories (`FakeShoppe/FakeData.swift`). E
 
 - **Source:** Unsplash (Unsplash License: free for commercial use, no permission needed, no reselling the photos as-is) or Pexels (Pexels License: same terms). No paid stock unless Abdallah approves the spend.
 - **Rejected:** photos with a **visible brand logo or trademark**, and photos of **identifiable people** unless the license page says model-released (Unsplash and Pexels don't guarantee releases, so prefer flat-lays, mannequins and cropped on-model shots without faces).
-- Each photo's page URL, photographer, and licence are recorded in `docs/redesign/image-credits.csv` (columns: `item_id, file, source_url, photographer, licence, downloaded_on`). The app shows the credits in **Account → About & credits** (step 10.x). Credit isn't required by either license, but it's the honest thing to do in a portfolio.
+- Each photo's page URL, photographer, and licence are recorded in `docs/redesign/image-credits.csv` (columns: `item_id, file, source_url, photographer, licence, downloaded_on`). The app shows the credits in **Account → About & credits** (step 10.10). Credit isn't required by either license, but it's the honest thing to do in a portfolio.
 - **Never** label a stock photo as a real FakeShoppe product shoot.
 
 ## Sizes and processing

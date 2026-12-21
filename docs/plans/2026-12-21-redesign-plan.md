@@ -230,6 +230,14 @@ Record each step's state, its failure states and its exits.
 
 ## Phase 2 — Design system & component library
 
+> **Phase 1 outcomes override this plan** (decided 2026-12-21). Where a later step says otherwise, these win:
+> - **Direction:** "Carrier bag", not "refined blue editorial". Cobalt `#1D3BFF` is the brand band and the one action tint, sticker yellow `#FFD84D` is for seals only, and the grounds are off-white `#F4F4F2`. The old `#0052FF`, Raleway and Nunito Sans are not commitments. See `docs/redesign/direction.md`.
+> - **Type:** SF Pro for all UI, Bricolage Grotesque for display only. All three current fonts go. See `docs/redesign/typography.md` (this replaces 1.6's "keep Nunito Sans").
+> - **IA:** Shop · Search · Wishlist · Bag · Account, one stack per tab, checkout as a sheet, and the Shop search field removed. See `docs/redesign/ia.md`.
+> - **Controls:** every dead control's destination is in `docs/redesign/inventory.md`.
+> - **Catalog:** 95 products (not about 60). Imagery is in `docs/redesign/imagery.md`.
+> - **First step of Phase 2, before any UI code:** record the direction contract as the impeccable surface brief (`impeccable surface-brief write`), with the FORM line naming its list position and `seed:7cf772678de238e3`.
+
 *Why:* today's tokens are good bones (`Colors.swift`), but sizes, radii and spacing are ad hoc in every view. For example, corner radii of 6, 7, 8, 9, 10, 16, 20, 30 and 50 are all in use.
 
 2.1 **Write DESIGN.md from the chosen direction.**
@@ -1154,7 +1162,7 @@ Record each step's state, its failure states and its exits.
 
 | # | Decision | My recommendation |
 |---|---|---|
-| 1.4 / 1.5 | Product brief and visual direction | Refined blue, editorial and image-led |
+| 1.4 / 1.5 | Product brief and visual direction | ~~Refined blue, editorial and image-led~~ **Chosen: "Carrier bag"** (see `docs/redesign/direction.md`) |
 | 1.7 | Cart vs Bag naming, and the tab set | Bag; five tabs |
 | 1.10 | Backend scope | Full Supabase |
 | 1.11 | Sign-in methods | Email+password on one screen, OTP, and Sign in with Apple |

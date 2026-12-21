@@ -2,7 +2,9 @@
 
 **Decided:** 2026-12-21.
 
-**Naming:** "Bag" replaces "Cart", and "Account" replaces "Profile" (confirmed by Abdallah).
+**Naming:**
+- "Bag" replaces "Cart" (confirmed by Abdallah).
+- "Account" replaces "Profile". This was my call; it stands unless Abdallah objects.
 
 ## Today
 
@@ -80,7 +82,7 @@ Launch ─┬─ session valid ────────────────�
 
 ### Deep links
 
-Today the app handles only the auth links. Phase 11 adds universal links in the form `https://<domain>/<path>`, with the domain decided in 6.5/11.1. The same routes resolve from notifications, widgets and Spotlight.
+Today the app handles only the auth links, through the `fakeshoppe://` scheme. Step 6.5 adds universal links in the form `https://<domain>/<path>` (the domain is decided there and in 11.1), and step 6.6 unifies them. The same routes resolve from notifications, widgets and Spotlight.
 
 | Link | Opens |
 |---|---|

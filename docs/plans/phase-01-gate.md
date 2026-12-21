@@ -35,4 +35,11 @@
    - move it to `web/`, which changes its URL if it's served by GitHub Pages
    - delete it, once Phase 5 serves reset from the app's universal link
 3. **The auto-mode calls for 1.10–1.12.** Overturn any of them before Phase 4 (backend) or Phase 5 (auth) starts.
-4. **Setup only Abdallah can do,** needed later: Sign in with Apple (Phase 5), the Apple Pay merchant ID (Phase 9), and Supabase leaked-password protection (Phase 4).
+4. **Naming:** "Account" for the Profile tab was my call (you confirmed only "Bag").
+5. **Setup only Abdallah can do,** needed later: Sign in with Apple (Phase 5), the Apple Pay merchant ID (Phase 9), and Supabase leaked-password protection (Phase 4).
+
+## Carried into Phase 2
+
+- **Not done yet:** the impeccable surface brief (`impeccable surface-brief write`) with the direction contract, and the FORM line's list position. It is the first step of Phase 2, before any UI code. The plan now says so at the top of Phase 2.
+- **The plan has an override block** at the start of Phase 2. Later steps that still mention the old blue, Nunito or Raleway are superseded by it.
+

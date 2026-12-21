@@ -61,6 +61,7 @@ These are rules borrowed from the other options, not their look:
 - **One dominant element per screen.** The band's hero owns the first view and nothing competes beside it. (From the guide map.)
 - **The same fixed facts in the same place on every product card:** name, price and, where relevant, sizes and colours. (From the character catalog and sewing pattern.)
 - **Cobalt is reserved for "yours and active":** the selected size, the active tab, your Bag, order progress. It is never decoration. (From the orienteering map.)
+  - **The one sanctioned exception** is the brand band at the top of the main screens. It is the only non-interactive cobalt. Inside the band, actions use white buttons, so cobalt still means "yours and active" everywhere else.
 - **Real order numbers** on the confirmation sticker, receipts, emails and Spotlight. (From the record catalog.)
 - **Live changes update in place** (Bag count, stock, order status) without moving the layout. (From the departure board.)
 
@@ -74,4 +75,4 @@ This is the direction most shop redesigns land on. It is familiar and effective,
 |---|---|
 | Display face | 1.6 |
 | Exact cobalt shades for dark mode and Increase Contrast | Phase 2 tokens, with contrast checks |
-| The Bag fill animation and Reduce Motion fallback | 2.12 and 9.x |
+| The Bag fill animation and Reduce Motion fallback | 2.5 and 8.8 |
