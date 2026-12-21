@@ -31,16 +31,12 @@ struct CartView: View {
             }
 
             if shop.cart.isEmpty {
-                ContentUnavailableView {
-                    Label("Your cart is empty", systemImage: "cart")
-                } description: {
-                    Text("Items you add to your cart will show up here.")
-                } actions: {
-                    Button("Start Shopping") { router.showTab(.shop) }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Color.brand)
-                }
-                .frame(maxHeight: .infinity)
+                EmptyStateView(
+                    title: "Your cart is empty",
+                    systemImage: "cart",
+                    message: "Items you add to your cart will show up here.",
+                    actionTitle: "Start Shopping"
+                ) { router.showTab(.shop) }
             } else {
                 List {
                     Section {

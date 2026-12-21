@@ -19,16 +19,12 @@ struct WishlistView: View {
             }
 
             if shop.wishlistItems.isEmpty {
-                ContentUnavailableView {
-                    Label("No saved items yet", systemImage: "heart")
-                } description: {
-                    Text("Tap the heart on a product to save it here.")
-                } actions: {
-                    Button("Browse Products") { router.showTab(.shop) }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Color.brand)
-                }
-                .frame(maxHeight: .infinity)
+                EmptyStateView(
+                    title: "No saved items yet",
+                    systemImage: "heart",
+                    message: "Tap the heart on a product to save it here.",
+                    actionTitle: "Browse Products"
+                ) { router.showTab(.shop) }
             } else {
                 List {
                     Section {
