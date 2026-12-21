@@ -1045,7 +1045,13 @@
      "color": "White",
      "stock": 39
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1727061180303-d91cdeca6f9c?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8MTJ8fFdoaXRlJTIwU25lYWtlcnMlMjBzaG9lc3xlbnwxfDF8fHwxNzk3ODU4ODY5fDA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "A pair of white sneakers sitting on top of a green box",
+   "imageCredit": {
+    "photographer": "SJ 📸",
+    "sourceUrl": "https://unsplash.com/photos/a-pair-of-white-sneakers-sitting-on-top-of-a-green-box-EgN1AQ37AuU"
+   }
   },
   {
    "id": "item22",
@@ -1672,7 +1678,13 @@
      "color": "Black/Black",
      "stock": 37
     }
-   ]
+   ],
+   "imageUrl": "https://images.unsplash.com/photo-1618337978865-f02783a02355?ixid=M3wxMTcwMDczfDB8MXxzZWFyY2h8M3x8TWluaW1hbGlzdCUyMFdhdGNoJTIwd3Jpc3R3YXRjaHxlbnwxfDF8fHwxNzk3ODUzMjM0fDA&ixlib=rb-4.1.0&w=800&h=1000&fit=crop&fm=webp&q=80",
+   "imageAlt": "silver and black analog watch",
+   "imageCredit": {
+    "photographer": "Luise and Nic",
+    "sourceUrl": "https://unsplash.com/photos/silver-and-black-analog-watch-Jn3rTOAyOwo"
+   }
   },
   {
    "id": "item35",

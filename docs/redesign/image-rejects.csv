@@ -1,34 +1,32 @@
 item_id,reason
-item10,photo shows sea shells on a dock, not linen pants
-item11,visible Supreme logo
-item14,person on a motorcycle; not a product shot
-item15,visible brand name on the hoodie
-item21,visible Nike logos
-item43,abstract artwork, not a T-shirt
-item48,photo shows a running track, not joggers
-item51,masked person on a motorcycle; not a product shot
 item7,visible BDG logo
-item22,trainers with a recognisable brand's side stripes
-item25,brand name printed on the insole
-item29,Apple logo on the laptop
-item33,SKMEI name on the watch face
-item34,Titan name on the watch face
-item44,three-stripe trademark and a brand label
-item46,three-stripe trademark
+item10,"photo shows sea shells on a dock, not linen pants"
+item11,visible Supreme logo
+item14,a person wearing a hoodie printed with text
+item15,visible brand name on the hoodie
+item22,ASICS stripes on the shoe
+item25,"photo shows a white object on a branch, not shoes"
+item29,"photo shows a cap, not a duffel"
+item33,readable text on the dial
+item43,"photo shows an abstract shape, not a tee"
+item44,"photo shows a football player, not shorts"
+item46,"photo shows a shirt, not track pants"
 item47,Dior label
-item52,photo shows shirts on a rack, not a hoodie
+item48,"photo shows a waterfall, not joggers"
+item51,"photo shows people climbing a building, not a hoodie"
+item52,"photo shows shirts on a rack, not a hoodie"
 item53,a person in a hoodie with a brand print on the back
-item54,photo shows a street light, not a hoodie
-item56,Nike high-tops
-item58,photo shows a ring, not trail runners
-item63,New Balance logo on the bag
-item64,photo shows a bag of corn, not a tote
-item65,photo shows a backpack, not a passport pouch
-item66,Timex on the dial
-item68,Rolex
-item69,brand mark on the dial
-item70,Casio G-Shock
-item71,readable brand patch on the cap
-item72,readable brand patch on the beanie
-item73,a portrait of a person, not a product photo
+item54,"photo shows a street light, not a hoodie"
+item56,logo-style lightning bolt and a brand tag
+item58,"photo shows a bag, not trail runners"
+item63,Getty and iStock text on the bag
+item64,printed art and text on the tote
+item65,brand logo on the pouch
+item66,Curren on the dial
+item68,Tissot
+item69,Q&Q on the dial
+item70,Naviforce on the dial
+item71,"a market stall with people, not one cap"
+item72,Thinsulate label
+item73,"a fisherman on a bridge, not a hat"
 item74,New York Yankees logo
