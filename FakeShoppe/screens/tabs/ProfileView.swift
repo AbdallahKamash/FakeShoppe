@@ -165,7 +165,7 @@ struct AnnouncementBanner: View {
             Spacer()
             HStack {
                 Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas hendrerit luctus libero ac vulputate.").font(.nunitoSans(10)).frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brand)
+                Image(systemName: "arrow.forward.circle.fill").font(.title).foregroundStyle(Color.brand)
                     .accessibilityHidden(true)
             }
         }.padding(12).background(Color.surfaceSunken).clipShape(RoundedRectangle(Radius.md))
@@ -200,7 +200,7 @@ struct SideButton: View {
             HStack {
                 Text(title)
                     .font(.raleway(size).bold())
-                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brand)
+                Image(systemName: "arrow.forward.circle.fill").font(.title).foregroundStyle(Color.brand)
                     .accessibilityHidden(true)
             }
             .frame(minHeight: 44)

@@ -116,7 +116,7 @@ struct PasswordView: View {
                         router.pop()
                     } label: {
                         HStack(alignment: .center) {
-                            Image(systemName: "arrow.backward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brand)
+                            Image(systemName: "arrow.backward.circle.fill").font(.title).foregroundStyle(Color.brand)
                                 .accessibilityHidden(true)
                             Text("  Not you?")
                                 .font(Font.nunitoSans(15).weight(.light))

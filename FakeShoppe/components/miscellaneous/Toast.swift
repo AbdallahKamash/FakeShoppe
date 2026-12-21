@@ -78,10 +78,8 @@ struct CustomToastView: View {
     var body: some View {
         HStack(alignment: .center, spacing: 15) {
             Image(systemName: data.type.iconName)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 24, height: 24)
-                .foregroundColor(data.type.tintColor)
+                .font(.title3)
+                .foregroundStyle(data.type.tintColor)
             
             Text(data.message)
                 .font(.nunitoSans(15))

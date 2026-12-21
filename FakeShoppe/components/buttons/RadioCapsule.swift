@@ -36,8 +36,7 @@ struct RadioCapsule: View {
                     .foregroundStyle(Color.surface)
                     .overlay {
                         Image(systemName: isSelected ? "checkmark.circle.fill" : "circle.fill")
-                            .resizable()
-                            .frame(width: 20, height: 20)
+                            .font(.title3)
                             .foregroundStyle(isSelected ? Color.brand : Color.textSecondary)
                     }
                     .padding(.trailing, 9)

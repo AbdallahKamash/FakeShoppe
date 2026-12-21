@@ -115,8 +115,7 @@ private struct LaunchView: View {
     var body: some View {
         VStack(spacing: 16) {
             Image(systemName: "bag.circle.fill")
-                .resizable()
-                .frame(width: 128, height: 128)
+                .font(.system(size: 120))
                 .foregroundStyle(Color.brand)
                 .accessibilityHidden(true)
             ProgressView()
