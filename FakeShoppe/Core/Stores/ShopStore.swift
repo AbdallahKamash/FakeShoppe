@@ -28,6 +28,10 @@ final class ShopStore {
     @ObservationIgnored private var isLoading = false
     /// Who the saved bag and wishlist belong to: nil for a guest's.
     @ObservationIgnored private var ownerID: String?
+    /// False for a bag saved before bags synced (no format version in the file):
+    /// whoever made it was signed in, but we can't tell who, so it is never merged
+    /// into an account.
+    @ObservationIgnored private var ownerIsKnown = true
     /// The server copy, once signed in (see `connect`).
     @ObservationIgnored private let bagService: (any BagService)?
     @ObservationIgnored private var connectedUserID: String?
@@ -150,6 +154,7 @@ final class ShopStore {
     func reset() {
         connectedUserID = nil
         ownerID = nil
+        ownerIsKnown = true
         isLoading = true
         cart = []
         wishlist = []
@@ -169,11 +174,12 @@ final class ShopStore {
     /// until the next `connect`.
     func connect(userId: String) async {
         guard let bagService, connectedUserID != userId else { return }
-        if let ownerID, ownerID != userId {
+        let isGuestBag = ownerID == nil && ownerIsKnown
+        if ownerID != userId && !isGuestBag {
             reset()
         }
-        let guestCart = ownerID == nil ? cart : []
-        let guestWishlist = ownerID == nil ? wishlist : []
+        let guestCart = isGuestBag ? cart : []
+        let guestWishlist = isGuestBag ? wishlist : []
         do {
             var remoteCart = try await bagService.fetchBag(userId: userId)
             var remoteWishlist = try await bagService.fetchWishlist(userId: userId)
@@ -237,8 +243,10 @@ final class ShopStore {
         var cart: [CartLine]
         var wishlist: [String]
         var recentlyViewed: [String]
-        /// Missing in files saved before the bag synced; those were never tied to a user.
+        /// nil for a guest's bag.
         var ownerID: String?
+        /// 1 since bags sync with the account; missing in older files, whose owner is unknown.
+        var format: Int?
     }
 
     private func load() {
@@ -249,11 +257,12 @@ final class ShopStore {
         wishlist = snapshot.wishlist.filter { catalog.contains($0) }
         recentlyViewed = snapshot.recentlyViewed.filter { catalog.contains($0) }
         ownerID = snapshot.ownerID
+        ownerIsKnown = snapshot.format != nil
         isLoading = false
     }
 
     private func save() {
         guard !isLoading else { return }
-        file.save(Snapshot(cart: cart, wishlist: wishlist, recentlyViewed: recentlyViewed, ownerID: ownerID))
+        file.save(Snapshot(cart: cart, wishlist: wishlist, recentlyViewed: recentlyViewed, ownerID: ownerID, format: 1))
     }
 }

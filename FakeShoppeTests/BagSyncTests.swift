@@ -109,4 +109,32 @@ struct BagSyncTests {
         #expect(phone.cart.isEmpty)
         #expect(server.bags["ada"]?.count == 1)
     }
+
+    @Test("A bag saved before bags synced isn't merged into whoever signs in next")
+    func legacyBagIsDropped() async throws {
+        let directory = URL.temporaryDirectory.appending(path: "BagSync-\(UUID().uuidString)")
+        let legacy = #"{"cart":[{"itemID":"item4","quantity":2}],"wishlist":["item2"],"recentlyViewed":["item3"]}"#
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try Data(legacy.utf8).write(to: CodableFile<ShopStore.Snapshot>("shop", in: directory).url)
+
+        let phone = ShopStore(catalog: .demo, bagService: server, directory: directory, legacyDefaults: nil)
+        #expect(phone.quantity(of: "item4") == 2)
+        await phone.connect(userId: "ada")
+
+        #expect(phone.cart.isEmpty)
+        #expect(phone.wishlist.isEmpty)
+        #expect(server.bags["ada"] == nil)
+    }
+
+    @Test("A guest's bag saved by this version is still merged after a relaunch")
+    func savedGuestBagMerges() async {
+        let directory = URL.temporaryDirectory.appending(path: "BagSync-\(UUID().uuidString)")
+        let before = ShopStore(catalog: .demo, bagService: server, directory: directory, legacyDefaults: nil)
+        before.addToCart("item1")
+
+        let after = ShopStore(catalog: .demo, bagService: server, directory: directory, legacyDefaults: nil)
+        await after.connect(userId: "ada")
+        #expect(after.quantity(of: "item1") == 1)
+        #expect(server.bags["ada"]?.count == 1)
+    }
 }
