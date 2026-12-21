@@ -10,6 +10,6 @@ nonisolated enum SessionCheck: Equatable, Sendable {
     case valid
     /// The server rejected it (signed out elsewhere, or the account was deleted).
     case invalid
-    /// No answer (offline, timeout): keep the session and the cached profile.
+    /// No usable answer (offline, timeout, server fault): keep the session and the cached profile.
     case unreachable
 }

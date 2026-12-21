@@ -21,10 +21,11 @@ struct OneTimeCodeField: View {
                 .keyboardType(.numberPad)
                 .textContentType(.oneTimeCode)
                 .focused(focus)
-                // Invisible but still on screen, so it keeps focus and AutoFill.
+                // Invisible but still on screen, so it keeps focus and AutoFill. It covers
+                // the boxes, so VoiceOver finds it by touch and draws its cursor around them.
                 .foregroundStyle(.clear)
                 .tint(.clear)
-                .frame(width: 1, height: 1)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .opacity(0.02)
                 .accessibilityLabel("Confirmation code, \(length) digits")
                 .accessibilityValue(code.isEmpty ? "Empty" : code.map(String.init).joined(separator: " "))
@@ -51,6 +52,7 @@ struct OneTimeCodeField: View {
             if index < digits.count {
                 Text(String(digits[index]))
                     .font(.title.weight(.semibold).monospacedDigit())
+                    .minimumScaleFactor(0.5)
                     .foregroundStyle(Color.textPrimary)
                     .transition(.scale(scale: 0.6).combined(with: .opacity))
             } else if isCurrent {

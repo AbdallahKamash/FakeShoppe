@@ -99,7 +99,7 @@ final class InMemoryAuthService: AuthService {
 
     func remoteUser() async throws -> AuthUser {
         if let remoteUserError { throw remoteUserError }
-        guard let sessionUser else { throw AuthFailure.other("No session.") }
+        guard let sessionUser else { throw AuthFailure.sessionEnded }
         return sessionUser
     }
 

@@ -100,12 +100,13 @@ final class AuthCoordinator {
                 Logger.auth.error("Loading the profile at launch failed: \(String(describing: error), privacy: .public)")
             }
             return .valid
-        } catch let error as URLError {
-            Logger.auth.error("Session check failed (network): \(error.localizedDescription, privacy: .public)")
-            return .unreachable
-        } catch {
+        } catch AuthFailure.sessionEnded {
             // The server rejected the session, e.g. the account was deleted.
             return .invalid
+        } catch {
+            // Offline, a timeout or a server fault: none of these mean the session is bad.
+            Logger.auth.error("Session check got no answer: \(String(describing: error), privacy: .public)")
+            return .unreachable
         }
     }
 

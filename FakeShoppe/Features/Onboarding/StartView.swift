@@ -12,6 +12,7 @@ struct StartView: View {
     @Environment(Router.self) private var router
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
+    @State private var viewportHeight: CGFloat = 0
 
     /// Four new products, from different categories where there are enough, so the
     /// collage shows the range.
@@ -36,7 +37,7 @@ struct StartView: View {
                     Text("FakeShoppe")
                         .font(.custom("Bricolage Grotesque", size: 52, relativeTo: .largeTitle).weight(.heavy))
                         .tracking(-1.5)
-                        .minimumScaleFactor(0.7)
+                        .minimumScaleFactor(0.5)
                         .lineLimit(1)
                         .accessibilityAddTraits(.isHeader)
                     Text("New in every week. Your bag, on every device.")
@@ -59,9 +60,11 @@ struct StartView: View {
                 .padding(.horizontal, Spacing.lg)
                 .padding(.bottom, Spacing.lg)
             }
-            .containerRelativeFrame(.vertical) { height, _ in height }
-            .frame(minHeight: 0)
+            // At least a screen tall, so the buttons sit at the bottom; taller at
+            // large text sizes, where the page scrolls instead of cutting them off.
+            .frame(minHeight: viewportHeight)
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewportHeight = $0 }
         .scrollBounceBehavior(.basedOnSize)
         .background(Color.brandBand.ignoresSafeArea())
         .toolbarColorScheme(.dark, for: .navigationBar)

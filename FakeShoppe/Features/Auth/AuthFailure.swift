@@ -14,6 +14,8 @@ nonisolated enum AuthFailure: Error, Equatable, LocalizedError {
     case invalidCode
     case weakPassword
     case tooManyRequests
+    /// The server no longer accepts the stored session: signed out elsewhere, or the account is gone.
+    case sessionEnded
     case other(String)
 
     /// Wraps any error; the live service maps backend errors first (`AuthFailure(supabase:)`).
@@ -29,6 +31,7 @@ nonisolated enum AuthFailure: Error, Equatable, LocalizedError {
         case .invalidCode: "That code is wrong or has expired. Check the latest email, or send a new code."
         case .weakPassword: Validation.weakPasswordMessage
         case .tooManyRequests: "Too many tries. Wait a minute, then try again."
+        case .sessionEnded: "You've been signed out. Sign in again."
         case .other(let message): message
         }
     }

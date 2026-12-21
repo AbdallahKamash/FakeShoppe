@@ -35,7 +35,7 @@ struct VerifyEmailView: View {
                     if let codeError = model.confirmation.errorMessage {
                         FormErrorText(message: codeError)
                     } else {
-                        Text("The code fills in from Mail by itself.")
+                        Text("Tap the code when it shows above the keyboard. Nothing after a minute? Check spam.")
                             .foregroundStyle(Color.textSecondary)
                             .frame(maxWidth: .infinity)
                     }
@@ -98,6 +98,9 @@ struct VerifyEmailView: View {
             if let firstTime = await model.confirm(using: auth) {
                 codeFocused = false
                 router.replaceWith(firstTime ? .welcome : .homepage)
+            } else {
+                // The field was disabled while checking, which drops focus.
+                codeFocused = true
             }
         }
     }

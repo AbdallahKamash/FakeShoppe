@@ -49,9 +49,17 @@ struct AuthFlowTests {
     @Test("A session the server rejects is invalid")
     func rejectedSessionIsInvalid() async {
         auth.sessionUser = signedInUser()
-        auth.remoteUserError = AuthFailure.other("JWT expired")
+        auth.remoteUserError = AuthFailure.sessionEnded
         let (_, _, flows) = await makeStores()
         #expect(await flows.validateStoredSession() == .invalid)
+    }
+
+    @Test("A server fault at launch keeps the session")
+    func serverFaultIsUnreachable() async {
+        auth.sessionUser = signedInUser()
+        auth.remoteUserError = AuthFailure.other("Internal server error")
+        let (_, _, flows) = await makeStores()
+        #expect(await flows.validateStoredSession() == .unreachable)
     }
 
     @Test("A valid session loads the profile")

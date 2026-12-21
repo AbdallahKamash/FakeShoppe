@@ -103,6 +103,7 @@ struct NavigationRootView: View {
             await session.refresh()
 
             guard case .authenticated = session.authState else {
+                lastTab = HomeTab.shop.rawValue
                 finishLaunch()
                 return
             }
@@ -113,14 +114,18 @@ struct NavigationRootView: View {
             if let tab = HomeTab(rawValue: lastTab) { router.selectedTab = tab }
             finishLaunch()
 
+            let checkedUser = session.currentUser
             switch await auth.validateStoredSession() {
             case .valid, .unreachable:
                 // When unreachable (offline, weak network), trust the stored session
                 // and the cached profile rather than signing the user out.
                 break
             case .invalid:
-                // Signed out elsewhere or the account was deleted: end the stale session.
+                // Signed out elsewhere or the account was deleted: end the stale session,
+                // unless an email link signed someone else in while the check ran.
+                guard session.currentUser == checkedUser else { break }
                 await auth.signOut()
+                lastTab = HomeTab.shop.rawValue
                 router.replaceWith(.start)
             }
         }

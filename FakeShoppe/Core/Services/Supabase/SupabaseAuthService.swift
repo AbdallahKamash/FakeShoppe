@@ -77,8 +77,21 @@ final class SupabaseAuthService: AuthService {
     }
 
     func remoteUser() async throws -> AuthUser {
-        // Errors pass through unchanged: callers tell a URLError (offline) from a rejected session.
-        AuthUser(try await client.auth.user())
+        // Only a session the server refuses becomes `sessionEnded`. Everything else
+        // (offline, a server fault, a bad response) passes through, so callers keep the session.
+        do {
+            return AuthUser(try await client.auth.user())
+        } catch let error as AuthError where Self.endsSession(error) {
+            throw AuthFailure.sessionEnded
+        }
+    }
+
+    /// Whether `error` means the stored session is no longer accepted.
+    private static func endsSession(_ error: AuthError) -> Bool {
+        let codes: [ErrorCode] = [.sessionNotFound, .userNotFound, .userBanned, .badJWT, .invalidJWT, .noAuthorization]
+        if codes.contains(error.errorCode) { return true }
+        if case .api(_, _, _, let response) = error { return [401, 403].contains(response.statusCode) }
+        return false
     }
 
     func openSession(from url: URL) async throws -> AuthUser {
