@@ -672,11 +672,13 @@ Record each step's state, its failure states and its exits.
 - Settings opens as a pushed screen in the Account tab, not a sheet (it's a destination, not a task).
 - Use sheets only for focused tasks (variant picker, address editor, promo code), with detents.
 - *Skill:* `modal-dialog-design`, `swiftui-pro` · *Done when:* each modal has one job and a clear dismiss.
+- ✅ *Done (2026-12-21).* Settings is a pushed `TabRoute.settings` in the Profile tab (restored after relaunch, edge-swipe back checked on the iPhone 17e). Profile's buttons are system toolbar items; My Activity moved into the menu. Settings' confirmation dialogs sit on their own buttons; no sheets remain. Photo Credits is still a plain `NavigationLink` and isn't restored.
 
 6.9 **Tab bar polish.**
 - Use the iOS 26 Liquid Glass tab bar, `tabBarMinimizeBehavior(.onScrollDown)` and a Bag badge with an accessible value ("3 items").
 - Consider a `tabViewBottomAccessory` showing the active order's status.
 - *Skill:* `swiftui-expert-skill` (Liquid Glass) · *Done when:* the bar minimises on scroll in the Shop tab.
+- ✅ *Done (2026-12-21).* `.tabBarMinimizeBehavior(.onScrollDown)` (checked in the Shop on the iPhone 17e); the Cart tab reads "N items" to VoiceOver (not checked with VoiceOver). No `tabViewBottomAccessory`: there is no order screen yet.
 
 6.10 **Large titles and toolbars.**
 - Replace the hand-made `SideTitle` headers (`ProfileView.swift:176-187`) with `.navigationTitle` and large titles, and put toolbar items in the system placements.
@@ -690,6 +692,7 @@ Record each step's state, its failure states and its exits.
 6.12 **Handle orientation and iPad.**
 - `TARGETED_DEVICE_FAMILY = 1,2` is already set. On iPad, use `NavigationSplitView` (categories | grid | product) or the tab sidebar (`.sidebarAdaptable`).
 - *Skill:* `swiftui-expert-skill` (resizability), `impeccable adapt` · *Done when:* iPad split view at ⅓, ½ and full width has no clipped content.
+- ⏳ *Built, iPad not checked (2026-12-21).* `.sidebarAdaptable`, `AdaptiveGrid` (columns by width, never device), product page side by side from 640 pt. iPhone now rotates to landscape; checked on the iPhone 17e product page. iPad split-view widths still need a look on an iPad simulator.
 
 6.13 **iPhone Duo / large displays.**
 - A two-column reflow on the inner display (grid + detail) and a single column on the outer.
