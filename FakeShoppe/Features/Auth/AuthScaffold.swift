@@ -27,7 +27,10 @@ struct AuthScaffold<Content: View>: View {
         .scrollBounceBehavior(.basedOnSize)
         .scrollEdgeEffectHidden(true, for: .top)
         .background(Color.ground)
-        .toolbarBackground(.hidden, for: .navigationBar)
+        // The bar is the band's colour, so the title scrolls under solid cobalt
+        // instead of colliding with the back button.
+        .toolbarBackground(Color.brandBand, for: .navigationBar)
+        .toolbarBackgroundVisibility(.visible, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
     }
 

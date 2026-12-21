@@ -2,34 +2,102 @@
 //  VerifyEmailView.swift
 //  FakeShoppe
 //
-//  Created by Abdallah Kamash on 8/12/2025.
-//
 
 import SwiftUI
 
+/// Confirm the email with the 6-digit code (step 5.7). A full code is sent straight
+/// away, whether typed or filled in from Mail.
 struct VerifyEmailView: View {
     @Environment(\.toast) private var toast
-    @Environment(Router.self) var router
-    @Environment(ProfileStore.self) private var profileStore
+    @Environment(\.openURL) private var openURL
+    @Environment(Router.self) private var router
+    @Environment(ProfileStore.self) private var profiles
     @Environment(AuthCoordinator.self) private var auth
-    
+
     @State private var model = VerifyEmailModel()
-    @State private var canResend: Bool = false
-    @State private var remainingSeconds: Int = 120
-    /// When "Send Again" becomes available. A deadline (rather than a counter)
+    /// When "Send a new code" becomes available. A deadline (rather than a counter)
     /// keeps the countdown right after backgrounding or leaving the screen.
     @State private var resendDeadline: Date?
+    @State private var secondsLeft = 0
     @FocusState private var codeFocused: Bool
+
+    private static let resendWait: TimeInterval = 60
+
+    var body: some View {
+        AuthScaffold(title: "Check your email", subtitle: subtitle) {
+            VStack(spacing: Spacing.lg) {
+                OneTimeCodeField(code: $model.code, length: VerifyEmailModel.codeLength,
+                                 hasError: model.confirmation.errorMessage != nil, focus: $codeFocused)
+                    .disabled(model.isWorking)
+                    .overlay { if model.confirmation.isLoading { ProgressView() } }
+
+                Group {
+                    if let codeError = model.confirmation.errorMessage {
+                        FormErrorText(message: codeError)
+                    } else {
+                        Text("The code fills in from Mail by itself.")
+                            .foregroundStyle(Color.textSecondary)
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                .font(.subheadline)
+                .multilineTextAlignment(.center)
+
+                Button("Open Mail", systemImage: "envelope", action: openMail)
+                    .buttonStyle(.secondary)
+                    .padding(.top, Spacing.sm)
+
+                HStack(spacing: Spacing.xs) {
+                    resendControl
+                    Text("·").foregroundStyle(Color.textSecondary).accessibilityHidden(true)
+                    Button("Wrong email?") {
+                        Task {
+                            await auth.signOut()
+                            router.replaceWith(.start)
+                            router.push(.createAccount)
+                        }
+                    }
+                    .fontWeight(.semibold)
+                }
+                .font(.subheadline)
+                .frame(minHeight: 44)
+            }
+        }
+        .onAppear {
+            if resendDeadline == nil { resendDeadline = .now + Self.resendWait }
+            codeFocused = true
+        }
+        .task(id: resendDeadline) { await runCountdown() }
+        .onChange(of: model.code) { _, code in
+            if code.count == VerifyEmailModel.codeLength { submitCode() }
+        }
+    }
+
+    private var subtitle: String {
+        let email = profiles.profile.email
+        return email.isEmpty ? "We sent you a 6-digit code." : "We sent a 6-digit code to \(email)."
+    }
+
+    @ViewBuilder
+    private var resendControl: some View {
+        if secondsLeft > 0 {
+            Text("Resend in \(Duration.seconds(secondsLeft).formatted(.time(pattern: .minuteSecond)))")
+                .monospacedDigit()
+                .foregroundStyle(Color.textSecondary)
+                .contentTransition(.numericText(countsDown: true))
+        } else {
+            Button("Send a new code", action: resendCode)
+                .fontWeight(.semibold)
+                .disabled(model.isWorking)
+        }
+    }
 
     private func submitCode() {
         guard model.canSubmit else { return }
-        codeFocused = false
         Task {
             if let firstTime = await model.confirm(using: auth) {
-                toast("Email confirmed", type: .success)
+                codeFocused = false
                 router.replaceWith(firstTime ? .welcome : .homepage)
-            } else {
-                toast.failure(model.confirmation)
             }
         }
     }
@@ -38,145 +106,34 @@ struct VerifyEmailView: View {
         Task {
             if await model.resendCode(using: auth) {
                 toast("New code sent. Use the latest email.", type: .info)
-                startResendTimer()
+                resendDeadline = .now + Self.resendWait
+                codeFocused = true
             } else {
                 toast.failure(model.resend)
             }
         }
     }
-    
-    private func startResendTimer() {
-        canResend = false
-        remainingSeconds = 120
-        resendDeadline = .now.addingTimeInterval(120)
-    }
-    
-    private var codeField: some View {
-        VStack(spacing: 6) {
-            TextField("", text: $model.code, prompt: Text(String(repeating: "–", count: VerifyEmailModel.codeLength)))
-                .font(.hero.monospacedDigit())
-                .kerning(8)
-                .multilineTextAlignment(.center)
-                .keyboardType(.numberPad)
-                // Lets iOS offer the code from Mail above the keyboard.
-                .textContentType(.oneTimeCode)
-                .focused($codeFocused)
-                .frame(minHeight: 60)
-                .background(Color.surfaceSunken, in: RoundedRectangle(Radius.xl))
-                .accessibilityLabel("Confirmation code")
-                .onChange(of: model.code) { _, code in
-                    // A full code (typed or filled in by iOS) is sent straight away.
-                    if code.count == VerifyEmailModel.codeLength { submitCode() }
-                }
-            if let codeError = model.confirmation.errorMessage {
-                Text(codeError)
-                    .font(.footnote)
-                    .foregroundStyle(Color.danger)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+
+    private func openMail() {
+        guard let url = URL(string: "message://") else { return }
+        openURL(url) { opened in
+            if !opened { toast("Couldn't open Mail on this device.", type: .info) }
         }
     }
 
-    /// Ticks the countdown. Run from `.task(id: resendDeadline)`, so starting a new
-    /// countdown cancels the old loop, and leaving the screen cancels it too.
-    private func runResendCountdown() async {
+    /// Ticks the countdown. Run from `.task(id: resendDeadline)`, so a new deadline
+    /// cancels the old loop, and leaving the screen cancels it too.
+    private func runCountdown() async {
         guard let deadline = resendDeadline else { return }
         while !Task.isCancelled {
-            let remaining = Int(deadline.timeIntervalSinceNow.rounded(.up))
-            if remaining <= 0 {
-                remainingSeconds = 0
-                canResend = true
-                return
-            }
-            remainingSeconds = remaining
+            let remaining = max(0, Int(deadline.timeIntervalSinceNow.rounded(.up)))
+            withMotion(.quick) { secondsLeft = remaining }
+            if remaining == 0 { return }
             try? await Task.sleep(for: .seconds(1))
-        }
-    }
-    
-    var body: some View {
-        Group {
-            ZStack(alignment: .top) {
-                Color.ground.ignoresSafeArea()
-                VStack {
-                    Spacer()
-                    Group {
-                        if let img = profileStore.image {
-                            Image(uiImage: img).resizable().scaledToFill()
-                                .foregroundStyle(Color.brand)
-                                .frame(width: 105, height: 105).clipShape(Circle())
-                            
-                        } else {
-                            Circle()
-                                .foregroundStyle(.thinMaterial)
-                                .frame(width: 105, height: 105).overlay{
-                                    Image(systemName: "camera.fill").font(.system(size: 30))                                        .foregroundStyle(Color.primary)
-                                }
-                        }
-                    }
-                    
-                    Text( "Verify Email")
-                        .font(.section)
-                        .padding(.top, 10)
-                    
-                    Text("Enter the code we sent to")
-                        .font(.body)
-                        .multilineTextAlignment(.center)
-                        .padding(.vertical, 20)
-                    
-                    
-                    
-                    Text(profileStore.profile.email).font(.callout.weight(.semibold))
-
-                    codeField
-                        .padding(.horizontal)
-                        .padding(.top, 20)
-
-                    Text("Or tap the button in the email on this phone.")
-                        .font(.footnote)
-                        .foregroundStyle(Color.secondary)
-                        .multilineTextAlignment(.center)
-                        .padding(.vertical, 12)
-                    
-                    
-                    VStack(spacing: 16) {
-                        Button("Verify") {
-                            submitCode()
-                        }
-                        .buttonStyle(.primary)
-                        .disabled(!model.canSubmit)
-
-                        if canResend {
-                            Button("Send Again", action: resendCode)
-                            .buttonStyle(.primary)
-                        } else {
-                            ProgressView("Resend available in \(remainingSeconds)s")
-                                .progressViewStyle(.circular)
-                        }
-                        
-                        Button("Back to start") {
-                            router.replaceWith(.start)
-                        }
-                        .buttonStyle(.tertiary)
-                    }
-                    .padding(.horizontal)
-                }
-                if model.isWorking {
-                    ProgressInWorkView(val: true)
-                }
-            }
-        }
-        .onAppear {
-            if resendDeadline == nil {
-                startResendTimer()
-            }
-        }
-        .task(id: resendDeadline) {
-            await runResendCountdown()
         }
     }
 }
 
 #Preview {
-    VerifyEmailView().previewEnvironment()
+    NavigationStack { VerifyEmailView() }.previewEnvironment()
 }
