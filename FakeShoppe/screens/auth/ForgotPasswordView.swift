@@ -57,7 +57,7 @@ struct ForgotPasswordView: View {
     var body: some View {
         GeometryReader { gm in
             ZStack(alignment: .top) {
-                BackgroundIslands(count: 3)
+                Color.ground.ignoresSafeArea()
                 VStack {
                     Spacer()
                     Group {

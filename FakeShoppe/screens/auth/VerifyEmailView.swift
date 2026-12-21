@@ -100,7 +100,7 @@ struct VerifyEmailView: View {
     var body: some View {
         Group {
             ZStack(alignment: .top) {
-                BackgroundIslands(count: 3)
+                Color.ground.ignoresSafeArea()
                 VStack {
                     Spacer()
                     Group {

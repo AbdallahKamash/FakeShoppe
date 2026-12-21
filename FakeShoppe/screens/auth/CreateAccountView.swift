@@ -43,7 +43,7 @@ struct CreateAccountView: View {
     
     var body: some View {
             ZStack(alignment: .top) {
-                BackgroundIslands(count: 3)
+                Color.ground.ignoresSafeArea()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         HStack {

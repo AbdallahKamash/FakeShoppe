@@ -52,7 +52,7 @@ struct LoginView: View {
     
     var body: some View {
         ZStack(alignment: .top) {
-            BackgroundIslands(count: 3)
+            Color.ground.ignoresSafeArea()
             
             // A scroll view keeps the fields reachable above the keyboard;
             // the bottom anchor keeps the form at the bottom when it fits.

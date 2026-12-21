@@ -57,7 +57,7 @@ struct PasswordView: View {
     
     var body: some View {
         ZStack(alignment: .top) {
-            BackgroundIslands(count: 3)
+            Color.ground.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .center) {
                     if let i = authManager.profileImage {

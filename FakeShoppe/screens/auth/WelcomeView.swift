@@ -67,7 +67,7 @@ struct WelcomeView: View {
     var body: some View {
         Group {
             ZStack(alignment: .center) {
-                BackgroundIslands(count: 3)
+                Color.ground.ignoresSafeArea()
                 VStack(spacing: 20) {
                     // Paging Scroll View
                     TabView(selection: $currentPage) {
