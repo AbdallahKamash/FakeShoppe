@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/redesign/auth-flow.html"
+        ],
+        "createdAt": "2026-12-21T11:22:46.171Z",
+        "reason": "Storyboard mock of the iOS status bar inside a phone frame; it sits at the edge like the real one"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "docs/redesign/auth-flow.html"
+        ],
+        "createdAt": "2026-12-21T11:22:46.192Z",
+        "reason": "Approved storyboard: the inner element in the Forgot password sent card is a button, not a card"
+      }
+    ]
+  }
+}
