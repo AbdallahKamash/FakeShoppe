@@ -1,0 +1,82 @@
+//
+//  Router.swift
+//  FakeShoppe
+//
+//  Created by Abdallah Kamash on 3/12/2025.
+//
+
+import SwiftUI
+
+@MainActor
+@Observable
+final class Router {
+    
+    /// The screens pushed on the root, as data: equatable, testable and Codable.
+    var path: [Route] = []
+    var root: Route = .start
+    /// The selected tab on the homepage.
+    var selectedTab: HomeTab = .shop
+    /// The Search tab's query; set by other screens to open a search.
+    var searchQuery = ""
+
+    /// False until the launch auth check has picked the root screen.
+    private(set) var isReady = false
+    private var actionsWhenReady: [() -> Void] = []
+
+    /// Runs `action` now, or once the launch check is done. Used for navigation
+    /// triggered by an email link, so a cold launch can't override it.
+    func whenReady(_ action: @escaping () -> Void) {
+        if isReady {
+            action()
+        } else {
+            actionsWhenReady.append(action)
+        }
+    }
+
+    /// Called by the root view when the launch check has finished.
+    func markReady() {
+        guard !isReady else { return }
+        isReady = true
+        let actions = actionsWhenReady
+        actionsWhenReady = []
+        actions.forEach { $0() }
+    }
+    
+    func push(_ route: Route) {
+        path.append(route)
+    }
+    
+    func reset() {
+        path = []
+    }
+
+    func pop() {
+        _ = path.popLast()
+    }
+    
+    /// Shows `route` directly on top of the current root, in one change (no
+    /// pop-then-push delay). Safe to call more than once: it never stacks a second copy.
+    func showOnTopOfRoot(_ route: Route) {
+        path = [route]
+    }
+
+    func replaceWith(_ route: Route) {
+        root = route
+        path = []
+        if route == .homepage {
+            selectedTab = .shop
+        }
+    }
+
+    /// Closes any pushed screens and switches the homepage to `tab`.
+    func showTab(_ tab: HomeTab) {
+        path = []
+        selectedTab = tab
+    }
+
+    /// Opens the Search tab with `query` filled in.
+    func search(for query: String) {
+        searchQuery = query
+        showTab(.search)
+    }
+}

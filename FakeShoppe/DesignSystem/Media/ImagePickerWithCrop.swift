@@ -1,0 +1,75 @@
+//
+//  ImagePickerWithCrop.swift
+//  FakeShoppe
+//
+//  Created by Abdallah Kamash on 5/12/2025.
+//
+
+import SwiftUI
+import PhotosUI
+import TOCropViewController
+
+struct ImagePickerWithCrop: View {
+    @State private var selectedItem: PhotosPickerItem?
+    @Binding var finalImage: UIImage?
+    @State private var imageToCropWrapper: CropImageWrapper?
+    @State private var showPhotosPicker: Bool = false
+    @State private var showEditSheet: Bool = false
+    
+    var body: some View {
+        
+        Button {
+            // With a photo set, offer replace/delete; otherwise go straight to the picker.
+            if finalImage != nil {
+                showEditSheet = true
+            } else {
+                showPhotosPicker = true
+            }
+        } label: {
+            Group {
+                if let img = finalImage {
+                    // scaledToFill keeps the photo's proportions instead of stretching it.
+                    Image(uiImage: img).resizable().scaledToFill()
+                        .frame(width: 100, height: 100).clipShape(Circle())
+                
+                } else {
+                    Circle()
+                        .foregroundStyle(.thinMaterial)
+                        .frame(width: 100, height: 100).overlay{
+                            Image(systemName: "camera.fill").font(.title)
+                                .foregroundStyle(Color.primary)
+                        }
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(finalImage == nil ? "Add profile photo" : "Change or remove profile photo")
+        .confirmationDialog("Profile Photo", isPresented: $showEditSheet, titleVisibility: .visible) {
+            Button("Choose Photo") { showPhotosPicker = true }
+            Button("Remove Photo", role: .destructive) {
+                imageToCropWrapper = nil
+                finalImage = nil
+            }
+        }
+        .photosPicker(isPresented: $showPhotosPicker, selection: $selectedItem, matching: .images)
+        .onChange(of: selectedItem) { _, newItem in
+            guard let newItem = newItem else { return }
+            
+            Task {
+                if let data = try? await newItem.loadTransferable(type: Data.self),
+                   let img = UIImage(data: data) {
+                    imageToCropWrapper = CropImageWrapper(image: img)
+                }
+                // Clear the selection so picking the same photo again still triggers onChange.
+                selectedItem = nil
+            }
+        }
+        .fullScreenCover(item: $imageToCropWrapper) { wrapper in
+            CropViewControllerWrapper(
+                imageToCrop: wrapper.image, croppedImage: $finalImage, dismissSheet: { imageToCropWrapper = nil }
+            )
+            .ignoresSafeArea()
+        }
+        
+    }
+}

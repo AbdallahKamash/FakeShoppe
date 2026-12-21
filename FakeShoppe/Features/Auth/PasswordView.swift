@@ -1,0 +1,121 @@
+//
+//  PasswordView.swift
+//  FakeShoppe
+//
+//  Created by Abdallah Kamash on 3/12/2025.
+//
+import SwiftUI
+
+struct PasswordView: View {
+    @Environment(\.toast) private var toast
+    enum Field {
+        case password
+    }
+    
+    @FocusState private var focusedField: Field?
+    
+    @Environment(Router.self) var router
+    @Environment(ProfileStore.self) private var profileStore
+    @Environment(AuthCoordinator.self) private var auth
+    
+    @State private var model = SignInModel()
+
+    private func attemptSignIn() {
+        focusedField = nil
+        Task {
+            switch await model.signIn(email: profileStore.profile.email, using: auth) {
+            case .signedIn(let firstTime):
+                toast("Signed in successfully", type: .success)
+                router.replaceWith(firstTime ? .welcome : .homepage)
+            case .mustConfirmEmail:
+                toast("Verification email sent. Please verify to continue.", type: .info)
+                router.showOnTopOfRoot(.verifyEmail)
+            case nil:
+                toast.failure(model.state)
+            }
+        }
+    }
+    
+    var body: some View {
+        ZStack(alignment: .top) {
+            Color.ground.ignoresSafeArea()
+            ScrollView {
+                VStack(alignment: .center) {
+                    if let i = profileStore.image {
+                        Image(uiImage: i).resizable().scaledToFill().frame(width: 91, height: 91).clipShape(
+                            Circle())
+                    } else {
+                        Circle().frame(width: 105, height: 105).foregroundStyle(Color.surface)
+                            .overlay {
+                                Image(.artist21).resizable().scaledToFill().frame(width: 91, height: 91).clipShape(
+                                    Circle())
+                            }
+                    }
+                    Text(profileStore.profile.name.isEmpty ? "Welcome back!" : "Hello, \(firstName(profileStore.profile.name))!").font(.hero).padding(.top, 10)
+                    Text("Type your password").font(.body).padding(.top, 10)
+                    
+                    FormField(
+                        label: "Password",
+                        text: $model.password,
+                        kind: .password(validatesStrength: false),
+                        error: .constant(""),
+                        focus: $focusedField,
+                        field: .password
+                    )
+                    .submitLabel(.done)
+                    .onSubmit {
+                        focusedField = nil
+                        attemptSignIn()
+                    }
+                    .padding(.bottom, 6)
+                    
+                    if let errorText = model.state.errorMessage {
+                        Text(errorText)
+                            .font(.footnote)
+                            .foregroundStyle(Color.danger)
+                            .frame(maxWidth: .infinity, alignment: .center)
+                            .padding(.bottom, 8)
+                    }
+                    
+                    Button {
+                        // The reset email is sent without signing in, so no account check is needed here.
+                        router.push(.forgotPassword(email: profileStore.profile.email))
+                    } label: {
+                        Text("Forgot your password?")
+                            .font(.subheadline)
+                    }
+                    
+                    Button("Sign in") {
+                        attemptSignIn()
+                    }
+                    .buttonStyle(.primary)
+                    
+                    Button {
+                        focusedField = nil
+                        router.pop()
+                    } label: {
+                        HStack(alignment: .center) {
+                            Image(systemName: "arrow.backward.circle.fill").font(.title).foregroundStyle(Color.brand)
+                                .accessibilityHidden(true)
+                            Text("  Not you?")
+                                .font(Font.subheadline)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.bottom, 20)
+                }.padding(.horizontal)
+            }.defaultScrollAnchor(.bottom).scrollIndicators(.hidden).scrollDismissesKeyboard(.interactively)
+            if model.state.isLoading {
+                ProgressInWorkView(val: true)
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            focusedField = nil
+        }
+        .frame(maxWidth: .infinity).onAppear {
+            focusedField = .password
+        }
+    }
+}
+

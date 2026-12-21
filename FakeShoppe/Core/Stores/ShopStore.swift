@@ -1,0 +1,162 @@
+//
+//  ShopStore.swift
+//  FakeShoppe
+//
+
+import Foundation
+import Observation
+
+/// Cart, wishlist and recently viewed items, saved in a file on the device.
+///
+/// Uses Observation (no SwiftUI or Combine), so it can be unit tested anywhere.
+/// Views read it with `@Environment(ShopStore.self)`.
+@Observable
+final class ShopStore {
+    static let maxQuantity = 10
+    static let maxRecentlyViewed = 12
+
+    private(set) var cart: [CartLine] = [] { didSet { save() } }
+    /// Item ids, most recently added first.
+    private(set) var wishlist: [String] = [] { didSet { save() } }
+    /// Item ids, most recently viewed first.
+    private(set) var recentlyViewed: [String] = [] { didSet { save() } }
+
+    /// The products ids are checked and looked up against.
+    @ObservationIgnored let catalog: CatalogSnapshot
+    @ObservationIgnored private let file: CodableFile<Snapshot>
+    @ObservationIgnored private var isLoading = false
+
+    /// - Parameters:
+    ///   - catalog: the products ids refer to; tests pass a small fixture.
+    ///   - directory: where the file lives; tests and previews pass a temporary folder.
+    ///   - legacyDefaults: where older versions kept this data, moved into the file once;
+    ///     nil skips the move.
+    init(catalog: CatalogSnapshot = .demo,
+         directory: URL = CodableFile<Snapshot>.defaultDirectory,
+         legacyDefaults: UserDefaults? = .standard) {
+        self.catalog = catalog
+        file = CodableFile("shop", in: directory)
+        if let legacyDefaults {
+            file.migrate(fromDefaultsKey: "shopState", in: legacyDefaults)
+        }
+        load()
+    }
+
+    // MARK: Cart
+
+    /// Total number of units in the cart (used for the tab badge).
+    var cartCount: Int { cart.reduce(0) { $0 + $1.quantity } }
+
+    var cartTotal: Double {
+        cart.reduce(0) { total, line in
+            total + (catalog.item(id: line.itemID)?.currentPrice ?? 0) * Double(line.quantity)
+        }
+    }
+
+    func quantity(of itemID: String) -> Int {
+        cart.first { $0.itemID == itemID }?.quantity ?? 0
+    }
+
+    /// Adds one unit, up to `maxQuantity`. New items go to the top of the cart.
+    func addToCart(_ itemID: String) {
+        if let index = cart.firstIndex(where: { $0.itemID == itemID }) {
+            cart[index].quantity = min(cart[index].quantity + 1, Self.maxQuantity)
+        } else if catalog.contains(itemID) {
+            cart.insert(CartLine(itemID: itemID, quantity: 1), at: 0)
+        }
+    }
+
+    /// Sets the quantity, clamped to `maxQuantity`; zero or less removes the line.
+    func setQuantity(_ quantity: Int, for itemID: String) {
+        guard let index = cart.firstIndex(where: { $0.itemID == itemID }) else { return }
+        if quantity <= 0 {
+            cart.remove(at: index)
+        } else {
+            cart[index].quantity = min(quantity, Self.maxQuantity)
+        }
+    }
+
+    func removeFromCart(_ itemID: String) {
+        cart.removeAll { $0.itemID == itemID }
+    }
+
+    func clearCart() {
+        cart = []
+    }
+
+    // MARK: Wishlist
+
+    func isWishlisted(_ itemID: String) -> Bool {
+        wishlist.contains(itemID)
+    }
+
+    func toggleWishlist(_ itemID: String) {
+        if let index = wishlist.firstIndex(of: itemID) {
+            wishlist.remove(at: index)
+        } else if catalog.contains(itemID) {
+            wishlist.insert(itemID, at: 0)
+        }
+    }
+
+    func removeFromWishlist(_ itemID: String) {
+        wishlist.removeAll { $0 == itemID }
+    }
+
+    /// Moves an item from the wishlist into the cart.
+    func moveToCart(_ itemID: String) {
+        addToCart(itemID)
+        removeFromWishlist(itemID)
+    }
+
+    var wishlistItems: [Item] { wishlist.compactMap { catalog.item(id: $0) } }
+
+    // MARK: Recently viewed
+
+    func markViewed(_ itemID: String) {
+        guard catalog.contains(itemID) else { return }
+        var ids = recentlyViewed.filter { $0 != itemID }
+        ids.insert(itemID, at: 0)
+        recentlyViewed = Array(ids.prefix(Self.maxRecentlyViewed))
+    }
+
+    var recentlyViewedItems: [Item] { recentlyViewed.compactMap { catalog.item(id: $0) } }
+
+    func clearRecentlyViewed() {
+        recentlyViewed = []
+    }
+
+    // MARK: Reset
+
+    /// Clears everything, e.g. when the user signs out or deletes their account.
+    func reset() {
+        isLoading = true
+        cart = []
+        wishlist = []
+        recentlyViewed = []
+        isLoading = false
+        file.remove()
+    }
+
+    // MARK: Persistence
+
+    nonisolated struct Snapshot: Codable {
+        var cart: [CartLine]
+        var wishlist: [String]
+        var recentlyViewed: [String]
+    }
+
+    private func load() {
+        guard let snapshot = file.load() else { return }
+        isLoading = true
+        // Drop anything that no longer exists in the catalogue.
+        cart = snapshot.cart.filter { catalog.contains($0.itemID) && $0.quantity > 0 }
+        wishlist = snapshot.wishlist.filter { catalog.contains($0) }
+        recentlyViewed = snapshot.recentlyViewed.filter { catalog.contains($0) }
+        isLoading = false
+    }
+
+    private func save() {
+        guard !isLoading else { return }
+        file.save(Snapshot(cart: cart, wishlist: wishlist, recentlyViewed: recentlyViewed))
+    }
+}

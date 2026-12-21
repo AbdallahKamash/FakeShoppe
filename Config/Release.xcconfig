@@ -1,0 +1,4 @@
+// Release.xcconfig
+// App Store and TestFlight builds: talks to Supabase.
+#include "Shared.xcconfig"
+#include? "Local.local.xcconfig"

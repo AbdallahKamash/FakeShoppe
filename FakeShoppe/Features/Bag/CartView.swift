@@ -1,0 +1,101 @@
+//
+//  CartView.swift
+//  FakeShoppe
+//
+//  Created by Abdallah Kamash on 10/12/2025.
+//
+
+import SwiftUI
+
+struct CartView: View {
+    @Environment(\.toast) private var toast
+    @Environment(ShopStore.self) private var shop
+    @Environment(Router.self) private var router
+    @State private var confirmClear = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                SideTitle(title: "Cart", size: 28)
+                Spacer()
+                if !shop.cart.isEmpty {
+                    Button("Clear", role: .destructive) { confirmClear = true }
+                        .font(.callout.weight(.semibold))
+                        .frame(minHeight: 44)
+                        // Attached to the button so the popover points at it.
+                        .confirmationDialog("Remove everything from your cart?", isPresented: $confirmClear, titleVisibility: .visible) {
+                            Button("Clear Cart", role: .destructive) { shop.clearCart() }
+                        }
+                        .padding(.trailing)
+                }
+            }
+
+            if shop.cart.isEmpty {
+                EmptyStateView(
+                    title: "Your cart is empty",
+                    systemImage: "cart",
+                    message: "Items you add to your cart will show up here.",
+                    actionTitle: "Start Shopping"
+                ) { router.showTab(.shop) }
+            } else {
+                List {
+                    Section {
+                        ForEach(shop.cart) { line in
+                            if let item = shop.catalog.item(id: line.itemID) {
+                                CartRow(item: item, quantity: line.quantity)
+                            }
+                        }
+                        .listRowBackground(Color.surfaceSunken)
+                    } footer: {
+                        Text("Swipe left on an item to remove it or save it for later.")
+                    }
+                }
+                .listStyle(.insetGrouped)
+                .scrollContentBackground(.hidden)
+                .safeAreaInset(edge: .bottom) {
+                    checkoutBar
+                }
+            }
+        }
+    }
+
+    private var totalLabel: some View {
+        Text("Total (\(shop.cartCount) \(shop.cartCount == 1 ? "item" : "items"))")
+            .font(.callout)
+    }
+
+    private var totalAmount: some View {
+        Text(shop.cartTotal.formatted(.currency(code: "USD")))
+            .font(.section)
+    }
+
+    private var checkoutBar: some View {
+        VStack(spacing: 8) {
+            // Side by side when it fits; stacked at large text sizes so neither part breaks mid-word.
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    totalLabel.fixedSize()
+                    Spacer()
+                    totalAmount.fixedSize()
+                }
+                VStack(alignment: .leading) {
+                    totalLabel
+                    totalAmount
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .accessibilityElement(children: .combine)
+            Button("Checkout") {
+                toast.comingSoon("Checkout")
+            }
+            .buttonStyle(.primary)
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+        .background(.bar)
+    }
+}
+
+#Preview {
+    CartView().previewEnvironment()
+}

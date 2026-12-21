@@ -1,0 +1,11 @@
+// Shared.xcconfig
+// Settings every configuration of the FakeShoppe app target uses.
+//
+// The Supabase project the app talks to. The publishable key is meant to ship in
+// the app (row-level security protects the data), so it is committed here.
+// To point a local build at another project, put your own values in
+// Config/Local.local.xcconfig, which git ignores; it is read last and wins.
+//
+// `$()` keeps the `//` in the URL from starting a comment.
+SUPABASE_URL = https:/$()/bpsowhqurvvshfifqmat.supabase.co
+SUPABASE_PUBLISHABLE_KEY = sb_publishable_SKXfpcEhQJsh1160322XEQ_W3vvKXBo

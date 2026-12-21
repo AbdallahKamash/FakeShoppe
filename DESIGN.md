@@ -2,13 +2,13 @@
 
 **World:** "Carrier bag" (see `docs/redesign/direction.md`). The shop's bag is its identity. Cobalt is the brand band and the only action tint, and the Bag fills as you shop. Everything else is native iOS.
 
-**Code:** all tokens live in `FakeShoppe/Theme/`. Views never use raw hex, literal radii, magic font sizes or ad-hoc springs.
+**Code:** all tokens live in `FakeShoppe/DesignSystem/Theme/`. Views never use raw hex, literal radii, magic font sizes or ad-hoc springs.
 
 > This file was written from the chosen direction (step 2.1). It is refreshed from the built components at the Phase 2 gate (step 2.16).
 
 ## Colour
 
-Every colour is a named colour set in `Assets.xcassets/Colors/`, with Any, Dark, and Increase Contrast appearances. Swift exposes them as `Color.brand` and so on (`Theme/Color+Tokens.swift`).
+Every colour is a named colour set in `Assets.xcassets/Colors/`, with Any, Dark, and Increase Contrast appearances. Swift exposes them as `Color.brand` and so on (`DesignSystem/Theme/Color+Tokens.swift`).
 
 **Contrast:** every text/background pair below meets 4.5:1, in all four appearances. `FakeShoppeTests/ColorTokenTests.swift` checks this on every test run.
 
@@ -39,7 +39,7 @@ Every colour is a named colour set in `Assets.xcassets/Colors/`, with Any, Dark,
 
 ## Typography
 
-Details are in `docs/redesign/typography.md`. Swift: `Theme/Typography.swift` (`Font.screenTitle`, `.hero`, `.section`, `.sticker`, plus the system text styles).
+Details are in `docs/redesign/typography.md`. Swift: `DesignSystem/Theme/Typography.swift` (`Font.screenTitle`, `.hero`, `.section`, `.sticker`, plus the system text styles).
 
 | Token | Face | Weight | Default size | Scales with |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@ Details are in `docs/redesign/typography.md`. Swift: `Theme/Typography.swift` (`
 
 ## Spacing
 
-The spacing scale uses a 4 pt base (`Theme/Metrics.swift`, `Spacing`):
+The spacing scale uses a 4 pt base (`DesignSystem/Theme/Metrics.swift`, `Spacing`):
 
 | Token | pt | Typical use |
 |---|---|---|
@@ -84,12 +84,12 @@ Every corner uses `RoundedRectangle(cornerRadius:style: .continuous)`.
 ## Elevation
 
 - The UI is flat by default. Cards separate from the ground by colour (`surface` on `ground`), not by shadow.
-- **One shadow token, `floating`** (`.floatingShadow()` in `Theme/Elevation.swift`): y 8, blur 24, black at 12% (dark: 40%). Used only for things that float above content: the toast, and a dragged item.
+- **One shadow token, `floating`** (`.floatingShadow()` in `DesignSystem/Theme/Elevation.swift`): y 8, blur 24, black at 12% (dark: 40%). Used only for things that float above content: the toast, and a dragged item.
 - The tab bar and sheets use the system's Liquid Glass and materials. There is no hand-made glass.
 
 ## Motion
 
-Defined in `Theme/Motion.swift`:
+Defined in `DesignSystem/Theme/Motion.swift`:
 
 | Token | Spring | Use |
 |---|---|---|

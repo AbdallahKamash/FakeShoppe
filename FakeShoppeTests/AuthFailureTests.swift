@@ -21,19 +21,19 @@ struct AuthFailureTests {
 
     @Test("Supabase error codes map to the messages the screens show")
     func mapsErrorCodes() {
-        #expect(AuthFailure(apiError(.invalidCredentials)) == .wrongCredentials)
-        #expect(AuthFailure(apiError(.emailNotConfirmed)) == .emailNotConfirmed)
-        #expect(AuthFailure(apiError(.userAlreadyExists)) == .emailInUse)
-        #expect(AuthFailure(apiError(.emailExists)) == .emailInUse)
-        #expect(AuthFailure(apiError(.otpExpired)) == .invalidCode)
-        #expect(AuthFailure(apiError(.weakPassword)) == .weakPassword)
-        #expect(AuthFailure(apiError(.overEmailSendRateLimit)) == .tooManyRequests)
-        #expect(AuthFailure(apiError(.overRequestRateLimit)) == .tooManyRequests)
+        #expect(AuthFailure(supabase: apiError(.invalidCredentials)) == .wrongCredentials)
+        #expect(AuthFailure(supabase: apiError(.emailNotConfirmed)) == .emailNotConfirmed)
+        #expect(AuthFailure(supabase: apiError(.userAlreadyExists)) == .emailInUse)
+        #expect(AuthFailure(supabase: apiError(.emailExists)) == .emailInUse)
+        #expect(AuthFailure(supabase: apiError(.otpExpired)) == .invalidCode)
+        #expect(AuthFailure(supabase: apiError(.weakPassword)) == .weakPassword)
+        #expect(AuthFailure(supabase: apiError(.overEmailSendRateLimit)) == .tooManyRequests)
+        #expect(AuthFailure(supabase: apiError(.overRequestRateLimit)) == .tooManyRequests)
     }
 
     @Test("Unknown codes keep the server's message")
     func unknownCodeKeepsMessage() {
-        #expect(AuthFailure(apiError(.unknown)) == .other("server text"))
+        #expect(AuthFailure(supabase: apiError(.unknown)) == .other("server text"))
     }
 
     @Test("An AuthFailure passes through unchanged")

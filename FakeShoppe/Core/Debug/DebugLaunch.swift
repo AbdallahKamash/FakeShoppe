@@ -1,0 +1,85 @@
+//
+//  DebugLaunch.swift
+//  FakeShoppe
+//
+
+import Foundation
+
+/// Debug-only launch hook: opens one screen with demo data, without signing in.
+///
+/// Used to capture screenshots and by UI tests. Pass it as a launch argument,
+/// for example `-DebugScreen shop` (`xcrun simctl launch <device> <bundle> -DebugScreen shop`).
+/// Screens: start, login, createAccount, password, verifyEmail, forgotPassword,
+/// resetPassword, welcome, shop, search, wishlist, cart, profile, settings, product,
+/// gallery (the design-system gallery).
+/// Always `nil` in Release builds.
+enum DebugLaunch {
+    static var screen: String? {
+        #if DEBUG
+        UserDefaults.standard.string(forKey: "DebugScreen")
+        #else
+        nil
+        #endif
+    }
+
+    /// Whether the Profile tab should open with Settings already showing.
+    static var opensSettings: Bool { screen == "settings" }
+
+    static let demoProfile = Profile(
+        id: "",
+        name: "Ada Lovelace",
+        email: "ada@example.com",
+        image: nil,
+        firstTime: false,
+        verified: true
+    )
+
+    /// Fills the cart, wishlist and history so the shopping screens aren't empty.
+    @MainActor
+    static func seed(_ shop: ShopStore) {
+        shop.reset()
+        for id in ["item4", "item6", "item11"] { shop.addToCart(id) }
+        shop.addToCart("item4")
+        for id in ["item2", "item13", "item7"] { shop.toggleWishlist(id) }
+        for id in ["item1", "item12", "item8", "item3", "item9"] { shop.markViewed(id) }
+    }
+
+    /// Sets up the router, profile and shop for `screen`. Returns false for an unknown name.
+    @MainActor
+    static func prepare(_ screen: String, router: Router, profiles: ProfileStore, shop: ShopStore) -> Bool {
+        profiles.profile = demoProfile
+        seed(shop)
+
+        let authScreens: [String: Route] = [
+            "login": .login,
+            "createAccount": .createAccount,
+            "password": .password,
+            "verifyEmail": .verifyEmail,
+            "forgotPassword": .forgotPassword(email: demoProfile.email),
+        ]
+        let tabs: [String: HomeTab] = [
+            "shop": .shop, "search": .search, "wishlist": .wishlist,
+            "cart": .cart, "profile": .profile, "settings": .profile, "product": .shop,
+        ]
+
+        switch (screen, authScreens[screen], tabs[screen]) {
+        case ("start", _, _):
+            router.replaceWith(.start)
+        case ("welcome", _, _):
+            router.replaceWith(.welcome)
+        case ("resetPassword", _, _):
+            router.replaceWith(.start)
+            router.showOnTopOfRoot(.resetPassword)
+        case (_, let route?, _):
+            router.replaceWith(.start)
+            router.push(route)
+        case (let name, _, let tab?):
+            router.replaceWith(.homepage)
+            router.selectedTab = tab
+            if name == "product" { router.push(.product(id: "item4")) }
+        default:
+            return false
+        }
+        return true
+    }
+}

@@ -1,0 +1,69 @@
+//
+//  AppEnvironment.swift
+//  FakeShoppe
+//
+
+import Foundation
+
+/// The app's dependencies: which services the stores talk to.
+///
+/// - `live()` uses Supabase (the shipping app).
+/// - `inMemory()` uses fakes and never touches the network (previews, the
+///   debug `-DebugScreen` launches, tests).
+/// - `demo()` is `inMemory()` set up for the offline Demo configuration.
+///
+/// Built once at app start; the stores it makes are what views read from the environment.
+struct AppEnvironment {
+    let auth: any AuthService
+    let profiles: any ProfileService
+    /// Where the stores keep their files.
+    let storageDirectory: URL
+    /// Where older versions kept app data, moved into files once; nil skips the move.
+    let legacyDefaults: UserDefaults?
+
+    static func live() -> AppEnvironment {
+        let client = SupabaseClientProvider.makeClient()
+        return AppEnvironment(auth: SupabaseAuthService(client: client),
+                              profiles: SupabaseProfileService(client: client),
+                              storageDirectory: CodableFile<Profile>.defaultDirectory,
+                              legacyDefaults: .standard)
+    }
+
+    /// Fakes, with files in a temporary folder, so the real app data is never read or changed.
+    static func inMemory(auth: InMemoryAuthService = InMemoryAuthService(),
+                         profiles: InMemoryProfileService = InMemoryProfileService()) -> AppEnvironment {
+        AppEnvironment(auth: auth, profiles: profiles,
+                       storageDirectory: URL.temporaryDirectory.appending(path: "FakeShoppe-\(UUID().uuidString)"),
+                       legacyDefaults: nil)
+    }
+
+    /// An offline demo: fakes where signing up needs no email confirmation, so
+    /// anyone can create an account and shop with no network.
+    static func demo() -> AppEnvironment {
+        let auth = InMemoryAuthService()
+        auth.requiresEmailConfirmation = false
+        return inMemory(auth: auth)
+    }
+
+    /// Picks the environment for this build: the Demo configuration runs offline;
+    /// otherwise live, except Debug launches with `-DebugScreen`, which use fakes.
+    static func forLaunch() -> AppEnvironment {
+        #if DEMO
+        demo()
+        #else
+        DebugLaunch.screen == nil ? live() : inMemory()
+        #endif
+    }
+
+    /// The account stores, wired together.
+    func makeAccountStores() -> AccountStores {
+        let session = SessionStore(service: auth)
+        let profileStore = ProfileStore(service: profiles, directory: storageDirectory, legacyDefaults: legacyDefaults)
+        return AccountStores(session: session, profiles: profileStore,
+                             coordinator: AuthCoordinator(session: session, profiles: profileStore))
+    }
+
+    func makeShopStore() -> ShopStore {
+        ShopStore(catalog: .demo, directory: storageDirectory, legacyDefaults: legacyDefaults)
+    }
+}
