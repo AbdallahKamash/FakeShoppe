@@ -1,0 +1,123 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+ios
+
+## Users
+
+FakeShoppe serves two audiences **equally** (confirmed 2026-12-21):
+
+1. **Shoppers.** People browsing a fashion store on their iPhone, usually in short sessions: on a commute, on the sofa, or while waiting. They want to:
+   - find something they like quickly
+   - save it for later or buy it with as little typing as possible
+   - know where their order is
+
+   The store has to be believable enough that someone could use it as a real shop.
+2. **Reviewers.** Hiring managers, recruiters, iOS engineers and designers evaluating Abdallah Kamash's work. They usually spend 1–5 minutes on it, through TestFlight, a screen recording, or the GitHub repo and README. They judge:
+   - whether the full journey works with no dead ends
+   - whether it feels native and polished
+   - whether the code and backend behind it hold up
+
+## Product Purpose
+
+A complete, believable iPhone shopping experience covering:
+- sign-up and sign-in
+- discovery, search and product pages
+- wishlist and bag
+- checkout and order tracking
+- account management
+
+It exists as Abdallah Kamash's portfolio piece. It shows, in one product:
+- native SwiftUI craft
+- full-stack backend work
+- product and UX design
+- code quality and testing
+
+All four strengths are in scope (confirmed 2026-12-21).
+
+**Success means:**
+- a shopper can go from first launch to a placed (demo) order without hitting a placeholder, a "coming soon" message or a dead control
+- a reviewer comes away convinced of all four strengths
+
+## Positioning
+
+Most portfolio shopping apps are static UI mockups on hard-coded data. FakeShoppe is a working product:
+- real accounts, email verification and password recovery
+- a server-side catalog, bag, wishlist and orders, protected by row-level security
+- realtime order status, plus system integrations (widgets, Live Activities, Siri and Spotlight)
+- accessibility treated as a requirement, not an afterthought
+
+The only fake part is payment, and it says so plainly.
+
+## Operating Context
+
+- **On iPhone:** used one-handed, often in short bursts. It has to cope with interruptions, weak or no network, and large text sizes.
+- **On iPad:** must work, but iPhone comes first.
+- **Reviewers** meet it through TestFlight builds, short screen recordings, the GitHub README and the source code itself. The repo and its docs (README, PRODUCT.md, DESIGN.md, `docs/plans/`) are part of the product as reviewers experience it.
+- **Backend:** Supabase (Postgres, Auth, Storage, Edge Functions), project `bpsowhqurvvshfifqmat` in eu-central-1.
+
+## Capabilities and Constraints
+
+**Works today**
+- Email + password accounts with email confirmation (6-digit code or link) and password recovery by email link.
+- A demo catalog of about 60 items in 8 categories (Shirts, Pants, Hoodies, Shoes, Bags, Watches, Hats, Accessories). The data is hard-coded and the pictures are SF Symbols.
+- A device-only cart, wishlist and recently viewed list.
+- Settings with sign-out and account deletion.
+
+**Constraints**
+- Native SwiftUI only. Deployment target iOS 26.0. No new third-party packages without approval. Existing packages: supabase-swift and TOCropViewController.
+- **Payments are always demo.** No real charges, ever. The payment step labels itself as a demo.
+- Test accounts only.
+- The Supabase publishable key ships in the app. Access control must come from RLS.
+- Apple requires in-app account deletion (App Store Review Guideline 5.1.1(v)).
+
+**Terminology**
+- The cart is called **"Bag"** in all user-facing copy (confirmed 2026-12-21). The code may keep `cart` names until Phase 9 renames them.
+- "Wishlist" stays "Wishlist".
+- Orders use the statuses placed → packed → shipped → out for delivery → delivered.
+
+**Still undecided** (each has a plan step that decides it)
+- Visual direction: step 1.5.
+- Backend scope: step 1.10.
+- Sign-in methods: step 1.11.
+- Checkout depth: step 1.12.
+- Guest browsing: step 9.13.
+- Second language: step 12.8.
+- Domain for email, universal links and legal pages: steps 6.5 and 11.1.
+
+## Brand Commitments
+
+- **Name:** FakeShoppe. The name is a deliberate joke that tells reviewers it's a demo; the product itself should still look and work like a real store.
+- **Current identity:** a blue brand color (`#0052FF` in light mode, `#A3BFFF` in dark), with Raleway and Nunito Sans. Whether this is kept or replaced is decided in step 1.5.
+- **Credit:** the app is "by Abdallah Kamash". Where that credit lives (start screen vs About) is decided in step 5.12.
+
+## Evidence on Hand
+
+- **Catalog:** `FakeShoppe/FakeData.swift`, about 60 items with names, prices and categories. The `imageUrl` values point at `example.com` and don't resolve.
+- **Product photos:** none yet. They will come from **licensed stock** under a commercial-use license (for example Unsplash), credited in About (confirmed 2026-12-21; the sourcing list is step 1.13).
+- **"Before" screenshots:** every screen, in `docs/redesign/before/`.
+- **Email template:** `docs/email-templates/confirm-signup.html`.
+- **What doesn't exist yet:** no reviews, testimonials, press, sales figures or real customers. Never fabricate them. Demo reviews (plan step 8.10) must be clearly labelled as demo content.
+
+## Product Principles
+
+1. **No dead ends.** Every visible control does something real, or it isn't shown. "Coming soon" is not a feature.
+2. **Honest demo.** Fake only what has to be fake (payment, order shipping) and say so. Everything else (accounts, data, security) is real.
+3. **Native first.** Use the platform's own patterns (navigation, search, sharing, AutoFill, widgets) before custom ones. It should feel like it belongs on iOS.
+4. **Accessible by default.** VoiceOver, Dynamic Type up to AX5 and Reduce Motion are acceptance criteria for every screen.
+5. **Shows its work.** Code, backend and docs are part of what reviewers judge, so they are held to the same bar as the UI.
+
+## Accessibility & Inclusion
+
+- **Target:** WCAG 2.2 AA-equivalent on iOS.
+- **Every screen must:**
+  - be usable with VoiceOver and Voice Control
+  - support Dynamic Type up to AX5 without losing essential content
+  - provide a Reduce Motion alternative for all non-essential motion
+  - work with Increase Contrast and Reduce Transparency
+  - keep touch targets at least 44×44 pt
+- A full purchase must be possible with VoiceOver alone (redesign plan, success metrics).
+- Right-to-left layout must work (a second, RTL language is tested in Phase 12).
