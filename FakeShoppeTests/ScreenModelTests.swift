@@ -86,6 +86,21 @@ struct ScreenModelTests {
         #expect(model.fieldToFix == .password)
     }
 
+    @Test("A rate limit or a lost connection shows its own message and keeps what was typed", arguments: [
+        (AuthFailure.tooManyRequests as Error, AuthFailure.tooManyRequests.localizedDescription),
+        (URLError(.notConnectedToInternet) as Error, AppError.offline.message),
+    ])
+    func signInBlocked(error: Error, message: String) async {
+        auth.addAccount(email: "ada@example.com", password: strong)
+        let (session, _, flows) = await makeStores()
+        auth.nextError = error
+        let model = signInModel(password: strong)
+        #expect(await model.signIn(using: flows) == nil)
+        #expect(model.formError == message)
+        #expect(model.email == "ada@example.com" && model.password == strong)
+        #expect(session.currentUser == nil)
+    }
+
     // MARK: Returning account
 
     @Test("The last account is remembered after signing out, and forgotten by Not you?")
@@ -152,6 +167,18 @@ struct ScreenModelTests {
         #expect(await model.submit(using: flows) == nil)
         #expect(model.formError != nil)
         #expect(model.email == "ada@example.com")
+    }
+
+    @Test("A rate limit on sign-up says to wait and keeps the input")
+    func createAccountRateLimited() async {
+        let (session, _, flows) = await makeStores()
+        auth.nextError = AuthFailure.tooManyRequests
+        let model = CreateAccountViewModel()
+        model.name = "Ada"; model.email = "ada@example.com"; model.password = strong
+        #expect(await model.submit(using: flows) == nil)
+        #expect(model.formError == AuthFailure.tooManyRequests.localizedDescription)
+        #expect(model.name == "Ada" && model.email == "ada@example.com" && model.password == strong)
+        #expect(session.currentUser == nil)
     }
 
     @Test("A new account goes to Verify Email, or straight in when confirmation is off", arguments: [true, false])

@@ -81,6 +81,9 @@ final class InMemoryAuthService: AuthService {
             throw AuthFailure.wrongCredentials
         }
         guard account.user.isEmailConfirmed else { throw AuthFailure.emailNotConfirmed }
+        // Checked last, so a planned failure meant for a later call (such as the
+        // resend after "not confirmed") isn't spent on a sign-in that fails anyway.
+        try failIfAsked()
         sessionUser = account.user
         return account.user
     }
