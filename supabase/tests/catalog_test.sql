@@ -54,4 +54,15 @@ select pg_temp.check((select ends_at > now() + interval '23 hours' from public.p
                      'an ended flash sale restarts for 24 hours');
 select pg_temp.check((select count(*) = 1 from cron.job where jobname = 'renew-flash-sale'), 'the renewal job is scheduled');
 
+select pg_temp.check((select public from storage.buckets where id = 'catalog'), 'the catalog bucket is public to read');
+select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
+set local role authenticated;
+do $$ begin
+  insert into storage.objects (bucket_id, name) values ('catalog', 'products/item1/1.webp');
+  raise exception 'FAIL: a signed-in user could upload to the catalog bucket';
+exception when insufficient_privilege or check_violation then
+  raise notice 'ok: users cannot upload to the catalog bucket';
+end $$;
+reset role;
+
 rollback;

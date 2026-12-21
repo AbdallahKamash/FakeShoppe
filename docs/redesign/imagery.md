@@ -8,14 +8,14 @@ The catalog has **95 products** in 8 categories (`FakeShoppe/FakeData.swift`). E
 
 - **Source:** Unsplash (Unsplash License: free for commercial use, no permission needed, no reselling the photos as-is) or Pexels (Pexels License: same terms). No paid stock unless Abdallah approves the spend.
 - **Rejected:** photos with a **visible brand logo or trademark**, and photos of **identifiable people** unless the license page says model-released (Unsplash and Pexels don't guarantee releases, so prefer flat-lays, mannequins and cropped on-model shots without faces).
-- Each photo's page URL, photographer, and licence are recorded in `docs/redesign/image-credits.csv` (columns: `item_id, file, source_url, photographer, licence, downloaded_on`). The app shows the credits in **Account → About & credits** (step 10.10). Credit isn't required by either license, but it's the honest thing to do in a portfolio.
+- Each photo's page URL, photographer, and licence are recorded in `docs/redesign/image-credits.csv` (columns: `item_id, file, photo_id, source_url, photographer, licence, alt_text, downloaded_on`), written by `scripts/fetch_product_photos.py`. The app shows the credits in **Account → About & credits** (step 10.10). Credit isn't required by either license, but it's the honest thing to do in a portfolio.
 - **Never** label a stock photo as a real FakeShoppe product shoot.
 
 ## Sizes and processing
 
 | Use | Ratio | Master size | Delivered as |
 |---|---|---|---|
-| Product primary (cards, gallery) | 4:5 | 1080 × 1350 | WebP/HEIC at q≈80 plus a 360 × 450 thumbnail, in Supabase Storage `products/<item_id>/` |
+| Product primary (cards, gallery) | 4:5 | 1080 × 1350 | WebP/HEIC at q≈80 plus a 360 × 450 thumbnail, in the public Storage bucket `catalog`, under `products/<item_id>/` |
 | Product second shot | 4:5 | 1080 × 1350 | same |
 | Category cover | 1:1 | 1200 × 1200 | same, `categories/<slug>.webp` |
 | Collection hero | 4:5 crop safe for 3:2 | 1290 × 1600 | same, `collections/<slug>.webp` |

@@ -29,6 +29,7 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 | `20261221120300_order_progression.sql` | A `pg_cron` job moves demo orders to delivered over 15 minutes | Yes |
 | `20261221120400_harden_delete_user.sql` | `delete_user()` also clears the bag, wishlist and order addresses | Yes |
 | `20261221130000_renew_flash_sale.sql` | A `pg_cron` job restarts the demo flash sale for 24 hours whenever it ends | Yes |
+| `20261221140000_catalog_images_bucket.sql` | Public `catalog` bucket for product photos; only the service role uploads | Yes |
 
 ## Seed
 
