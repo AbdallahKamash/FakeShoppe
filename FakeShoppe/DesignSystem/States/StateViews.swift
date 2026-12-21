@@ -28,7 +28,7 @@ struct EmptyStateView: View {
             if let actionTitle, let action {
                 Button(actionTitle, action: action)
                     .buttonStyle(.primary)
-                    .fixedSize()
+                    .frame(maxWidth: 320)
             }
         }
         .frame(maxHeight: .infinity)
@@ -63,7 +63,7 @@ struct ErrorStateView: View {
             }
             .buttonStyle(.secondary)
             .isLoading(isRetrying)
-            .fixedSize()
+            .frame(maxWidth: 320)
         }
         .frame(maxHeight: .infinity)
     }

@@ -53,6 +53,8 @@ struct PriceView: View {
         }
         .font(font)
         .lineLimit(1)
+        // Last resort in a very narrow column at the largest text sizes: shrink, never overflow.
+        .minimumScaleFactor(0.6)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)
     }
@@ -61,14 +63,12 @@ struct PriceView: View {
         Text(value, format: Self.currency)
             .fontWeight(.semibold)
             .foregroundStyle(Color.textPrimary)
-            .fixedSize()
     }
 
     private var original: some View {
         Text(price, format: Self.currency)
             .strikethrough()
             .foregroundStyle(Color.textSecondary)
-            .fixedSize()
     }
 
     @ViewBuilder

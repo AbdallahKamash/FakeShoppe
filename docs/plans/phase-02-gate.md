@@ -24,11 +24,12 @@ Branch `redesign/phase-02-design-system`, 2026-12-21. Every step was committed a
 
 ## Checks
 
-- **Tests:** full suite on iPhone 17e (iOS 27.2): 56 passed, 0 failed, UI tests included. New suites: `ColorTokenTests` (13 text pairs ≥ 4.5:1 in all four appearances), `ImagePipelineTests`, `PricingTests`, `ToastManagerTests`.
+- **Tests:** a full run (UI tests included) passed 56/56 on iPhone 17e (iOS 27.2), but it started at `a43df0e` and files were edited while it compiled, so it does **not** cover HEAD. The later gate commits ran the unit tests only (passing). **A full run at HEAD is still to do before merging.** New suites: `ColorTokenTests` (13 text pairs ≥ 4.5:1 in all four appearances), `ImagePipelineTests`, `PricingTests`, `ToastManagerTests`.
 - **Contrast:** enforced by `ColorTokenTests`. Sticker text uses `ink` in every appearance, so it stays dark on yellow in dark mode.
-- **Touch targets:** buttons 52 pt (tertiary 44 pt), wishlist heart 44 pt, toast action 44 pt, search clear 44 pt.
-- **Gallery:** checked by eye in light and dark at the default text size. It found two bugs, both fixed in `a43df0e`: sale prices truncated in narrow cards, and the rail skeleton widened its parent.
-- **Code review (swiftui-pro):** no `foregroundColor`, `cornerRadius`, `NavigationView` or `AnyView` left. Fixed: the wishlist heart's VoiceOver label now names the product; an unused environment read and wrapper view removed; one shadow token instead of three ad-hoc shadows.
+- **Touch targets:** buttons 52 pt (tertiary 44 pt), wishlist heart 44 pt, toast action 44 pt, search clear 44 pt. Taken from the code, not measured by a tool.
+- **Gallery by eye:** light and dark at the default size, and AX5 (`accessibility-extra-extra-extra-large`). It found four bugs, all fixed: sale prices truncated in narrow cards; the rail skeleton widened its parent; at AX5 the empty and error state buttons (`.fixedSize()`) pushed the whole screen wider than the display; and cards reserved blank name lines at accessibility sizes.
+- **impeccable audit: not run.** The gate called for one; contrast and target sizes above are the substitute so far.
+- **swiftui-pro review: partial.** A scan for deprecated and legacy API plus a read of the new `DesignSystem/` files, not a pass through the skill's reference files. Fixed: the wishlist heart's VoiceOver label now names the product; an unused environment read and wrapper view removed; one shadow token instead of three ad-hoc shadows; the last `foregroundColor` calls.
 
 ## Left for later phases
 
@@ -37,4 +38,3 @@ Branch `redesign/phase-02-design-system`, 2026-12-21. Every step was committed a
 - The Shop banner is dark grey (old colour mapping) → step 7.3 replaces it.
 - `ProductCard` sold-out state needs stock data → Phase 4.
 - The toast covers the toolbar while showing; acceptable, revisit with the tab bar in Phase 5.
-- Not checked by eye: accessibility text sizes (AX1–AX5) in the gallery. The layouts have accessibility-size branches, but nobody has looked at them at AX5 yet.

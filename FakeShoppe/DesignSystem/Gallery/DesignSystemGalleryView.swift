@@ -11,15 +11,24 @@ import SwiftUI
 struct DesignSystemGalleryView: View {
     /// nil follows the system appearance.
     @State private var scheme: ColorScheme?
-    @State private var textSize: DynamicTypeSize = .large
+    /// nil follows the system text size.
+    @State private var textSize: DynamicTypeSize?
     @State private var name = "Ada Lovelace"
     @State private var email = "ada@"
     @State private var emailError = ""
     @State private var password = ""
     @FocusState private var focus: Int?
     @Environment(\.toast) private var toast
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    private static let textSizes: [(String, DynamicTypeSize)] = [
+    /// Two columns, or one at accessibility sizes (as on the Shop screen).
+    private var gridColumns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: Spacing.md, alignment: .top),
+              count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
+    }
+
+    private static let textSizes: [(String, DynamicTypeSize?)] = [
+        ("System", nil),
         ("Small", .small), ("Default", .large), ("XXXL", .xxxLarge), ("AX3", .accessibility3), ("AX5", .accessibility5),
     ]
 
@@ -74,7 +83,7 @@ struct DesignSystemGalleryView: View {
             }
         }
         .preferredColorScheme(scheme)
-        .dynamicTypeSize(textSize)
+        .dynamicTypeSize(textSize.map { $0...$0 } ?? DynamicTypeSize.xSmall...DynamicTypeSize.accessibility5)
     }
 
     // MARK: Sections
@@ -156,7 +165,7 @@ struct DesignSystemGalleryView: View {
                 }
             }
             .scrollIndicators(.hidden)
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: Spacing.md, alignment: .top), GridItem(.flexible(), alignment: .top)], spacing: Spacing.lg) {
+            LazyVGrid(columns: gridColumns, spacing: Spacing.lg) {
                 ProductCard(item: Catalog.flashSale[2], style: .grid)
                 ProductCard(item: fakeItems[6], style: .grid)
             }
@@ -164,7 +173,7 @@ struct DesignSystemGalleryView: View {
     }
 
     private var categories: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: Spacing.md), GridItem(.flexible())], spacing: Spacing.lg) {
+        LazyVGrid(columns: gridColumns, spacing: Spacing.lg) {
             ForEach(Catalog.categories.prefix(2), id: \.self) { category in
                 let items = Catalog.items(in: category)
                 CategoryTile(name: category, itemCount: items.count, cover: items.first) {}

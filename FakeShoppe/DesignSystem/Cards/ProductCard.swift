@@ -53,7 +53,8 @@ struct ProductCard: View {
                     Text(item.name)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Color.textPrimary)
-                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2, reservesSpace: true)
+                        // Two lines reserved so grid rows line up; at accessibility sizes cards stack, so no reserve.
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2, reservesSpace: !dynamicTypeSize.isAccessibilitySize)
                         .multilineTextAlignment(.leading)
                     PriceView(item: item)
                 }
