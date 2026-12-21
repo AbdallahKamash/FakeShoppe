@@ -52,6 +52,19 @@ struct NavigationRootView: View {
     }
 
     var body: some View {
+        #if DEBUG
+        // `-DebugScreen gallery` opens the design-system gallery instead of the app.
+        if DebugLaunch.screen == "gallery" {
+            DesignSystemGalleryView()
+        } else {
+            app
+        }
+        #else
+        app
+        #endif
+    }
+
+    private var app: some View {
         Group {
             if didFinishAuthCheck {
                 NavigationStack(path: $router.path) {

@@ -84,10 +84,15 @@ struct LoadingStateView: View {
         Group {
             switch shape {
             case .rail:
-                HStack(alignment: .top, spacing: Spacing.md) {
-                    ForEach(0..<3, id: \.self) { _ in card.frame(width: 150) }
+                // A rail runs off the edge like the real one, without widening its parent.
+                ScrollView(.horizontal) {
+                    HStack(alignment: .top, spacing: Spacing.md) {
+                        ForEach(0..<3, id: \.self) { _ in card.frame(width: 150) }
+                    }
+                    .padding(.horizontal, Spacing.lg)
                 }
-                .padding(.horizontal, Spacing.lg)
+                .scrollDisabled(true)
+                .scrollIndicators(.hidden)
             case .grid:
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: Spacing.md), GridItem(.flexible())], spacing: Spacing.lg) {
                     ForEach(0..<4, id: \.self) { _ in card }

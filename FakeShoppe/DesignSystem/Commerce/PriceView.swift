@@ -24,17 +24,27 @@ struct PriceView: View {
     }
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
+        Group {
             if let salePrice, let percentOff {
-                Text(salePrice, format: Self.currency)
-                    .fontWeight(.semibold)
-                    .foregroundStyle(Color.textPrimary)
-                Text(price, format: Self.currency)
-                    .strikethrough()
-                    .foregroundStyle(Color.textSecondary)
-                if showsDiscount {
-                    Sticker(text: "−\(percentOff)%")
-                        .alignmentGuide(.firstTextBaseline) { $0[.firstTextBaseline] }
+                // One line when it fits; otherwise the sticker, then the struck price, move down.
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
+                        sale(salePrice)
+                        original
+                        sticker(percentOff)
+                    }
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
+                            sale(salePrice)
+                            original
+                        }
+                        sticker(percentOff)
+                    }
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        sale(salePrice)
+                        original
+                        sticker(percentOff)
+                    }
                 }
             } else {
                 Text(price, format: Self.currency)
@@ -43,9 +53,30 @@ struct PriceView: View {
         }
         .font(font)
         .lineLimit(1)
-        .minimumScaleFactor(0.8)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)
+    }
+
+    private func sale(_ value: Double) -> some View {
+        Text(value, format: Self.currency)
+            .fontWeight(.semibold)
+            .foregroundStyle(Color.textPrimary)
+            .fixedSize()
+    }
+
+    private var original: some View {
+        Text(price, format: Self.currency)
+            .strikethrough()
+            .foregroundStyle(Color.textSecondary)
+            .fixedSize()
+    }
+
+    @ViewBuilder
+    private func sticker(_ percent: Int) -> some View {
+        if showsDiscount {
+            Sticker(text: "−\(percent)%")
+                .fixedSize()
+        }
     }
 
     private var accessibilityText: String {

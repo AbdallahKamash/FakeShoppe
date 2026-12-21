@@ -10,7 +10,8 @@ import Foundation
 /// Used to capture screenshots and by UI tests. Pass it as a launch argument,
 /// for example `-DebugScreen shop` (`xcrun simctl launch <device> <bundle> -DebugScreen shop`).
 /// Screens: start, login, createAccount, password, verifyEmail, forgotPassword,
-/// resetPassword, welcome, shop, search, wishlist, cart, profile, settings, product.
+/// resetPassword, welcome, shop, search, wishlist, cart, profile, settings, product,
+/// gallery (the design-system gallery).
 /// Always `nil` in Release builds.
 enum DebugLaunch {
     static var screen: String? {
