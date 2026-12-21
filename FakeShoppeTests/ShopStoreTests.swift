@@ -10,15 +10,25 @@ import Testing
 @MainActor
 @Suite("Shop store")
 struct ShopStoreTests {
-    /// A store backed by its own throwaway folder.
+    /// A small catalog of its own, so these tests don't depend on the demo data:
+    /// five named items, plus ten socks to fill the recently viewed list past its cap.
+    private let catalog = CatalogSnapshot(items: [
+        Item(id: "tee", name: "Plain Tee", price: 12.5, imageUrl: nil, category: "Shirts"),
+        Item(id: "jeans", name: "Straight Jeans", price: 49, imageUrl: nil, category: "Pants"),
+        Item(id: "cap", name: "Canvas Cap", price: 18, imageUrl: nil, category: "Hats"),
+        Item(id: "scarf", name: "Wool Scarf", price: 25, imageUrl: nil, category: "Accessories"),
+        Item(id: "boots", name: "Chelsea Boots", price: 95, imageUrl: nil, category: "Shoes"),
+    ] + (1...10).map { Item(id: "sock\($0)", name: "Sock \($0)", price: 5, imageUrl: nil, category: "Socks") })
+
+    /// A store backed by the fixture catalog and its own throwaway folder.
     private func makeStore() -> (ShopStore, URL) {
         let directory = URL.temporaryDirectory.appending(path: "ShopStoreTests-\(UUID().uuidString)")
-        return (ShopStore(directory: directory, legacyDefaults: nil), directory)
+        return (ShopStore(catalog: catalog, directory: directory, legacyDefaults: nil), directory)
     }
 
     @Test func addingIncreasesQuantityAndTotal() throws {
         let (store, _) = makeStore()
-        let item = try #require(fakeItemsByID["item1"])
+        let item = try #require(catalog.item(id: "tee"))
         store.addToCart(item.id)
         store.addToCart(item.id)
         #expect(store.quantity(of: item.id) == 2)
@@ -28,25 +38,25 @@ struct ShopStoreTests {
 
     @Test func newItemsGoToTheTop() {
         let (store, _) = makeStore()
-        store.addToCart("item1")
-        store.addToCart("item2")
-        #expect(store.cart.map(\.itemID) == ["item2", "item1"])
+        store.addToCart("tee")
+        store.addToCart("jeans")
+        #expect(store.cart.map(\.itemID) == ["jeans", "tee"])
     }
 
     @Test func quantityIsClampedAndZeroRemoves() {
         let (store, _) = makeStore()
-        store.addToCart("item1")
-        store.setQuantity(99, for: "item1")
-        #expect(store.quantity(of: "item1") == ShopStore.maxQuantity)
-        store.addToCart("item1")
-        #expect(store.quantity(of: "item1") == ShopStore.maxQuantity)
-        store.setQuantity(0, for: "item1")
+        store.addToCart("tee")
+        store.setQuantity(99, for: "tee")
+        #expect(store.quantity(of: "tee") == ShopStore.maxQuantity)
+        store.addToCart("tee")
+        #expect(store.quantity(of: "tee") == ShopStore.maxQuantity)
+        store.setQuantity(0, for: "tee")
         #expect(store.cart.isEmpty)
     }
 
     @Test func unknownItemsAreIgnored() {
         let (store, _) = makeStore()
-        store.addToCart("item16")      // there is no item16
+        store.addToCart("hoodie")      // not in the catalog
         store.toggleWishlist("nope")
         store.markViewed("nope")
         #expect(store.cart.isEmpty)
@@ -56,55 +66,55 @@ struct ShopStoreTests {
 
     @Test func wishlistTogglesAndMovesToCart() {
         let (store, _) = makeStore()
-        store.toggleWishlist("item3")
-        #expect(store.isWishlisted("item3"))
-        store.moveToCart("item3")
-        #expect(!store.isWishlisted("item3"))
-        #expect(store.quantity(of: "item3") == 1)
-        store.toggleWishlist("item4")
-        store.toggleWishlist("item4")
+        store.toggleWishlist("cap")
+        #expect(store.isWishlisted("cap"))
+        store.moveToCart("cap")
+        #expect(!store.isWishlisted("cap"))
+        #expect(store.quantity(of: "cap") == 1)
+        store.toggleWishlist("scarf")
+        store.toggleWishlist("scarf")
         #expect(store.wishlist.isEmpty)
     }
 
     @Test func recentlyViewedIsDedupedAndCapped() {
         let (store, _) = makeStore()
-        for n in 1...15 { store.markViewed("item\(n)") }
-        store.markViewed("item5")
-        #expect(store.recentlyViewed.first == "item5")
+        for item in catalog.items { store.markViewed(item.id) }   // 15 items, cap is 12
+        store.markViewed("boots")
+        #expect(store.recentlyViewed.first == "boots")
         #expect(store.recentlyViewed.count == ShopStore.maxRecentlyViewed)
         #expect(Set(store.recentlyViewed).count == store.recentlyViewed.count)
     }
 
     @Test func stateSurvivesRelaunch() {
         let (store, directory) = makeStore()
-        store.addToCart("item1")
-        store.toggleWishlist("item2")
-        store.markViewed("item3")
+        store.addToCart("tee")
+        store.toggleWishlist("jeans")
+        store.markViewed("cap")
 
-        let reopened = ShopStore(directory: directory, legacyDefaults: nil)
-        #expect(reopened.quantity(of: "item1") == 1)
-        #expect(reopened.isWishlisted("item2"))
-        #expect(reopened.recentlyViewed == ["item3"])
+        let reopened = ShopStore(catalog: catalog, directory: directory, legacyDefaults: nil)
+        #expect(reopened.quantity(of: "tee") == 1)
+        #expect(reopened.isWishlisted("jeans"))
+        #expect(reopened.recentlyViewed == ["cap"])
     }
 
     @Test func resetClearsEverythingIncludingStorage() {
         let (store, directory) = makeStore()
-        store.addToCart("item1")
-        store.toggleWishlist("item2")
+        store.addToCart("tee")
+        store.toggleWishlist("jeans")
         store.reset()
         #expect(store.cart.isEmpty && store.wishlist.isEmpty && store.recentlyViewed.isEmpty)
-        #expect(ShopStore(directory: directory, legacyDefaults: nil).cart.isEmpty)
+        #expect(ShopStore(catalog: catalog, directory: directory, legacyDefaults: nil).cart.isEmpty)
         #expect(!FileManager.default.fileExists(atPath: directory.appending(path: "shop.json").path(percentEncoded: false)))
     }
 
     @Test func clearingHistoryKeepsCartAndWishlist() {
         let (store, _) = makeStore()
-        store.addToCart("item1")
-        store.toggleWishlist("item2")
-        store.markViewed("item3")
+        store.addToCart("tee")
+        store.toggleWishlist("jeans")
+        store.markViewed("cap")
         store.clearRecentlyViewed()
         #expect(store.recentlyViewed.isEmpty)
-        #expect(store.quantity(of: "item1") == 1)
-        #expect(store.isWishlisted("item2"))
+        #expect(store.quantity(of: "tee") == 1)
+        #expect(store.isWishlisted("jeans"))
     }
 }

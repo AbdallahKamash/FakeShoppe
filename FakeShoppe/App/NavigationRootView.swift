@@ -30,7 +30,7 @@ struct NavigationRootView: View {
         case .resetPassword: ResetPasswordView()
         case .verifyEmail: VerifyEmailView()
         case .product(let id):
-            if let item = fakeItemsByID[id] {
+            if let item = shop.catalog.item(id: id) {
                 ProductDetailView(item: item)
             } else {
                 ContentUnavailableView("Item not found", systemImage: "shippingbox", description: Text("This product is no longer available."))

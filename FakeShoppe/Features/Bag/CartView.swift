@@ -41,7 +41,7 @@ struct CartView: View {
                 List {
                     Section {
                         ForEach(shop.cart) { line in
-                            if let item = fakeItemsByID[line.itemID] {
+                            if let item = shop.catalog.item(id: line.itemID) {
                                 CartRow(item: item, quantity: line.quantity)
                             }
                         }

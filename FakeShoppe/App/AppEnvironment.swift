@@ -50,6 +50,6 @@ struct AppEnvironment {
     }
 
     func makeShopStore() -> ShopStore {
-        ShopStore(directory: storageDirectory, legacyDefaults: legacyDefaults)
+        ShopStore(catalog: .demo, directory: storageDirectory, legacyDefaults: legacyDefaults)
     }
 }

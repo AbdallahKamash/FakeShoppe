@@ -21,14 +21,20 @@ final class ShopStore {
     /// Item ids, most recently viewed first.
     private(set) var recentlyViewed: [String] = [] { didSet { save() } }
 
+    /// The products ids are checked and looked up against.
+    @ObservationIgnored let catalog: CatalogSnapshot
     @ObservationIgnored private let file: CodableFile<Snapshot>
     @ObservationIgnored private var isLoading = false
 
     /// - Parameters:
+    ///   - catalog: the products ids refer to; tests pass a small fixture.
     ///   - directory: where the file lives; tests and previews pass a temporary folder.
     ///   - legacyDefaults: where older versions kept this data, moved into the file once;
     ///     nil skips the move.
-    init(directory: URL = CodableFile<Snapshot>.defaultDirectory, legacyDefaults: UserDefaults? = .standard) {
+    init(catalog: CatalogSnapshot = .demo,
+         directory: URL = CodableFile<Snapshot>.defaultDirectory,
+         legacyDefaults: UserDefaults? = .standard) {
+        self.catalog = catalog
         file = CodableFile("shop", in: directory)
         if let legacyDefaults {
             file.migrate(fromDefaultsKey: "shopState", in: legacyDefaults)
@@ -43,7 +49,7 @@ final class ShopStore {
 
     var cartTotal: Double {
         cart.reduce(0) { total, line in
-            total + (fakeItemsByID[line.itemID]?.currentPrice ?? 0) * Double(line.quantity)
+            total + (catalog.item(id: line.itemID)?.currentPrice ?? 0) * Double(line.quantity)
         }
     }
 
@@ -55,7 +61,7 @@ final class ShopStore {
     func addToCart(_ itemID: String) {
         if let index = cart.firstIndex(where: { $0.itemID == itemID }) {
             cart[index].quantity = min(cart[index].quantity + 1, Self.maxQuantity)
-        } else if fakeItemsByID[itemID] != nil {
+        } else if catalog.contains(itemID) {
             cart.insert(CartLine(itemID: itemID, quantity: 1), at: 0)
         }
     }
@@ -87,7 +93,7 @@ final class ShopStore {
     func toggleWishlist(_ itemID: String) {
         if let index = wishlist.firstIndex(of: itemID) {
             wishlist.remove(at: index)
-        } else if fakeItemsByID[itemID] != nil {
+        } else if catalog.contains(itemID) {
             wishlist.insert(itemID, at: 0)
         }
     }
@@ -102,18 +108,18 @@ final class ShopStore {
         removeFromWishlist(itemID)
     }
 
-    var wishlistItems: [Item] { wishlist.compactMap { fakeItemsByID[$0] } }
+    var wishlistItems: [Item] { wishlist.compactMap { catalog.item(id: $0) } }
 
     // MARK: Recently viewed
 
     func markViewed(_ itemID: String) {
-        guard fakeItemsByID[itemID] != nil else { return }
+        guard catalog.contains(itemID) else { return }
         var ids = recentlyViewed.filter { $0 != itemID }
         ids.insert(itemID, at: 0)
         recentlyViewed = Array(ids.prefix(Self.maxRecentlyViewed))
     }
 
-    var recentlyViewedItems: [Item] { recentlyViewed.compactMap { fakeItemsByID[$0] } }
+    var recentlyViewedItems: [Item] { recentlyViewed.compactMap { catalog.item(id: $0) } }
 
     func clearRecentlyViewed() {
         recentlyViewed = []
@@ -143,9 +149,9 @@ final class ShopStore {
         guard let snapshot = file.load() else { return }
         isLoading = true
         // Drop anything that no longer exists in the catalogue.
-        cart = snapshot.cart.filter { fakeItemsByID[$0.itemID] != nil && $0.quantity > 0 }
-        wishlist = snapshot.wishlist.filter { fakeItemsByID[$0] != nil }
-        recentlyViewed = snapshot.recentlyViewed.filter { fakeItemsByID[$0] != nil }
+        cart = snapshot.cart.filter { catalog.contains($0.itemID) && $0.quantity > 0 }
+        wishlist = snapshot.wishlist.filter { catalog.contains($0) }
+        recentlyViewed = snapshot.recentlyViewed.filter { catalog.contains($0) }
         isLoading = false
     }
 
