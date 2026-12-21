@@ -93,7 +93,7 @@ The only fake part is payment, and it says so plainly.
 ## Evidence on Hand
 
 - **Catalog:** `FakeShoppe/FakeData.swift`, 95 items with names, prices and categories. The `imageUrl` values point at `example.com` and don't resolve.
-- **Product photos:** none yet. They will come from **licensed stock** under a commercial-use license (for example Unsplash), credited in About (confirmed 2026-12-21; the sourcing list is step 1.13).
+- **Product photos:** none yet. They will come from **licensed stock** under a commercial-use license (for example Unsplash), credited in About (confirmed 2026-12-21; sourcing list in `docs/redesign/imagery.md`).
 - **"Before" screenshots:** every screen, in `docs/redesign/before/`.
 - **Email template:** `docs/email-templates/confirm-signup.html`.
 - **What doesn't exist yet:** no reviews, testimonials, press, sales figures or real customers. Never fabricate them. Demo reviews (plan step 8.10) must be clearly labelled as demo content.
@@ -175,4 +175,39 @@ These were made in auto mode on 2026-12-21, as the plan recommended. Abdallah ca
 - No real charges.
 
 **Apple Pay needs (Phase 9, Abdallah):** a merchant ID and the Apple Pay capability in the developer account. Without them, only the "Demo card" path ships.
+
+## Success Metrics (step 1.14)
+
+Each metric is checked at the Phase 12 release gate, and the result is recorded in `docs/plans/`.
+
+**No dead ends**
+- Zero "coming soon" toasts: `showComingSoon` no longer exists in the code.
+- Zero dead or decor controls in `docs/redesign/inventory.md`.
+
+**Journeys**
+- All three journeys in `docs/redesign/journeys.md` pass as UI tests, including each listed failure path.
+- A purchase can be completed with VoiceOver alone.
+- Every screen works at AX5 with no clipped essential text.
+
+**Quality scores**
+- The impeccable audit score goes from **8/20** (2026-12-20) to **≥ 17/20**.
+- The swiftui-pro review finds no high-severity issues.
+
+**Performance** (on iPhone 17e)
+- Cold launch to an interactive Shop in **< 1 s** with a warm cache (Instruments App Launch).
+- Scrolling stays at 60/120 fps with no hitches over 1 frame in Shop and Search (Instruments Hitches).
+- Product image first paint in **< 300 ms** on Wi-Fi.
+
+**Code**
+- 0 compiler warnings.
+- Swift 6 language mode with complete concurrency checking.
+- Test count goes from 44 to **≥ 150**, and covers stores, services and every journey.
+
+**Backend**
+- 0 Supabase security-advisor warnings: leaked-password protection is on, and `delete_user` is locked down.
+- RLS is on every table, with policy tests.
+
+**For reviewers**
+- The README shows a 30-second screen recording, architecture notes and a TestFlight link.
+- A reviewer can reach the full purchase journey in under 60 s from install.
 
