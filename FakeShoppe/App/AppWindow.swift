@@ -12,6 +12,8 @@ struct AppWindow: View {
     let account: AccountStores
     @State private var router = Router()
     @State private var toasts = ToastManager()
+    /// Set by `FakeShoppeApp` on this view; used to skip links to products that don't exist.
+    @Environment(ShopStore.self) private var shop
 
     var body: some View {
         NavigationRootView()
@@ -23,9 +25,17 @@ struct AppWindow: View {
             }
     }
 
-    /// Handles the email links Supabase sends (see `DeepLink`).
+    /// Handles a link that opened the app (see `DeepLink`): email links sign in through
+    /// Supabase; shop links open a place once the launch check is done.
     private func handleDeepLink(_ url: URL) async {
         guard let link = DeepLink(url: url) else { return }
+        guard link.isEmailLink else {
+            // Wait for the launch check on a cold launch, so the restored place can't replace it.
+            router.whenReady {
+                router.open(link) { shop.catalog.contains($0) }
+            }
+            return
+        }
         switch await account.coordinator.openEmailLink(link, url: url) {
         case .passwordRecovery:
             break // The root view routes to Reset Password once it is ready.

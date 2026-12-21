@@ -66,6 +66,8 @@ final class AuthCoordinator {
     /// Opens an email link (see `DeepLink`): signs in with it, then either flags a
     /// password reset or finishes confirming the email.
     func openEmailLink(_ link: DeepLink, url: URL) async -> EmailLinkOutcome {
+        // Shop links never come here (AppWindow sends them to the router).
+        guard link.isEmailLink else { return .linkFailed(link) }
         let user: AuthUser
         do {
             user = try await session.openSession(from: url)
@@ -87,6 +89,8 @@ final class AuthCoordinator {
                 Logger.auth.error("Saving the profile after confirmation failed: \(String(describing: error), privacy: .public)")
                 return .emailConfirmed(firstTime: profiles.profile.firstTime, profileSaved: false)
             }
+        case .product, .collection, .order, .bag, .search:
+            return .linkFailed(link) // Ruled out by the guard above.
         }
     }
 

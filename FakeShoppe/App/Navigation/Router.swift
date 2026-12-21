@@ -113,6 +113,42 @@ final class Router {
         selectedTab = .search
     }
 
+    // MARK: Deep links
+
+    /// Opens the place a shop link points to. Call it inside `whenReady`: on a cold
+    /// launch the stored session and the saved place are restored before the router is
+    /// ready, so checking `root` here (not when the URL arrives) sees the real state,
+    /// and the link wins over the restored place.
+    ///
+    /// Signed out (or still on Welcome) shop links are ignored: the shop isn't showing,
+    /// and switching to it would skip the sign-in flow. Email links (sign-up, recovery)
+    /// are handled by `AuthCoordinator`, not here.
+    /// - Parameter isKnownProduct: whether a product id is in the catalog. An unknown
+    ///   id opens the Shop tab without pushing a page that would only say "not found".
+    func open(_ link: DeepLink, isKnownProduct: (String) -> Bool = { _ in true }) {
+        guard root == .homepage else { return }
+        switch link {
+        case .product(let id):
+            // From the Shop's first screen, so opening several links doesn't stack pages.
+            showTab(.shop)
+            if isKnownProduct(id) {
+                push(.product(id: id))
+            }
+        case .collection:
+            // No collection screen yet (Phase 7): the Shop is the closest place.
+            showTab(.shop)
+        case .order:
+            // No order screen yet: orders are listed in the Profile tab.
+            showTab(.profile)
+        case .bag:
+            showTab(.cart)
+        case .search(let query):
+            search(for: query)
+        case .passwordRecovery, .signupConfirmation:
+            break
+        }
+    }
+
     // MARK: Either area
 
     /// Goes back one screen in the area that is showing.
