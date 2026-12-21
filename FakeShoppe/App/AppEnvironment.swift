@@ -10,6 +10,7 @@ import Foundation
 /// - `live()` uses Supabase (the shipping app).
 /// - `inMemory()` uses fakes and never touches the network (previews, the
 ///   debug `-DebugScreen` launches, tests).
+/// - `demo()` is `inMemory()` set up for the offline Demo configuration.
 ///
 /// Built once at app start; the stores it makes are what views read from the environment.
 struct AppEnvironment {
@@ -36,9 +37,22 @@ struct AppEnvironment {
                        legacyDefaults: nil)
     }
 
-    /// Live, except Debug builds launched with `-DebugScreen`, which run offline on fakes.
+    /// An offline demo: fakes where signing up needs no email confirmation, so
+    /// anyone can create an account and shop with no network.
+    static func demo() -> AppEnvironment {
+        let auth = InMemoryAuthService()
+        auth.requiresEmailConfirmation = false
+        return inMemory(auth: auth)
+    }
+
+    /// Picks the environment for this build: the Demo configuration runs offline;
+    /// otherwise live, except Debug launches with `-DebugScreen`, which use fakes.
     static func forLaunch() -> AppEnvironment {
+        #if DEMO
+        demo()
+        #else
         DebugLaunch.screen == nil ? live() : inMemory()
+        #endif
     }
 
     /// The account stores, wired together.

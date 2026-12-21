@@ -1,0 +1,6 @@
+// Demo.xcconfig
+// An offline demo: a Debug build that uses the in-memory fakes instead of
+// Supabase, so it works with no network and no account. Pick the
+// "FakeShoppe Demo" scheme to run it.
+#include "Debug.xcconfig"
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) DEMO

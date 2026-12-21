@@ -1,0 +1,4 @@
+// Debug.xcconfig
+// Day-to-day development: talks to Supabase.
+#include "Shared.xcconfig"
+#include? "Local.local.xcconfig"
