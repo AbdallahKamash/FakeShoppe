@@ -80,7 +80,6 @@ The only fake part is payment, and it says so plainly.
 - Orders use the statuses placed → packed → shipped → out for delivery → delivered.
 
 **Still undecided** (each has a plan step that decides it)
-- Backend scope: step 1.10.
 - Sign-in methods: step 1.11.
 - Checkout depth: step 1.12.
 - Guest browsing: step 9.13.
@@ -120,3 +119,21 @@ The only fake part is payment, and it says so plainly.
   - keep touch targets at least 44×44 pt
 - A full purchase must be possible with VoiceOver alone (redesign plan, success metrics).
 - Right-to-left layout must work (a second, RTL language is tested in Phase 12).
+
+## Decisions
+
+These were made in auto mode on 2026-12-21, as the plan recommended. Abdallah can still overturn them before the phase they affect starts.
+
+### Backend scope (step 1.10)
+
+**Decision:** full Supabase. The catalog, Bag, Wishlist, recently viewed, orders, addresses and avatars all move to Postgres and Storage, with RLS on every table (Phase 4).
+
+**Alternatives rejected:**
+- **Keep the data local and fake:** it shows no backend skill.
+- **A third-party commerce API (Shopify Storefront):** a new dependency, and it hides the backend work this portfolio exists to show.
+
+**Rules:**
+- Prices and stock are checked on the server when an order is placed.
+- The app is read-mostly with an offline cache.
+- Schema changes ship as migration files in the repo, applied only after Abdallah approves them.
+
