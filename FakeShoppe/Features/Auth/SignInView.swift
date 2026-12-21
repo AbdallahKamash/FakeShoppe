@@ -56,6 +56,7 @@ struct SignInView: View {
 
                 Button("Sign in", action: signIn)
                     .buttonStyle(.primary)
+                    .authPrimaryAction()
                     .isLoading(model.isLoading)
 
                 HStack(spacing: Spacing.xs) {

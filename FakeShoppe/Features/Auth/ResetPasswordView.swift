@@ -45,6 +45,7 @@ struct ResetPasswordView: View {
 
                 Button("Save and continue", action: save)
                     .buttonStyle(.primary)
+                    .authPrimaryAction()
                     .isLoading(model.isLoading)
                     .padding(.top, Spacing.sm)
             }

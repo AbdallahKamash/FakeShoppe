@@ -39,6 +39,7 @@ struct ForgotPasswordView: View {
                 } else {
                     Button("Send reset link", action: send)
                         .buttonStyle(.primary)
+                        .authPrimaryAction()
                         .isLoading(model.isLoading)
                 }
             }

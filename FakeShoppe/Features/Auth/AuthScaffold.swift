@@ -14,13 +14,24 @@ struct AuthScaffold<Content: View>: View {
     @ViewBuilder var content: Content
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                band
-                content
-                    .padding(.horizontal, Spacing.lg)
-                    .padding(.top, Spacing.xl)
-                    .padding(.bottom, Spacing.xxl)
+        ScrollViewReader { scroller in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    band
+                    content
+                        .padding(.horizontal, Spacing.lg)
+                        .padding(.top, Spacing.xl)
+                        .padding(.bottom, Spacing.xxl)
+                }
+            }
+            // When the keyboard comes up, bring the main button above it. The title
+            // scrolls under the cobalt bar; a form that already fits doesn't move.
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+                Task {
+                    // Wait for the keyboard's safe area, or there is nothing to scroll past yet.
+                    try? await Task.sleep(for: .milliseconds(100))
+                    withMotion(.standard) { scroller.scrollTo(AuthPrimaryAction.id, anchor: .bottom) }
+                }
             }
         }
         .scrollDismissesKeyboard(.interactively)
@@ -59,6 +70,21 @@ struct AuthScaffold<Content: View>: View {
                 .fill(Color.brandBand)
                 .padding(.top, -1000)
         }
+    }
+}
+
+/// Marks a screen's main button, so `AuthScaffold` can keep it above the keyboard.
+enum AuthPrimaryAction {
+    static let id = "auth-primary-action"
+}
+
+extension View {
+    /// The auth screen's main button. The scaffold scrolls it into view, with a
+    /// little room under it, when the keyboard opens.
+    func authPrimaryAction() -> some View {
+        padding(.bottom, Spacing.md)
+            .id(AuthPrimaryAction.id)
+            .padding(.bottom, -Spacing.md)
     }
 }
 

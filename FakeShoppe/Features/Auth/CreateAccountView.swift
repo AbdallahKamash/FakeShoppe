@@ -39,6 +39,7 @@ struct CreateAccountView: View {
 
                 Button("Create account", action: submit)
                     .buttonStyle(.primary)
+                    .authPrimaryAction()
                     .isLoading(model.isLoading)
                     .padding(.top, Spacing.sm)
 
