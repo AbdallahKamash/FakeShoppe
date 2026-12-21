@@ -42,12 +42,13 @@ final class FakeShoppeUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Add to Cart"].waitForExistence(timeout: 5), "The product did not open")
         XCTAssertTrue(tabBar.isHittable, "The tab bar is hidden on a product opened from Wishlist")
 
-        // Search → a product, typed into the system search field.
+        // Search → a product. Browsing a category rather than typing keeps the search
+        // field inactive, so the tab bar stays as it is; typing is covered by
+        // testSearchFieldFindsAProduct.
         tabBar.buttons["Search"].tap()
-        let field = app.searchFields.firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 5), "The search field did not appear")
-        field.tap()
-        field.typeText("Chronograph")
+        let watches = app.buttons["Watches, 10 items"]
+        XCTAssertTrue(watches.waitForExistence(timeout: 5), "Search did not show its categories")
+        watches.tap()
         let watch = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Chronograph Watch'")).firstMatch
         XCTAssertTrue(watch.waitForExistence(timeout: 5), "Search showed no watches")
         watch.tap()
@@ -60,6 +61,26 @@ final class FakeShoppeUITests: XCTestCase {
         tabBar.buttons["Wishlist"].tap()
         XCTAssertTrue(saved.waitForExistence(timeout: 5), "Tapping the open tab did not go back to the list")
         XCTAssertFalse(app.buttons["Add to Cart"].exists, "The product is still open")
+    }
+
+    /// The Search tab uses the system search field: typing in it lists matching products.
+    @MainActor
+    func testSearchFieldFindsAProduct() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-DebugScreen", "wishlist"]
+        app.launch()
+
+        let tabBar = app.tabBars.firstMatch
+        XCTAssertTrue(tabBar.waitForExistence(timeout: 10), "The tab bar did not appear")
+        tabBar.buttons["Search"].tap()
+
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5), "The search field did not appear")
+        field.tap()
+        field.typeText("Chronograph")
+
+        let watch = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Chronograph Watch'")).firstMatch
+        XCTAssertTrue(watch.waitForExistence(timeout: 5), "Typing in the search field found nothing")
     }
 
     /// Start → Sign in.
