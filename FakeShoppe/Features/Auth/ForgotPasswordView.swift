@@ -2,168 +2,124 @@
 //  ForgotPasswordView.swift
 //  FakeShoppe
 //
-//  Created by Abdallah Kamash on 4/12/2025.
-//
 
 import SwiftUI
 
+/// Ask for a reset link (step 5.9). The button turns into a "Check your inbox"
+/// card on the same screen.
 struct ForgotPasswordView: View {
     @Environment(\.toast) private var toast
-    /// The account to send the recovery link to.
-    let email: String
-    @State private var selectedMethod: RecoveryMethod = .email
-    @State private var currentPage: Int? = 0
-    @Environment(Router.self) var router
+    @Environment(\.openURL) private var openURL
     @Environment(SessionStore.self) private var session
-    @Environment(ProfileStore.self) private var profileStore
-    
+
     @State private var model = ForgotPasswordModel()
-    
-    @State private var canResend: Bool = false
-    @State private var remainingSeconds: Int = 120
-    /// When "Send Again" becomes available. A deadline (rather than a counter)
-    /// keeps the countdown right after backgrounding or leaving the screen.
     @State private var resendDeadline: Date?
-    
-    private func startResendTimer() {
-        canResend = false
-        remainingSeconds = 120
-        resendDeadline = .now.addingTimeInterval(120)
+    @State private var secondsLeft = 0
+    @FocusState private var emailFocus: Bool?
+
+    /// Prefilled from Sign in.
+    let email: String
+    private static let resendWait: TimeInterval = 60
+
+    var body: some View {
+        AuthScaffold(title: "Reset your password", subtitle: "We'll email you a link to choose a new one.") {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                FormField(label: "Email", text: $model.email, kind: .email,
+                          error: $model.emailError, focus: $emailFocus, field: true)
+                    .submitLabel(.send)
+                    .onSubmit(send)
+
+                if let formError = model.formError {
+                    FormErrorText(message: formError)
+                }
+
+                if model.sentTo != nil {
+                    sentCard
+                        .transition(.opacity.combined(with: .scale(scale: 0.97, anchor: .top)))
+                } else {
+                    Button("Send reset link", action: send)
+                        .buttonStyle(.primary)
+                        .isLoading(model.isLoading)
+                }
+            }
+            .animation(Motion.standard, value: model.sentTo)
+        }
+        .onAppear {
+            if model.email.isEmpty { model.email = email }
+            emailFocus = model.email.isEmpty ? true : nil
+        }
+        .task(id: resendDeadline) { await runCountdown() }
     }
-    
-    /// Ticks the countdown. Run from `.task(id: resendDeadline)`, so starting a new
-    /// countdown cancels the old loop, and leaving the screen cancels it too.
-    private func runResendCountdown() async {
+
+    private var sentCard: some View {
+        VStack(spacing: Spacing.md) {
+            Image(systemName: "envelope.badge")
+                .font(.largeTitle)
+                .foregroundStyle(Color.brand)
+                .accessibilityHidden(true)
+            Text("Check your inbox")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            Text(ForgotPasswordModel.sentMessage)
+                .font(.subheadline)
+                .foregroundStyle(Color.textSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            Button("Open Mail", systemImage: "envelope", action: openMail)
+                .buttonStyle(.secondary)
+                .padding(.top, Spacing.xs)
+            if secondsLeft > 0 {
+                Text("Send again in \(Duration.seconds(secondsLeft).formatted(.time(pattern: .minuteSecond)))")
+                    .font(.subheadline)
+                    .monospacedDigit()
+                    .foregroundStyle(Color.textSecondary)
+                    .contentTransition(.numericText(countsDown: true))
+                    .frame(minHeight: 44)
+            } else {
+                Button("Send again", action: send)
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+                    .disabled(model.isLoading)
+            }
+        }
+        .padding(Spacing.xl)
+        .frame(maxWidth: .infinity)
+        .background(Color.surface, in: RoundedRectangle(Radius.xl))
+        .accessibilityElement(children: .contain)
+    }
+
+    private func send() {
+        emailFocus = nil
+        Task {
+            let resending = model.sentTo != nil
+            if await model.send(using: session) {
+                resendDeadline = .now + Self.resendWait
+                if resending { toast("Sent again. Use the newest email.", type: .info) }
+                AccessibilityNotification.Announcement(ForgotPasswordModel.sentMessage).post()
+            } else if !model.emailError.isEmpty {
+                emailFocus = true
+            }
+        }
+    }
+
+    private func openMail() {
+        guard let url = URL(string: "message://") else { return }
+        openURL(url) { opened in
+            if !opened { toast("Couldn't open Mail on this device.", type: .info) }
+        }
+    }
+
+    private func runCountdown() async {
         guard let deadline = resendDeadline else { return }
         while !Task.isCancelled {
-            let remaining = Int(deadline.timeIntervalSinceNow.rounded(.up))
-            if remaining <= 0 {
-                remainingSeconds = 0
-                canResend = true
-                return
-            }
-            remainingSeconds = remaining
+            let remaining = max(0, Int(deadline.timeIntervalSinceNow.rounded(.up)))
+            withMotion(.quick) { secondsLeft = remaining }
+            if remaining == 0 { return }
             try? await Task.sleep(for: .seconds(1))
         }
     }
-    
-    /// Sends the reset email; on the first page, then moves to the "sent" page.
-    private func sendReset() {
-        Task {
-            if await model.sendReset(to: email, using: session) {
-                if currentPage != 1 {
-                    withMotion(.quick) {
-                        currentPage = 1
-                    }
-                }
-                startResendTimer()
-            } else {
-                toast.failure(model.state)
-            }
-        }
-    }
+}
 
-    let tabText:[String] = ["How would you like to\nreset your password?", "We sent you a recovery link\nto your email:"]
-    
-    var body: some View {
-        GeometryReader { gm in
-            ZStack(alignment: .top) {
-                Color.ground.ignoresSafeArea()
-                VStack {
-                    Spacer()
-                    Group {
-                        if let img = profileStore.image {
-                            Image(uiImage: img).resizable().scaledToFill()
-                                .foregroundStyle(Color.brand)
-                                .frame(width: 105, height: 105).clipShape(Circle())
-                            
-                        } else {
-                            Circle()
-                                .foregroundStyle(.thinMaterial)
-                                .frame(width: 105, height: 105).overlay{
-                                    Image(systemName: "camera.fill").font(.system(size: 30))
-                                        .foregroundStyle(Color.primary)
-                                }
-                        }
-                    }
-                    
-                    Text( "Password Recovery")
-                        .font(.section)
-                        .padding(.top, 10)
-                    
-                    Text(tabText[min(currentPage ?? 0, tabText.count - 1)])
-                        .font(.body)
-                        .multilineTextAlignment(.center)
-                        .padding(.vertical, 20)
-                    ScrollView(.horizontal) {
-                        HStack(spacing: 0) {
-                            VStack(alignment: .center) {
-                                VStack(spacing: 12) {
-                                    // SMS recovery isn't available yet; shown disabled and labelled so.
-                                    RadioCapsule(
-                                        text: "SMS · Coming soon",
-                                        isSelected: false,
-                                        onTap: {}
-                                    )
-                                    .disabled(true)
-                                    .opacity(0.5)
-                                    
-                                    RadioCapsule(
-                                        text: "Email",
-                                        isSelected: selectedMethod == .email,
-                                        onTap: { selectedMethod = .email }
-                                    )
-                                }
-                            }
-                            .frame(width: gm.size.width)
-                            .id(0)
-                            
-                            VStack(spacing: 12) {
-                                
-                                Text(email).font(.callout.weight(.semibold))
-                            }
-                            .frame(width: gm.size.width)
-                            .id(1)
-                            
-                        }.scrollTargetLayout()
-                            .frame(height: 150)
-                    }.scrollIndicators(.never)
-                        .scrollTargetBehavior(.paging)
-                        .scrollDisabled(true)
-                        .scrollPosition(id: $currentPage, anchor: .center)
-                    VStack(spacing: 16) {
-                        if currentPage == 1 {
-                            if canResend {
-                                Button("Send Again", action: sendReset)
-                                .buttonStyle(.primary)
-                            } else {
-                                ProgressView("Resend available in \(remainingSeconds)s")
-                                    .progressViewStyle(.circular)
-                            }
-                        } else {
-                            Button("Next", action: sendReset)
-                            .buttonStyle(.primary)
-                        }
-
-                        Button(currentPage == 0 ? "Cancel" : "Back to start") {
-                            if currentPage == 0 {
-                                // Cancel: back to the password screen this was pushed from.
-                                router.pop()
-                            } else {
-                                router.replaceWith(.start)
-                            }
-                        }
-                        .buttonStyle(.tertiary)
-                    }
-                    .padding(.horizontal)
-                }
-                if model.state.isLoading {
-                    ProgressInWorkView(val: true)
-                }
-            }
-        }
-            .task(id: resendDeadline) {
-                await runResendCountdown()
-            }
-    }
+#Preview {
+    NavigationStack { ForgotPasswordView(email: "ada@example.com") }.previewEnvironment()
 }

@@ -109,6 +109,17 @@ final class AuthCoordinator {
         }
     }
 
+    /// Saves a new password for the user a recovery link signed in, then loads their
+    /// profile so they carry on signed in.
+    /// - Returns: their profile.
+    @discardableResult
+    func setNewPassword(_ password: String) async throws -> Profile {
+        try await session.updatePassword(password)
+        let user = try await session.remoteUser()
+        try await profiles.load(for: user)
+        return profiles.profile
+    }
+
     /// Ends the session and forgets the profile on this device.
     func signOut() async {
         await session.signOut()

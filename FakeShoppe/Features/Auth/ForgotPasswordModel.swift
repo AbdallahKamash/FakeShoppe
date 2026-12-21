@@ -5,23 +5,49 @@
 
 import Foundation
 
-/// Sending (and re-sending) the password-reset email.
+/// Sending (and re-sending) the password-reset email. The result never says
+/// whether the email has an account.
 @MainActor
 @Observable
 final class ForgotPasswordModel {
-    private(set) var state: ViewState<Void> = .idle
+    var email = "" {
+        didSet { if email != oldValue { sentTo = nil } }
+    }
+    /// Shown under the field; the field also writes its own format check here.
+    var emailError = ""
+    /// The address the link went to, once sent.
+    private(set) var sentTo: String?
+    private(set) var formError: String?
+    private(set) var isLoading = false
+
+    static let sentMessage = "If an account exists for that email, we've sent a reset link."
 
     /// - Returns: whether the email was sent.
-    func sendReset(to email: String, using session: SessionStore) async -> Bool {
-        guard !state.isLoading else { return false }
-        state = .loading
+    func send(using session: SessionStore) async -> Bool {
+        guard !isLoading else { return false }
+        formError = nil
+        let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard Validation.isValidEmail(email) else {
+            emailError = email.isEmpty ? "Enter your email." : Validation.invalidEmailMessage
+            return false
+        }
+        isLoading = true
+        defer { isLoading = false }
         do {
             try await session.sendPasswordReset(to: email)
-            state = .loaded(())
+            sentTo = email
             return true
         } catch {
-            state = .failed(AppError(error, log: .auth).message)
+            formError = Self.message(for: AppError(error, log: .auth))
             return false
+        }
+    }
+
+    /// Plain words for what went wrong; the server's own text is never shown.
+    static func message(for error: AppError) -> String {
+        switch error {
+        case .auth(.tooManyRequests), .offline, .timedOut: error.message
+        default: "We couldn't send the email just now. Try again in a moment."
         }
     }
 }

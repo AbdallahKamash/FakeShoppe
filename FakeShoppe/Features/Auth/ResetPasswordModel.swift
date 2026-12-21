@@ -5,55 +5,59 @@
 
 import Foundation
 
-/// Choosing a new password after a recovery link signed the user in.
-/// Saving or cancelling both end that session, so the user signs in again.
+/// Choosing a new password after a recovery link signed the user in. Saving keeps
+/// them signed in; cancelling ends that session.
 @MainActor
 @Observable
 final class ResetPasswordModel {
+    nonisolated enum Field: Hashable { case password, repeatPassword }
+
     var newPassword = "" {
-        didSet { clearError() }
+        didSet { formError = nil }
     }
     var repeatPassword = "" {
-        didSet { clearError() }
-    }
-    /// Written by the new-password field as the user types.
-    var passwordError = ""
-    private(set) var state: ViewState<Void> = .idle
-
-    private func clearError() {
-        if state.errorMessage != nil { state = .idle }
-    }
-
-    /// Why the passwords can't be saved yet, if they can't.
-    func validationError() -> String? {
-        if newPassword.isEmpty { return "Password can't be empty" }
-        if !Validation.isStrongPassword(newPassword) { return Validation.weakPasswordMessage }
-        if newPassword != repeatPassword { return "Passwords do not match" }
-        return nil
-    }
-
-    /// Saves the new password, then signs out.
-    /// - Returns: whether it was saved.
-    func save(session: SessionStore, auth: AuthCoordinator) async -> Bool {
-        guard !state.isLoading else { return false }
-        if let message = validationError() {
-            state = .failed(message)
-            return false
+        didSet {
+            formError = nil
+            if passwordsMatch { repeatError = "" }
         }
-        state = .loading
+    }
+    /// Shown under each field; the new-password field also writes its own check here.
+    var passwordError = ""
+    var repeatError = ""
+    private(set) var formError: String?
+    private(set) var isLoading = false
+    private(set) var fieldToFix: Field?
+
+    var passwordsMatch: Bool { !repeatPassword.isEmpty && newPassword == repeatPassword }
+
+    /// Saves the new password and loads the profile.
+    /// - Returns: whether it's the user's first time, or nil if it failed.
+    func save(using auth: AuthCoordinator) async -> Bool? {
+        guard !isLoading else { return nil }
+        formError = nil
+        fieldToFix = nil
+        if newPassword.isEmpty || !Validation.isStrongPassword(newPassword) {
+            passwordError = newPassword.isEmpty ? "Choose a password." : Validation.weakPasswordMessage
+            fieldToFix = .password
+            return nil
+        }
+        guard passwordsMatch else {
+            repeatError = repeatPassword.isEmpty ? "Type the password again." : "These passwords don't match."
+            fieldToFix = .repeatPassword
+            return nil
+        }
+        isLoading = true
+        defer { isLoading = false }
         do {
-            try await session.updatePassword(newPassword)
-            await auth.signOut()
-            state = .loaded(())
-            return true
+            return try await auth.setNewPassword(newPassword).firstTime
         } catch {
-            state = .failed(AppError(error, log: .auth).message)
-            return false
+            formError = AppError(error, log: .auth).message
+            return nil
         }
     }
 
     /// Ends the recovery session without changing the password, so the next
-    /// launch doesn't skip straight to the homepage.
+    /// launch doesn't skip straight to the Shop.
     func cancel(using auth: AuthCoordinator) async {
         await auth.signOut()
     }

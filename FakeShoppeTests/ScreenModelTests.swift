@@ -211,18 +211,41 @@ struct ScreenModelTests {
 
     // MARK: Forgot and reset password
 
-    @Test("Sending the reset email succeeds, then can fail on a retry")
+    @Test("Sending the reset email succeeds, then a failure shows plain words")
     func forgotPassword() async {
         let (session, _, _) = await makeStores()
         let model = ForgotPasswordModel()
-        #expect(await model.sendReset(to: "ada@example.com", using: session))
-        auth.nextError = URLError(.notConnectedToInternet)
-        #expect(await model.sendReset(to: "ada@example.com", using: session) == false)
+        model.email = " ada@example.com "
+        #expect(await model.send(using: session))
+        #expect(model.sentTo == "ada@example.com")
+        auth.nextError = AuthFailure.other("User not found: ada@example.com")
+        #expect(await model.send(using: session) == false)
         #expect(auth.passwordResetsSent == ["ada@example.com"])
-        #expect(model.state.errorMessage != nil)
+        // The server's text (which could reveal whether the account exists) is never shown.
+        #expect(model.formError == "We couldn't send the email just now. Try again in a moment.")
     }
 
-    @Test("Mismatched passwords fail without calling the service")
+    @Test("A bad email is caught under the field; editing the email resets the sent card")
+    func forgotPasswordEmailCheck() async {
+        let (session, _, _) = await makeStores()
+        let model = ForgotPasswordModel()
+        model.email = "ada@"
+        #expect(await model.send(using: session) == false)
+        #expect(model.emailError == Validation.invalidEmailMessage)
+        #expect(auth.passwordResetsSent.isEmpty)
+        model.email = "ada@example.com"
+        #expect(await model.send(using: session))
+        model.email = "ada@example.org"
+        #expect(model.sentTo == nil)
+    }
+
+    @Test("Rate limits and lost connections keep their own message")
+    func forgotPasswordKnownErrors() {
+        #expect(ForgotPasswordModel.message(for: .auth(.tooManyRequests)) == AuthFailure.tooManyRequests.localizedDescription)
+        #expect(ForgotPasswordModel.message(for: .offline) == AppError.offline.message)
+    }
+
+    @Test("Mismatched passwords fail under the second field without calling the service")
     func resetMismatch() async {
         auth.addAccount(email: "ada@example.com", password: strong)
         auth.sessionUser = auth.accounts["ada@example.com"]?.user
@@ -230,23 +253,28 @@ struct ScreenModelTests {
         let model = ResetPasswordModel()
         model.newPassword = "N3w!password"
         model.repeatPassword = "N3w!passw0rd"
-        #expect(await model.save(session: session, auth: flows) == false)
-        #expect(model.state.errorMessage == "Passwords do not match")
+        #expect(model.passwordsMatch == false)
+        #expect(await model.save(using: flows) == nil)
+        #expect(model.repeatError == "These passwords don't match.")
+        #expect(model.fieldToFix == .repeatPassword)
         #expect(auth.accounts["ada@example.com"]?.password == strong)
         #expect(session.currentUser != nil)
+        model.repeatPassword = "N3w!password"
+        #expect(model.repeatError.isEmpty)
     }
 
-    @Test("Saving a new password signs out")
+    @Test("Saving a new password keeps the user signed in with their profile")
     func resetSaves() async {
         auth.addAccount(email: "ada@example.com", password: strong)
         auth.sessionUser = auth.accounts["ada@example.com"]?.user
-        let (session, _, flows) = await makeStores()
+        let (session, profile, flows) = await makeStores()
         let model = ResetPasswordModel()
         model.newPassword = "N3w!password"
         model.repeatPassword = "N3w!password"
-        #expect(await model.save(session: session, auth: flows))
+        #expect(await model.save(using: flows) == true)
         #expect(auth.accounts["ada@example.com"]?.password == "N3w!password")
-        #expect(session.authState == .unauthenticated)
+        #expect(session.currentUser != nil)
+        #expect(profile.profile.email == "ada@example.com")
     }
 
     @Test("Cancelling a reset signs out")
