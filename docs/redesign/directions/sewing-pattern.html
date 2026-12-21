@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#fff;color:#1B1B1B;font:15px/1.35 -apple-system,"SF Pro Text",system-ui,sans-serif}
+.status{height:54px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-weight:600;font-size:16px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding:4px 20px 12px}
+h1{font:800 34px/1 "Archivo",sans-serif;font-stretch:88%;letter-spacing:-.02em}
+.icons{display:flex;gap:10px}
+.ic{width:40px;height:40px;border-radius:20px;background:#F2F2F4;display:grid;place-items:center}
+.ic svg{width:20px;height:20px;stroke:#1B1B1B;fill:none;stroke-width:1.8}
+.env{margin:0 16px;border-radius:22px;overflow:hidden;background:#E8D2A0;position:relative;height:330px}
+.band{background:#0F6E72;color:#fff;padding:14px 18px 12px;display:flex;justify-content:space-between;align-items:baseline}
+.band b{font:800 13px/1 "Archivo";font-stretch:110%;letter-spacing:.08em;text-transform:uppercase}
+.band span{font:700 30px/1 "Archivo";font-stretch:70%;font-variant-numeric:tabular-nums}
+.photo{position:absolute;left:0;right:0;top:56px;bottom:0;background:linear-gradient(160deg,#d9bd84 0%,#c79f5e 100%)}
+.photo .figure{position:absolute;right:26px;bottom:0;width:170px;height:250px;border-radius:90px 90px 0 0;background:#2b4a4c}
+.photo .figure:after{content:"";position:absolute;left:58px;top:-46px;width:54px;height:54px;border-radius:50%;background:#b88a5a}
+.cut{position:absolute;left:18px;top:30px;width:150px;height:200px;border:2px dashed rgba(27,27,27,.55);border-radius:8px}
+.cut i{position:absolute;left:-2px;top:96px;width:12px;height:2px;background:#1B1B1B}
+.copy{position:absolute;left:18px;bottom:18px;right:200px;color:#1B1B1B}
+.copy h2{font:800 26px/1 "Archivo";font-stretch:80%;margin-bottom:6px}
+.copy p{font-size:13px;line-height:1.3}
+.cta{position:absolute;left:18px;bottom:-1px}
+.rowh{display:flex;justify-content:space-between;align-items:baseline;padding:22px 20px 10px}
+.rowh h3{font:800 22px/1 "Archivo";font-stretch:88%}
+.rowh a{color:#0F6E72;font-weight:600;font-size:15px}
+.rail{display:flex;gap:12px;padding:0 20px}
+.card{width:150px;flex:none}
+.pic{height:170px;border-radius:16px;background:#EFEBE3;position:relative;overflow:hidden}
+.pic.b{background:#E3E9EA}
+.pic .shape{position:absolute;left:30px;right:30px;bottom:0;top:34px;border-radius:40px 40px 6px 6px;background:#7a8a6a}
+.pic.b .shape{background:#c9643f}
+.heart{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.heart svg{width:16px;height:16px;stroke:#1B1B1B;fill:none;stroke-width:2}
+.plate{margin-top:8px;display:flex;gap:6px;align-items:center;font:600 11px/1 "Archivo";font-stretch:90%;letter-spacing:.04em;color:#5b5b5b}
+.plate .no{background:#1B1B1B;color:#fff;padding:3px 5px;border-radius:4px;font-variant-numeric:tabular-nums}
+.name{font-weight:600;font-size:15px;margin-top:6px}
+.price{font-size:15px;color:#3c3c43;font-variant-numeric:tabular-nums}
+.tabs{position:absolute;left:14px;right:14px;bottom:24px;height:64px;border-radius:32px;background:rgba(250,250,250,.86);box-shadow:0 8px 24px rgba(0,0,0,.12);display:flex;justify-content:space-around;align-items:center;font-size:10px;font-weight:600}
+.t{display:flex;flex-direction:column;align-items:center;gap:3px;color:#1B1B1B;position:relative}
+.t svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+.t.on{color:#0F6E72}
+.badge{position:absolute;right:-8px;top:-4px;background:#0F6E72;color:#fff;font-size:10px;border-radius:9px;padding:1px 5px}
+</style></head><body>
+<div class="status"><span>9:41</span><span>●●● 100%</span></div>
+<div class="top"><h1>Shop</h1><div class="icons"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div></div></div>
+<div class="env">
+  <div class="band"><b>Autumn Collection</b><span>No. 0926</span></div>
+  <div class="photo"><div class="figure"></div><div class="cut"><i></i></div></div>
+  <div class="copy"><h2>Layers for cold mornings</h2><p>24 new pieces · sizes XS–XL</p></div>
+</div>
+<div class="rowh"><h3>New in</h3><a>See all</a></div>
+<div class="rail">
+  <div class="card"><div class="pic"><div class="shape"></div><div class="heart"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div></div>
+    <div class="plate"><span class="no">0412</span><span>XS–XL · 3 colours</span></div>
+    <div class="name">Waxed Field Jacket</div><div class="price">$129.00</div></div>
+  <div class="card"><div class="pic b"><div class="shape"></div><div class="heart"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div></div>
+    <div class="plate"><span class="no">0418</span><span>S–XXL · 2 colours</span></div>
+    <div class="name">Brushed Cotton Overshirt</div><div class="price">$64.00</div></div>
+  <div class="card"><div class="pic"><div class="shape"></div></div></div>
+</div>
+<nav class="tabs">
+  <div class="t on"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v10H4z"/></svg>Shop</div>
+  <div class="t"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Search</div>
+  <div class="t"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Wishlist</div>
+  <div class="t"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Bag<span class="badge">4</span></div>
+  <div class="t"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Account</div>
+</nav>
+</body></html>
