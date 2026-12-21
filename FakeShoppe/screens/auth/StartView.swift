@@ -19,11 +19,11 @@ struct StartView: View {
                 Image(systemName: "bag.circle.fill").font(.system(size: 120)).foregroundStyle(Color.brand)
                     .accessibilityHidden(true)
                 Text("FakeShoppe")
-                    .font(Font.raleway(52).bold())
+                    .font(Font.screenTitle)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 Text("A demo shopping app\nby Abdallah Kamash")
-                    .font(Font.nunitoSans(19).weight(.light))
+                    .font(Font.body)
                     .multilineTextAlignment(.center)
                 Spacer()
                 Spacer()
@@ -39,7 +39,7 @@ struct StartView: View {
                 } label: {
                     HStack(alignment: .center) {
                         Text("I already have an account")
-                            .font(Font.nunitoSans(15).weight(.light)).foregroundStyle(Color.primary)
+                            .font(Font.subheadline).foregroundStyle(Color.primary)
                         Image(systemName: "arrow.forward.circle.fill").font(.title).foregroundStyle(Color.brand)
                             .accessibilityHidden(true)
                     }

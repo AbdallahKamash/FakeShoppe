@@ -53,7 +53,7 @@ struct VerifyEmailView: View {
     private var codeField: some View {
         VStack(spacing: 6) {
             TextField("", text: $code, prompt: Text(String(repeating: "–", count: Self.codeLength)))
-                .font(.raleway(28).weight(.bold).monospacedDigit())
+                .font(.hero.monospacedDigit())
                 .kerning(8)
                 .multilineTextAlignment(.center)
                 .keyboardType(.numberPad)
@@ -72,7 +72,7 @@ struct VerifyEmailView: View {
                 }
             if !codeError.isEmpty {
                 Text(codeError)
-                    .font(.nunitoSans(13))
+                    .font(.footnote)
                     .foregroundStyle(Color.danger)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
@@ -118,24 +118,24 @@ struct VerifyEmailView: View {
                     }
                     
                     Text( "Verify Email")
-                        .font(.raleway(21).weight(.bold))
+                        .font(.section)
                         .padding(.top, 10)
                     
                     Text("Enter the code we sent to")
-                        .font(.nunitoSans(19).weight(.light))
+                        .font(.body)
                         .multilineTextAlignment(.center)
                         .padding(.vertical, 20)
                     
                     
                     
-                    Text(authManager.currentProfile.email).font(.nunitoSans(16).bold())
+                    Text(authManager.currentProfile.email).font(.callout.weight(.semibold))
 
                     codeField
                         .padding(.horizontal)
                         .padding(.top, 20)
 
                     Text("Or tap the button in the email on this phone.")
-                        .font(.nunitoSans(14).weight(.light))
+                        .font(.footnote)
                         .foregroundStyle(Color.secondary)
                         .multilineTextAlignment(.center)
                         .padding(.vertical, 12)

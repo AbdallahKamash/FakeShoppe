@@ -54,7 +54,7 @@ struct RoundedTextField<Field: Hashable>: View {
             fieldRow
             if showsInlineError {
                 Text(errorText)
-                    .font(.nunitoSans(13))
+                    .font(.footnote)
                     .foregroundStyle(Color.danger)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal)
@@ -84,7 +84,7 @@ struct RoundedTextField<Field: Hashable>: View {
                         .textContentType(resolvedContentType)
                 }
             }
-            .font(.poppinsMedium(14))
+            .font(.body)
             .autocapitalization(.none)
             .disableAutocorrection(true)
             .padding(.leading, 5)

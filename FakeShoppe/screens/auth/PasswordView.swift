@@ -69,8 +69,8 @@ struct PasswordView: View {
                                     Circle())
                             }
                     }
-                    Text(authManager.currentProfile.name.isEmpty ? "Welcome back!" : "Hello, \(firstName(authManager.currentProfile.name))!").font(.raleway(25).weight(.bold)).padding(.top, 10)
-                    Text("Type your password").font(.nunitoSans(19).weight(.light)).padding(.top, 10)
+                    Text(authManager.currentProfile.name.isEmpty ? "Welcome back!" : "Hello, \(firstName(authManager.currentProfile.name))!").font(.hero).padding(.top, 10)
+                    Text("Type your password").font(.body).padding(.top, 10)
                     
                     RoundedTextField(
                         fieldText: $password,
@@ -93,7 +93,7 @@ struct PasswordView: View {
                     
                     if !errorText.isEmpty {
                         Text(errorText)
-                            .font(.nunitoSans(13))
+                            .font(.footnote)
                             .foregroundStyle(Color.danger)
                             .frame(maxWidth: .infinity, alignment: .center)
                             .padding(.bottom, 8)
@@ -104,7 +104,7 @@ struct PasswordView: View {
                         router.push(.forgotPassword(email: authManager.currentProfile.email))
                     } label: {
                         Text("Forgot your password?")
-                            .font(.nunitoSans(15).weight(.light))
+                            .font(.subheadline)
                     }
                     
                     Button("Sign in") {
@@ -120,7 +120,7 @@ struct PasswordView: View {
                             Image(systemName: "arrow.backward.circle.fill").font(.title).foregroundStyle(Color.brand)
                                 .accessibilityHidden(true)
                             Text("  Not you?")
-                                .font(Font.nunitoSans(15).weight(.light))
+                                .font(Font.subheadline)
                         }
                     }
                     .buttonStyle(.plain)

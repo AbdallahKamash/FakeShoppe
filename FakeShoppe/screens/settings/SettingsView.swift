@@ -36,10 +36,10 @@ struct SettingsView: View {
                         avatar
                         VStack(alignment: .leading, spacing: 2) {
                             Text(profile.name.isEmpty ? "Your account" : profile.name)
-                                .font(.raleway(18).bold())
+                                .font(.headline)
                             if !profile.email.isEmpty {
                                 Text(profile.email)
-                                    .font(.nunitoSans(14))
+                                    .font(.footnote)
                                     .foregroundStyle(.secondary)
                                     .textSelection(.enabled)
                             }

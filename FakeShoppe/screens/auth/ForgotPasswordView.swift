@@ -76,11 +76,11 @@ struct ForgotPasswordView: View {
                     }
                     
                     Text( "Password Recovery")
-                        .font(.raleway(21).weight(.bold))
+                        .font(.section)
                         .padding(.top, 10)
                     
                     Text(tabText[min(currentPage ?? 0, tabText.count - 1)])
-                        .font(.nunitoSans(19).weight(.light))
+                        .font(.body)
                         .multilineTextAlignment(.center)
                         .padding(.vertical, 20)
                     ScrollView(.horizontal) {
@@ -108,7 +108,7 @@ struct ForgotPasswordView: View {
                             
                             VStack(spacing: 12) {
                                 
-                                Text(email).font(.nunitoSans(16).bold())
+                                Text(email).font(.callout.weight(.semibold))
                             }
                             .frame(width: gm.size.width)
                             .id(1)

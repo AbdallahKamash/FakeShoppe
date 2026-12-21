@@ -47,7 +47,7 @@ struct CreateAccountView: View {
                     VStack(alignment: .leading, spacing: 20) {
                         HStack {
                             Text("Create\nAccount")
-                                .font(.raleway(50).bold())
+                                .font(.screenTitle)
                             Spacer()
                             ImagePickerWithCrop(finalImage: $vm.profileImage)
                         }

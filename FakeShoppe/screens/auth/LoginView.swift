@@ -58,9 +58,9 @@ struct LoginView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Login")
-                        .font(.raleway(50).bold())
+                        .font(.screenTitle)
                     Text("Welcome Back!")
-                        .font(.nunitoSans(19).weight(.light))
+                        .font(.body)
                         .padding(.top, 4)
                 
                     RoundedTextField(

@@ -19,7 +19,7 @@ struct CartView: View {
                 Spacer()
                 if !shop.cart.isEmpty {
                     Button("Clear", role: .destructive) { confirmClear = true }
-                        .font(.nunitoSans(16).weight(.semibold))
+                        .font(.callout.weight(.semibold))
                         .frame(minHeight: 44)
                         // Attached to the button so the popover points at it.
                         .confirmationDialog("Remove everything from your cart?", isPresented: $confirmClear, titleVisibility: .visible) {
@@ -64,12 +64,12 @@ struct CartView: View {
 
     private var totalLabel: some View {
         Text("Total (\(shop.cartCount) \(shop.cartCount == 1 ? "item" : "items"))")
-            .font(.nunitoSans(16))
+            .font(.callout)
     }
 
     private var totalAmount: some View {
         Text(shop.cartTotal.formatted(.currency(code: "USD")))
-            .font(.raleway(20).bold())
+            .font(.section)
     }
 
     private var checkoutBar: some View {

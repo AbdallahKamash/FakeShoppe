@@ -101,12 +101,12 @@ struct CategoriesGrid: View {
                             }
                         }
                         HStack {
-                            Text(category).font(.raleway(17).bold())
+                            Text(category).font(.headline)
                                 .foregroundStyle(Color.primary)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.8)
                             Spacer()
-                            Text("\(items.count)").font(.raleway(12).bold())
+                            Text("\(items.count)").font(.caption.weight(.semibold))
                                 .foregroundStyle(Color.primary)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 2)
@@ -224,7 +224,7 @@ struct SearchField: View {
 
     var body: some View {
         HStack {
-            TextField("Search", text: $query).font(.raleway(16).weight(.medium))
+            TextField("Search", text: $query).font(.callout.weight(.semibold))
                 .padding(.vertical, 8)
                 .padding(.horizontal, 15)
                 .submitLabel(.search)

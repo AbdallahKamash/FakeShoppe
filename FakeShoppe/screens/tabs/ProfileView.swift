@@ -39,7 +39,7 @@ struct CapsuleText: View {
     var fill: Bool = false
     var notif: Bool = false
     var body: some View {
-        Text(title).font(.raleway(16).weight(.medium)).foregroundStyle(fill ? Color.surface : Color.brand).frame(minHeight: 35).padding(.horizontal, 20).background(fill ? Color.brand : Color.brandSoft).clipShape(Capsule()).overlay(alignment: .topTrailing) {
+        Text(title).font(.callout.weight(.semibold)).foregroundStyle(fill ? Color.surface : Color.brand).frame(minHeight: 35).padding(.horizontal, 20).background(fill ? Color.brand : Color.brandSoft).clipShape(Capsule()).overlay(alignment: .topTrailing) {
             if notif {
                 Circle().fill(Color.success).stroke(Color.surface, style: StrokeStyle(lineWidth: 2, lineJoin: .miter)).frame(width: 10, height: 10)
             }
@@ -161,10 +161,10 @@ struct AnnouncementBanner: View {
 
     private var content: some View {
         VStack {
-                Text("Announcement").font(.raleway(14).bold()).frame(maxWidth: .infinity, alignment: .leading)
+                Text("Announcement").font(.footnote.weight(.semibold)).frame(maxWidth: .infinity, alignment: .leading)
             Spacer()
             HStack {
-                Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas hendrerit luctus libero ac vulputate.").font(.nunitoSans(10)).frame(maxWidth: .infinity, alignment: .leading)
+                Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas hendrerit luctus libero ac vulputate.").font(.caption2).frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "arrow.forward.circle.fill").font(.title).foregroundStyle(Color.brand)
                     .accessibilityHidden(true)
             }
@@ -179,7 +179,7 @@ struct SideTitle: View {
     
     var body: some View {
         Text(title)
-            .font(.raleway(size).bold())
+            .font(size >= 28 ? .screenTitle : .section)
             .frame(alignment: .leading)
             .padding(.leading)
             .padding(.vertical)
@@ -199,7 +199,7 @@ struct SideButton: View {
         } label: {
             HStack {
                 Text(title)
-                    .font(.raleway(size).bold())
+                    .font(.subheadline.weight(.semibold))
                 Image(systemName: "arrow.forward.circle.fill").font(.title).foregroundStyle(Color.brand)
                     .accessibilityHidden(true)
             }
@@ -230,7 +230,7 @@ struct CTimer: View {
                     digitBox(remaining.hours)
                     digitBox(remaining.minutes)
                     digitBox(remaining.seconds)
-                }.foregroundStyle(Color.surfaceSunken).font(.nunitoSans(15).weight(.black))
+                }.foregroundStyle(Color.surfaceSunken).font(.subheadline.weight(.heavy))
             }
             .padding(.trailing)
             .accessibilityElement(children: .ignore)

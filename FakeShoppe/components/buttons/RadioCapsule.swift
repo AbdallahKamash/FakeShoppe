@@ -24,7 +24,7 @@ struct RadioCapsule: View {
     private var capsule: some View {
         // Sized by its text (with minimums), so it grows with larger text sizes.
         Text(text)
-            .font(.raleway(15).weight(.medium))
+            .font(.subheadline.weight(.semibold))
             .foregroundStyle(isSelected ? Color.brand : Color.primary)
             .padding(.horizontal, 44)
             .frame(minWidth: 200, minHeight: 44)

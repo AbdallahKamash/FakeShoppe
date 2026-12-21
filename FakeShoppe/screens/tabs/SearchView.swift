@@ -57,7 +57,7 @@ struct SearchView: View {
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             TextField("Products or categories", text: $router.searchQuery)
-                .font(.raleway(16).weight(.medium))
+                .font(.callout.weight(.semibold))
                 .focused($isSearchFocused)
                 .submitLabel(.search)
                 .autocorrectionDisabled()
@@ -90,11 +90,11 @@ struct SearchView: View {
                     } label: {
                         HStack {
                             Text(category)
-                                .font(.nunitoSans(16))
+                                .font(.callout)
                                 .foregroundStyle(Color.primary)
                             Spacer()
                             Text("\(Catalog.items(in: category).count)")
-                                .font(.nunitoSans(14))
+                                .font(.footnote)
                                 .foregroundStyle(Color.secondary)
                             Image(systemName: "chevron.right")
                                 .font(.footnote.weight(.semibold))

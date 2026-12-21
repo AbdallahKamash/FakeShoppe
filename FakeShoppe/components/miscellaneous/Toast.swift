@@ -82,7 +82,7 @@ struct CustomToastView: View {
                 .foregroundStyle(data.type.tintColor)
             
             Text(data.message)
-                .font(.nunitoSans(15))
+                .font(.subheadline)
                 .multilineTextAlignment(.leading)
                 .foregroundColor(.primary)
                 .lineLimit(nil)

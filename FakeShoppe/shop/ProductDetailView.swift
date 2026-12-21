@@ -33,24 +33,24 @@ struct ProductDetailView: View {
                     .frame(maxWidth: .infinity)
 
                 Text(item.category.uppercased())
-                    .font(.nunitoSans(13).weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(Color.brand)
                     .padding(.top, 8)
 
                 Text(item.name)
-                    .font(.raleway(28).bold())
+                    .font(.hero)
 
                 Text(item.priceText)
-                    .font(.raleway(22).bold())
+                    .font(.section)
 
                 Text(description)
-                    .font(.nunitoSans(16))
+                    .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
 
                 if quantityInCart > 0 {
                     Label("\(quantityInCart) in your cart", systemImage: "cart.fill")
-                        .font(.nunitoSans(15).weight(.semibold))
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Color.brand)
                         .padding(.top, 4)
                 }

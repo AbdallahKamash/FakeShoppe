@@ -48,12 +48,12 @@ struct ProductCard: View {
                     .frame(width: cardWidth, height: cardWidth)
                     .shadow(color: Color.surfaceSunken, radius: 6)
                 Text(item.name)
-                    .font(.nunitoSans(12))
+                    .font(.caption)
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(item.priceText)
-                    .font(.raleway(17).bold())
+                    .font(.headline)
                     // A price never wraps; it shrinks a little instead.
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
@@ -77,7 +77,7 @@ struct ProductScroller: View {
     var body: some View {
         if items.isEmpty {
             Text(emptyMessage)
-                .font(.nunitoSans(14))
+                .font(.footnote)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal)
@@ -116,10 +116,10 @@ struct ProductRow: View {
                 .frame(width: 56, height: 56)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)
-                    .font(.nunitoSans(16).weight(.semibold))
+                    .font(.callout.weight(.semibold))
                     .foregroundStyle(Color.primary)
                 Text(detail ?? item.category)
-                    .font(.nunitoSans(13))
+                    .font(.footnote)
                     // Color.secondary, not .secondary: inside a button the latter picks up the tint.
                     .foregroundStyle(Color.secondary)
             }
@@ -127,7 +127,7 @@ struct ProductRow: View {
                 Spacer(minLength: 8)
             }
             Text(price ?? item.priceText)
-                .font(.raleway(16).bold())
+                .font(.callout.weight(.semibold))
                 .foregroundStyle(Color.primary)
         }
         .padding(.vertical, 4)

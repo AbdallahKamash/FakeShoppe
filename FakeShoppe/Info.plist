@@ -17,9 +17,7 @@
 	<string>$(SUPABASE_URL)</string>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Nunito.ttf</string>
-		<string>Raleway.ttf</string>
-		<string>Poppins-Medium.ttf</string>
+		<string>BricolageGrotesque.ttf</string>
 	</array>
 </dict>
 </plist>

@@ -63,11 +63,11 @@ struct ResetPasswordView: View {
                     
                         // The recovery link signed this user in, so the session has their email.
                         Text(authManager.currentUser()?.email ?? "")
-                            .font(.raleway(21).weight(.bold))
+                            .font(.section)
                             .padding(.top, 10)
                     
                         Text("Please set up a new password\nfor your account")
-                            .font(.nunitoSans(19).weight(.light))
+                            .font(.body)
                             .multilineTextAlignment(.center)
                             .padding(.vertical, 20)
                     
@@ -106,7 +106,7 @@ struct ResetPasswordView: View {
                     
                         if !errorText.isEmpty {
                             Text(errorText)
-                                .font(.nunitoSans(13))
+                                .font(.footnote)
                                 .foregroundStyle(Color.danger)
                                 .padding(.top, 4)
                         }
