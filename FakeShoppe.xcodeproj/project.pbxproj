@@ -119,6 +119,16 @@
 			);
 			sourceTree = "<group>";
 		};
+		151572172EE017E4001EAFC9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				151572162EE017E4001EAFC9 /* FakeShoppe.app */,
+				151572232EE017E5001EAFC9 /* FakeShoppeTests.xctest */,
+				1515722D2EE017E5001EAFC9 /* FakeShoppeUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		DE0C0F000000000000000005 /* Config */ = {
 			isa = PBXGroup;
 			children = (
@@ -128,16 +138,6 @@
 				DE0C0F000000000000000004 /* Demo.xcconfig */,
 			);
 			path = Config;
-			sourceTree = "<group>";
-		};
-		151572172EE017E4001EAFC9 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				151572162EE017E4001EAFC9 /* FakeShoppe.app */,
-				151572232EE017E5001EAFC9 /* FakeShoppeTests.xctest */,
-				1515722D2EE017E5001EAFC9 /* FakeShoppeUITests.xctest */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
