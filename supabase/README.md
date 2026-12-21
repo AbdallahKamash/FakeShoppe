@@ -21,6 +21,16 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 | `20261221100100_profiles_from_auth.sql` | The server creates profile rows and keeps `email` and `verified` in step with the account | No |
 | `20261221100200_profiles_rls.sql` | Own row only; clients may update just `name`, `firstTime`, `avatar_path`, `image` | No |
 | `20261221100300_avatars_bucket.sql` | Private `avatars` bucket; each user reads and writes only `<their id>/avatar.jpg` | No |
+| `20261221110000_catalog_tables.sql` | `categories`, `products`, `product_images`, `product_variants`; read by anyone, written only by the service role | No |
+| `20261221110100_merchandising.sql` | `collections` and `promotions` behind the shop's rails and flash sale; `product_prices` view | No |
+
+## Seed
+
+`seed.sql` is generated from the app's `FakeShoppe/Resources/catalog.json` by
+`scripts/generate_seed.py`; edit the JSON, never the SQL. The app's offline demo
+reads the same JSON, so the two catalogs can't drift apart. Product photos aren't
+in the seed yet (the licensed stock from `docs/redesign/imagery.md` isn't
+downloaded); the app shows category symbols until they are.
 
 ## Local stack
 
@@ -30,7 +40,7 @@ with at least 4 GB of memory (Settings > Resources; on 1 GB the database stalls)
 ```bash
 supabase start          # first run downloads about 3 GB of images
 supabase db reset       # rebuild the local database from migrations/
-docker exec -i supabase_db_FakeShoppe psql -U postgres -v ON_ERROR_STOP=1 -qtA < supabase/tests/profiles_test.sql
+./scripts/test-database.sh   # every check in supabase/tests/
 supabase stop
 ```
 
