@@ -51,14 +51,17 @@ private struct OfflineBannerModifier: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func body(content: Content) -> some View {
-        content
-            .safeAreaInset(edge: .top, spacing: 0) {
-                if isOffline {
-                    OfflineBanner()
-                        .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
-                }
+        // Stacked above the content rather than a safe-area inset: an inset left the
+        // navigation bar's buttons under the banner, while stacking gives the tabs a
+        // shorter frame, so their bars lay out below it.
+        VStack(spacing: 0) {
+            if isOffline {
+                OfflineBanner()
+                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
             }
-            .animation(.standard, value: isOffline)
+            content
+        }
+        .animation(.standard, value: isOffline)
     }
 }
 

@@ -51,7 +51,10 @@ struct SearchView: View {
         .navigationBarTitleDisplayMode(.large)
         // The system search field. In a tab with the search role, iOS places it
         // in the tab bar and handles the keyboard, clear and cancel buttons itself.
-        .searchable(text: $router.searchQuery, prompt: "Products or categories")
+        // Always shown: hidden until a pull-down, people didn't find it on this tab.
+        .searchable(text: $router.searchQuery,
+                    placement: .navigationBarDrawer(displayMode: .always),
+                    prompt: "Products or categories")
         .autocorrectionDisabled()
         .textInputAutocapitalization(.never)
         .searchSuggestions {
