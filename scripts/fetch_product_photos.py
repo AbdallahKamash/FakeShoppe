@@ -49,7 +49,13 @@ CATALOG = ROOT / "FakeShoppe" / "Resources" / "catalog.json"
 CREDITS = ROOT / "docs" / "redesign" / "image-credits.csv"
 KEY_FILE = ROOT / "Config" / "pexels.local.key"
 UNSPLASH_KEY_FILE = ROOT / "Config" / "unsplash.local.key"
-PEOPLE = re.compile(r"\b(man|men|woman|women|person|people|girl|boy|guy|lady|model|child|kid|face|portrait)\b", re.I)
+PEOPLE = re.compile(r"\b(man|men|woman|women|person|people|girl|boy|guy|lady|model|child|kid|face|portrait|elderly)\b", re.I)
+# Brands named in a photo's description: the catalog's products are unbranded,
+# so these are dropped on sight (docs/redesign/image-rejects.csv lists the rest).
+BRANDS = re.compile(
+    r"\b(nike|adidas|puma|reebok|new balance|converse|vans|jordan|supreme|gucci|dior|chanel|prada|"
+    r"louis vuitton|rolex|omega|casio|g-?shock|timex|seiko|fossil|apple|samsung|levi'?s|"
+    r"yankees|nba|nfl|mlb|north face|patagonia|carhartt|champion|fila|asics|skechers|ray-?ban)\b", re.I)
 HINTS = {  # nudges searches toward product shots on a plain ground
     "shirts": "folded shirt", "pants": "trousers", "hoodies": "hoodie", "shoes": "shoes",
     "bags": "bag", "watches": "wristwatch", "hats": "hat", "accessories": "",
@@ -75,7 +81,8 @@ def pick(photos, used, skipped):
     for photo in photos:
         if str(photo["id"]) in used or str(photo["id"]) in skipped:
             continue
-        if PEOPLE.search(photo.get("alt") or ""):
+        alt = photo.get("alt") or ""
+        if PEOPLE.search(alt) or BRANDS.search(alt):
             continue
         return photo
     return None
@@ -165,7 +172,7 @@ def main():
     parser.add_argument("--out", required=True, type=pathlib.Path)
     parser.add_argument("--provider", choices=["unsplash", "pexels"], default="unsplash")
     parser.add_argument("--only", default="", help="comma-separated product ids")
-    parser.add_argument("--skip-photo", default="", help="comma-separated Pexels photo ids to avoid")
+    parser.add_argument("--skip-photo", default="", help="comma-separated photo ids to avoid, for example rejected ones")
     args = parser.parse_args()
 
     unsplash = args.provider == "unsplash"
