@@ -152,9 +152,7 @@ struct NavigationRootView: View {
         router.searchQuery = savedSearchQuery
         guard let paths = try? JSONDecoder().decode(TabPaths.self, from: savedTabPaths) else { return }
         router.tabPaths = paths.filtered { route in
-            switch route {
-            case .product(let id): shop.catalog.item(id: id) != nil
-            }
+            route.isRestorable { shop.catalog.item(id: $0) != nil }
         }
     }
 

@@ -201,6 +201,61 @@ struct RouterTests {
         #expect(kept.shop == [.product(id: "item4"), .product(id: "item7")])
     }
 
+    @Test("Settings survives a Codable round trip alongside products")
+    func settingsIsCodable() throws {
+        var paths = TabPaths()
+        paths.profile = [.settings, .product(id: "item4")]
+        let data = try JSONEncoder().encode(paths)
+        #expect(try JSONDecoder().decode(TabPaths.self, from: data) == paths)
+    }
+
+    @Test("Restoring keeps Settings and drops products no longer in the catalog")
+    func restoringKeepsSettings() {
+        var paths = TabPaths()
+        paths.profile = [.settings, .product(id: "gone"), .product(id: "item4")]
+        let kept = paths.filtered { $0.isRestorable { $0 != "gone" } }
+        #expect(kept.profile == [.settings, .product(id: "item4")])
+    }
+
+    @Test("Settings is restorable even when no product is known")
+    func settingsIsAlwaysRestorable() {
+        #expect(TabRoute.settings.isRestorable { _ in false })
+        #expect(!TabRoute.product(id: "item4").isRestorable { _ in false })
+    }
+
+    // MARK: Settings
+
+    @Test("Settings is pushed on the Profile tab, and tapping Profile again goes back")
+    func settingsIsPushedOnProfile() {
+        let router = signedIn()
+        router.select(.profile)
+        router.push(.settings)
+        #expect(router.tabPaths.profile == [.settings])
+        #expect(router.tabPaths.shop.isEmpty)
+        router.select(.profile)
+        #expect(router.tabPaths.profile.isEmpty)
+    }
+
+    @Test("Switching tabs keeps Settings open on Profile")
+    func settingsSurvivesTabSwitch() {
+        let router = signedIn()
+        router.select(.profile)
+        router.push(.settings)
+        router.select(.shop)
+        router.select(.profile)
+        #expect(router.tabPaths.profile == [.settings])
+    }
+
+    @Test("Leaving Settings for the start screen clears it")
+    func signingOutFromSettingsClearsIt() {
+        let router = signedIn()
+        router.select(.profile)
+        router.push(.settings)
+        router.replaceWith(.start)
+        #expect(router.tabPaths == TabPaths())
+        #expect(router.root == .start)
+    }
+
     @Test("A tab survives being saved by name, and an unknown name is ignored",
           arguments: HomeTab.allCases)
     func tabRoundTrips(tab: HomeTab) {

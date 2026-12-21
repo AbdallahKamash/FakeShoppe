@@ -29,6 +29,18 @@ nonisolated enum AuthRoute: Hashable, Codable, Sendable {
 nonisolated enum TabRoute: Hashable, Codable, Sendable {
     /// A product page, by item id.
     case product(id: String)
+    /// Account settings, pushed on the Profile tab. A place to browse, not a task,
+    /// so it's a screen with a back button rather than a sheet.
+    case settings
+
+    /// Whether a saved route can be shown again after a relaunch. Products must still
+    /// be in the catalog; screens that don't depend on data are always kept.
+    func isRestorable(isKnownProduct: (String) -> Bool) -> Bool {
+        switch self {
+        case .product(let id): isKnownProduct(id)
+        case .settings: true
+        }
+    }
 }
 
 /// Each tab's own history: switching tabs keeps it, signing in or out clears it.

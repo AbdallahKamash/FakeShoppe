@@ -61,6 +61,8 @@ struct HomepageView: View {
                 ContentUnavailableView("Item not found", systemImage: "shippingbox",
                                        description: Text("This product is no longer available."))
             }
+        case .settings:
+            SettingsView()
         }
     }
 }

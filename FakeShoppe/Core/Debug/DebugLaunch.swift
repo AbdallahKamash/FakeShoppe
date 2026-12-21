@@ -34,9 +34,6 @@ enum DebugLaunch {
         #endif
     }
 
-    /// Whether the Profile tab should open with Settings already showing.
-    static var opensSettings: Bool { screen == "settings" }
-
     static let demoProfile = Profile(
         id: "",
         name: "Ada Lovelace",
@@ -95,6 +92,7 @@ enum DebugLaunch {
             router.replaceWith(.homepage)
             router.selectedTab = tab
             if name == "product" { router.push(.product(id: "item4")) }
+            if name == "settings" { router.push(.settings) }
         default:
             return false
         }
