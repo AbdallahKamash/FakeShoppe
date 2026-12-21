@@ -626,7 +626,7 @@ Record each step's state, its failure states and its exits.
 - `impeccable critique` on all the auth screens scores at least 4 on each heuristic.
 - VoiceOver completes sign-up.
 - `swiftui-pro` review is clean.
-- ⏳ *Passed except VoiceOver on a real iPhone (2026-12-21).* `swiftui-pro` review: nine findings, all fixed (Start scrolls at large text, `ChipFlow` wraps a wide chip, the code field is a full-size VoiceOver target and gets focus back after a wrong code, a server fault at launch no longer signs the user out, the saved tab is reset when signed out). The show-password button used to drop focus; it now keeps it (checked on the iPhone 17e). Critique (design review only, native): the Verify hint now tells the truth about AutoFill and mentions spam; open items are the Start tiles (waiting for photos) and the primary button sitting under the keyboard on Sign in. A 12.2 MB HEIC picked in Settings on the local stack is cropped, uploaded as a 62 KB JPEG and saved on the profile. Left for the owner: VoiceOver sign-up on a real iPhone (the simulator has none; its accessibility tree shows a header, labelled fields and buttons on every auth screen, and the UI test completes sign-up through those labels alone). Checked on the iPhone 17e against the local stack with a throwaway account (deleted afterwards): sign-up goes straight to Verify Email, the code from Mailpit submits by itself and opens onboarding; the reset link from Mailpit opens Reset Password with "For <email>", saves, and lands in the Shop still signed in; an account deleted on the server is signed out to Start on the next launch. Start now shows product photos, which closes the critique's tile finding; the last critique item, the main button sitting under the keyboard, is fixed: the form scrolls to bring it above the keyboard when it opens.
+- ⏳ *Passed except VoiceOver on a real iPhone (2026-12-21).* `swiftui-pro` review: nine findings, all fixed (Start scrolls at large text, `ChipFlow` wraps a wide chip, the code field is a full-size VoiceOver target and gets focus back after a wrong code, a server fault at launch no longer signs the user out, the saved tab is reset when signed out). The show-password button used to drop focus; it now keeps it (checked on the iPhone 17e). Critique (design review only, native): the Verify hint now tells the truth about AutoFill and mentions spam; its two other findings (the Start tiles and the button under the keyboard) are fixed, see below. A 12.2 MB HEIC picked in Settings on the local stack is cropped, uploaded as a 62 KB JPEG and saved on the profile. Left for the owner: VoiceOver sign-up on a real iPhone (the simulator has none; its accessibility tree shows a header, labelled fields and buttons on every auth screen, and the UI test completes sign-up through those labels alone). Checked on the iPhone 17e against the local stack with a throwaway account (deleted afterwards): sign-up goes straight to Verify Email, the code from Mailpit submits by itself and opens onboarding; the reset link from Mailpit opens Reset Password with "For <email>", saves, and lands in the Shop still signed in; an account deleted on the server is signed out to Start on the next launch. Start now shows product photos, which closes the critique's tile finding; the last critique item, the main button sitting under the keyboard, is fixed: the form scrolls to bring it above the keyboard when it opens.
 
 ---
 
@@ -638,18 +638,22 @@ Record each step's state, its failure states and its exits.
 - `TabView` sits at the root. Each `Tab` holds its own `NavigationStack(path: $router.shopPath)` and so on.
 - The auth flow is a separate root.
 - *Files:* `NavigationRootView.swift`, `HomepageView.swift`, `Router.swift` · *Skill:* `swiftui-pro` (`navigation.md`) · *Done when:* opening a product from Search keeps the tab bar, and switching tabs keeps each tab's history.
+- ✅ Done. Each tab has its own stack; the sign-in screens have their own. Checked on the simulator from Search and Wishlist, and by `testProductOpensInsideItsTab`.
 
 6.2 **Make the router typed per area.**
 - `AppRouter { root: AppRoot (.auth / .main), selectedTab, shopPath: [ShopRoute], searchPath, … }`, replacing the single `NavigationPath` and the `Route` enum that mixes auth and shop.
 - *Done when:* the auth routes can't be pushed onto shop stacks.
+- ✅ Done. `AppRoot`, `AuthRoute` and `TabRoute` replace `Route`; `push(.signIn)` only reaches the sign-in stack. A reset link opened while signed in moves to the sign-in area (checked through Mailpit).
 
 6.3 **Tap the active tab to go home.**
 - Tapping the selected tab pops to root, then scrolls to top (system behavior).
 - *Done when:* it matches Photos and the App Store.
+- ✅ Pop to root done (`Router.select`). Scroll to top is left to the system and not checked yet.
 
 6.4 **Restore state.**
 - Persist the selected tab and the stack paths (Codable) in `@SceneStorage`.
 - *Done when:* after the app is killed, it reopens on the same product.
+- ✅ Done, with `@AppStorage` rather than `@SceneStorage`, so it survives a force-quit. Cleared on sign-out; products no longer in the catalog are dropped. The Search tab's query is not restored.
 
 6.5 **Universal Links.** 🔑
 - `https://<domain>/p/<slug>` opens a product, `/c/<slug>` a collection, `/orders/<id>` an order.
@@ -698,6 +702,7 @@ Record each step's state, its failure states and its exits.
 6.15 **Navigation tests.**
 - Router unit tests (push, pop to root, tab switch keeps history, deep link while not ready) and a UI test for opening a product from each tab.
 - *Done when:* green.
+- ✅ Done: router tests rewritten (146 unit tests green) plus `testProductOpensInsideItsTab` (Wishlist and Search).
 
 6.16 **Phase gate.**
 - `swiftui-app-design:review` on the shell shows no non-native navigation findings.

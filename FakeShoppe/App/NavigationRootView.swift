@@ -17,40 +17,36 @@ struct NavigationRootView: View {
     /// The tab open when the app was last left, restored on a warm launch. App-wide
     /// rather than per window: iOS drops window state when the app is force-quit.
     @AppStorage("lastTab") private var lastTab = HomeTab.shop.rawValue
+    /// Each tab's history, restored with the tab. Kept for the same reason as `lastTab`.
+    @AppStorage("tabPaths") private var savedTabPaths = Data()
     
-    /// The screen for a route, used both for the stack's root and for pushed screens.
+    /// The screen at the top of the sign-in area.
     @ViewBuilder
-    private func screen(for route: Route) -> some View {
-        switch route {
+    private func screen(for root: AppRoot) -> some View {
+        switch root {
         case .start: StartView()
+        case .welcome: WelcomeView()
+        // Shown without this stack (see `app`); listed so the switch is complete.
+        case .homepage: HomepageView()
+        }
+    }
+
+    /// A screen pushed in the sign-in area.
+    @ViewBuilder
+    private func screen(for route: AuthRoute) -> some View {
+        switch route {
         case .signIn: SignInView()
         case .createAccount: CreateAccountView()
-        case .homepage: HomepageView()
-        case .profile: ProfileView()
         case .forgotPassword(let email): ForgotPasswordView(email: email)
-        case .welcome: WelcomeView()
         case .resetPassword: ResetPasswordView()
         case .verifyEmail: VerifyEmailView()
-        case .product(let id):
-            if let item = shop.catalog.item(id: id) {
-                ProductDetailView(item: item)
-            } else {
-                ContentUnavailableView("Item not found", systemImage: "shippingbox", description: Text("This product is no longer available."))
-            }
         }
     }
 
     /// Whether a pushed screen hides the system back button (and with it, edge-swipe back).
-    /// Only screens where going back would skip a required step hide it:
-    /// - homepage/welcome/start are destinations, not steps to back out of;
-    /// - resetPassword's Cancel ends the recovery session, which plain back would skip.
-    private func hidesBackButton(_ route: Route) -> Bool {
-        switch route {
-        case .start, .homepage, .welcome, .profile, .resetPassword:
-            return true
-        case .signIn, .createAccount, .forgotPassword, .verifyEmail, .product:
-            return false
-        }
+    /// Only Reset Password does: its Cancel ends the recovery session, which plain back would skip.
+    private func hidesBackButton(_ route: AuthRoute) -> Bool {
+        route == .resetPassword
     }
 
     var body: some View {
@@ -70,17 +66,20 @@ struct NavigationRootView: View {
     private var app: some View {
         @Bindable var router = router
         Group {
-            if didFinishAuthCheck {
-                NavigationStack(path: $router.path) {
+            if !didFinishAuthCheck {
+                LaunchView()
+            } else if router.root == .homepage {
+                // Each tab holds its own stack, so pushed screens keep the tab bar.
+                HomepageView()
+            } else {
+                NavigationStack(path: $router.authPath) {
                     screen(for: router.root)
                         .navigationBarBackButtonHidden(true)
-                        .navigationDestination(for: Route.self) { route in
+                        .navigationDestination(for: AuthRoute.self) { route in
                             screen(for: route)
                                 .navigationBarBackButtonHidden(hidesBackButton(route))
                         }
                 }
-            } else {
-                LaunchView()
             }
         }
         .onChange(of: session.pendingPasswordRecovery, initial: true) { _, pending in
@@ -103,7 +102,7 @@ struct NavigationRootView: View {
             await session.refresh()
 
             guard case .authenticated = session.authState else {
-                lastTab = HomeTab.shop.rawValue
+                forgetSavedPlace()
                 finishLaunch()
                 return
             }
@@ -111,7 +110,7 @@ struct NavigationRootView: View {
             // last tab; the server check runs behind it.
             profileStore.restoreStored(for: session.currentUser)
             router.replaceWith(.homepage)
-            if let tab = HomeTab(rawValue: lastTab) { router.selectedTab = tab }
+            restoreSavedPlace()
             finishLaunch()
 
             let checkedUser = session.currentUser
@@ -125,11 +124,32 @@ struct NavigationRootView: View {
                 // unless an email link signed someone else in while the check ran.
                 guard session.currentUser == checkedUser else { break }
                 await auth.signOut()
-                lastTab = HomeTab.shop.rawValue
+                forgetSavedPlace()
                 router.replaceWith(.start)
             }
         }
         .onChange(of: router.selectedTab) { _, tab in lastTab = tab.rawValue }
+        .onChange(of: router.tabPaths) { _, paths in
+            savedTabPaths = (try? JSONEncoder().encode(paths)) ?? Data()
+        }
+    }
+
+    /// Reopens the tab and the screens the app was left on. A saved history that no
+    /// longer decodes, or a product no longer in the catalog, is dropped rather than shown.
+    private func restoreSavedPlace() {
+        if let tab = HomeTab(rawValue: lastTab) { router.selectedTab = tab }
+        guard let paths = try? JSONDecoder().decode(TabPaths.self, from: savedTabPaths) else { return }
+        router.tabPaths = paths.filtered { route in
+            switch route {
+            case .product(let id): shop.catalog.item(id: id) != nil
+            }
+        }
+    }
+
+    /// Signed out: the next account starts on the Shop with no history.
+    private func forgetSavedPlace() {
+        lastTab = HomeTab.shop.rawValue
+        savedTabPaths = Data()
     }
 
     private func finishLaunch() {

@@ -7,13 +7,18 @@
 
 import SwiftUI
 
+/// Where the app is. Two areas with separate stacks: the sign-in area (`authPath`)
+/// and the homepage, where each tab keeps its own history (`tabPaths`). Routes are
+/// typed per area, so `push(.signIn)` can only reach the sign-in stack and
+/// `push(.product(id:))` only a tab's stack.
 @MainActor
 @Observable
 final class Router {
-    
-    /// The screens pushed on the root, as data: equatable, testable and Codable.
-    var path: [Route] = []
-    var root: Route = .start
+    var root: AppRoot = .start
+    /// Screens pushed in the sign-in area, as data: equatable, testable and Codable.
+    var authPath: [AuthRoute] = []
+    /// Each tab's history on the homepage.
+    var tabPaths = TabPaths()
     /// The selected tab on the homepage.
     var selectedTab: HomeTab = .shop
     /// The Search tab's query; set by other screens to open a search.
@@ -41,42 +46,78 @@ final class Router {
         actionsWhenReady = []
         actions.forEach { $0() }
     }
-    
-    func push(_ route: Route) {
-        path.append(route)
-    }
-    
-    func reset() {
-        path = []
+
+    // MARK: Sign-in area
+
+    func push(_ route: AuthRoute) {
+        authPath.append(route)
     }
 
-    func pop() {
-        _ = path.popLast()
-    }
-    
-    /// Shows `route` directly on top of the current root, in one change (no
+    /// Shows `route` directly on top of the sign-in area's root, in one change (no
     /// pop-then-push delay). Safe to call more than once: it never stacks a second copy.
-    func showOnTopOfRoot(_ route: Route) {
-        path = [route]
+    /// From the homepage (a recovery link while signed in), it moves to the sign-in area.
+    func showOnTopOfRoot(_ route: AuthRoute) {
+        if root == .homepage { root = .start }
+        authPath = [route]
     }
 
-    func replaceWith(_ route: Route) {
-        root = route
-        path = []
-        if route == .homepage {
+    /// Makes `root` the whole app, with nothing pushed in either area. Signing in or out
+    /// clears every tab's history, so one account never sees another's screens.
+    func replaceWith(_ root: AppRoot) {
+        self.root = root
+        authPath = []
+        tabPaths = TabPaths()
+        if root == .homepage {
             selectedTab = .shop
         }
     }
 
-    /// Closes any pushed screens and switches the homepage to `tab`.
+    // MARK: Homepage tabs
+
+    /// Pushes `route` on the selected tab's stack.
+    func push(_ route: TabRoute) {
+        tabPaths[selectedTab].append(route)
+    }
+
+    /// Selects `tab`, keeping its history. Selecting the tab that is already open
+    /// goes back to its first screen, as tab bars do across iOS.
+    func select(_ tab: HomeTab) {
+        if tab == selectedTab {
+            tabPaths[tab] = []
+        } else {
+            selectedTab = tab
+        }
+    }
+
+    /// Switches the homepage to `tab`, keeping its history.
     func showTab(_ tab: HomeTab) {
-        path = []
         selectedTab = tab
     }
 
-    /// Opens the Search tab with `query` filled in.
+    /// Opens the Search tab with `query` filled in, on its results rather than a pushed screen.
     func search(for query: String) {
         searchQuery = query
-        showTab(.search)
+        tabPaths.search = []
+        selectedTab = .search
+    }
+
+    // MARK: Either area
+
+    /// Goes back one screen in the area that is showing.
+    func pop() {
+        if root == .homepage {
+            _ = tabPaths[selectedTab].popLast()
+        } else {
+            _ = authPath.popLast()
+        }
+    }
+
+    /// Goes back to the first screen of the area that is showing (the selected tab, on the homepage).
+    func reset() {
+        if root == .homepage {
+            tabPaths[selectedTab] = []
+        } else {
+            authPath = []
+        }
     }
 }

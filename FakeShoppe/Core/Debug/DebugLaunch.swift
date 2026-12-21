@@ -50,7 +50,7 @@ enum DebugLaunch {
         profiles.profile = demoProfile
         seed(shop)
 
-        let authScreens: [String: Route] = [
+        let authScreens: [String: AuthRoute] = [
             "signIn": .signIn,
             "createAccount": .createAccount,
             "verifyEmail": .verifyEmail,

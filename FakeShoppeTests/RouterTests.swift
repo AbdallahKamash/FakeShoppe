@@ -10,30 +10,32 @@ import Testing
 @MainActor
 @Suite("Router")
 struct RouterTests {
+    private func signedIn() -> Router {
+        let router = Router()
+        router.replaceWith(.homepage)
+        return router
+    }
+
+    // MARK: Sign-in area
+
     // Regression test for audit 1.4: removeLast() on an empty path crashed.
     @Test func popOnEmptyPathDoesNothing() {
         let router = Router()
         router.pop()
-        #expect(router.path.isEmpty)
+        #expect(router.authPath.isEmpty)
         #expect(router.root == .start)
+        let home = signedIn()
+        home.pop()
+        #expect(home.tabPaths == TabPaths())
     }
 
     @Test func pushThenPop() {
         let router = Router()
         router.push(.signIn)
         router.push(.forgotPassword(email: "ada@example.com"))
-        #expect(router.path.count == 2)
+        #expect(router.authPath == [.signIn, .forgotPassword(email: "ada@example.com")])
         router.pop()
-        #expect(router.path.count == 1)
-    }
-
-    @Test func replaceWithSetsRootAndClearsPath() {
-        let router = Router()
-        router.push(.signIn)
-        router.push(.forgotPassword(email: "ada@example.com"))
-        router.replaceWith(.homepage)
-        #expect(router.root == .homepage)
-        #expect(router.path.isEmpty)
+        #expect(router.authPath == [.signIn])
     }
 
     @Test func whenReadyWaitsForMarkReady() {
@@ -54,64 +56,126 @@ struct RouterTests {
         router.push(.signIn)
         router.showOnTopOfRoot(.resetPassword)
         router.showOnTopOfRoot(.resetPassword)
-        #expect(router.path.count == 1)
-    }
-
-    @Test func resetKeepsRoot() {
-        let router = Router()
-        router.replaceWith(.homepage)
-        router.push(.profile)
-        router.reset()
-        #expect(router.root == .homepage)
-        #expect(router.path.isEmpty)
-    }
-
-    @Test("The path is plain data: equal paths compare equal")
-    func pathIsTyped() {
-        let router = Router()
-        router.push(.signIn)
-        router.push(.forgotPassword(email: "ada@example.com"))
-        #expect(router.path == [.signIn, .forgotPassword(email: "ada@example.com")])
+        #expect(router.authPath == [.resetPassword])
     }
 
     @Test("Showing a screen on top of the root happens at once, with no delay")
     func showOnTopOfRootIsImmediate() {
         let router = Router()
-        router.push(.signIn)
         router.push(.createAccount)
         router.showOnTopOfRoot(.verifyEmail)
-        #expect(router.path == [.verifyEmail])
+        #expect(router.authPath == [.verifyEmail])
     }
 
-    @Test("Going to the homepage opens it on Shop")
+    @Test("A recovery link while signed in leaves the tabs for Reset Password")
+    func recoveryWhileSignedIn() {
+        let router = signedIn()
+        router.push(.product(id: "item4"))
+        router.showOnTopOfRoot(.resetPassword)
+        #expect(router.root == .start)
+        #expect(router.authPath == [.resetPassword])
+    }
+
+    // MARK: Tabs
+
+    @Test("Going to the homepage opens it on Shop with no history in any tab")
     func homepageOpensOnShop() {
-        let router = Router()
+        let router = signedIn()
         router.selectedTab = .wishlist
+        router.push(.product(id: "item4"))
+        router.push(.signIn)
         router.replaceWith(.homepage)
         #expect(router.selectedTab == .shop)
+        #expect(router.tabPaths == TabPaths())
+        #expect(router.authPath.isEmpty)
     }
 
-    @Test("A tab survives being saved by name, and an unknown name is ignored",
-          arguments: [HomeTab.shop, .wishlist, .search, .cart, .profile])
-    func tabRoundTrips(tab: HomeTab) {
-        #expect(HomeTab(rawValue: tab.rawValue) == tab)
-        #expect(HomeTab(rawValue: "orders") == nil)
-    }
-
-    @Test("Searching fills the query, switches to Search and closes pushed screens")
-    func search() {
-        let router = Router()
+    @Test("Signing out clears every tab, so the next account starts fresh")
+    func signOutClearsTabs() {
+        let router = signedIn()
         router.push(.product(id: "item4"))
+        router.replaceWith(.start)
+        #expect(router.root == .start)
+        #expect(router.tabPaths == TabPaths())
+    }
+
+    @Test("A product opens on the selected tab, and switching tabs keeps each tab's history")
+    func tabsKeepTheirHistory() {
+        let router = signedIn()
+        router.showTab(.search)
+        router.push(.product(id: "item4"))
+        router.showTab(.wishlist)
+        router.push(.product(id: "item7"))
+        router.showTab(.shop)
+        #expect(router.tabPaths.search == [.product(id: "item4")])
+        #expect(router.tabPaths.wishlist == [.product(id: "item7")])
+        #expect(router.tabPaths.shop.isEmpty)
+        router.showTab(.search)
+        router.pop()
+        #expect(router.tabPaths.search.isEmpty)
+        #expect(router.tabPaths.wishlist == [.product(id: "item7")])
+    }
+
+    @Test("Tapping the open tab goes back to its first screen; tapping another just switches")
+    func selectingTheOpenTabPopsToRoot() {
+        let router = signedIn()
+        router.push(.product(id: "item4"))
+        router.push(.product(id: "item7"))
+        router.select(.cart)
+        #expect(router.selectedTab == .cart)
+        #expect(router.tabPaths.shop.count == 2)
+        router.select(.shop)
+        #expect(router.tabPaths.shop.count == 2)
+        router.select(.shop)
+        #expect(router.selectedTab == .shop)
+        #expect(router.tabPaths.shop.isEmpty)
+    }
+
+    @Test func resetKeepsRoot() {
+        let router = signedIn()
+        router.push(.product(id: "item4"))
+        router.reset()
+        #expect(router.root == .homepage)
+        #expect(router.tabPaths.shop.isEmpty)
+    }
+
+    @Test("Searching fills the query, switches to Search and closes screens pushed there")
+    func search() {
+        let router = signedIn()
+        router.showTab(.search)
+        router.push(.product(id: "item4"))
+        router.showTab(.shop)
+        router.push(.product(id: "item1"))
         router.search(for: "Shirts")
         #expect(router.searchQuery == "Shirts")
         #expect(router.selectedTab == .search)
-        #expect(router.path.isEmpty)
+        #expect(router.tabPaths.search.isEmpty)
+        #expect(router.tabPaths.shop == [.product(id: "item1")])
     }
 
-    @Test("A path survives a Codable round trip")
-    func pathIsCodable() throws {
-        let path: [Route] = [.signIn, .forgotPassword(email: "ada@example.com"), .product(id: "item4")]
-        let data = try JSONEncoder().encode(path)
-        #expect(try JSONDecoder().decode([Route].self, from: data) == path)
+    // MARK: Saving
+
+    @Test("Tab histories survive a Codable round trip")
+    func tabPathsAreCodable() throws {
+        var paths = TabPaths()
+        paths.search = [.product(id: "item4"), .product(id: "item7")]
+        paths.cart = [.product(id: "item1")]
+        let data = try JSONEncoder().encode(paths)
+        #expect(try JSONDecoder().decode(TabPaths.self, from: data) == paths)
+    }
+
+    @Test("Restoring drops products that are gone and keeps the rest in order")
+    func filteringDropsMissingProducts() {
+        var paths = TabPaths()
+        paths.shop = [.product(id: "item4"), .product(id: "gone"), .product(id: "item7")]
+        let kept = paths.filtered { $0 != .product(id: "gone") }
+        #expect(kept.shop == [.product(id: "item4"), .product(id: "item7")])
+    }
+
+    @Test("A tab survives being saved by name, and an unknown name is ignored",
+          arguments: HomeTab.allCases)
+    func tabRoundTrips(tab: HomeTab) {
+        #expect(HomeTab(rawValue: tab.rawValue) == tab)
+        #expect(HomeTab(rawValue: "orders") == nil)
     }
 }

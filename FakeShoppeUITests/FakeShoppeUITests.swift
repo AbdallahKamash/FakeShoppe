@@ -24,6 +24,41 @@ final class FakeShoppeUITests: XCTestCase {
         return app
     }
 
+    /// A product opens inside the tab it was picked from, with the tab bar still
+    /// showing, and each tab keeps its own history when you switch away and back.
+    @MainActor
+    func testProductOpensInsideItsTab() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-DebugScreen", "wishlist"]
+        app.launch()
+
+        let tabBar = app.tabBars.firstMatch
+        XCTAssertTrue(tabBar.waitForExistence(timeout: 10), "The tab bar did not appear")
+
+        // Wishlist → a product.
+        let saved = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Black Oversized Tee'")).firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 5), "The wishlist is empty")
+        saved.tap()
+        XCTAssertTrue(app.buttons["Add to Cart"].waitForExistence(timeout: 5), "The product did not open")
+        XCTAssertTrue(tabBar.isHittable, "The tab bar is hidden on a product opened from Wishlist")
+
+        // Search → a product.
+        tabBar.buttons["Search"].tap()
+        app.buttons["Watches, 10 items"].tap()
+        let watch = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Chronograph Watch'")).firstMatch
+        XCTAssertTrue(watch.waitForExistence(timeout: 5), "Search showed no watches")
+        watch.tap()
+        XCTAssertTrue(app.staticTexts["Chronograph Watch"].waitForExistence(timeout: 5), "The watch did not open")
+        XCTAssertTrue(tabBar.isHittable, "The tab bar is hidden on a product opened from Search")
+
+        // Wishlist still shows its product; tapping the open tab goes back to the list.
+        tabBar.buttons["Wishlist"].tap()
+        XCTAssertTrue(app.staticTexts["Black Oversized Tee"].waitForExistence(timeout: 5), "Wishlist lost its history")
+        tabBar.buttons["Wishlist"].tap()
+        XCTAssertTrue(saved.waitForExistence(timeout: 5), "Tapping the open tab did not go back to the list")
+        XCTAssertFalse(app.buttons["Add to Cart"].exists, "The product is still open")
+    }
+
     /// Start → Sign in.
     @MainActor
     func testStartToSignIn() throws {
