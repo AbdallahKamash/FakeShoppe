@@ -13,6 +13,8 @@ protocol AvatarService: AnyObject {
     func upload(_ jpeg: Data, forUser userId: String) async throws -> String
     /// The photo at `path`. Only its owner may read it.
     func download(path: String) async throws -> Data
+    /// Deletes the user's photo, if there is one.
+    func removePhoto(forUser userId: String) async throws
 }
 
 extension AvatarService {

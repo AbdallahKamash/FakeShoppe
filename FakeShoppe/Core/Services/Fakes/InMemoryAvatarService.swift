@@ -26,6 +26,11 @@ final class InMemoryAvatarService: AvatarService {
         return path
     }
 
+    func removePhoto(forUser userId: String) async throws {
+        try failIfNeeded()
+        files[Self.path(forUser: userId)] = nil
+    }
+
     func download(path: String) async throws -> Data {
         try failIfNeeded()
         downloads += 1

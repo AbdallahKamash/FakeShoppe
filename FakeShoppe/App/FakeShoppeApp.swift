@@ -23,6 +23,13 @@ struct FakeShoppeApp: App {
         WindowGroup {
             AppWindow(account: account)
                 .environment(shop)
+                // Keeps the bag in step with the signed-in account; signing out
+                // (Settings) clears it on the device.
+                .task(id: account.session.currentUser?.id) {
+                    if let userId = account.session.currentUser?.id {
+                        await shop.connect(userId: userId)
+                    }
+                }
         }
     }
 }

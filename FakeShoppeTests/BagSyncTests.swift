@@ -1,0 +1,112 @@
+//
+//  BagSyncTests.swift
+//  FakeShoppeTests
+//
+
+import Foundation
+import Testing
+@testable import FakeShoppe
+
+/// The bag and wishlist kept in step with the server (finding G).
+/// One `InMemoryBagService` stands for the server; each `ShopStore` is a device.
+@MainActor
+@Suite("Bag sync")
+struct BagSyncTests {
+    private let server = InMemoryBagService()
+
+    private func device() -> ShopStore {
+        ShopStore(catalog: .demo, bagService: server,
+                  directory: URL.temporaryDirectory.appending(path: "BagSync-\(UUID().uuidString)"),
+                  legacyDefaults: nil)
+    }
+
+    @Test("A bag built on one device appears on another after signing in")
+    func bagFollowsTheUser() async {
+        let phone = device()
+        await phone.connect(userId: "ada")
+        phone.addToCart("item1")
+        phone.addToCart("item1")
+        phone.toggleWishlist("item2")
+        await phone.waitForPushes()
+
+        let tablet = device()
+        await tablet.connect(userId: "ada")
+        #expect(tablet.quantity(of: "item1") == 2)
+        #expect(tablet.wishlist == ["item2"])
+    }
+
+    @Test("A guest's bag is added to the account's bag on sign-in")
+    func guestBagMerges() async throws {
+        try await server.setQuantity(9, of: "item1", userId: "ada")
+        let phone = device()
+        phone.addToCart("item1")
+        phone.addToCart("item1")
+        phone.addToCart("item3")
+
+        await phone.connect(userId: "ada")
+
+        #expect(phone.quantity(of: "item1") == ShopStore.maxQuantity)
+        #expect(phone.quantity(of: "item3") == 1)
+        #expect(server.bags["ada"]?.first { $0.itemID == "item3" }?.quantity == 1)
+    }
+
+    @Test("Another user's bag left on the device never reaches this account")
+    func otherUsersBagIsDropped() async {
+        let phone = device()
+        await phone.connect(userId: "ada")
+        phone.addToCart("item1")
+        await phone.waitForPushes()
+
+        await phone.connect(userId: "bob")
+
+        #expect(phone.cart.isEmpty)
+        #expect(server.bags["bob"] ?? [] == [])
+    }
+
+    @Test("Reconnecting the same user doesn't double the bag")
+    func reconnectDoesNotDouble() async {
+        let phone = device()
+        await phone.connect(userId: "ada")
+        phone.addToCart("item1")
+        await phone.waitForPushes()
+        phone.reset()
+        await phone.connect(userId: "ada")
+        #expect(phone.quantity(of: "item1") == 1)
+    }
+
+    @Test("Removing and clearing reach the server")
+    func removalsSync() async {
+        let phone = device()
+        await phone.connect(userId: "ada")
+        phone.addToCart("item1")
+        phone.addToCart("item2")
+        phone.removeFromCart("item1")
+        await phone.waitForPushes()
+        #expect(server.bags["ada"]?.map(\.itemID) == ["item2"])
+
+        phone.clearCart()
+        await phone.waitForPushes()
+        #expect(server.bags["ada"] == [])
+    }
+
+    @Test("Offline at sign-in, the device keeps its bag and sends nothing")
+    func offlineKeepsLocalBag() async {
+        let phone = device()
+        phone.addToCart("item1")
+        server.nextError = URLError(.notConnectedToInternet)
+        await phone.connect(userId: "ada")
+        #expect(phone.quantity(of: "item1") == 1)
+        #expect(server.bags["ada"] == nil)
+    }
+
+    @Test("Signing out clears the bag on the device but not on the server")
+    func signOutClearsDevice() async {
+        let phone = device()
+        await phone.connect(userId: "ada")
+        phone.addToCart("item1")
+        await phone.waitForPushes()
+        phone.reset()
+        #expect(phone.cart.isEmpty)
+        #expect(server.bags["ada"]?.count == 1)
+    }
+}

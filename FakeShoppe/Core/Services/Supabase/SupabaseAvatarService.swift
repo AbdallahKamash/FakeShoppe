@@ -25,4 +25,8 @@ final class SupabaseAvatarService: AvatarService {
     func download(path: String) async throws -> Data {
         try await bucket.download(path: path)
     }
+
+    func removePhoto(forUser userId: String) async throws {
+        try await bucket.remove(paths: [Self.path(forUser: userId)])
+    }
 }

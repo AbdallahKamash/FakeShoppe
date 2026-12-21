@@ -120,6 +120,16 @@ final class ProfileStore {
         image = nil
     }
 
+    /// Deletes the photo from Storage and the device, before the account itself is
+    /// deleted (the database can't delete Storage files).
+    func deletePhoto() async throws {
+        let id = profile.id
+        guard !id.isEmpty else { return }
+        try await avatars.removePhoto(forUser: id)
+        photoCacheFile(for: id).remove()
+        image = nil
+    }
+
     // MARK: Photo
 
     /// The photo saved on the device, with the `updated_at` of the row it came from.

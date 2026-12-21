@@ -119,7 +119,10 @@ final class AuthCoordinator {
     ///
     /// Needs the `delete_user` database function from `supabase/migrations/20261220225906_create_delete_user_function.sql`;
     /// until it exists the call throws and nothing is deleted.
+    /// Deletes the photo, then the account and everything the server keeps for it.
+    /// If the photo can't be deleted, the account is left alone so the user can try again.
     func deleteAccount() async throws {
+        try await profiles.deletePhoto()
         try await session.deleteAccount()
         await signOut()
     }

@@ -17,6 +17,7 @@ struct AppEnvironment {
     let auth: any AuthService
     let profiles: any ProfileService
     let avatars: any AvatarService
+    let bag: any BagService
     /// Where the stores keep their files.
     let storageDirectory: URL
     /// Where older versions kept app data, moved into files once; nil skips the move.
@@ -27,6 +28,7 @@ struct AppEnvironment {
         return AppEnvironment(auth: SupabaseAuthService(client: client),
                               profiles: SupabaseProfileService(client: client),
                               avatars: SupabaseAvatarService(client: client),
+                              bag: SupabaseBagService(client: client),
                               storageDirectory: CodableFile<Profile>.defaultDirectory,
                               legacyDefaults: .standard)
     }
@@ -34,9 +36,10 @@ struct AppEnvironment {
     /// Fakes, with files in a temporary folder, so the real app data is never read or changed.
     static func inMemory(auth: InMemoryAuthService = InMemoryAuthService(),
                          profiles: InMemoryProfileService = InMemoryProfileService(),
-                         avatars: InMemoryAvatarService = InMemoryAvatarService()) -> AppEnvironment {
+                         avatars: InMemoryAvatarService = InMemoryAvatarService(),
+                         bag: InMemoryBagService = InMemoryBagService()) -> AppEnvironment {
         auth.onUserSaved = { [weak profiles] user in profiles?.mirror(user) }
-        return AppEnvironment(auth: auth, profiles: profiles, avatars: avatars,
+        return AppEnvironment(auth: auth, profiles: profiles, avatars: avatars, bag: bag,
                        storageDirectory: URL.temporaryDirectory.appending(path: "FakeShoppe-\(UUID().uuidString)"),
                        legacyDefaults: nil)
     }
@@ -68,6 +71,6 @@ struct AppEnvironment {
     }
 
     func makeShopStore() -> ShopStore {
-        ShopStore(catalog: .demo, directory: storageDirectory, legacyDefaults: legacyDefaults)
+        ShopStore(catalog: .demo, bagService: bag, directory: storageDirectory, legacyDefaults: legacyDefaults)
     }
 }
