@@ -39,7 +39,6 @@ struct ResetPasswordView: View {
             focusedField = .repeatPassword
         case .repeatPassword:
             focusedField = nil
-            UIApplication.shared.closeKeyboard()
         }
     }
     
@@ -160,7 +159,6 @@ struct ResetPasswordView: View {
             .contentShape(Rectangle())
             .onTapGesture {
                 focusedField = nil
-                UIApplication.shared.closeKeyboard()
             }
         }.onAppear {
             focusedField = .newPassword

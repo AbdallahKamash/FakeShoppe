@@ -6,7 +6,7 @@
 import SwiftUI
 
 struct GlobalToastModifier: ViewModifier {
-    var manager = ToastManager.shared
+    let manager: ToastManager
     @State private var dragOffset: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 

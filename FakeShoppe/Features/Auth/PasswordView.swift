@@ -24,7 +24,7 @@ struct PasswordView: View {
     
     func attemptSignIn() {
         errorText = ""
-        UIApplication.shared.closeKeyboard()
+        focusedField = nil
         errorText = errorText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !password.isEmpty else {
             errorText = "Password can't be empty."
@@ -113,7 +113,7 @@ struct PasswordView: View {
                     .buttonStyle(.primary)
                     
                     Button {
-                        UIApplication.shared.closeKeyboard()
+                        focusedField = nil
                         router.pop()
                     } label: {
                         HStack(alignment: .center) {
@@ -134,7 +134,6 @@ struct PasswordView: View {
         .contentShape(Rectangle())
         .onTapGesture {
             focusedField = nil
-            UIApplication.shared.closeKeyboard()
         }
         .frame(maxWidth: .infinity).onAppear {
             focusedField = .password

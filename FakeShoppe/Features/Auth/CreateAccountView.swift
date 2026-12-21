@@ -93,7 +93,7 @@ struct CreateAccountView: View {
             if vm.email.isEmpty || !vm.emailError.isEmpty { focusedField = .email; toast(vm.email.isEmpty ? "Email is required" : vm.emailError, type: .error); return }
             if vm.password.isEmpty || !vm.passwordError.isEmpty { focusedField = .password; toast(vm.password.isEmpty ? "Password is required" : vm.passwordError, type: .error); return }
             
-            UIApplication.shared.closeKeyboard()
+            focusedField = nil
             vm.isLoading = true
             vm.showLogin = false
             

@@ -10,7 +10,6 @@ import SwiftUI
 @MainActor
 @Observable
 final class ToastManager {
-    static let shared = ToastManager()
 
     private(set) var currentToast: ToastData?
     private var queue: [ToastData] = []

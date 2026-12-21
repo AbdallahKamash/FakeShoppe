@@ -11,6 +11,7 @@ import SwiftUI
 struct FakeShoppeApp: App {
     @State private var router = Router()
     @State private var account: AccountStores
+    @State private var toasts = ToastManager()
 
     init() {
         _account = State(initialValue: AppEnvironment.forLaunch().makeAccountStores())
@@ -23,7 +24,7 @@ struct FakeShoppeApp: App {
                 .environment(account)
                 .environment(router)
                 .environment(shop)
-                .addGlobalToastSupport()
+                .addGlobalToastSupport(toasts)
                 .onOpenURL { url in
                     Task { await handleDeepLink(url) }
                 }
@@ -44,7 +45,7 @@ struct FakeShoppeApp: App {
             let message = link == .signupConfirmation
                 ? "Couldn't finish signing in from this link. Enter the code from the email, or log in."
                 : "This link is invalid or has expired. Please request a new one."
-            ToastManager.shared.show(message, type: .error)
+            toasts.show(message, type: .error)
             return
         }
 
@@ -57,7 +58,7 @@ struct FakeShoppeApp: App {
             do {
                 try await account.coordinator.finishEmailConfirmation(for: user)
             } catch {
-                ToastManager.shared.show("Your email is confirmed, but we couldn't update your profile. Please try again.", type: .error)
+                toasts.show("Your email is confirmed, but we couldn't update your profile. Please try again.", type: .error)
             }
             let destination: Route = account.profiles.profile.firstTime ? .welcome : .homepage
             // Wait for the launch check on a cold launch, so it can't replace this with Homepage.
