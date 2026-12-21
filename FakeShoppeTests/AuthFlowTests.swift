@@ -12,12 +12,12 @@ import Testing
 struct AuthFlowTests {
     private let auth = InMemoryAuthService()
     private let profiles = InMemoryProfileService()
-    private let defaults = UserDefaults(suiteName: "AuthFlowTests-\(UUID().uuidString)")!
+    private let directory = URL.temporaryDirectory.appending(path: "AuthFlowTests-\(UUID().uuidString)")
 
     /// The stores as the app wires them, with the session's startup finished.
     private func makeStores() async -> (session: SessionStore, profile: ProfileStore, flows: AuthCoordinator) {
         let session = SessionStore(service: auth)
-        let profile = ProfileStore(service: profiles, defaults: defaults)
+        let profile = ProfileStore(service: profiles, directory: directory, legacyDefaults: nil)
         await session.startup?.value
         return (session, profile, AuthCoordinator(session: session, profiles: profile))
     }

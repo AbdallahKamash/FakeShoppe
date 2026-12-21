@@ -13,10 +13,13 @@ struct FakeShoppeApp: App {
     @State private var account: AccountStores
     @State private var toasts = ToastManager()
 
+    @State private var shop: ShopStore
+
     init() {
-        _account = State(initialValue: AppEnvironment.forLaunch().makeAccountStores())
+        let environment = AppEnvironment.forLaunch()
+        _account = State(initialValue: environment.makeAccountStores())
+        _shop = State(initialValue: environment.makeShopStore())
     }
-    @State private var shop = ShopStore()
     
     var body: some Scene {
         WindowGroup {

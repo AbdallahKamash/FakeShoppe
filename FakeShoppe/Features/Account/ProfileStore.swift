@@ -24,12 +24,22 @@ final class ProfileStore {
     private(set) var image: UIImage?
 
     private let service: any ProfileService
-    private let defaults: UserDefaults
+    private let directory: URL
+    private let storedFile: CodableFile<Profile>
 
-    init(service: any ProfileService, defaults: UserDefaults = .standard) {
+    /// - Parameters:
+    ///   - directory: where the saved profile and pending photo live; tests pass a temporary folder.
+    ///   - legacyDefaults: where older versions kept them, moved into files once;
+    ///     nil skips the move.
+    init(service: any ProfileService,
+         directory: URL = CodableFile<Profile>.defaultDirectory,
+         legacyDefaults: UserDefaults? = .standard) {
         self.service = service
-        self.defaults = defaults
-        Self.migrateLegacyStoredProfile(in: defaults)
+        self.directory = directory
+        storedFile = CodableFile("profile", in: directory)
+        if let legacyDefaults {
+            migrateFromDefaults(legacyDefaults)
+        }
     }
 
     // MARK: Loading and saving
@@ -92,26 +102,25 @@ final class ProfileStore {
 
     /// A photo picked on Create Account is uploaded once the user has a session,
     /// which may be after they confirm their email, possibly on a later launch.
-    private static func pendingImageKey(_ userId: String) -> String { "pendingProfileImage.\(userId.lowercased())" }
+    /// Kept in a file until then; Phase 4 replaces this with an upload to Storage.
+    private func pendingImageFile(for userId: String) -> CodableFile<String> {
+        CodableFile("pending-photo-\(userId.lowercased())", in: directory)
+    }
 
     func setPendingImage(_ image: String?, for userId: String) {
-        defaults.set(image, forKey: Self.pendingImageKey(userId))
+        let file = pendingImageFile(for: userId)
+        if let image { file.save(image) } else { file.remove() }
     }
 
     func pendingImage(for userId: String) -> String? {
-        defaults.string(forKey: Self.pendingImageKey(userId))
+        pendingImageFile(for: userId).load()
     }
 
     // MARK: Saved on the device
 
-    private static let storedProfileKey = "storedProfile"
-
     /// The profile saved by the last session, without the photo (photos are large
     /// and are fetched again when shown).
-    var storedProfile: Profile? {
-        guard let data = defaults.data(forKey: Self.storedProfileKey) else { return nil }
-        return try? JSONDecoder().decode(Profile.self, from: data)
-    }
+    var storedProfile: Profile? { storedFile.load() }
 
     /// Shows the saved profile, e.g. when a stored session is restored at launch.
     /// Skipped if it belongs to a different user than `sessionUser`.
@@ -125,35 +134,38 @@ final class ProfileStore {
 
     /// Saves the profile whenever it changes, and removes it when cleared.
     private func persist() {
-        guard !profile.id.isEmpty else {
-            defaults.removeObject(forKey: Self.storedProfileKey)
-            return
-        }
-        if let data = try? JSONEncoder().encode(profile.withoutImage) {
-            defaults.set(data, forKey: Self.storedProfileKey)
+        if profile.id.isEmpty {
+            storedFile.remove()
+        } else {
+            storedFile.save(profile.withoutImage)
         }
     }
 
-    /// Moves a profile saved under the old one-key-per-field scheme to the single
-    /// stored value, so existing installs keep their signed-in profile.
-    private static func migrateLegacyStoredProfile(in defaults: UserDefaults) {
+    /// Moves what older versions kept in UserDefaults into files, then deletes the keys:
+    /// the saved profile (as one value, or one key per field before that) and pending photos.
+    private func migrateFromDefaults(_ defaults: UserDefaults) {
+        storedFile.migrate(fromDefaultsKey: "storedProfile", in: defaults)
+
         let legacyKeys = ["storedProfileId", "storedProfileName", "storedProfileEmail",
                           "storedProfileImage", "storedProfileFirstTime", "storedProfileVerified"]
-        guard defaults.object(forKey: "storedProfileId") != nil else { return }
-        if defaults.data(forKey: storedProfileKey) == nil,
-           let id = defaults.string(forKey: "storedProfileId"), !id.isEmpty {
-            let legacy = Profile(
+        if !storedFile.exists, let id = defaults.string(forKey: "storedProfileId"), !id.isEmpty {
+            storedFile.save(Profile(
                 id: id,
                 name: defaults.string(forKey: "storedProfileName") ?? "",
                 email: defaults.string(forKey: "storedProfileEmail") ?? "",
                 image: nil,
                 firstTime: defaults.object(forKey: "storedProfileFirstTime") as? Bool ?? true,
                 verified: defaults.bool(forKey: "storedProfileVerified")
-            )
-            if let data = try? JSONEncoder().encode(legacy) {
-                defaults.set(data, forKey: storedProfileKey)
-            }
+            ))
         }
         legacyKeys.forEach(defaults.removeObject(forKey:))
+
+        let prefix = "pendingProfileImage."
+        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix(prefix) {
+            if let image = defaults.string(forKey: key) {
+                setPendingImage(image, for: String(key.dropFirst(prefix.count)))
+            }
+            defaults.removeObject(forKey: key)
+        }
     }
 }

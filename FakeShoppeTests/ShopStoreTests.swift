@@ -10,11 +10,10 @@ import Testing
 @MainActor
 @Suite("Shop store")
 struct ShopStoreTests {
-    /// A store backed by its own throwaway UserDefaults suite.
-    private func makeStore(suite: String = UUID().uuidString) -> (ShopStore, UserDefaults) {
-        let defaults = UserDefaults(suiteName: suite)!
-        defaults.removePersistentDomain(forName: suite)
-        return (ShopStore(defaults: defaults), defaults)
+    /// A store backed by its own throwaway folder.
+    private func makeStore() -> (ShopStore, URL) {
+        let directory = URL.temporaryDirectory.appending(path: "ShopStoreTests-\(UUID().uuidString)")
+        return (ShopStore(directory: directory, legacyDefaults: nil), directory)
     }
 
     @Test func addingIncreasesQuantityAndTotal() throws {
@@ -77,25 +76,25 @@ struct ShopStoreTests {
     }
 
     @Test func stateSurvivesRelaunch() {
-        let suite = UUID().uuidString
-        let (store, defaults) = makeStore(suite: suite)
+        let (store, directory) = makeStore()
         store.addToCart("item1")
         store.toggleWishlist("item2")
         store.markViewed("item3")
 
-        let reopened = ShopStore(defaults: defaults)
+        let reopened = ShopStore(directory: directory, legacyDefaults: nil)
         #expect(reopened.quantity(of: "item1") == 1)
         #expect(reopened.isWishlisted("item2"))
         #expect(reopened.recentlyViewed == ["item3"])
     }
 
     @Test func resetClearsEverythingIncludingStorage() {
-        let (store, defaults) = makeStore()
+        let (store, directory) = makeStore()
         store.addToCart("item1")
         store.toggleWishlist("item2")
         store.reset()
         #expect(store.cart.isEmpty && store.wishlist.isEmpty && store.recentlyViewed.isEmpty)
-        #expect(ShopStore(defaults: defaults).cart.isEmpty)
+        #expect(ShopStore(directory: directory, legacyDefaults: nil).cart.isEmpty)
+        #expect(!FileManager.default.fileExists(atPath: directory.appending(path: "shop.json").path(percentEncoded: false)))
     }
 
     @Test func clearingHistoryKeepsCartAndWishlist() {

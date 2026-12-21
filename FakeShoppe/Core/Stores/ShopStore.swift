@@ -6,7 +6,7 @@
 import Foundation
 import Observation
 
-/// Cart, wishlist and recently viewed items, saved on the device.
+/// Cart, wishlist and recently viewed items, saved in a file on the device.
 ///
 /// Uses Observation (no SwiftUI or Combine), so it can be unit tested anywhere.
 /// Views read it with `@Environment(ShopStore.self)`.
@@ -21,13 +21,18 @@ final class ShopStore {
     /// Item ids, most recently viewed first.
     private(set) var recentlyViewed: [String] = [] { didSet { save() } }
 
-    @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private let storageKey: String
+    @ObservationIgnored private let file: CodableFile<Snapshot>
     @ObservationIgnored private var isLoading = false
 
-    init(defaults: UserDefaults = .standard, storageKey: String = "shopState") {
-        self.defaults = defaults
-        self.storageKey = storageKey
+    /// - Parameters:
+    ///   - directory: where the file lives; tests and previews pass a temporary folder.
+    ///   - legacyDefaults: where older versions kept this data, moved into the file once;
+    ///     nil skips the move.
+    init(directory: URL = CodableFile<Snapshot>.defaultDirectory, legacyDefaults: UserDefaults? = .standard) {
+        file = CodableFile("shop", in: directory)
+        if let legacyDefaults {
+            file.migrate(fromDefaultsKey: "shopState", in: legacyDefaults)
+        }
         load()
     }
 
@@ -123,20 +128,19 @@ final class ShopStore {
         wishlist = []
         recentlyViewed = []
         isLoading = false
-        defaults.removeObject(forKey: storageKey)
+        file.remove()
     }
 
     // MARK: Persistence
 
-    private struct Snapshot: Codable {
+    nonisolated struct Snapshot: Codable {
         var cart: [CartLine]
         var wishlist: [String]
         var recentlyViewed: [String]
     }
 
     private func load() {
-        guard let data = defaults.data(forKey: storageKey),
-              let snapshot = try? JSONDecoder().decode(Snapshot.self, from: data) else { return }
+        guard let snapshot = file.load() else { return }
         isLoading = true
         // Drop anything that no longer exists in the catalogue.
         cart = snapshot.cart.filter { fakeItemsByID[$0.itemID] != nil && $0.quantity > 0 }
@@ -147,9 +151,6 @@ final class ShopStore {
 
     private func save() {
         guard !isLoading else { return }
-        let snapshot = Snapshot(cart: cart, wishlist: wishlist, recentlyViewed: recentlyViewed)
-        if let data = try? JSONEncoder().encode(snapshot) {
-            defaults.set(data, forKey: storageKey)
-        }
+        file.save(Snapshot(cart: cart, wishlist: wishlist, recentlyViewed: recentlyViewed))
     }
 }

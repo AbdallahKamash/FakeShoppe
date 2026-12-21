@@ -27,10 +27,8 @@ struct PricingTests {
     @Test("The cart total charges the sale price (finding F)")
     @MainActor
     func cartTotalUsesSalePrice() throws {
-        let suite = "PricingTests-\(UUID().uuidString)"
-        let defaults = try #require(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
-        let store = ShopStore(defaults: defaults)
+        let store = ShopStore(directory: URL.temporaryDirectory.appending(path: UUID().uuidString),
+                              legacyDefaults: nil)
         let item = try #require(Catalog.flashSale.first)
 
         store.addToCart(item.id)

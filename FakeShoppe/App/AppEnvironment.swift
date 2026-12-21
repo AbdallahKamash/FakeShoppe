@@ -15,16 +15,25 @@ import Foundation
 struct AppEnvironment {
     let auth: any AuthService
     let profiles: any ProfileService
+    /// Where the stores keep their files.
+    let storageDirectory: URL
+    /// Where older versions kept app data, moved into files once; nil skips the move.
+    let legacyDefaults: UserDefaults?
 
     static func live() -> AppEnvironment {
         let client = SupabaseClientProvider.makeClient()
         return AppEnvironment(auth: SupabaseAuthService(client: client),
-                              profiles: SupabaseProfileService(client: client))
+                              profiles: SupabaseProfileService(client: client),
+                              storageDirectory: CodableFile<Profile>.defaultDirectory,
+                              legacyDefaults: .standard)
     }
 
+    /// Fakes, with files in a temporary folder, so the real app data is never read or changed.
     static func inMemory(auth: InMemoryAuthService = InMemoryAuthService(),
                          profiles: InMemoryProfileService = InMemoryProfileService()) -> AppEnvironment {
-        AppEnvironment(auth: auth, profiles: profiles)
+        AppEnvironment(auth: auth, profiles: profiles,
+                       storageDirectory: URL.temporaryDirectory.appending(path: "FakeShoppe-\(UUID().uuidString)"),
+                       legacyDefaults: nil)
     }
 
     /// Live, except Debug builds launched with `-DebugScreen`, which run offline on fakes.
@@ -35,8 +44,12 @@ struct AppEnvironment {
     /// The account stores, wired together.
     func makeAccountStores() -> AccountStores {
         let session = SessionStore(service: auth)
-        let profileStore = ProfileStore(service: profiles)
+        let profileStore = ProfileStore(service: profiles, directory: storageDirectory, legacyDefaults: legacyDefaults)
         return AccountStores(session: session, profiles: profileStore,
                              coordinator: AuthCoordinator(session: session, profiles: profileStore))
+    }
+
+    func makeShopStore() -> ShopStore {
+        ShopStore(directory: storageDirectory, legacyDefaults: legacyDefaults)
     }
 }

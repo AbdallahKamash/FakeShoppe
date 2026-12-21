@@ -13,12 +13,12 @@ import Testing
 struct ScreenModelTests {
     private let auth = InMemoryAuthService()
     private let profiles = InMemoryProfileService()
-    private let defaults = UserDefaults(suiteName: "ScreenModelTests-\(UUID().uuidString)")!
+    private let directory = URL.temporaryDirectory.appending(path: "ScreenModelTests-\(UUID().uuidString)")
     private let strong = "Str0ng!pass"
 
     private func makeStores() async -> (session: SessionStore, profile: ProfileStore, flows: AuthCoordinator) {
         let session = SessionStore(service: auth)
-        let profile = ProfileStore(service: profiles, defaults: defaults)
+        let profile = ProfileStore(service: profiles, directory: directory, legacyDefaults: nil)
         await session.startup?.value
         return (session, profile, AuthCoordinator(session: session, profiles: profile))
     }
@@ -217,7 +217,7 @@ struct ScreenModelTests {
     func deleteFails() async {
         auth.nextError = URLError(.notConnectedToInternet)
         let (_, _, flows) = await makeStores()
-        let shop = ShopStore(defaults: defaults, storageKey: "shop")
+        let shop = ShopStore(directory: directory, legacyDefaults: nil)
         shop.toggleWishlist("item4")
         let model = SettingsModel()
         #expect(await model.deleteAccount(auth: flows, shop: shop) == false)
@@ -231,7 +231,7 @@ struct ScreenModelTests {
     @Test("Deleting the account clears the bag and wishlist")
     func deleteSucceeds() async {
         let (_, _, flows) = await makeStores()
-        let shop = ShopStore(defaults: defaults, storageKey: "shop")
+        let shop = ShopStore(directory: directory, legacyDefaults: nil)
         shop.toggleWishlist("item4")
         #expect(await SettingsModel().deleteAccount(auth: flows, shop: shop))
         #expect(auth.isAccountDeleted)
