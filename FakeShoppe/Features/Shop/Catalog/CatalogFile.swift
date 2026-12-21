@@ -86,12 +86,13 @@ nonisolated struct CatalogFile: Decodable, Sendable {
         let names = Dictionary(uniqueKeysWithValues: categories.map { ($0.slug, $0.name) })
         let photosByCategory = Dictionary(grouping: products.filter { $0.imageUrl != nil }, by: \.category)
             .mapValues { $0.compactMap(\.imageUrl) }
+        let allPhotos = products.compactMap(\.imageUrl)
         return products.map {
             // Borrowing from a neighbour skips its first photo, the one on its category
             // tile, so two tiles side by side don't show the same picture.
             let pool = photosByCategory[$0.category]
                 ?? Self.nearestCategory[$0.category].flatMap { photosByCategory[$0] }.map { $0.count > 1 ? Array($0.dropFirst()) : $0 }
-                ?? []
+                ?? allPhotos
             let photo = $0.imageUrl ?? Self.borrowedPhoto(for: $0.id, from: pool)
             return Item(id: $0.id, name: $0.name, price: Double($0.priceCents) / 100, imageUrl: photo,
                         category: names[$0.category] ?? $0.category)
@@ -102,8 +103,8 @@ nonisolated struct CatalogFile: Decodable, Sendable {
     private static let nearestCategory = ["hoodies": "shirts", "accessories": "bags", "pants": "shirts"]
 
     /// Until every product has its own photo, one without borrows a photo from its
-    /// category, else the nearest one (`nearestCategory`). With neither, it keeps the
-    /// category symbol: a hat is no stand-in for a watch. The pick looks random but is fixed
+    /// category, else the nearest one (`nearestCategory`), else any photo at all, so no
+    /// spot is ever left without a picture. The pick looks random but is fixed
     /// per product, so photos don't shuffle between launches. Borrowed photos are only
     /// shown: credits and the database list each product's own photo alone.
     private static func borrowedPhoto(for id: String, from pool: [URL]) -> URL? {

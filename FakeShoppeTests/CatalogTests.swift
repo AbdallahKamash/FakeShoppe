@@ -127,15 +127,19 @@ struct CatalogTests {
             if pool.isEmpty, let other = nearest[product.category] {
                 pool = (byCategory[other] ?? []).compactMap(\.imageUrl)
             }
-            guard !pool.isEmpty else {
-                #expect(item.imageUrl == nil, "\(product.id) borrowed from an unrelated category")
-                continue
-            }
+            guard !pool.isEmpty else { continue }
             #expect(item.imageUrl.map(pool.contains) == true, "\(product.id) borrowed from another category")
         }
         #expect(items.map(\.imageUrl) == file.items.map(\.imageUrl), "Borrowed photos changed between reads")
         // Only real photos are credited: borrowing adds nothing to the credits.
         #expect(file.photoCredits.count == file.products.filter { $0.imageUrl != nil }.count)
+    }
+
+    @Test("Every product shows a photo, its own or a borrowed one")
+    func noProductIsWithoutAPhoto() {
+        for item in CatalogFile.bundled.items {
+            #expect(item.imageUrl != nil, "\(item.id) has no photo")
+        }
     }
 
     @Test("Borrowing spreads photos around rather than giving every product the same one")
