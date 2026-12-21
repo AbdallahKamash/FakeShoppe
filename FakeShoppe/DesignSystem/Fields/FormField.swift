@@ -39,6 +39,7 @@ struct FormField<Field: Hashable>: View {
     var focus: FocusState<Field?>.Binding
     var field: Field
 
+    @State private var isTogglingVisibility = false
     @State private var isSecure = true
     /// Set once the user has left the field, so errors don't appear mid-typing.
     @State private var wasLeft = false
@@ -69,7 +70,9 @@ struct FormField<Field: Hashable>: View {
             if showsError, isValid(newValue) { error = "" }
         }
         .onChange(of: isFocused) { _, focused in
-            if !focused, !text.isEmpty {
+            if focused {
+                isTogglingVisibility = false
+            } else if !isTogglingVisibility, !text.isEmpty {
                 wasLeft = true
                 validate()
             }
@@ -106,7 +109,17 @@ struct FormField<Field: Hashable>: View {
 
             if case .password = kind {
                 Button(isSecure ? "Show password" : "Hide password", systemImage: isSecure ? "eye.slash" : "eye") {
+                    // Swapping the secure field for a plain one drops focus. Take it back,
+                    // and don't treat that blink as the user leaving the field.
+                    let wasFocused = isFocused
+                    isTogglingVisibility = wasFocused
                     isSecure.toggle()
+                    if wasFocused {
+                        Task {
+                            try? await Task.sleep(for: .milliseconds(50))
+                            focus.wrappedValue = field
+                        }
+                    }
                 }
                 .labelStyle(.iconOnly)
                 .foregroundStyle(Color.textSecondary)
