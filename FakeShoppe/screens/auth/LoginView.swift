@@ -63,12 +63,12 @@ struct LoginView: View {
                         .font(.body)
                         .padding(.top, 4)
                 
-                    RoundedTextField(
-                        fieldText: $vm.email,
-                        hintText: "Email",
-                        type: .email,
-                        errorText: .constant(""),
-                        focusedField: $focusedField,
+                    FormField(
+                        label: "Email",
+                        text: $vm.email,
+                        kind: .email,
+                        error: .constant(""),
+                        focus: $focusedField,
                         field: .email
                     )
                     .submitLabel(.go)

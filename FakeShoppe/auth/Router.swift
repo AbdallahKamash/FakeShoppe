@@ -40,7 +40,6 @@ final class Router: ObservableObject {
         actionsWhenReady = []
         actions.forEach { $0() }
     }
-    @Published var lastScreenPopped: Bool = false
     
     func push(_ route: Route) {
         path.append(route)
@@ -61,7 +60,6 @@ final class Router: ObservableObject {
     func pop() {
         // A root screen has nothing to pop; removeLast() on an empty path crashes.
         guard !path.isEmpty else { return }
-        lastScreenPopped = true
         path.removeLast()
     }
     

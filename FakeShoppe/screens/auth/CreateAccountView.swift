@@ -52,24 +52,23 @@ struct CreateAccountView: View {
                             ImagePickerWithCrop(finalImage: $vm.profileImage)
                         }
                         VStack(spacing: 15) {
-                            RoundedTextField(
-                                fieldText: $vm.name,
-                                hintText: "Name",
-                                type: .normal,
-                                contentType: .name,
-                                errorText: $vm.generalError,
-                                focusedField: $focusedField,
+                            FormField(
+                                label: "Name",
+                                text: $vm.name,
+                                kind: .name,
+                                error: $vm.generalError,
+                                focus: $focusedField,
                                 field: .name
                             )
                             .submitLabel(.next)
                             .onSubmit { focusedField = .email }
                             
-                            RoundedTextField(
-                                fieldText: $vm.email,
-                                hintText: "Email",
-                                type: .email,
-                                errorText: $vm.emailError,
-                                focusedField: $focusedField,
+                            FormField(
+                                label: "Email",
+                                text: $vm.email,
+                                kind: .email,
+                                error: $vm.emailError,
+                                focus: $focusedField,
                                 field: .email
                             )
                             .submitLabel(.next)
@@ -78,12 +77,12 @@ struct CreateAccountView: View {
                             }
                             .onSubmit { focusedField = .password }
                             
-                            RoundedTextField(
-                                fieldText: $vm.password,
-                                hintText: "Password",
-                                type: .password,
-                                errorText: $vm.passwordError,
-                                focusedField: $focusedField,
+                            FormField(
+                                label: "Password",
+                                text: $vm.password,
+                                kind: .password(validatesStrength: true),
+                                error: $vm.passwordError,
+                                focus: $focusedField,
                                 field: .password
                             )
                             .submitLabel(.done)

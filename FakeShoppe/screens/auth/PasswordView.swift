@@ -72,13 +72,12 @@ struct PasswordView: View {
                     Text(authManager.currentProfile.name.isEmpty ? "Welcome back!" : "Hello, \(firstName(authManager.currentProfile.name))!").font(.hero).padding(.top, 10)
                     Text("Type your password").font(.body).padding(.top, 10)
                     
-                    RoundedTextField(
-                        fieldText: $password,
-                        hintText: "Password",
-                        type: .password,
-                        validatesStrength: false,
-                        errorText: .constant(""),
-                        focusedField: $focusedField,
+                    FormField(
+                        label: "Password",
+                        text: $password,
+                        kind: .password(validatesStrength: false),
+                        error: .constant(""),
+                        focus: $focusedField,
                         field: .password
                     )
                     .onChange(of: password) { _, _ in

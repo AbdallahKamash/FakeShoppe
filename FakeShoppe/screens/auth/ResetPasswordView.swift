@@ -71,12 +71,12 @@ struct ResetPasswordView: View {
                             .multilineTextAlignment(.center)
                             .padding(.vertical, 20)
                     
-                        RoundedTextField(
-                            fieldText: $newPassword,
-                            hintText: "New Password",
-                            type: .password,
-                            errorText: $passwordError,
-                            focusedField: $focusedField,
+                        FormField(
+                            label: "New Password",
+                            text: $newPassword,
+                            kind: .password(validatesStrength: true),
+                            error: $passwordError,
+                            focus: $focusedField,
                             field: .newPassword
                         )
                         .onChange(of: newPassword) { _, _ in
@@ -88,12 +88,12 @@ struct ResetPasswordView: View {
                             submitNext(from: .newPassword)
                         }
                     
-                        RoundedTextField(
-                            fieldText: $newPasswordRepeat,
-                            hintText: "Repeat Password",
-                            type: .password,
-                            errorText: .constant(""),
-                            focusedField: $focusedField,
+                        FormField(
+                            label: "Repeat Password",
+                            text: $newPasswordRepeat,
+                            kind: .password(validatesStrength: true),
+                            error: .constant(""),
+                            focus: $focusedField,
                             field: .repeatPassword
                         )
                         .onChange(of: newPasswordRepeat) { _, _ in
