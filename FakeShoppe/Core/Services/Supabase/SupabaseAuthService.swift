@@ -37,16 +37,13 @@ final class SupabaseAuthService: AuthService {
     }
 
     func signUp(email: String, password: String, name: String) async throws -> SignUpResult {
-        let response: AuthResponse
-        do {
-            response = try await client.auth.signUp(
+        let response = try await mappingAuthErrors {
+            try await client.auth.signUp(
                 email: email,
                 password: password,
                 data: ["name": .string(name)],
                 redirectTo: DeepLink.signupRedirect
             )
-        } catch {
-            throw AuthFailure(supabase: error)
         }
         // With "Confirm email" on, Supabase answers a sign-up for an existing email with a
         // stand-in user that has no identities, instead of an error.
@@ -57,18 +54,24 @@ final class SupabaseAuthService: AuthService {
     }
 
     func signIn(email: String, password: String) async throws -> AuthUser {
-        do {
-            return AuthUser(try await client.auth.signIn(email: email, password: password).user)
-        } catch {
-            throw AuthFailure(supabase: error)
+        try await mappingAuthErrors {
+            AuthUser(try await client.auth.signIn(email: email, password: password).user)
         }
     }
 
     func verifyEmail(_ email: String, code: String) async throws -> AuthUser {
+        // `.email` is Supabase's type for emailed codes; for an unconfirmed user it confirms the sign-up.
+        try await mappingAuthErrors {
+            AuthUser(try await client.auth.verifyOTP(email: email, token: code, type: .email).user)
+        }
+    }
+
+    /// Runs a Supabase auth call, turning its auth errors into `AuthFailure`. Anything
+    /// else, like a `URLError` when offline, passes through so callers can tell it apart.
+    private func mappingAuthErrors<T>(_ operation: () async throws -> T) async throws -> T {
         do {
-            // `.email` is Supabase's type for emailed codes; for an unconfirmed user it confirms the sign-up.
-            return AuthUser(try await client.auth.verifyOTP(email: email, token: code, type: .email).user)
-        } catch {
+            return try await operation()
+        } catch let error as AuthError {
             throw AuthFailure(supabase: error)
         }
     }
@@ -87,15 +90,21 @@ final class SupabaseAuthService: AuthService {
     }
 
     func updatePassword(_ password: String) async throws {
-        try await client.auth.update(user: UserAttributes(password: password))
+        try await mappingAuthErrors {
+            _ = try await client.auth.update(user: UserAttributes(password: password))
+        }
     }
 
     func resendConfirmation(to email: String) async throws {
-        try await client.auth.resend(email: email, type: .signup, emailRedirectTo: DeepLink.signupRedirect)
+        try await mappingAuthErrors {
+            try await client.auth.resend(email: email, type: .signup, emailRedirectTo: DeepLink.signupRedirect)
+        }
     }
 
     func sendPasswordReset(to email: String) async throws {
-        try await client.auth.resetPasswordForEmail(email, redirectTo: DeepLink.recoveryRedirect)
+        try await mappingAuthErrors {
+            try await client.auth.resetPasswordForEmail(email, redirectTo: DeepLink.recoveryRedirect)
+        }
     }
 
     /// Needs the `delete_user` database function from `docs/delete-account.sql`;

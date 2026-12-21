@@ -69,9 +69,9 @@ final class CreateAccountViewModel {
             state = .loaded(outcome)
             return outcome
         } catch {
-            let failure = AuthFailure(error)
-            if failure == .emailInUse { fieldToFix = .email }
-            state = .failed(failure.localizedDescription)
+            let appError = AppError(error, log: .auth)
+            if appError == .auth(.emailInUse) { fieldToFix = .email }
+            state = .failed(appError.message)
             return nil
         }
     }

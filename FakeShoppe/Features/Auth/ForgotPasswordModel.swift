@@ -20,7 +20,7 @@ final class ForgotPasswordModel {
             state = .loaded(())
             return true
         } catch {
-            state = .failed(AuthFailure(error).localizedDescription)
+            state = .failed(AppError(error, log: .auth).message)
             return false
         }
     }

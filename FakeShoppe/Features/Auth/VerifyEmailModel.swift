@@ -38,7 +38,7 @@ final class VerifyEmailModel {
             confirmation = .loaded(profile.firstTime)
             return profile.firstTime
         } catch {
-            confirmation = .failed(AuthFailure(error).localizedDescription)
+            confirmation = .failed(AppError(error, log: .auth).message)
             return nil
         }
     }
@@ -55,7 +55,7 @@ final class VerifyEmailModel {
             resend = .loaded(())
             return true
         } catch {
-            resend = .failed(AuthFailure(error).localizedDescription)
+            resend = .failed(AppError(error, log: .auth).message)
             return false
         }
     }

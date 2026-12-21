@@ -64,7 +64,7 @@ final class ProfileStore {
                 profile = Profile(row)
             }
         } catch {
-            Logger.auth.error("Refreshing the profile failed: \(String(describing: error), privacy: .public)")
+            Logger.profile.error("Refreshing the profile failed: \(String(describing: error), privacy: .public)")
         }
     }
 
@@ -76,7 +76,7 @@ final class ProfileStore {
         do {
             try await service.updateProfile(id: id, changes)
         } catch {
-            Logger.auth.error("Profile update failed: \(error.localizedDescription, privacy: .public)")
+            Logger.profile.error("Profile update failed: \(error.localizedDescription, privacy: .public)")
             throw error
         }
         if profile.id == id {

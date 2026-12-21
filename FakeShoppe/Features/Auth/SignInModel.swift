@@ -51,7 +51,7 @@ final class SignInModel {
     }
 
     private func fail(_ error: Error) -> Outcome? {
-        state = .failed(AuthFailure(error).localizedDescription)
+        state = .failed(AppError(error, log: .auth).message)
         return nil
     }
 }
