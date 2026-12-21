@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>FakeShoppe: sign-in and onboarding storyboard (step 5.1)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E9E5;color:#111;font:15px/1.4 -apple-system,"SF Pro Text",system-ui,sans-serif;padding:40px 40px 80px}
+header{max-width:1100px;margin-bottom:36px}
+header h1{font:800 40px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin-bottom:12px}
+header p{color:#5C5C63;max-width:760px;margin-bottom:6px}
+.lane{display:flex;gap:28px;align-items:flex-start;overflow-x:auto;padding-bottom:16px;margin-bottom:40px}
+.lane h2{font:800 22px/1 "Bricolage Grotesque";letter-spacing:-.02em;writing-mode:vertical-rl;transform:rotate(180deg);color:#5C5C63;flex:none}
+.step{flex:none;width:252px}
+.step .no{font:800 13px "Bricolage Grotesque";color:#1D3BFF;margin-bottom:6px;letter-spacing:.02em}
+.step .notes{font-size:13px;color:#3d3d42;margin-top:12px}
+.step .notes li{margin:0 0 5px 16px}
+.arrow{flex:none;align-self:center;font:800 28px "Bricolage Grotesque";color:#8A8A90;margin-top:-80px}
+/* phone */
+.phone{width:390px;height:844px;zoom:.646;border-radius:54px;overflow:hidden;position:relative;background:#F4F4F2;box-shadow:0 0 0 10px #111,0 20px 40px rgba(0,0,0,.18)}
+.status{height:54px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-weight:600;font-size:16px}
+.band{background:#1D3BFF;color:#fff;border-radius:0 0 30px 30px;padding-bottom:26px}
+.nav{height:44px;display:flex;align-items:center;padding:0 16px;gap:8px}
+.back{width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.back svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.2}
+.light .back{background:#EBEBE8}.light .back svg{stroke:#111}
+h3{font:800 34px/1.02 "Bricolage Grotesque";letter-spacing:-.03em;padding:8px 20px 0}
+.sub{padding:10px 20px 0;color:#D2D9FF;font-size:16px}
+.light .sub{color:#5C5C63}
+.body{padding:22px 20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.input{height:50px;border-radius:12px;background:#fff;border:1.5px solid #E2E2DE;display:flex;align-items:center;padding:0 14px;color:#111;font-size:16px;justify-content:space-between}
+.input.focus{border-color:#1D3BFF;box-shadow:0 0 0 3px #E6EAFF}
+.input.err{border-color:#C4261B}
+.input .ph{color:#8A8A90}
+.input .eye{color:#5C5C63;font-size:13px;font-weight:600}
+.help{font-size:13px;color:#5C5C63;margin-top:6px}
+.error{font-size:13px;color:#C4261B;margin-top:6px;display:flex;gap:6px}
+.rules{list-style:none;font-size:13px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.rules li{color:#5C5C63}.rules li.ok{color:#1B7F3A}
+.rules li:before{content:"○ ";font-weight:700}.rules li.ok:before{content:"✓ "}
+.btn{height:52px;border-radius:26px;display:grid;place-items:center;font-weight:600;font-size:17px;margin-bottom:12px}
+.primary{background:#1D3BFF;color:#fff}
+.white{background:#fff;color:#111}
+.apple{background:#111;color:#fff}
+.band .apple{background:#fff;color:#111}
+.ghost{color:#1D3BFF}
+.band .ghost{color:#fff}
+.disabled{background:#EBEBE8;color:#8A8A90}
+.foot{position:absolute;left:20px;right:20px;bottom:34px}
+.link{color:#1D3BFF;font-weight:600}
+.center{text-align:center}
+.muted{color:#5C5C63;font-size:14px}
+/* start */
+.start{background:#1D3BFF;color:#fff;height:100%}
+.collage{position:relative;height:430px;margin:0 16px}
+.tile{position:absolute;border-radius:22px;background:#0E22B8;overflow:hidden}
+.tile i{position:absolute;left:18%;right:18%;bottom:0;top:22%;border-radius:60px 60px 8px 8px}
+.seal{position:absolute;width:72px;height:72px;border-radius:50%;background:#FFD84D;color:#111;display:grid;place-items:center;text-align:center;font:800 12px/1.05 "Bricolage Grotesque";transform:rotate(-10deg)}
+.word{font:800 52px/.95 "Bricolage Grotesque";letter-spacing:-.04em;padding:6px 20px 0}
+.tag{padding:10px 20px 0;color:#D2D9FF;font-size:17px}
+/* avatar */
+.who{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:18px}
+.av{width:44px;height:44px;border-radius:22px;background:#c49470}
+.who b{display:block}
+/* code boxes */
+.code{display:flex;gap:8px;justify-content:center;margin:8px 0 6px}
+.box{width:46px;height:58px;border-radius:12px;background:#fff;border:1.5px solid #E2E2DE;display:grid;place-items:center;font:600 26px -apple-system;font-variant-numeric:tabular-nums}
+.box.cur{border-color:#1D3BFF;box-shadow:0 0 0 3px #E6EAFF}
+.box.cur:after{content:"";width:2px;height:28px;background:#1D3BFF}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{height:44px;border-radius:22px;padding:0 16px;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #E2E2DE;font-weight:600}
+.chip.on{background:#E6EAFF;border-color:#1D3BFF;color:#0A24D6}
+.chip.on:before{content:"✓";font-weight:800}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:14px}
+.dots span{width:8px;height:8px;border-radius:4px;background:#C9C9CE}
+.dots span.on{width:22px;background:#1D3BFF}
+.skip{position:absolute;right:20px;top:62px;font-weight:600;color:#fff}
+.light .skip{color:#1D3BFF}
+.bell{width:120px;height:120px;border-radius:60px;background:#E6EAFF;display:grid;place-items:center;margin:30px auto 24px;font-size:56px}
+.order{background:#fff;border-radius:16px;padding:14px;margin:0 0 10px;display:flex;gap:12px;align-items:center;font-size:14px}
+.order .sq{width:38px;height:38px;border-radius:9px;background:#1D3BFF}
+.sent{background:#fff;border-radius:22px;padding:22px;text-align:center}
+.sent .ic{font-size:40px;margin-bottom:8px}
+.match{font-size:13px;color:#1B7F3A;margin-top:6px}
+</style></head><body>
+
+<header>
+<h1>Sign-in and onboarding: the new flow</h1>
+<p>Step 5.1 of the redesign plan. Eight screens in the Carrier bag look: the cobalt band carries Start and the top of each auth screen; forms sit on the off-white ground with visible labels. Today's flow has eight screens and a two-step login; this one is one screen per job.</p>
+<p>Photos are placeholders (the Unsplash product photos are still downloading). Fonts: Bricolage Grotesque for titles, SF Pro for everything else.</p>
+</header>
+
+<div class="lane"><h2>New shopper</h2>
+
+<div class="step"><div class="no">1 · START</div>
+<div class="phone"><div class="start">
+<div class="status"><span>9:41</span><span>●●● 100%</span></div>
+<div class="collage">
+ <div class="tile" style="left:0;top:10px;width:200px;height:250px"><i style="background:#e9e3d6"></i></div>
+ <div class="tile" style="right:0;top:40px;width:140px;height:170px;background:#2a3fe0"><i style="background:#b9573a"></i></div>
+ <div class="tile" style="left:40px;top:276px;width:120px;height:140px;background:#2a3fe0"><i style="background:#3d4b3a"></i></div>
+ <div class="tile" style="right:0;top:226px;width:170px;height:190px"><i style="background:#d8d2c4"></i></div>
+ <div class="seal" style="left:160px;top:200px">NEW<br>IN</div>
+</div>
+<div class="word">FakeShoppe</div>
+<div class="tag">New in every week. Your bag, everywhere.</div>
+<div class="foot">
+ <div class="btn white">Create account</div>
+ <div class="btn white" style="background:#111;color:#fff"> Sign in with Apple</div>
+ <div class="btn ghost" style="height:40px">I have an account</div>
+</div></div></div>
+<ul class="notes"><li>Full-bleed cobalt with real product photos (from the Unsplash set) and the "New in" seal.</li><li>One primary action. Sign in with Apple sits beside it, if you want it (question 1).</li><li>The "by Abdallah Kamash" line moves to About (question 3).</li></ul>
+</div>
+<div class="arrow">→</div>
+
+<div class="step"><div class="no">2 · CREATE ACCOUNT</div>
+<div class="phone">
+<div class="band"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+<div class="nav"><div class="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+<h3>Create your account</h3><div class="sub">Takes a minute. Your bag follows you to any device.</div></div>
+<div class="body">
+<div class="field"><label>Name</label><div class="input">Ada Lovelace</div></div>
+<div class="field"><label>Email</label><div class="input err">ada@example<span></span></div><div class="error">⚠︎ Enter a full email, like name@example.com</div></div>
+<div class="field"><label>Password</label><div class="input focus">••••••••<span class="eye">Show</span></div>
+<ul class="rules"><li class="ok">8+ characters</li><li class="ok">Upper and lower case</li><li class="ok">A number</li><li>A symbol</li></ul></div>
+<div class="muted" style="margin:4px 0 18px">Photo: add one later in Account (optional).</div>
+<div class="btn primary">Create account</div>
+<div class="center muted">Already have one? <span class="link">Sign in</span></div>
+</div></div>
+<ul class="notes"><li>One screen: name, email, password. Errors appear under their field when you leave it, not on every keystroke.</li><li>iOS offers a strong password; the checklist ticks off live.</li><li>The photo moves out of sign-up into Account.</li><li>A server error keeps everything typed.</li></ul>
+</div>
+<div class="arrow">→</div>
+
+<div class="step"><div class="no">3 · VERIFY EMAIL</div>
+<div class="phone">
+<div class="band"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+<div class="nav"><div class="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+<h3>Check your email</h3><div class="sub">We sent a 6-digit code to ada@example.com</div></div>
+<div class="body">
+<div class="code"><div class="box">4</div><div class="box">8</div><div class="box cur"></div><div class="box"></div><div class="box"></div><div class="box"></div></div>
+<div class="center muted" style="margin-bottom:26px">The code fills in from Mail on its own.</div>
+<div class="btn white" style="border:1.5px solid #E2E2DE">Open Mail</div>
+<div class="center muted">Resend in 0:42 · <span class="link">Wrong email?</span></div>
+</div></div>
+<ul class="notes"><li>Six boxes backed by one hidden field, so the code autofills and submits by itself.</li><li>VoiceOver reads "Digit 3 of 6".</li><li>Resend shows a countdown as text, no spinner.</li></ul>
+</div>
+<div class="arrow">→</div>
+
+<div class="step"><div class="no">4 · ONBOARDING: WHAT YOU LIKE</div>
+<div class="phone light">
+<div class="status"><span>9:41</span><span>●●● 100%</span></div>
+<div class="skip">Skip</div>
+<h3 style="padding-top:44px">What are you shopping for?</h3><div class="sub">Pick a few. We'll put them first in "Picked for you".</div>
+<div class="body"><div class="chips">
+<div class="chip on">Shirts</div><div class="chip">Pants</div><div class="chip on">Hoodies</div><div class="chip on">Shoes</div><div class="chip">Bags</div><div class="chip">Watches</div><div class="chip">Hats</div><div class="chip">Accessories</div></div></div>
+<div class="foot"><div class="dots"><span class="on"></span><span></span></div><div class="btn primary">Continue</div></div>
+</div>
+<ul class="notes"><li>Choices are saved to your profile and steer "Picked for you".</li><li>Skippable at every step; skipping still finishes onboarding.</li><li>Shown once per account.</li></ul>
+</div>
+<div class="arrow">→</div>
+
+<div class="step"><div class="no">5 · ONBOARDING: ORDER UPDATES</div>
+<div class="phone light">
+<div class="status"><span>9:41</span><span>●●● 100%</span></div>
+<div class="skip">Skip</div>
+<div class="bell">🔔</div>
+<h3 class="center" style="padding:0 30px">Know when it's on its way</h3>
+<div class="sub center" style="padding:10px 34px 20px">We'll only tell you about your orders: packed, shipped, delivered. Never ads.</div>
+<div class="body" style="padding-top:0">
+<div class="order"><div class="sq"></div><div><b>FS-10482 shipped</b><br><span class="muted">Arrives Thursday</span></div></div>
+</div>
+<div class="foot"><div class="dots"><span></span><span class="on"></span></div><div class="btn primary">Turn on notifications</div><div class="btn ghost" style="height:40px">Not now</div></div>
+</div>
+<ul class="notes"><li>The reason comes first; the system prompt only appears after "Turn on".</li><li>"Not now" is a full answer: order updates still show in the app.</li><li>Then straight to the Shop.</li></ul>
+</div>
+<div class="arrow">→</div>
+<div class="step" style="width:120px;align-self:center;margin-top:-80px"><div class="no">SHOP</div><div class="muted">Signed in, empty Bag, "Picked for you" uses step 4.</div></div>
+</div>
+
+<div class="lane"><h2>Returning</h2>
+
+<div class="step"><div class="no">6 · SIGN IN</div>
+<div class="phone">
+<div class="band"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+<div class="nav"><div class="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+<h3>Welcome back, Ada</h3><div class="sub">Sign in to see your bag.</div></div>
+<div class="body">
+<div class="who"><div class="av"></div><div><b>Ada Lovelace</b><span class="muted">ada@example.com</span></div><span class="link" style="margin-left:auto;font-size:14px">Not you?</span></div>
+<div class="field"><label>Password</label><div class="input focus">•••••••••••<span class="eye">Show</span></div></div>
+<div style="text-align:right;margin:-4px 0 20px"><span class="link" style="font-size:14px">Forgot password?</span></div>
+<div class="btn primary">Sign in</div>
+<div class="btn apple"> Sign in with Apple</div>
+</div></div>
+<ul class="notes"><li>Email and password on one screen, so the Passwords app fills both: two taps to sign in.</li><li>With a profile on this device: their photo and name. "Not you?" clears it and shows an empty email field and neutral "Welcome back".</li><li>Wrong password: an error under the field, the password cleared, the email kept.</li></ul>
+</div>
+<div class="arrow">→</div>
+<div class="step" style="width:120px;align-self:center;margin-top:-80px"><div class="no">SHOP</div><div class="muted">Straight in. Bag and wishlist come from the server.</div></div>
+</div>
+
+<div class="lane"><h2>Forgot password</h2>
+
+<div class="step"><div class="no">7 · FORGOT PASSWORD (SENT)</div>
+<div class="phone">
+<div class="band"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+<div class="nav"><div class="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div></div>
+<h3>Reset your password</h3><div class="sub">We'll email you a link.</div></div>
+<div class="body">
+<div class="field"><label>Email</label><div class="input">ada@example.com</div></div>
+<div class="sent"><div class="ic">✉︎</div><b>Check your inbox</b><p class="muted" style="margin:6px 0 16px">If an account exists for that email, we've sent a reset link.</p><div class="btn white" style="border:1.5px solid #E2E2DE;margin-bottom:8px">Open Mail</div><div class="muted">Send again in 0:51</div></div>
+</div></div>
+<ul class="notes"><li>One screen: the button turns into this inline "sent" card. No paging, no SMS "coming soon".</li><li>Never says whether the email has an account.</li></ul>
+</div>
+<div class="arrow">→</div>
+
+<div class="step"><div class="no">8 · NEW PASSWORD</div>
+<div class="phone">
+<div class="band"><div class="status"><span>9:41</span><span>●●● 100%</span></div>
+<h3 style="padding-top:52px">Choose a new password</h3><div class="sub">For ada@example.com</div></div>
+<div class="body">
+<div class="field"><label>New password</label><div class="input">••••••••••<span class="eye">Show</span></div>
+<ul class="rules"><li class="ok">8+ characters</li><li class="ok">Upper and lower case</li><li class="ok">A number</li><li class="ok">A symbol</li></ul></div>
+<div class="field"><label>Confirm password</label><div class="input focus">••••••••••</div><div class="match">✓ Passwords match</div></div>
+<div class="btn primary" style="margin-top:10px">Save and continue</div>
+</div></div>
+<ul class="notes"><li>Opens from the email link.</li><li>After saving you stay signed in and land in the Shop (question 2).</li></ul>
+</div>
+<div class="arrow">→</div>
+<div class="step" style="width:120px;align-self:center;margin-top:-80px"><div class="no">SHOP</div><div class="muted">Signed in, one step.</div></div>
+</div>
+
+</body></html>
