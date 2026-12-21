@@ -36,3 +36,21 @@ supabase stop
 
 The tests in `tests/` run in a transaction that is rolled back, and raise on
 the first failed check.
+
+### Running the app against the local stack
+
+Create `Config/Local.local.xcconfig` (gitignored) with the local address and the
+publishable key that `supabase status` prints:
+
+```
+SUPABASE_URL = http:/$()/127.0.0.1:54321
+SUPABASE_PUBLISHABLE_KEY = sb_publishable_…
+```
+
+Debug builds then talk to the local stack; delete the file to go back to
+production. Plain `http://127.0.0.1` works in the simulator without an App
+Transport Security exception. Emails land in Mailpit at http://127.0.0.1:54324,
+which shows the 6-digit codes.
+
+Checked this way on 2026-12-21: sign-up, email code, Welcome and the shop all
+work, and finishing Welcome saves `firstTime = false` as a real boolean.
