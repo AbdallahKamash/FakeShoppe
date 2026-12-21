@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct WelcomeCardView: View {
+    @Environment(\.toast) private var toast
     let text: String
     let i: Int
     @Binding var isLoading: Bool
@@ -33,13 +34,13 @@ struct WelcomeCardView: View {
                             do {
                                 try await authManager.updateProfile(userId: authManager.currentProfile.id, name: nil, image: nil, verified: nil, firstTime: false)
                             } catch {
-                                ToastManager.shared.showToast(message: "There was a problem, try again.", type: .error)
+                                toast("There was a problem, try again.", type: .error)
                                 return
                             }
                             if let p = await authManager.fetchProfileByID(authManager.currentProfile.id), !p.firstTime {
                                 router.replaceWith(.homepage)
                             } else {
-                                ToastManager.shared.showToast(message: "There was a problem, try again.", type: .error)
+                                toast("There was a problem, try again.", type: .error)
                             }
                         }
                     }

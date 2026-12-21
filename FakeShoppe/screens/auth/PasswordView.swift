@@ -8,6 +8,7 @@ import SwiftUI
 import Combine
 
 struct PasswordView: View {
+    @Environment(\.toast) private var toast
     enum Field {
         case password
     }
@@ -27,7 +28,7 @@ struct PasswordView: View {
         errorText = errorText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !password.isEmpty else {
             errorText = "Password can't be empty."
-            ToastManager.shared.showToast(message: errorText, type: .error)
+            toast(errorText, type: .error)
             return
         }
         isLoading = true
@@ -36,20 +37,20 @@ struct PasswordView: View {
             defer { isLoading = false }
             do {
                 try await authManager.signIn(email: authManager.currentProfile.email, password: password)
-                ToastManager.shared.showToast(message: "Signed in successfully", type: .success)
+                toast("Signed in successfully", type: .success)
                 router.replaceWith(authManager.currentProfile.firstTime ? .welcome : .homepage)
             } catch AuthFailure.emailNotConfirmed {
                 do {
                     try await authManager.sendEmailVerification()
-                    ToastManager.shared.showToast(message: "Verification email sent. Please verify to continue.", type: .info)
+                    toast("Verification email sent. Please verify to continue.", type: .info)
                     router.backHomeThen(.verifyEmail)
                 } catch {
                     errorText = AuthFailure(error).localizedDescription
-                    ToastManager.shared.showToast(message: errorText, type: .error)
+                    toast(errorText, type: .error)
                 }
             } catch {
                 errorText = AuthFailure(error).localizedDescription
-                ToastManager.shared.showToast(message: errorText, type: .error)
+                toast(errorText, type: .error)
             }
         }
     }

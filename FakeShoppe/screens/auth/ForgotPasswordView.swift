@@ -14,6 +14,7 @@ enum RecoveryMethod {
 }
 
 struct ForgotPasswordView: View {
+    @Environment(\.toast) private var toast
     /// The account to send the recovery link to.
     let email: String
     @State private var selectedMethod: RecoveryMethod = .email
@@ -131,7 +132,7 @@ struct ForgotPasswordView: View {
                                             startResendTimer()
                                         } catch {
                                             isLoading = false
-                                            ToastManager.shared.showToast(message: error.localizedDescription, type: .error)
+                                            toast(error.localizedDescription, type: .error)
                                         }
                                     }
                                 }
@@ -153,7 +154,7 @@ struct ForgotPasswordView: View {
                                         startResendTimer()
                                     } catch {
                                         isLoading = false
-                                        ToastManager.shared.showToast(message: error.localizedDescription, type: .error)
+                                        toast(error.localizedDescription, type: .error)
                                     }
                                 }
                             }

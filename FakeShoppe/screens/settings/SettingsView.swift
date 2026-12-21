@@ -8,6 +8,7 @@ import os
 
 /// Account settings, shown as a sheet from the Profile tab.
 struct SettingsView: View {
+    @Environment(\.toast) private var toast
     @EnvironmentObject private var authManager: AuthManager
     @EnvironmentObject private var router: Router
     @Environment(ShopStore.self) private var shop
@@ -150,7 +151,7 @@ struct SettingsView: View {
             do {
                 try await authManager.deleteAccount()
                 leave()
-                ToastManager.shared.showToast(message: "Your account was deleted.", type: .success)
+                toast("Your account was deleted.", type: .success)
             } catch {
                 isWorking = false
                 Logger.auth.error("Deleting the account failed: \(String(describing: error), privacy: .public)")

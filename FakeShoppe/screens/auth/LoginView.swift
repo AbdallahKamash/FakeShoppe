@@ -42,6 +42,7 @@ private enum LoginField: Hashable {
 }
 
 struct LoginView: View {
+    @Environment(\.toast) private var toast
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
     @Environment(\.bgNamespace) private var bgNamespace
@@ -107,7 +108,7 @@ struct LoginView: View {
         dismissKeyboard()
         guard vm.validateEmail() else {
             focusedField = .email
-            ToastManager.shared.showToast(message: vm.errorText, type: .error)
+            toast(vm.errorText, type: .error)
             return
         }
         

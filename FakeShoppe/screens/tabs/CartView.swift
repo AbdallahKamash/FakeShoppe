@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct CartView: View {
+    @Environment(\.toast) private var toast
     @Environment(ShopStore.self) private var shop
     @EnvironmentObject private var router: Router
     @State private var confirmClear = false
@@ -89,7 +90,7 @@ struct CartView: View {
             }
             .accessibilityElement(children: .combine)
             Button("Checkout") {
-                ToastManager.shared.showComingSoon("Checkout")
+                toast.comingSoon("Checkout")
             }
             .buttonStyle(.primary)
         }

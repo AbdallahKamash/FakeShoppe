@@ -29,6 +29,7 @@ final class CreateAccountViewModel: ObservableObject {
 }
 
 struct CreateAccountView: View {
+    @Environment(\.toast) private var toast
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
     
@@ -110,9 +111,9 @@ struct CreateAccountView: View {
         private func submit() {
         Task {
             vm.resetErrors()
-            if vm.name.isEmpty { focusedField = .name; ToastManager.shared.showToast(message: "Name is required", type: .error); return }
-            if vm.email.isEmpty || !vm.emailError.isEmpty { focusedField = .email; ToastManager.shared.showToast(message: vm.email.isEmpty ? "Email is required" : vm.emailError, type: .error); return }
-            if vm.password.isEmpty || !vm.passwordError.isEmpty { focusedField = .password; ToastManager.shared.showToast(message: vm.password.isEmpty ? "Password is required" : vm.passwordError, type: .error); return }
+            if vm.name.isEmpty { focusedField = .name; toast("Name is required", type: .error); return }
+            if vm.email.isEmpty || !vm.emailError.isEmpty { focusedField = .email; toast(vm.email.isEmpty ? "Email is required" : vm.emailError, type: .error); return }
+            if vm.password.isEmpty || !vm.passwordError.isEmpty { focusedField = .password; toast(vm.password.isEmpty ? "Password is required" : vm.passwordError, type: .error); return }
             
             UIApplication.shared.closeKeyboard()
             vm.isLoading = true
@@ -134,11 +135,11 @@ struct CreateAccountView: View {
                     focusedField = .email
                 }
                 vm.isLoading = false
-                ToastManager.shared.showToast(message: vm.generalError, type: .error)
+                toast(vm.generalError, type: .error)
                 return
             }
             
-            ToastManager.shared.showToast(message: "Account created successfully", type: .success)
+            toast("Account created successfully", type: .success)
             if signedIn {
                 // "Confirm email" is off in Supabase, so there is nothing to verify.
                 router.replaceWith(.welcome)

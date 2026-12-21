@@ -38,7 +38,7 @@ struct FakeShoppeApp: App {
             let message = link == .signupConfirmation
                 ? "Couldn't finish signing in from this link. Enter the code from the email, or log in."
                 : "This link is invalid or has expired. Please request a new one."
-            ToastManager.shared.showToast(message: message, type: .error)
+            ToastManager.shared.show(message, type: .error)
             return
         }
 
@@ -54,7 +54,7 @@ struct FakeShoppeApp: App {
                 guard let user = authManager.currentUser() else { throw AuthError.sessionMissing }
                 try await authManager.finishEmailConfirmation(for: user)
             } catch {
-                ToastManager.shared.showToast(message: "Your email is confirmed, but we couldn't update your profile. Please try again.", type: .error)
+                ToastManager.shared.show("Your email is confirmed, but we couldn't update your profile. Please try again.", type: .error)
             }
             let destination: Route = authManager.currentProfile.firstTime ? .welcome : .homepage
             // Wait for the launch check on a cold launch, so it can't replace this with Homepage.

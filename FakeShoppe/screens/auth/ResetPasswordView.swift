@@ -9,6 +9,7 @@ import SwiftUI
 import Supabase
 
 struct ResetPasswordView: View {
+    @Environment(\.toast) private var toast
     enum Field {
         case newPassword
         case repeatPassword
@@ -120,20 +121,20 @@ struct ResetPasswordView: View {
                                     if let validationError = validatePasswords() {
                                         errorText = validationError
                                         isLoading = false
-                                        ToastManager.shared.showToast(message: errorText, type: .error)
+                                        toast(errorText, type: .error)
                                         return
                                     }
                                 
                                     do {
                                         try await authManager.resetPasswordFromRecoveryLink(newPassword: newPassword)
-                                        ToastManager.shared.showToast(message: "Password reset successfully", type: .success)
+                                        toast("Password reset successfully", type: .success)
                                         await authManager.signOut()
                                         authManager.clearProfile()
                                         router.replaceWith(.start)
                                         isLoading = false
                                     } catch {
                                         errorText = error.localizedDescription
-                                        ToastManager.shared.showToast(message: errorText, type: .error)
+                                        toast(errorText, type: .error)
                                         isLoading = false
                                     }
                                 }

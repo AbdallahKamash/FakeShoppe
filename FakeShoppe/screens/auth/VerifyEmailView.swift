@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct VerifyEmailView: View {
+    @Environment(\.toast) private var toast
     @EnvironmentObject var router: Router
     @EnvironmentObject var authManager: AuthManager
     
@@ -35,11 +36,11 @@ struct VerifyEmailView: View {
             defer { isLoading = false }
             do {
                 try await authManager.confirmEmail(code: code)
-                ToastManager.shared.showToast(message: "Email confirmed", type: .success)
+                toast("Email confirmed", type: .success)
                 router.replaceWith(authManager.currentProfile.firstTime ? .welcome : .homepage)
             } catch {
                 codeError = AuthFailure(error).localizedDescription
-                ToastManager.shared.showToast(message: codeError, type: .error)
+                toast(codeError, type: .error)
             }
         }
     }
@@ -157,11 +158,11 @@ struct VerifyEmailView: View {
                                         isLoading = false
                                         code = ""
                                         codeError = ""
-                                        ToastManager.shared.showToast(message: "New code sent. Use the latest email.", type: .info)
+                                        toast("New code sent. Use the latest email.", type: .info)
                                         startResendTimer()
                                     } catch {
                                         isLoading = false
-                                        ToastManager.shared.showToast(message: AuthFailure(error).localizedDescription, type: .error)
+                                        toast(AuthFailure(error).localizedDescription, type: .error)
                                     }
                                 }
                             }

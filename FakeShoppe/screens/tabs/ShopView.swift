@@ -191,6 +191,7 @@ private struct AutoAdvanceKey: Equatable {
 }
 
 struct SearchField: View {
+    @Environment(\.toast) private var toast
     @EnvironmentObject private var router: Router
     @State private var query = ""
 
@@ -209,7 +210,7 @@ struct SearchField: View {
                 }
             
             Button {
-                ToastManager.shared.showComingSoon("Search by photo")
+                toast.comingSoon("Search by photo")
             } label: {
                 Image(systemName: "camera")
                     .frame(minWidth: 44, minHeight: 44)

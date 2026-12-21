@@ -8,6 +8,7 @@ import SwiftUI
 /// A product page: picture, details, wishlist toggle and Add to Cart.
 /// Pushed on the app's NavigationStack, so it has the system back button and edge swipe.
 struct ProductDetailView: View {
+    @Environment(\.toast) private var toast
     let item: Item
 
     @Environment(ShopStore.self) private var shop
@@ -62,7 +63,7 @@ struct ProductDetailView: View {
                 Button(canAddMore ? "Add to Cart" : "Maximum in Cart") {
                     shop.addToCart(item.id)
                     addCount += 1
-                    ToastManager.shared.showToast(message: "Added \(item.name) to your cart.", type: .success)
+                    toast("Added \(item.name) to your cart.", type: .success)
                 }
                 .buttonStyle(.primary)
                 .disabled(!canAddMore)

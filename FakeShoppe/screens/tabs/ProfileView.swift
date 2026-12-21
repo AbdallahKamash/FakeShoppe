@@ -48,6 +48,7 @@ struct CapsuleText: View {
 }
 
 struct CircleButton: View {
+    @Environment(\.toast) private var toast
     let icon: String
     /// Spoken by VoiceOver, and used in the "coming soon" message.
     let label: String
@@ -55,7 +56,7 @@ struct CircleButton: View {
 
     var body: some View {
         Button {
-            if let action { action() } else { ToastManager.shared.showComingSoon(label) }
+            if let action { action() } else { toast.comingSoon(label) }
         } label: {
             Circle().frame(width: 35, height: 35).foregroundStyle(Color.surfaceSunken).overlay {
                 Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.brand)
@@ -71,6 +72,7 @@ struct CircleButton: View {
 
 /// A CapsuleText that acts as a button (shows "coming soon" until its screen exists).
 struct CapsuleButton: View {
+    @Environment(\.toast) private var toast
     let title: String
     var fill: Bool = false
     var notif: Bool = false
@@ -78,7 +80,7 @@ struct CapsuleButton: View {
 
     var body: some View {
         Button {
-            if let action { action() } else { ToastManager.shared.showComingSoon(title) }
+            if let action { action() } else { toast.comingSoon(title) }
         } label: {
             CapsuleText(title: title, fill: fill, notif: notif)
                 .frame(minHeight: 44)
@@ -149,10 +151,11 @@ struct PFP: View {
 }
 
 struct AnnouncementBanner: View {
+    @Environment(\.toast) private var toast
     //--------------TODO: ADD TITLE AND SUB AS VARS
     var body: some View {
         Button {
-            ToastManager.shared.showComingSoon("Announcements")
+            toast.comingSoon("Announcements")
         } label: {
             content
         }
@@ -187,6 +190,7 @@ struct SideTitle: View {
 }
 
 struct SideButton: View {
+    @Environment(\.toast) private var toast
     let title: String
     let size: CGFloat
     /// What the button opens, e.g. "All categories"; used for VoiceOver and the "coming soon" message.
@@ -195,7 +199,7 @@ struct SideButton: View {
     
     var body: some View {
         Button {
-            if let action { action() } else { ToastManager.shared.showComingSoon(destination.isEmpty ? title : destination) }
+            if let action { action() } else { toast.comingSoon(destination.isEmpty ? title : destination) }
         } label: {
             HStack {
                 Text(title)
