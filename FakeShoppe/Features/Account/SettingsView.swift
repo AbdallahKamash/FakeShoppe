@@ -74,8 +74,12 @@ struct SettingsView: View {
                     Text("Your cart, saved items and history are kept on this device.")
                 }
 
-                Section("About") {
+                Section {
                     LabeledContent("Version", value: appVersion)
+                } header: {
+                    Text("About")
+                } footer: {
+                    Text("FakeShoppe is a demo shopping app by Abdallah Kamash. Nothing is really sold or shipped.")
                 }
 
                 Section {
