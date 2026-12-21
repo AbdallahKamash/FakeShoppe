@@ -6,7 +6,7 @@ large one (Pro Max), in light and dark mode.
 
 ## Before testing
 
-- Run `docs/delete-account.sql` in the Supabase SQL editor, or Delete Account
+- Run `supabase/migrations/20261220225906_create_delete_user_function.sql` (already applied) in the Supabase SQL editor, or Delete Account
   will show an error and delete nothing.
 
 ## Checklist

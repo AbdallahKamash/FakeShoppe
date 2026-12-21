@@ -1,7 +1,7 @@
 -- Account deletion for FakeShoppe (Settings > Delete Account).
 --
--- The app calls `supabase.rpc("delete_user")`. Run this once in the Supabase
--- SQL editor. The function runs with the owner's rights (security definer) but
+-- The app calls `supabase.rpc("delete_user")`. Already applied to production
+-- (migration 20261220225906, the version this file is named after). The function runs with the owner's rights (security definer) but
 -- only ever deletes the caller's own row, identified by auth.uid().
 --
 -- If public.profiles.id references auth.users(id) with ON DELETE CASCADE, the

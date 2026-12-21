@@ -107,7 +107,7 @@ final class SupabaseAuthService: AuthService {
         }
     }
 
-    /// Needs the `delete_user` database function from `docs/delete-account.sql`;
+    /// Needs the `delete_user` database function from `supabase/migrations/20261220225906_create_delete_user_function.sql`;
     /// until it exists the call throws and nothing is deleted.
     func deleteAccount() async throws {
         try await client.rpc("delete_user").execute()
