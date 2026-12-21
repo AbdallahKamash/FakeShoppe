@@ -14,6 +14,7 @@ struct SettingsView: View {
     @State private var confirmClearHistory = false
     @State private var isDeleting = false
     @State private var export: ViewState<URL> = .idle
+    @AppStorage(EventLog.isOnKey) private var sharesUsage = true
 
     var body: some View {
         Form {
@@ -31,6 +32,12 @@ struct SettingsView: View {
                     Text("On this device")
                 } footer: {
                     Text("What you viewed and searched for never leaves this device.")
+                }
+
+                Section {
+                    Toggle("Share Anonymous Counts", isOn: $sharesUsage)
+                } footer: {
+                    Text("Counts how many visits reach a product, the bag, checkout and an order. Never who, or which product.")
                 }
 
                 Section {

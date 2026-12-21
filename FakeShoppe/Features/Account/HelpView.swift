@@ -8,6 +8,7 @@ import SwiftUI
 struct HelpView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.toast) private var toast
+    @State private var report: URL?
 
     private static let questions: [(String, String)] = [
         ("Is this a real shop?", "No. FakeShoppe is a demo: nothing is sold, charged or shipped."),
@@ -34,6 +35,9 @@ struct HelpView: View {
                 }
                 Section {
                     Button("Contact Us", systemImage: "envelope", action: contact)
+                    if let report {
+                        ShareLink("Send the Last Problem Report", item: report)
+                    }
                 }
                 Section {
                     NavigationLink("Privacy Policy", value: TabRoute.legal(.privacy))
@@ -52,6 +56,7 @@ struct HelpView: View {
         .scrollContentBackground(.hidden)
         .background(Color.ground)
         .navigationTitle("Help & About")
+        .onAppear { report = DiagnosticsInbox.shared.reports.first }
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -73,11 +78,12 @@ nonisolated enum LegalText: String, Hashable, Codable, Sendable {
     var sections: [(String, String)] {
         switch self {
         case .privacy: [
-            ("What we keep", "Your name, email and photo; your addresses; your bag and wishlist; your orders and reviews; and what you want to be notified about. It is stored with Supabase, which runs the shop's database."),
-            ("What stays on your device", "The products you viewed, what you searched for, and the appearance you chose."),
+            ("What we keep", "Your name, email and photo; your addresses; your bag and wishlist; your orders and reviews; and what you want to be notified about. If you allow notifications, also your phone's address for them, until you sign out. It is stored with Supabase, which runs the shop's database."),
+            ("What stays on your device", "The products you viewed, what you searched for, the appearance you chose, and reports of crashes, unless you send one."),
+            ("Anonymous counts", "We count how many visits reach a product, the bag, checkout and an order. No name, device or product is attached. You can turn this off in Privacy & Data."),
             ("What we never ask for", "Real payment details. Checkout only accepts test card numbers and doesn't save or send them."),
             ("Who else is involved", "Product photos load from Unsplash, and address suggestions come from Apple Maps. Both see that a request was made, not who you are. There are no ads and no tracking."),
-            ("Your choices", "In Account, then Privacy & Data, you can download everything we keep or delete your account. Orders and reviews then stay without your name or address."),
+            ("Your choices", "In Account, then Privacy & Data, you can download your data or delete your account. Orders and reviews then stay without your name or address."),
         ]
         case .terms: [
             ("A demo", "FakeShoppe is a portfolio project. Products, prices, reviews in the starting catalog and orders are made up. Nothing is sold, charged or delivered."),

@@ -295,6 +295,14 @@
         "recovery": {
           "subject": "Reset your FakeShoppe password",
           "content_path": "./supabase/templates/recovery.html"
+        },
+        "email_change": {
+          "subject": "Confirm your new FakeShoppe email",
+          "content_path": "./supabase/templates/email_change.html"
+        },
+        "magic_link": {
+          "subject": "Your FakeShoppe sign-in code",
+          "content_path": "./supabase/templates/magic_link.html"
         }
       },
 
@@ -455,6 +463,11 @@
       // Allow dynamic client registration
       "allow_dynamic_registration": false
     }
+  },
+
+  "functions": {
+    // Called by a scheduled job with its own secret, not by users.
+    "send-order-messages": { "verify_jwt": false }
   },
 
   "edge_runtime": {

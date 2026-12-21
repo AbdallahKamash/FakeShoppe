@@ -95,7 +95,7 @@ The only fake part is payment, and it says so plainly.
 - **Catalog:** `FakeShoppe/FakeData.swift`, 95 items with names, prices and categories. The `imageUrl` values point at `example.com` and don't resolve.
 - **Product photos:** none yet. They will come from **licensed stock** under a commercial-use license (for example Unsplash), credited in About (confirmed 2026-12-21; sourcing list in `docs/redesign/imagery.md`).
 - **"Before" screenshots:** every screen, in `docs/redesign/before/`.
-- **Email template:** `docs/email-templates/confirm-signup.html`.
+- **Email template:** `supabase/templates/`, written by `scripts/generate_auth_emails.py`.
 - **What doesn't exist yet:** no reviews, testimonials, press, sales figures or real customers. Never fabricate them. Demo reviews (plan step 8.10) must be clearly labelled as demo content.
 
 ## Product Principles

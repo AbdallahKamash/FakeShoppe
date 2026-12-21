@@ -1089,69 +1089,85 @@ Record each step's state, its failure states and its exits.
 - Set Supabase Auth's custom SMTP to Resend, with a verified sending domain.
 - Restyle `docs/email-templates/confirm-signup.html` and add templates for recovery, email change and magic code. Each template shows the 6-digit code prominently and the button link.
 - *Skill:* Resend MCP (`create-domain`, `verify-domain`), `accessible-document-design` · *Done when:* the test emails render in Apple Mail, Gmail and dark mode.
+- ⏳ **Built, needs you.** One layout for four emails (confirm, recover, change email, sign-in code) in the new brand, looked at in light and dark in WebKit. Resend needs a domain you own; not seen in Apple Mail or Gmail.
 
 11.2 **Order emails.**
 - A `send-order-email` Edge Function, called by `place_order`, sends the confirmation and shipping updates via Resend's API. The key lives only in Edge Function secrets, never in the app.
 - *Skill:* `secrets-management` · *Done when:* placing an order sends one email with the right totals.
+- ⏳ **Built, needs you.** Choice: `place_order` doesn't call the function. A status change queues a message and `send-order-messages` sends it, so an order never fails because mail does. Tested locally with a stand-in mail server: one receipt with the right total, also after a failure. Not deployed.
 
 11.3 **Push notifications.** 🔑
 - APNs key, `UNUserNotificationCenter` and device tokens saved to a `device_tokens` table. An Edge Function sends the order status changes from 4.13.
 - Ask for permission in onboarding (5.13), never at launch.
 - *Done when:* a status change produces a notification that deep-links to the order.
+- ⏳ **Built, needs you.** Device tokens, sending through Apple's push service (tested with a stand-in), and tapping a notification opens its order. iOS only gives a token with the push capability, which needs a paid membership, so nothing has arrived on a phone yet.
 
 11.4 **Live Activity for delivery.**
 - An ActivityKit `OrderActivityAttributes` (status, ETA, step x of 5), with Dynamic Island compact and expanded layouts.
 - Started from order confirmation (9.12) and updated via push-to-update tokens (11.3) or locally in the demo.
 - *Files:* new Widget Extension target · *Skill:* `swiftui-expert-skill` · *Done when:* the activity shows progress on the Lock Screen and Dynamic Island and ends at "Delivered".
+- ✅ **Done**, seen on the Lock Screen of the simulator. Limit: it moves on only while the app runs until push exists (11.3); after 20 minutes it says to open the app. Not seen: the Dynamic Island (iPhone 17e has none).
 
 11.5 **Home Screen and Lock Screen widgets.**
 - "Flash sale ends in…" (`Text(timerInterval:)`, no timeline spam), "Track my order" and "Picked for you" (small, medium and accessory sizes).
 - Data is shared through an App Group container.
 - *Done when:* the widgets update from the app and tap through to the right screen.
+- ✅ **Done.** Flash Sale, My Order, Picked for You and Wishlist, fed through an App Group. The app leaves small photos there, so widgets never use the network.
 
 11.6 **App Intents and Shortcuts.**
 - `OpenProductIntent`, `SearchProductsIntent`, `TrackOrderIntent` and `ViewBagIntent`, as an `AppShortcutsProvider` with natural phrases ("Track my FakeShoppe order").
 - *Done when:* Siri and Spotlight can run each intent, and the shortcuts show in the Shortcuts app.
+- ✅ **Done**, plus Scan a Product Code. Track My Order answers without opening the app. Not tried by voice.
 
 11.7 **Spotlight indexing.**
 - `CSSearchableItem` for each product (name, category, price and thumbnail) and each order, updated when the catalog syncs. `onContinueUserActivity` opens it.
 - *Done when:* searching "Denim Shirt" in Spotlight opens the product.
+- ✅ **Done.** Signing out removes the orders.
 
 11.8 **Handoff and user activities.**
 - `NSUserActivity` on product and order screens (for Handoff and Siri suggestions), plus `webpageURL` for universal links.
 - *Done when:* a product opened on the phone appears in the iPad dock.
+- ⏳ **Built.** Products and orders hand over with a FakeShoppe link; a web address joins once there is a domain (6.5). Needs two devices to try.
 
 11.9 **Interactive widget toggle.**
 - On a wishlist widget, the heart toggles via `AppIntent` without opening the app.
 - *Done when:* toggling updates the app's wishlist after sync.
+- ✅ **Done.** The tap waits in the App Group; the app applies it when next opened and sends it to the account.
 
 11.10 **Control Center / Lock Screen control** (iOS 18+ ControlWidget): "Open Bag" or "Scan barcode" (8.12).
 - *Done when:* the control appears in the Control Center gallery.
+- ✅ **Done**: both, Open Bag and Scan Code.
 
 11.11 **Analytics (privacy-first).**
 - A tiny `AnalyticsService` protocol, with a no-op default and a self-hosted `events` table (or nothing). It records funnel steps: view product → add → checkout → order.
 - No third-party SDK without your OK. 🔑
 - *Skill:* `web-analytics-implementation` (adapted), `privacy-by-design` · *Done when:* the funnel is queryable in Supabase and the privacy label is updated.
+- ✅ **Done**, stored in our own database (`shop_events`, local only for now). No user, device or product; once per step and visit; can be turned off in Privacy & Data. Query: `select * from shop_funnel`.
 
 11.12 **Crash and error reporting.**
 - MetricKit (`MXMetricManager`) to collect diagnostics and hang reports, plus Supabase Edge Function logs.
 - *Done when:* a forced test crash shows up in the next MetricKit payload.
+- ⏳ **Built.** MetricKit reports stay on the phone (the newest five) until the user sends one from Help & About. iOS only delivers real ones on a device.
 
 11.13 **Privacy manifest.**
 - `PrivacyInfo.xcprivacy` for the app and the extensions: the UserDefaults reason codes, collected data (email, name, photo, purchase history) and no tracking.
 - *Skill:* `ios-app-review-prep` · *Done when:* Xcode's privacy report has no missing reasons.
+- ✅ **Done** for the app and the widgets. Xcode's privacy report needs an archive: with 12.15.
 
 11.14 **Background refresh.**
 - `BGAppRefreshTask` refreshes the catalog cache and the order statuses for widgets.
 - *Done when:* the widgets are current after a night offline.
+- ✅ **Done**: orders, sale and widgets, about every four hours when iOS allows. The simulator never runs it.
 
 11.15 **Integration tests.**
 - Deep link and intent routing tests, widget timeline provider tests (with an injected clock), and Live Activity state mapping tests.
 - *Done when:* green.
+- ✅ **Done**: `IntegrationTests` (17 tests), `messages_and_events_test.sql` and `test_order_messages.py`. Found on the way: `test-database.sh` reported success when a test failed; fixed.
 
 11.16 **Phase gate.**
 - Every integration is demoed on a physical device. 🔑 Live Activities and push need one.
 - README has a "Try it" section for each.
+- ⏳ README has the "Try it" table. The demo on a real iPhone is yours.
 
 ---
 

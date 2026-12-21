@@ -8,6 +8,7 @@ import Foundation
 final class InMemoryAccountService: AccountService {
     private(set) var preferences = NotificationPreferences()
     var reviews: [OwnReview] = []
+    private(set) var devices: Set<String> = []
     /// Thrown by the next call when set, then cleared.
     var nextError: Error?
 
@@ -31,5 +32,15 @@ final class InMemoryAccountService: AccountService {
     func ownReviews() async throws -> [OwnReview] {
         try failIfNeeded()
         return reviews
+    }
+
+    func registerDevice(token: String, isSandbox: Bool) async throws {
+        try failIfNeeded()
+        devices.insert(token)
+    }
+
+    func unregisterDevice(token: String) async throws {
+        try failIfNeeded()
+        devices.remove(token)
     }
 }

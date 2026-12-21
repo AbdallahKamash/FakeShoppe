@@ -10,6 +10,7 @@ struct SystemIntegrations: ViewModifier {
     @Environment(ShopStore.self) private var shop
     @Environment(OrderStore.self) private var orders
     @Environment(FlashSaleStore.self) private var flashSale
+    @Environment(ShopServices.self) private var services
     let account: AccountStores
     @Environment(\.scenePhase) private var scenePhase
 
@@ -19,6 +20,11 @@ struct SystemIntegrations: ViewModifier {
     private struct OrdersKey: Equatable {
         let isReady: Bool
         let orders: [Order]
+    }
+
+    private struct PushKey: Equatable {
+        let userID: String?
+        let isActive: Bool
     }
 
     private struct SnapshotKey: Equatable {
@@ -46,6 +52,10 @@ struct SystemIntegrations: ViewModifier {
             }
             .onChange(of: scenePhase == .active && isReady, initial: true) { _, isActive in
                 if isActive { WidgetSync.takeHearts(into: shop) }
+            }
+            .task(id: PushKey(userID: account.session.currentUser?.id, isActive: scenePhase == .active)) {
+                guard scenePhase == .active, account.session.currentUser != nil else { return }
+                await PushRegistration.shared.start(with: services.account)
             }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .background { BackgroundRefresh.schedule() }

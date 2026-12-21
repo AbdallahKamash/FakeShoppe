@@ -125,8 +125,12 @@ final class AuthCoordinator {
         return profiles.profile
     }
 
+    /// Runs before the session ends, for what the server only accepts from a signed-in user.
+    @ObservationIgnored var willSignOut: () async -> Void = {}
+
     /// Ends the session and forgets the profile on this device.
     func signOut() async {
+        await willSignOut()
         await session.signOut()
         profiles.clear()
     }

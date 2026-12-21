@@ -73,4 +73,18 @@ final class SupabaseAccountService: AccountService {
     func ownReviews() async throws -> [OwnReview] {
         try await whenDeployed { try await client.rpc("my_reviews").execute().value } otherwise: { [] }
     }
+
+    private nonisolated struct Device: Encodable, Sendable {
+        let deviceToken: String
+        var sandbox: Bool?
+        enum CodingKeys: String, CodingKey { case deviceToken = "device_token", sandbox }
+    }
+
+    func registerDevice(token: String, isSandbox: Bool) async throws {
+        try await whenDeployed { _ = try await client.rpc("register_device", params: Device(deviceToken: token, sandbox: isSandbox)).execute() } otherwise: {}
+    }
+
+    func unregisterDevice(token: String) async throws {
+        try await whenDeployed { _ = try await client.rpc("unregister_device", params: Device(deviceToken: token)).execute() } otherwise: {}
+    }
 }

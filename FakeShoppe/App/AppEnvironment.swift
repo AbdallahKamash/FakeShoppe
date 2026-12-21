@@ -23,6 +23,7 @@ struct AppEnvironment {
     let orders: any OrderService
     let addresses: any AddressService
     let account: any AccountService
+    let events: any EventService
     /// Where the stores keep their files.
     let storageDirectory: URL
     /// Where older versions kept app data, moved into files once; nil skips the move.
@@ -39,6 +40,7 @@ struct AppEnvironment {
                               orders: SupabaseOrderService(client: client),
                               addresses: SupabaseAddressService(client: client),
                               account: SupabaseAccountService(client: client),
+                              events: SupabaseEventService(client: client),
                               storageDirectory: CodableFile<Profile>.defaultDirectory,
                               legacyDefaults: .standard)
     }
@@ -52,13 +54,15 @@ struct AppEnvironment {
                          catalog: BundledCatalogService = BundledCatalogService(),
                          orders: InMemoryOrderService? = nil,
                          addresses: InMemoryAddressService = InMemoryAddressService(),
-                         account: InMemoryAccountService = InMemoryAccountService()) -> AppEnvironment {
+                         account: InMemoryAccountService = InMemoryAccountService(),
+                         events: InMemoryEventService = InMemoryEventService()) -> AppEnvironment {
         auth.onUserSaved = { [weak profiles] user in profiles?.mirror(user) }
         return AppEnvironment(auth: auth, profiles: profiles, avatars: avatars, bag: bag, promotions: promotions,
                        catalog: catalog,
                        orders: orders ?? InMemoryOrderService(bag: bag, catalog: catalog) { [weak auth] in auth?.sessionUser?.id },
                        addresses: addresses,
                        account: account,
+                       events: events,
                        storageDirectory: URL.temporaryDirectory.appending(path: "FakeShoppe-\(UUID().uuidString)"),
                        legacyDefaults: nil)
     }
@@ -104,6 +108,9 @@ struct AppEnvironment {
     }
 
     func makeShopStore() -> ShopStore {
-        ShopStore(catalog: .demo, bagService: bag, directory: storageDirectory, legacyDefaults: legacyDefaults)
+        let shop = ShopStore(catalog: .demo, bagService: bag, directory: storageDirectory, legacyDefaults: legacyDefaults)
+        let log = EventLog(service: events)
+        shop.onEvent = { log.record($0) }
+        return shop
     }
 }

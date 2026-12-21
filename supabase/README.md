@@ -31,6 +31,12 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 | `20261221130000_renew_flash_sale.sql` | A `pg_cron` job restarts the demo flash sale for 24 hours whenever it ends | Yes |
 | `20261221140000_catalog_images_bucket.sql` | Public `catalog` bucket for product photos; only the service role uploads | Yes |
 | `20261221150000_onboarding_preferences.sql` | `favorite_categories` (real categories only, at most 20) and `notifications_opt_in` on profiles, updatable by their owner | Yes |
+| `20261222090000_announcements_and_search.sql` | Shop announcements; `search_products` | **No, local only** |
+| `20261222100000_product_reviews.sql` | Reviews, `submit_review()` | **No, local only** |
+| `20261222110000_checkout.sql` | Addresses, order history, delivery options, `place_order` with a total check and a repeat-safe key | **No, local only** |
+| `20261222120000_account.sql` | Notification preferences, `my_reviews()` | **No, local only** |
+| `20261222130000_order_messages.sql` | `device_tokens` and the `order_messages` queue behind order emails and pushes | **No, local only** |
+| `20261222140000_shop_events.sql` | Anonymous visit counts and the `shop_funnel` view | **No, local only** |
 
 ## Seed
 
@@ -43,7 +49,7 @@ downloaded); the app shows category symbols until they are.
 
 ## Production
 
-All migrations were applied to production (`bpsowhqurvvshfifqmat`) on
+All migrations up to `20261221150000` were applied to production (`bpsowhqurvvshfifqmat`) on
 2026-12-21 with the owner's go-ahead, and its migration history uses the same
 versions as the files here. The catalog in `seed.sql` was loaded there once by
 hand (seeds don't run on hosted projects); after editing `catalog.json`, load the
@@ -69,6 +75,35 @@ Two more, also accepted:
   stays on the free plan (owner's decision, 2026-12-21). Passwords still need 8+
   characters with upper and lower case, a digit and a symbol, and email
   confirmation is on.
+
+The same goes for `submit_review()`, `my_reviews()`, `register_device()` and `unregister_device()`:
+each acts only on `auth.uid()`. The functions that hand out and finish order messages are for the
+service role alone.
+
+## Emails and notifications
+
+**Sign-in emails.** `scripts/generate_auth_emails.py` writes `templates/`. In production, paste each
+into Authentication > Emails with its subject from `config.jsonc`. To send from your own address, set
+up Resend's SMTP under Authentication > Emails > SMTP Settings (needs a domain you own).
+
+**Order emails and pushes.** Every status change queues messages in `order_messages`; the
+`send-order-messages` function sends them. An order never waits for a mail service, and a message is
+sent once however often it is retried. To switch it on in production:
+
+1. Apply the migrations, then `supabase functions deploy send-order-messages`.
+2. Set its secrets under Edge Functions > Secrets, never in the app or the repo: `SEND_SECRET` (any
+   long random text), `RESEND_API_KEY` and `EMAIL_FROM` for email, and `APNS_KEY`, `APNS_KEY_ID`,
+   `APNS_TEAM_ID` and `APNS_TOPIC` (`com.kamash.FakeShoppe`) for pushes. A channel without its
+   secrets is skipped.
+3. Under Integrations > Cron, add a job that calls the function every minute with the header
+   `x-send-secret`.
+4. For pushes, add the Push Notifications capability to the app target in Xcode (needs a paid Apple
+   Developer membership).
+
+`python3 scripts/test_order_messages.py` tests all of it locally with stand-in mail and push servers.
+It replaces the local function server; `supabase stop && supabase start` brings that back.
+
+**Visits.** In the SQL editor: `select * from shop_funnel;`
 
 ## Local stack
 

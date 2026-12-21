@@ -32,3 +32,6 @@ DerivedData/
 
 # Python
 __pycache__/
+
+# Edge Function secrets
+supabase/functions/.env

@@ -8,6 +8,7 @@ import SwiftUI
 /// Delivery → Payment → Review, then the confirmation. A sheet over the Bag with its own
 /// history, so closing it always leads back to the bag with everything in it.
 struct CheckoutView: View {
+    @Environment(ShopStore.self) private var shop
     @Environment(ShopServices.self) private var services
     @Environment(\.dismiss) private var dismiss
     @State private var model: CheckoutModel
@@ -37,7 +38,10 @@ struct CheckoutView: View {
         .animation(Motion.standard, value: model.placedOrder?.id)
         // Swiping down mustn't leave it unclear whether an order was placed.
         .interactiveDismissDisabled(model.isPlacing)
-        .task { await model.loadAddresses(from: services.addresses) }
+        .task {
+            shop.onEvent(.startCheckout)
+            await model.loadAddresses(from: services.addresses)
+        }
     }
 
     private func step(_ step: CheckoutModel.Step) -> some View {

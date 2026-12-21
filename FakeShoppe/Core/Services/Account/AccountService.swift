@@ -31,4 +31,7 @@ protocol AccountService: AnyObject {
     func notificationPreferences() async throws -> NotificationPreferences
     func save(_ preferences: NotificationPreferences) async throws
     func ownReviews() async throws -> [OwnReview]
+    /// Order notifications go to this phone from now on, and no longer to who used it before.
+    func registerDevice(token: String, isSandbox: Bool) async throws
+    func unregisterDevice(token: String) async throws
 }

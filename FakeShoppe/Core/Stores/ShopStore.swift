@@ -31,6 +31,9 @@ final class ShopStore {
     /// The code the shopper entered, for this visit.
     var promo: PromoCode?
 
+    /// Told how far this visit got (see `EventLog`).
+    @ObservationIgnored var onEvent: (ShopEvent) -> Void = { _ in }
+
     /// Sent with every try to order this bag, so a retry after a lost answer (even from a
     /// reopened checkout) returns the first order instead of placing a second one.
     @ObservationIgnored private(set) var checkoutKey = UUID()
@@ -113,6 +116,7 @@ final class ShopStore {
         } else if catalog.contains(itemID) {
             cart.insert(CartLine(itemID: itemID, variant: variant, quantity: 1), at: 0)
         }
+        onEvent(.addToBag)
         pushQuantity(of: itemID, variant: variant)
     }
 
@@ -159,6 +163,7 @@ final class ShopStore {
     /// The order took the bag on the server; empties the device's copy without sending anything,
     /// then shows whatever the server's bag still holds.
     func bagWasOrdered() async {
+        onEvent(.placeOrder)
         promo = nil
         checkoutKey = UUID()
         cart = []
@@ -204,6 +209,7 @@ final class ShopStore {
 
     func markViewed(_ itemID: String) {
         guard catalog.contains(itemID) else { return }
+        onEvent(.viewProduct)
         var ids = recentlyViewed.filter { $0 != itemID }
         ids.insert(itemID, at: 0)
         recentlyViewed = Array(ids.prefix(Self.maxRecentlyViewed))

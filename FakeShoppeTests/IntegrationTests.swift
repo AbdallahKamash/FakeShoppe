@@ -129,4 +129,79 @@ struct IntegrationTests {
         #expect(TrackOrderIntent.answer(for: nil) == "You have no order on its way.")
         #expect(TrackOrderIntent.answer(for: WidgetSnapshot.sample.delivery) == "Order FS-10482: Shipped. Arrives tomorrow.")
     }
+
+    @Test("Each step counts once per visit, and not at all once turned off")
+    func events() async throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let service = InMemoryEventService()
+        let log = EventLog(service: service, defaults: defaults)
+        await log.record(.viewProduct)?.value
+        await log.record(.viewProduct)?.value
+        await log.record(.addToBag)?.value
+        #expect(service.events.map(\.event) == [.viewProduct, .addToBag])
+        #expect(Set(service.events.map(\.visit)).count == 1)
+        defaults.set(false, forKey: EventLog.isOnKey)
+        #expect(log.record(.placeOrder) == nil)
+    }
+
+    @Test("The shop reports the whole way from a product to an order")
+    func funnel() async {
+        let shop = makeShop()
+        var events: [ShopEvent] = []
+        shop.onEvent = { events.append($0) }
+        shop.markViewed("item4")
+        shop.addToCart("item4")
+        shop.onEvent(.startCheckout)
+        await shop.bagWasOrdered()
+        #expect(events == ShopEvent.allCases)
+    }
+
+    @Test("Signing out takes this phone off the account first")
+    func push() async {
+        let service = InMemoryAccountService()
+        let push = PushRegistration()
+        await push.start(with: service)
+        await push.received(Data([0xAB, 0x01]))
+        #expect(service.devices == ["ab01"])
+        await push.stop()
+        #expect(service.devices.isEmpty)
+        await push.received(Data([0xAB, 0x01]))
+        #expect(service.devices.isEmpty, "an address arriving after sign-out is not sent")
+    }
+
+    @Test("Signing out runs what needs the session before ending it")
+    func signOutOrder() async {
+        let stores = AppEnvironment.inMemory(auth: InMemoryAuthService(sessionUser: DebugLaunch.demoUser)).makeAccountStores()
+        var wasSignedIn = false
+        stores.coordinator.willSignOut = { wasSignedIn = stores.session.currentUser != nil }
+        await stores.session.refresh()
+        await stores.coordinator.signOut()
+        #expect(wasSignedIn && stores.session.currentUser == nil)
+    }
+
+    @Test("A notification opens its order")
+    func notification() {
+        let id = UUID()
+        #expect(AppDelegate.link(in: ["link": "fakeshoppe://order/\(id.uuidString.lowercased())"]).flatMap(DeepLink.init(url:)) == .order(id: id.uuidString.lowercased()))
+        #expect(AppDelegate.link(in: [:]) == nil)
+    }
+
+    @Test("Only the newest reports are kept")
+    func reports() throws {
+        let inbox = DiagnosticsInbox(directory: try makeStore().directory.appending(path: "Diagnostics"))
+        for day in 1...7 { inbox.save(Data("{}".utf8), at: Date(timeIntervalSince1970: 1_800_000_000 + Double(day) * 86_400)) }
+        #expect(inbox.reports.count == DiagnosticsInbox.keptReports)
+        #expect(inbox.reports.first?.lastPathComponent.contains("\(1_800_000_000 + 7 * 86_400)") == true)
+    }
+
+    @Test("Both privacy manifests are in the app")
+    func privacyManifests() throws {
+        let plugIns = try #require(Bundle.main.builtInPlugInsURL)
+        let urls = [Bundle.main.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"),
+                    plugIns.appending(path: "FakeShoppeWidgets.appex/PrivacyInfo.xcprivacy")]
+        for url in urls {
+            let plist = try PropertyListSerialization.propertyList(from: Data(contentsOf: try #require(url)), format: nil) as? [String: Any]
+            #expect(plist?["NSPrivacyTracking"] as? Bool == false)
+        }
+    }
 }

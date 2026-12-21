@@ -9,6 +9,7 @@ import SwiftUI
 
 @main
 struct FakeShoppeApp: App {
+    @UIApplicationDelegateAdaptor private var delegate: AppDelegate
     /// App-wide data, shared by every window: the account and the bag.
     @State private var account: AccountStores
     @State private var shop: ShopStore
@@ -23,6 +24,7 @@ struct FakeShoppeApp: App {
         _flashSale = State(initialValue: environment.makeFlashSaleStore())
         _services = State(initialValue: environment.makeServices())
         _orders = State(initialValue: environment.makeOrderStore())
+        account.coordinator.willSignOut = { await PushRegistration.shared.stop() }
         KeyboardWatch.start()
         LargeTitleFont.install()
     }
