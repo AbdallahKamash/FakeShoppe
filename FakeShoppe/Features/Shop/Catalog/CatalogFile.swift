@@ -33,7 +33,19 @@ nonisolated struct CatalogFile: Decodable, Sendable {
         /// The product photo, hotlinked from Unsplash; nil until one is picked.
         let imageUrl: URL?
         let imageAlt: String?
+        let imageCredit: PhotoCredit?
         let variants: [Variant]
+    }
+
+    /// Who took a product photo, and its page on Unsplash.
+    struct PhotoCredit: Decodable, Sendable, Hashable {
+        let photographer: String
+        let sourceUrl: URL
+    }
+
+    /// The products that show a photo, with its credit, in catalog order.
+    var photoCredits: [(product: String, credit: PhotoCredit)] {
+        products.compactMap { product in product.imageCredit.map { (product.name, $0) } }
     }
 
     struct Collection: Decodable, Sendable {

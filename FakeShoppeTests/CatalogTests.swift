@@ -95,4 +95,19 @@ struct CatalogTests {
         #expect(profile.favoriteCategories.isEmpty)
         #expect(profile.notificationsOptIn == false)
     }
+
+    @Test("Every product photo is a hotlinked Unsplash image with a credit and a description")
+    func photosAreCredited() {
+        let file = CatalogFile.bundled
+        for product in file.products {
+            guard let url = product.imageUrl else {
+                #expect(product.imageCredit == nil, "\(product.id) has a credit but no photo")
+                continue
+            }
+            #expect(url.host() == "images.unsplash.com", "\(product.id)")
+            #expect(product.imageCredit?.sourceUrl.host() == "unsplash.com", "\(product.id)")
+            #expect(!(product.imageAlt ?? "").isEmpty, "\(product.id)")
+        }
+        #expect(file.photoCredits.count == file.products.filter { $0.imageUrl != nil }.count)
+    }
 }

@@ -76,10 +76,11 @@ struct SettingsView: View {
 
                 Section {
                     LabeledContent("Version", value: appVersion)
+                    NavigationLink("Photo Credits") { PhotoCreditsView() }
                 } header: {
                     Text("About")
                 } footer: {
-                    Text("FakeShoppe is a demo shopping app by Abdallah Kamash. Nothing is really sold or shipped.")
+                    Text("FakeShoppe is a demo shopping app by Abdallah Kamash. Nothing is really sold or shipped. Product photos are from Unsplash and don't show the real items.")
                 }
 
                 Section {

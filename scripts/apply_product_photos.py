@@ -38,10 +38,13 @@ def main():
     for product in catalog["products"]:
         product.pop("imageUrl", None)
         product.pop("imageAlt", None)
+        product.pop("imageCredit", None)
         row = credits.get(product["id"])
         if row and row["file"].startswith("https://images.unsplash.com/"):
             product["imageUrl"] = row["file"] + SIZE
             product["imageAlt"] = row["alt_text"]
+            # Shown in Settings → Photo credits, linking back as Unsplash asks.
+            product["imageCredit"] = {"photographer": row["photographer"], "sourceUrl": row["source_url"]}
             count += 1
     CATALOG.write_text(json.dumps(catalog, indent=1, ensure_ascii=False) + "\n")
     print(f"{count} of {len(catalog['products'])} products have a photo")
