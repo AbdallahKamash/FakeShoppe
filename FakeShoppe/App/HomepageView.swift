@@ -28,6 +28,8 @@ struct HomepageView: View {
             }
             // Shows the number of units in the cart; a zero badge is hidden.
             .badge(shop.cartCount)
+            // VoiceOver reads "Cart, 3 items" rather than a bare number.
+            .accessibilityValue(CartBadge.accessibilityValue(count: shop.cartCount))
 
             Tab("Profile", systemImage: "person.crop.circle", value: HomeTab.profile) {
                 stack(for: .profile) { ProfileView() }
@@ -38,6 +40,12 @@ struct HomepageView: View {
                 stack(for: .search) { SearchView() }
             }
         }
+        // The Liquid Glass bar shrinks while scrolling down, giving the content more room,
+        // and comes back on scrolling up.
+        .tabBarMinimizeBehavior(.onScrollDown)
+        // A tab bar on iPhone; on iPad the tabs can turn into a sidebar. This follows the
+        // size class, so iPad split view at a narrow width gets the tab bar again.
+        .tabViewStyle(.sidebarAdaptable)
     }
 
     /// A tab's own navigation stack, bound to its history in the router.
@@ -64,6 +72,15 @@ struct HomepageView: View {
         case .settings:
             SettingsView()
         }
+    }
+}
+
+/// What VoiceOver says for the Cart tab's badge.
+nonisolated enum CartBadge {
+    /// "1 item" or "3 items"; empty when the cart is empty, as the badge is hidden then.
+    static func accessibilityValue(count: Int) -> String {
+        guard count > 0 else { return "" }
+        return count == 1 ? "1 item" : "\(count) items"
     }
 }
 

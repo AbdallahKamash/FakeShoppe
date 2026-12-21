@@ -19,13 +19,6 @@ struct DesignSystemGalleryView: View {
     @State private var password = ""
     @FocusState private var focus: Int?
     @Environment(\.toast) private var toast
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    /// Two columns, or one at accessibility sizes (as on the Shop screen).
-    private var gridColumns: [GridItem] {
-        Array(repeating: GridItem(.flexible(), spacing: Spacing.md, alignment: .top),
-              count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
-    }
 
     private static let textSizes: [(String, DynamicTypeSize?)] = [
         ("System", nil),
@@ -165,7 +158,8 @@ struct DesignSystemGalleryView: View {
                 }
             }
             .scrollIndicators(.hidden)
-            LazyVGrid(columns: gridColumns, spacing: Spacing.lg) {
+            // The same width-driven grid as the Shop screen.
+            AdaptiveGrid {
                 ProductCard(item: Catalog.flashSale[2], style: .grid)
                 ProductCard(item: Catalog.all[6], style: .grid)
             }
@@ -173,7 +167,7 @@ struct DesignSystemGalleryView: View {
     }
 
     private var categories: some View {
-        LazyVGrid(columns: gridColumns, spacing: Spacing.lg) {
+        AdaptiveGrid {
             ForEach(Catalog.categories.prefix(2), id: \.self) { category in
                 let items = Catalog.items(in: category)
                 CategoryTile(name: category, itemCount: items.count, cover: items.first) {}

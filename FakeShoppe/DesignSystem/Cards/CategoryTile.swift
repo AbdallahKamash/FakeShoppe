@@ -44,7 +44,7 @@ struct CategoryTile: View {
 }
 
 #Preview {
-    LazyVGrid(columns: [GridItem(.flexible(), spacing: Spacing.md), GridItem(.flexible())], spacing: Spacing.md) {
+    AdaptiveGrid {
         ForEach(Catalog.categories.prefix(4), id: \.self) { category in
             let items = Catalog.items(in: category)
             CategoryTile(name: category, itemCount: items.count, cover: items.first) {}
