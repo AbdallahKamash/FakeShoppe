@@ -94,7 +94,7 @@ struct SettingsView: View {
                     ProgressView()
                         .controlSize(.large)
                         .padding(24)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                        .background(.regularMaterial, in: RoundedRectangle(Radius.lg))
                 }
             }
             .confirmationDialog("Sign out of FakeShoppe?", isPresented: $confirmSignOut, titleVisibility: .visible) {

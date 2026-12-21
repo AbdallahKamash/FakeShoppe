@@ -77,7 +77,7 @@ struct SearchView: View {
         }
         .padding(.leading, 14)
         .frame(minHeight: 44)
-        .background(RoundedRectangle(cornerRadius: 20).fill(Color.surfaceSunken))
+        .background(RoundedRectangle(Radius.xl).fill(Color.surfaceSunken))
     }
 
     /// Shown before the user types: browse by category.

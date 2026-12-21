@@ -93,9 +93,9 @@ struct CustomToastView: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassEffect(.regular.tint(Color.brandSoft.opacity(0.1)), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .glassEffect(.regular.tint(Color.brandSoft.opacity(0.1)), in: RoundedRectangle(Radius.xl))
         .shadow(color: Color.primary.opacity(0.1), radius: 10, x: 0, y: 5)
-        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .contentShape(RoundedRectangle(Radius.xl))
     }
 }
 

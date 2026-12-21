@@ -118,7 +118,7 @@ struct RoundedTextField<Field: Hashable>: View {
         // minHeight (not a fixed height) lets the field grow with larger text sizes.
         .frame(minHeight: 51)
         .background(
-            RoundedRectangle(cornerRadius: 50)
+            Capsule()
                 .fill(Color.surface)
                 .strokeBorder(showsInlineError ? Color.danger : Color.surfaceSunken, lineWidth: 2)
         )

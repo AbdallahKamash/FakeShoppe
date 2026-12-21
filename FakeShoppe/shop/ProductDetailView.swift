@@ -27,7 +27,7 @@ struct ProductDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                ProductImage(item: item, cornerRadius: 20)
+                ProductImage(item: item, cornerRadius: Radius.xl)
                     .aspectRatio(1, contentMode: .fit)
                     .frame(maxWidth: 420)
                     .frame(maxWidth: .infinity)

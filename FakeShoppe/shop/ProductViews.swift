@@ -8,10 +8,10 @@ import SwiftUI
 /// The product "photo": the category symbol on a soft tile. Decorative, so hidden from VoiceOver.
 struct ProductImage: View {
     let item: Item
-    var cornerRadius: CGFloat = 9
+    var cornerRadius: CGFloat = Radius.sm
 
     var body: some View {
-        RoundedRectangle(cornerRadius: cornerRadius)
+        RoundedRectangle(cornerRadius)
             .fill(Color.surfaceSunken)
             .overlay {
                 GeometryReader { proxy in
@@ -112,7 +112,7 @@ struct ProductRow: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
             : AnyLayout(HStackLayout(spacing: 12))
         layout {
-            ProductImage(item: item, cornerRadius: 8)
+            ProductImage(item: item, cornerRadius: Radius.sm)
                 .frame(width: 56, height: 56)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)

@@ -168,7 +168,7 @@ struct AnnouncementBanner: View {
                 Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brand)
                     .accessibilityHidden(true)
             }
-        }.padding(12).background(Color.surfaceSunken).clipShape(RoundedRectangle(cornerRadius: 10))
+        }.padding(12).background(Color.surfaceSunken).clipShape(RoundedRectangle(Radius.md))
             .padding(.horizontal)
     }
 }
@@ -245,7 +245,7 @@ struct CTimer: View {
             .foregroundStyle(Color.primary)
             .padding(.horizontal, 4)
             .frame(minWidth: 30, minHeight: 27)
-            .background(RoundedRectangle(cornerRadius: 7).fill(Color.surfaceSunken))
+            .background(RoundedRectangle(Radius.sm).fill(Color.surfaceSunken))
     }
 
     private static func nextHour(after date: Date) -> Date {

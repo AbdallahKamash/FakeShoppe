@@ -16,7 +16,7 @@ struct WelcomeCardView: View {
     
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 30)
+            RoundedRectangle(Radius.band)
                 .fill(Color.clear)
             VStack {
                 Text(text)

@@ -23,7 +23,7 @@ struct FlashSaleGrid: View {
                 Button {
                     router.push(.product(id: item.id))
                 } label: {
-                    ProductImage(item: item, cornerRadius: 6)
+                    ProductImage(item: item, cornerRadius: Radius.sm)
                         .aspectRatio(1, contentMode: .fit)
                         .overlay(alignment: .topTrailing) {
                             Text("-\(discountText)")
@@ -35,10 +35,10 @@ struct FlashSaleGrid: View {
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 2)
                                 .background(Color.sticker)
-                                .clipShape(UnevenRoundedRectangle(cornerRadii: RectangleCornerRadii(topLeading: 0, bottomLeading: 6, bottomTrailing: 0, topTrailing: 6)))
+                                .clipShape(UnevenRoundedRectangle(cornerRadii: RectangleCornerRadii(topLeading: 0, bottomLeading: Radius.sm, bottomTrailing: 0, topTrailing: Radius.sm)))
                         }
                         .padding(5)
-                        .background(RoundedRectangle(cornerRadius: 9).fill(Color.surface).shadow(color: Color.surfaceSunken, radius: 10))
+                        .background(RoundedRectangle(Radius.sm).fill(Color.surface).shadow(color: Color.surfaceSunken, radius: 10))
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)

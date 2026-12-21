@@ -61,7 +61,7 @@ struct VerifyEmailView: View {
                 .textContentType(.oneTimeCode)
                 .focused($codeFocused)
                 .frame(minHeight: 60)
-                .background(RoundedRectangle(cornerRadius: 20).fill(Color.surfaceSunken))
+                .background(RoundedRectangle(Radius.xl).fill(Color.surfaceSunken))
                 .accessibilityLabel("Confirmation code")
                 .onChange(of: code) { _, newValue in
                     let digits = String(newValue.filter(\.isNumber).prefix(Self.codeLength))

@@ -96,7 +96,7 @@ struct CategoriesGrid: View {
                     VStack(spacing: 6) {
                         LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6)], spacing: 6) {
                             ForEach(items.prefix(4)) { item in
-                                ProductImage(item: item, cornerRadius: 6)
+                                ProductImage(item: item, cornerRadius: Radius.sm)
                                     .aspectRatio(1, contentMode: .fit)
                             }
                         }
@@ -110,11 +110,11 @@ struct CategoriesGrid: View {
                                 .foregroundStyle(Color.primary)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 2)
-                                .background(RoundedRectangle(cornerRadius: 6).fill(Color.brandSoft.opacity(0.5)))
+                                .background(RoundedRectangle(Radius.sm).fill(Color.brandSoft.opacity(0.5)))
                         }
                     }
                     .padding(6)
-                    .background(RoundedRectangle(cornerRadius: 9).fill(Color.surface).shadow(color: Color.surfaceSunken, radius: 10))
+                    .background(RoundedRectangle(Radius.sm).fill(Color.surface).shadow(color: Color.surfaceSunken, radius: 10))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -149,7 +149,7 @@ struct BannerSlide: View {
             ZStack {
                 ForEach(0..<5) { i in
                     if i == currentIndex {
-                        RoundedRectangle(cornerRadius: 20)
+                        RoundedRectangle(Radius.xl)
                             .transition(slideTransition).padding(.horizontal).frame(maxWidth: .infinity).frame(height: 130).foregroundStyle(Color.textSecondary).overlay {
                                 Text(i.description)
                             }
@@ -247,7 +247,7 @@ struct SearchField: View {
             .padding(.trailing, 2)
         }
         .background(
-            RoundedRectangle(cornerRadius: 20)
+            RoundedRectangle(Radius.xl)
                 .fill(Color.surfaceSunken)
         )
         .frame(maxWidth: .infinity)
