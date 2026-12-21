@@ -81,11 +81,38 @@ nonisolated struct CatalogFile: Decodable, Sendable {
     }()
 
     /// The products as the app's `Item`s, in the file's order, with category names.
+    /// A product without its own photo borrows one (see `borrowedPhoto(for:)`).
     var items: [Item] {
         let names = Dictionary(uniqueKeysWithValues: categories.map { ($0.slug, $0.name) })
+        let photosByCategory = Dictionary(grouping: products.filter { $0.imageUrl != nil }, by: \.category)
+            .mapValues { $0.compactMap(\.imageUrl) }
         return products.map {
-            Item(id: $0.id, name: $0.name, price: Double($0.priceCents) / 100, imageUrl: $0.imageUrl,
-                 category: names[$0.category] ?? $0.category)
+            // Borrowing from a neighbour skips its first photo, the one on its category
+            // tile, so two tiles side by side don't show the same picture.
+            let pool = photosByCategory[$0.category]
+                ?? Self.nearestCategory[$0.category].flatMap { photosByCategory[$0] }.map { $0.count > 1 ? Array($0.dropFirst()) : $0 }
+                ?? []
+            let photo = $0.imageUrl ?? Self.borrowedPhoto(for: $0.id, from: pool)
+            return Item(id: $0.id, name: $0.name, price: Double($0.priceCents) / 100, imageUrl: photo,
+                        category: names[$0.category] ?? $0.category)
         }
+    }
+
+    /// Where a category with no photos of its own borrows from: the look closest to it.
+    private static let nearestCategory = ["hoodies": "shirts", "accessories": "bags", "pants": "shirts"]
+
+    /// Until every product has its own photo, one without borrows a photo from its
+    /// category, else the nearest one (`nearestCategory`). With neither, it keeps the
+    /// category symbol: a hat is no stand-in for a watch. The pick looks random but is fixed
+    /// per product, so photos don't shuffle between launches. Borrowed photos are only
+    /// shown: credits and the database list each product's own photo alone.
+    private static func borrowedPhoto(for id: String, from pool: [URL]) -> URL? {
+        guard !pool.isEmpty else { return nil }
+        // FNV-1a: stable across launches, unlike `hashValue`.
+        var hash: UInt64 = 0xcbf29ce484222325
+        for byte in id.utf8 {
+            hash = (hash ^ UInt64(byte)) &* 0x100000001b3
+        }
+        return pool[Int(hash % UInt64(pool.count))]
     }
 }

@@ -110,4 +110,38 @@ struct CatalogTests {
         }
         #expect(file.photoCredits.count == file.products.filter { $0.imageUrl != nil }.count)
     }
+
+    @Test("A product without a photo borrows one from its own category, the same one every time")
+    func missingPhotosAreBorrowed() {
+        let file = CatalogFile.bundled
+        let items = file.items
+        let own = Dictionary(uniqueKeysWithValues: file.products.map { ($0.id, $0.imageUrl) })
+        let byCategory = Dictionary(grouping: file.products, by: \.category)
+        for (product, item) in zip(file.products, items) {
+            if let url = own[product.id] ?? nil {
+                #expect(item.imageUrl == url, "\(product.id) lost its own photo")
+                continue
+            }
+            let nearest = ["hoodies": "shirts", "accessories": "bags", "pants": "shirts"]
+            var pool = (byCategory[product.category] ?? []).compactMap(\.imageUrl)
+            if pool.isEmpty, let other = nearest[product.category] {
+                pool = (byCategory[other] ?? []).compactMap(\.imageUrl)
+            }
+            guard !pool.isEmpty else {
+                #expect(item.imageUrl == nil, "\(product.id) borrowed from an unrelated category")
+                continue
+            }
+            #expect(item.imageUrl.map(pool.contains) == true, "\(product.id) borrowed from another category")
+        }
+        #expect(items.map(\.imageUrl) == file.items.map(\.imageUrl), "Borrowed photos changed between reads")
+        // Only real photos are credited: borrowing adds nothing to the credits.
+        #expect(file.photoCredits.count == file.products.filter { $0.imageUrl != nil }.count)
+    }
+
+    @Test("Borrowing spreads photos around rather than giving every product the same one")
+    func borrowedPhotosVary() {
+        let file = CatalogFile.bundled
+        let borrowed = zip(file.products, file.items).filter { $0.0.imageUrl == nil }.compactMap { $0.1.imageUrl }
+        #expect(Set(borrowed).count > 1)
+    }
 }
