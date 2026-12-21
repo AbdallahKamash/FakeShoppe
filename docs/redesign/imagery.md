@@ -11,6 +11,17 @@ The catalog has **95 products** in 8 categories (`FakeShoppe/FakeData.swift`). E
 - Each photo's page URL, photographer, and licence are recorded in `docs/redesign/image-credits.csv` (columns: `item_id, file, photo_id, source_url, photographer, licence, alt_text, downloaded_on`), written by `scripts/fetch_product_photos.py`. The app shows the credits in **Account → About & credits** (step 10.10). Credit isn't required by either license, but it's the honest thing to do in a portfolio.
 - **Never** label a stock photo as a real FakeShoppe product shoot.
 
+## Where product photos come from (updated 2026-12-21)
+
+Pexels has paused new API keys, so product photos come from the **Unsplash API**
+(free demo tier). Its guidelines require apps to show API photos from Unsplash's
+own servers and to report each use, so product photos are **hotlinked**, not
+copied: `image-credits.csv` stores each photo's `images.unsplash.com` URL, and
+the app adds size parameters (for example `&w=1080&h=1350&fit=crop&fm=webp&q=80`,
+or `w=360&h=450` for thumbnails). The table below still gives the sizes to ask
+for. Category covers and collection heroes we make ourselves go in the `catalog`
+bucket.
+
 ## Sizes and processing
 
 | Use | Ratio | Master size | Delivered as |
