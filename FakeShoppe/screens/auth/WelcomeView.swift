@@ -86,7 +86,7 @@ struct WelcomeView: View {
                             Circle()
                                 .frame(width: 20, height: 20)
                                 .foregroundColor(
-                                    currentPage == index ? Color.brandPrimary : Color.inactiveIndicator
+                                    currentPage == index ? Color.brand : Color.textSecondary
                                 )
                         }
                     }

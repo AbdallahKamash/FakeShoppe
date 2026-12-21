@@ -51,7 +51,7 @@ struct SettingsView: View {
                     LabeledContent("Email verified") {
                         Label(profile.verified ? "Yes" : "No",
                               systemImage: profile.verified ? "checkmark.seal.fill" : "exclamationmark.circle")
-                            .foregroundStyle(profile.verified ? Color.statusSuccess : Color.secondary)
+                            .foregroundStyle(profile.verified ? Color.success : Color.secondary)
                     }
                 }
 

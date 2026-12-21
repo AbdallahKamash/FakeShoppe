@@ -63,7 +63,7 @@ struct PasswordView: View {
                         Image(uiImage: i).resizable().scaledToFill().frame(width: 91, height: 91).clipShape(
                             Circle())
                     } else {
-                        Circle().frame(width: 105, height: 105).foregroundStyle(Color.invertedPrimary).shadow(radius: 2)
+                        Circle().frame(width: 105, height: 105).foregroundStyle(Color.surface).shadow(radius: 2)
                             .overlay {
                                 Image("artist21").resizable().scaledToFill().frame(width: 91, height: 91).clipShape(
                                     Circle())
@@ -94,7 +94,7 @@ struct PasswordView: View {
                     if !errorText.isEmpty {
                         Text(errorText)
                             .font(.nunitoSans(13))
-                            .foregroundStyle(Color.statusError)
+                            .foregroundStyle(Color.danger)
                             .frame(maxWidth: .infinity, alignment: .center)
                             .padding(.bottom, 8)
                     }
@@ -116,7 +116,7 @@ struct PasswordView: View {
                         router.pop()
                     } label: {
                         HStack(alignment: .center) {
-                            Image(systemName: "arrow.backward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brandPrimary)
+                            Image(systemName: "arrow.backward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brand)
                                 .accessibilityHidden(true)
                             Text("  Not you?")
                                 .font(Font.nunitoSans(15).weight(.light))

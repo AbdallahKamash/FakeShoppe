@@ -10,12 +10,13 @@
 
 Every colour is a named colour set in `Assets.xcassets/Colors/`, with Any, Dark, and Increase Contrast appearances. Swift exposes them as `Color.brand` and so on (`Theme/Color+Tokens.swift`).
 
-**Contrast:** every text/background pair below meets 4.5:1. Numbers are WCAG ratios, checked 2026-12-21.
+**Contrast:** every text/background pair below meets 4.5:1, in all four appearances. `FakeShoppeTests/ColorTokenTests.swift` checks this on every test run.
 
 | Token | Light | Dark | Increase Contrast (light / dark) | Use |
 |---|---|---|---|---|
 | `brand` | `#1D3BFF` | `#8FA0FF` | `#0A24D6` / `#B3BFFF` | The single interactive tint: buttons, links, selected states, active tab, your Bag, order progress. 6.7:1 on white; 8.1:1 on the dark ground. |
 | `brandBand` | `#1D3BFF` | `#1A30CC` | `#0A24D6` / `#1426A8` | The brand band behind large titles and heroes. **The only non-interactive use of cobalt.** |
+| `brandSoft` | `#E6EAFF` | `#1B2266` | `#D6DCFF` / `#222B80` | Tinted fills behind selected chips and info toasts (never behind text that needs `brand` contrast) |
 | `onBrand` | `#FFFFFF` | `#FFFFFF` | same | Text and icons on `brandBand` and on filled primary buttons in light mode (6.7:1, dark 9.0:1) |
 | `onBrandSecondary` | `#D2D9FF` | `#D2D9FF` | `#FFFFFF` | Secondary text on the band (≥ 4.6:1) |
 | `onBrandTint` | `#FFFFFF` | `#0B0B0D` | same | Label on a filled `brand` button (in dark mode the button is light cobalt, so its label is ink, 8.1:1) |
@@ -26,10 +27,10 @@ Every colour is a named colour set in `Assets.xcassets/Colors/`, with Any, Dark,
 | `surfaceSunken` | `#EBEBE8` | `#141416` | `#E0E0DC` / `#0F0F11` | Image wells, input fills, skeletons |
 | `textPrimary` | `#111111` | `#F2F2F4` | `#000000` / `#FFFFFF` | Primary text (17.2:1 / 17.6:1) |
 | `textSecondary` | `#5C5C63` | `#A3A3AD` | `#3D3D42` / `#C7C7CF` | Meta text and captions (6.0:1 on ground / 6.8:1 on dark surface) |
-| `separator` | `#E2E2DE` | `#2C2C30` | `#9A9A96` / `#5A5A60` | Hairlines (decorative, so no text contrast required) |
-| `success` | `#1B7F3A` | `#4CD27A` | darker / lighter by one step | Delivered, in stock, verified (5.1:1 / 8.8:1) |
-| `warning` | `#9A5200` | `#FFB547` | same idea | Low stock, price changed (5.9:1 / 9.7:1) |
-| `danger` | `#C4261B` | `#FF6B5E` | same idea | Errors, destructive actions (5.8:1 / 6.1:1) |
+| `hairline` | `#E2E2DE` | `#2C2C30` | `#9A9A96` / `#5A5A60` | Hairlines (decorative, so no text contrast required) |
+| `success` | `#1B7F3A` | `#4CD27A` | `#146B30` / `#6FE095` | Delivered, in stock, verified (5.1:1 / 8.8:1) |
+| `warning` | `#9A5200` | `#FFB547` | `#7F4400` / `#FFC86E` | Low stock, price changed (5.9:1 / 9.7:1) |
+| `danger` | `#C4261B` | `#FF6B5E` | `#A51E15` / `#FF8A80` | Errors, destructive actions (5.8:1 / 6.1:1) |
 
 **Rules**
 - **Colour strategy: Committed.** Cobalt carries the top band of every main screen (roughly 30–40% of the first view). Below the band, the screen is neutral, and cobalt appears only where something is yours or can be tapped.

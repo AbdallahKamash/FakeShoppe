@@ -52,7 +52,7 @@ struct ResetPasswordView: View {
                     VStack(spacing: 20) {
                         Circle()
                             .frame(width: 105, height: 105)
-                            .foregroundStyle(Color.invertedPrimary)
+                            .foregroundStyle(Color.surface)
                             .shadow(radius: 2)
                             .overlay {
                                 Image("artist21")
@@ -107,7 +107,7 @@ struct ResetPasswordView: View {
                         if !errorText.isEmpty {
                             Text(errorText)
                                 .font(.nunitoSans(13))
-                                .foregroundStyle(Color.statusError)
+                                .foregroundStyle(Color.danger)
                                 .padding(.top, 4)
                         }
                     

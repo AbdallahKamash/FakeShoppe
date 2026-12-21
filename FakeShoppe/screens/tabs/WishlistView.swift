@@ -26,7 +26,7 @@ struct WishlistView: View {
                 } actions: {
                     Button("Browse Products") { router.showTab(.shop) }
                         .buttonStyle(.borderedProminent)
-                        .tint(Color.brandPrimary)
+                        .tint(Color.brand)
                 }
                 .frame(maxHeight: .infinity)
             } else {
@@ -47,10 +47,10 @@ struct WishlistView: View {
                                 Button("Move to Cart", systemImage: "cart.badge.plus") {
                                     shop.moveToCart(item.id)
                                 }
-                                .tint(Color.brandPrimary)
+                                .tint(Color.brand)
                             }
                         }
-                        .listRowBackground(Color.neutralSubtle)
+                        .listRowBackground(Color.surfaceSunken)
                     } footer: {
                         Text("Swipe right to move an item to your cart, or left to remove it.")
                     }

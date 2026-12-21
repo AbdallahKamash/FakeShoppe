@@ -55,7 +55,7 @@ struct RoundedTextField<Field: Hashable>: View {
             if showsInlineError {
                 Text(errorText)
                     .font(.nunitoSans(13))
-                    .foregroundStyle(Color.statusError)
+                    .foregroundStyle(Color.danger)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal)
                     .transition(.opacity)
@@ -119,8 +119,8 @@ struct RoundedTextField<Field: Hashable>: View {
         .frame(minHeight: 51)
         .background(
             RoundedRectangle(cornerRadius: 50)
-                .fill(Color.invertedPrimary)
-                .strokeBorder(showsInlineError ? Color.statusError : Color.neutralSubtle, lineWidth: 2)
+                .fill(Color.surface)
+                .strokeBorder(showsInlineError ? Color.danger : Color.surfaceSunken, lineWidth: 2)
         )
     }
 

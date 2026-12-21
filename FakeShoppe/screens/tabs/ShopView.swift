@@ -42,7 +42,7 @@ struct ShopView: View {
                 ProductScroller(items: Catalog.mostPopular)
                 HStack(spacing: 5) {
                     SideTitle(title: "Just For You", size: 21)
-                    Image(systemName: "star.fill").foregroundStyle(Color.brandPrimary)
+                    Image(systemName: "star.fill").foregroundStyle(Color.brand)
                         .accessibilityHidden(true)
                     Spacer()
                 }
@@ -110,11 +110,11 @@ struct CategoriesGrid: View {
                                 .foregroundStyle(Color.primary)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 2)
-                                .background(RoundedRectangle(cornerRadius: 6).fill(Color.brandSecondary.opacity(0.5)))
+                                .background(RoundedRectangle(cornerRadius: 6).fill(Color.brandSoft.opacity(0.5)))
                         }
                     }
                     .padding(6)
-                    .background(RoundedRectangle(cornerRadius: 9).fill(Color.invertedPrimary).shadow(color: Color.neutralSubtle, radius: 10))
+                    .background(RoundedRectangle(cornerRadius: 9).fill(Color.surface).shadow(color: Color.surfaceSunken, radius: 10))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -150,7 +150,7 @@ struct BannerSlide: View {
                 ForEach(0..<5) { i in
                     if i == currentIndex {
                         RoundedRectangle(cornerRadius: 20)
-                            .transition(slideTransition).padding(.horizontal).frame(maxWidth: .infinity).frame(height: 130).foregroundStyle(Color.neutralStrong).overlay {
+                            .transition(slideTransition).padding(.horizontal).frame(maxWidth: .infinity).frame(height: 130).foregroundStyle(Color.textSecondary).overlay {
                                 Text(i.description)
                             }
                     }
@@ -197,7 +197,7 @@ struct BannerSlide: View {
                             currentIndex = i
                         }
                     } label: {
-                        Capsule().frame(width: i == currentIndex ? 40 : 10, height: 10).foregroundStyle(i == currentIndex ? Color.brandPrimary : Color.brandSecondary)
+                        Capsule().frame(width: i == currentIndex ? 40 : 10, height: 10).foregroundStyle(i == currentIndex ? Color.brand : Color.brandSoft)
                             // The dot stays small; the tappable area is 44 pt high.
                             .frame(minWidth: 28, minHeight: 44)
                             .contentShape(Rectangle())
@@ -248,7 +248,7 @@ struct SearchField: View {
         }
         .background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(Color.neutralSubtle)
+                .fill(Color.surfaceSunken)
         )
         .frame(maxWidth: .infinity)
         .padding(.trailing)

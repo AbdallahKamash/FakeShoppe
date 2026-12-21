@@ -34,7 +34,7 @@ struct ProductDetailView: View {
 
                 Text(item.category.uppercased())
                     .font(.nunitoSans(13).weight(.semibold))
-                    .foregroundStyle(Color.brandPrimary)
+                    .foregroundStyle(Color.brand)
                     .padding(.top, 8)
 
                 Text(item.name)
@@ -51,7 +51,7 @@ struct ProductDetailView: View {
                 if quantityInCart > 0 {
                     Label("\(quantityInCart) in your cart", systemImage: "cart.fill")
                         .font(.nunitoSans(15).weight(.semibold))
-                        .foregroundStyle(Color.brandPrimary)
+                        .foregroundStyle(Color.brand)
                         .padding(.top, 4)
                 }
             }
@@ -84,7 +84,7 @@ struct ProductDetailView: View {
                     shop.toggleWishlist(item.id)
                 } label: {
                     Image(systemName: isWishlisted ? "heart.fill" : "heart")
-                        .foregroundStyle(isWishlisted ? Color.statusError : Color.primary)
+                        .foregroundStyle(isWishlisted ? Color.danger : Color.primary)
                         .contentTransition(.symbolEffect(.replace))
                 }
                 .accessibilityLabel(isWishlisted ? "Remove from wishlist" : "Add to wishlist")

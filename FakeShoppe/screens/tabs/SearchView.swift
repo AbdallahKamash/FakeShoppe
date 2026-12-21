@@ -39,7 +39,7 @@ struct SearchView: View {
                                 ProductRow(item: item)
                             }
                         }
-                        .listRowBackground(Color.neutralSubtle)
+                        .listRowBackground(Color.surfaceSunken)
                     } header: {
                         Text("\(results.count) \(results.count == 1 ? "result" : "results")")
                     }
@@ -77,7 +77,7 @@ struct SearchView: View {
         }
         .padding(.leading, 14)
         .frame(minHeight: 44)
-        .background(RoundedRectangle(cornerRadius: 20).fill(Color.neutralSubtle))
+        .background(RoundedRectangle(cornerRadius: 20).fill(Color.surfaceSunken))
     }
 
     /// Shown before the user types: browse by category.
@@ -104,7 +104,7 @@ struct SearchView: View {
                     }
                     .accessibilityLabel("\(category), \(Catalog.items(in: category).count) items")
                 }
-                .listRowBackground(Color.neutralSubtle)
+                .listRowBackground(Color.surfaceSunken)
             }
         }
         .listStyle(.insetGrouped)

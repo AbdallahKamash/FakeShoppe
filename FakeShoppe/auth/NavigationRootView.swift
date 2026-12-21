@@ -117,12 +117,12 @@ private struct LaunchView: View {
             Image(systemName: "bag.circle.fill")
                 .resizable()
                 .frame(width: 128, height: 128)
-                .foregroundStyle(Color.brandPrimary)
+                .foregroundStyle(Color.brand)
                 .accessibilityHidden(true)
             ProgressView()
                 .accessibilityLabel("Loading")
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.invertedPrimary)
+        .background(Color.surface)
     }
 }

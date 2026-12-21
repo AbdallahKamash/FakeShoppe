@@ -37,7 +37,7 @@ struct CartView: View {
                 } actions: {
                     Button("Start Shopping") { router.showTab(.shop) }
                         .buttonStyle(.borderedProminent)
-                        .tint(Color.brandPrimary)
+                        .tint(Color.brand)
                 }
                 .frame(maxHeight: .infinity)
             } else {
@@ -48,7 +48,7 @@ struct CartView: View {
                                 CartRow(item: item, quantity: line.quantity)
                             }
                         }
-                        .listRowBackground(Color.neutralSubtle)
+                        .listRowBackground(Color.surfaceSunken)
                     } footer: {
                         Text("Swipe left on an item to remove it or save it for later.")
                     }
@@ -131,7 +131,7 @@ private struct CartRow: View {
                 if !shop.isWishlisted(item.id) { shop.toggleWishlist(item.id) }
                 shop.removeFromCart(item.id)
             }
-            .tint(Color.brandPrimary)
+            .tint(Color.brand)
         }
         .contextMenu {
             Button("View Product", systemImage: "eye") { router.push(.product(id: item.id)) }

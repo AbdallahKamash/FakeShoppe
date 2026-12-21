@@ -31,14 +31,14 @@ struct FlashSaleGrid: View {
                                 // Capped so the badge doesn't cover the picture; the discount is
                                 // also in the tile's VoiceOver label.
                                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                                .foregroundStyle(Color.invertedPrimary)
+                                .foregroundStyle(Color.ink)
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 2)
-                                .background(Color.saleBadgeGradient)
+                                .background(Color.sticker)
                                 .clipShape(UnevenRoundedRectangle(cornerRadii: RectangleCornerRadii(topLeading: 0, bottomLeading: 6, bottomTrailing: 0, topTrailing: 6)))
                         }
                         .padding(5)
-                        .background(RoundedRectangle(cornerRadius: 9).fill(Color.invertedPrimary).shadow(color: Color.neutralSubtle, radius: 10))
+                        .background(RoundedRectangle(cornerRadius: 9).fill(Color.surface).shadow(color: Color.surfaceSunken, radius: 10))
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)

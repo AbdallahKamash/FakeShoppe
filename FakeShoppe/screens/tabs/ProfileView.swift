@@ -39,9 +39,9 @@ struct CapsuleText: View {
     var fill: Bool = false
     var notif: Bool = false
     var body: some View {
-        Text(title).font(.raleway(16).weight(.medium)).foregroundStyle(fill ? Color.invertedPrimary : Color.brandPrimary).frame(minHeight: 35).padding(.horizontal, 20).background(fill ? Color.brandPrimary : Color.brandSecondary).clipShape(Capsule()).overlay(alignment: .topTrailing) {
+        Text(title).font(.raleway(16).weight(.medium)).foregroundStyle(fill ? Color.surface : Color.brand).frame(minHeight: 35).padding(.horizontal, 20).background(fill ? Color.brand : Color.brandSoft).clipShape(Capsule()).overlay(alignment: .topTrailing) {
             if notif {
-                Circle().fill(Color.notif).stroke(Color.invertedPrimary, style: StrokeStyle(lineWidth: 2, lineJoin: .miter)).frame(width: 10, height: 10)
+                Circle().fill(Color.success).stroke(Color.surface, style: StrokeStyle(lineWidth: 2, lineJoin: .miter)).frame(width: 10, height: 10)
             }
         }
     }
@@ -57,8 +57,8 @@ struct CircleButton: View {
         Button {
             if let action { action() } else { ToastManager.shared.showComingSoon(label) }
         } label: {
-            Circle().frame(width: 35, height: 35).foregroundStyle(Color.neutralSubtle).overlay {
-                Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.brandPrimary)
+            Circle().frame(width: 35, height: 35).foregroundStyle(Color.surfaceSunken).overlay {
+                Image(systemName: icon).font(.system(size: 15)).foregroundStyle(Color.brand)
             }
             // The circle stays 35 pt; the tappable area is 44 pt.
             .frame(minWidth: 44, minHeight: 44)
@@ -165,10 +165,10 @@ struct AnnouncementBanner: View {
             Spacer()
             HStack {
                 Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas hendrerit luctus libero ac vulputate.").font(.nunitoSans(10)).frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brandPrimary)
+                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brand)
                     .accessibilityHidden(true)
             }
-        }.padding(12).background(Color.neutralSubtle).clipShape(RoundedRectangle(cornerRadius: 10))
+        }.padding(12).background(Color.surfaceSunken).clipShape(RoundedRectangle(cornerRadius: 10))
             .padding(.horizontal)
     }
 }
@@ -200,7 +200,7 @@ struct SideButton: View {
             HStack {
                 Text(title)
                     .font(.raleway(size).bold())
-                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brandPrimary)
+                Image(systemName: "arrow.forward.circle.fill").resizable().frame(width: 30, height: 30).foregroundStyle(Color.brand)
                     .accessibilityHidden(true)
             }
             .frame(minHeight: 44)
@@ -223,14 +223,14 @@ struct CTimer: View {
             let remaining = Self.remaining(until: endDate ?? Self.nextHour(after: context.date), from: context.date)
             HStack(spacing: 10) {
                 if showIcon {
-                    Image(systemName: "stopwatch").font(Font.system(size: 20, weight: .bold, design: .default)).foregroundStyle(Color.brandPrimary)
+                    Image(systemName: "stopwatch").font(Font.system(size: 20, weight: .bold, design: .default)).foregroundStyle(Color.brand)
                         .accessibilityHidden(true)
                 }
                 HStack(spacing: 2) {
                     digitBox(remaining.hours)
                     digitBox(remaining.minutes)
                     digitBox(remaining.seconds)
-                }.foregroundStyle(Color.neutralSubtle).font(.nunitoSans(15).weight(.black))
+                }.foregroundStyle(Color.surfaceSunken).font(.nunitoSans(15).weight(.black))
             }
             .padding(.trailing)
             .accessibilityElement(children: .ignore)
@@ -245,7 +245,7 @@ struct CTimer: View {
             .foregroundStyle(Color.primary)
             .padding(.horizontal, 4)
             .frame(minWidth: 30, minHeight: 27)
-            .background(RoundedRectangle(cornerRadius: 7).fill(Color.neutralSubtle))
+            .background(RoundedRectangle(cornerRadius: 7).fill(Color.surfaceSunken))
     }
 
     private static func nextHour(after date: Date) -> Date {

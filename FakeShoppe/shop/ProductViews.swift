@@ -12,13 +12,13 @@ struct ProductImage: View {
 
     var body: some View {
         RoundedRectangle(cornerRadius: cornerRadius)
-            .fill(Color.neutralSubtle)
+            .fill(Color.surfaceSunken)
             .overlay {
                 GeometryReader { proxy in
                     Image(systemName: item.symbolName)
                         .resizable()
                         .scaledToFit()
-                        .foregroundStyle(Color.brandPrimary)
+                        .foregroundStyle(Color.brand)
                         .padding(proxy.size.width * 0.25)
                         .frame(width: proxy.size.width, height: proxy.size.height)
                 }
@@ -46,7 +46,7 @@ struct ProductCard: View {
             VStack(alignment: .leading, spacing: 6) {
                 ProductImage(item: item)
                     .frame(width: cardWidth, height: cardWidth)
-                    .shadow(color: Color.neutralSubtle, radius: 6)
+                    .shadow(color: Color.surfaceSunken, radius: 6)
                 Text(item.name)
                     .font(.nunitoSans(12))
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)

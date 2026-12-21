@@ -19,12 +19,12 @@ struct LongButton: View {
             // minHeight (not a fixed height) lets the button grow with larger text sizes.
             Text(text)
                 .font(Font.nunitoSans(fill ? 22 : 15).weight(.regular))
-                .foregroundStyle(fill ? Color.invertedPrimary : Color.primary)
+                .foregroundStyle(fill ? Color.surface : Color.primary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
                 .frame(maxWidth: .infinity, minHeight: 61)
                 .background(
-                    RoundedRectangle(cornerRadius: 16).fill(fill ? Color.brandPrimary : .clear)
+                    RoundedRectangle(cornerRadius: 16).fill(fill ? Color.brand : .clear)
                 )
                 .contentShape(RoundedRectangle(cornerRadius: 16))
         }

@@ -61,7 +61,7 @@ struct VerifyEmailView: View {
                 .textContentType(.oneTimeCode)
                 .focused($codeFocused)
                 .frame(minHeight: 60)
-                .background(RoundedRectangle(cornerRadius: 20).fill(Color.neutralSubtle))
+                .background(RoundedRectangle(cornerRadius: 20).fill(Color.surfaceSunken))
                 .accessibilityLabel("Confirmation code")
                 .onChange(of: code) { _, newValue in
                     let digits = String(newValue.filter(\.isNumber).prefix(Self.codeLength))
@@ -73,7 +73,7 @@ struct VerifyEmailView: View {
             if !codeError.isEmpty {
                 Text(codeError)
                     .font(.nunitoSans(13))
-                    .foregroundStyle(Color.statusError)
+                    .foregroundStyle(Color.danger)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -105,7 +105,7 @@ struct VerifyEmailView: View {
                     Group {
                         if let img = authManager.profileImage {
                             Image(uiImage: img).resizable().scaledToFill()
-                                .foregroundStyle(Color.brandPrimary)
+                                .foregroundStyle(Color.brand)
                                 .frame(width: 105, height: 105).clipShape(Circle())
                             
                         } else {
