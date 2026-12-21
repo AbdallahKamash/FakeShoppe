@@ -12,17 +12,21 @@ struct FakeShoppeApp: App {
     /// App-wide data, shared by every window: the account and the bag.
     @State private var account: AccountStores
     @State private var shop: ShopStore
+    @State private var flashSale: FlashSaleStore
 
     init() {
         let environment = AppEnvironment.forLaunch()
         _account = State(initialValue: environment.makeAccountStores())
         _shop = State(initialValue: environment.makeShopStore())
+        _flashSale = State(initialValue: environment.makeFlashSaleStore())
     }
 
     var body: some Scene {
         WindowGroup {
             AppWindow(account: account)
                 .environment(shop)
+                .environment(\.flashSaleEnd, flashSale.endsAt)
+                .task { await flashSale.run() }
                 // Keeps the bag in step with the signed-in account; signing out
                 // (Settings) clears it on the device.
                 .task(id: account.session.currentUser?.id) {

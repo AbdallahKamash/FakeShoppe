@@ -18,6 +18,7 @@ struct AppEnvironment {
     let profiles: any ProfileService
     let avatars: any AvatarService
     let bag: any BagService
+    let promotions: any PromotionService
     /// Where the stores keep their files.
     let storageDirectory: URL
     /// Where older versions kept app data, moved into files once; nil skips the move.
@@ -29,6 +30,7 @@ struct AppEnvironment {
                               profiles: SupabaseProfileService(client: client),
                               avatars: SupabaseAvatarService(client: client),
                               bag: SupabaseBagService(client: client),
+                              promotions: SupabasePromotionService(client: client),
                               storageDirectory: CodableFile<Profile>.defaultDirectory,
                               legacyDefaults: .standard)
     }
@@ -37,9 +39,10 @@ struct AppEnvironment {
     static func inMemory(auth: InMemoryAuthService = InMemoryAuthService(),
                          profiles: InMemoryProfileService = InMemoryProfileService(),
                          avatars: InMemoryAvatarService = InMemoryAvatarService(),
-                         bag: InMemoryBagService = InMemoryBagService()) -> AppEnvironment {
+                         bag: InMemoryBagService = InMemoryBagService(),
+                         promotions: InMemoryPromotionService = InMemoryPromotionService()) -> AppEnvironment {
         auth.onUserSaved = { [weak profiles] user in profiles?.mirror(user) }
-        return AppEnvironment(auth: auth, profiles: profiles, avatars: avatars, bag: bag,
+        return AppEnvironment(auth: auth, profiles: profiles, avatars: avatars, bag: bag, promotions: promotions,
                        storageDirectory: URL.temporaryDirectory.appending(path: "FakeShoppe-\(UUID().uuidString)"),
                        legacyDefaults: nil)
     }
@@ -68,6 +71,10 @@ struct AppEnvironment {
         let profileStore = ProfileStore(service: profiles, avatars: avatars, directory: storageDirectory, legacyDefaults: legacyDefaults)
         return AccountStores(session: session, profiles: profileStore,
                              coordinator: AuthCoordinator(session: session, profiles: profileStore))
+    }
+
+    func makeFlashSaleStore() -> FlashSaleStore {
+        FlashSaleStore(service: promotions)
     }
 
     func makeShopStore() -> ShopStore {

@@ -7,13 +7,14 @@ import SwiftUI
 
 struct CTimer: View {
     var showIcon = false
-    /// When the sale ends. Defaults to the top of the next hour, so the demo sale
-    /// always shows a running countdown that restarts every hour.
+    /// When the sale ends. Defaults to the flash sale's end from the server, or,
+    /// before that has loaded, the top of the next hour.
     var endDate: Date? = nil
+    @Environment(\.flashSaleEnd) private var flashSaleEnd
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
-            let remaining = Self.remaining(until: endDate ?? Self.nextHour(after: context.date), from: context.date)
+            let remaining = Self.remaining(until: endDate ?? flashSaleEnd ?? Self.nextHour(after: context.date), from: context.date)
             HStack(spacing: 10) {
                 if showIcon {
                     Image(systemName: "stopwatch").font(Font.system(size: 20, weight: .bold, design: .default)).foregroundStyle(Color.brand)
