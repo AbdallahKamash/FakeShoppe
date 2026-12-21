@@ -112,7 +112,7 @@ struct ResetPasswordView: View {
                         }
                     
                         Group {
-                            LongButton(text: "Save") {
+                            Button("Save") {
                                 Task {
                                     isLoading = true
                                     errorText = ""
@@ -137,8 +137,9 @@ struct ResetPasswordView: View {
                                         isLoading = false
                                     }
                                 }
-                            }.padding(.horizontal, 50)
-                            LongButton(text: "Cancel", fill: false) {
+                            }
+                            .buttonStyle(.primary).padding(.horizontal, 50)
+                            Button("Cancel") {
                                 // The recovery link signed the user in; end that session so
                                 // the next launch doesn't skip straight to the homepage.
                                 Task {
@@ -147,6 +148,7 @@ struct ResetPasswordView: View {
                                     router.replaceWith(.start)
                                 }
                             }
+                            .buttonStyle(.tertiary)
                         }
                     }.padding(.horizontal)
                 }

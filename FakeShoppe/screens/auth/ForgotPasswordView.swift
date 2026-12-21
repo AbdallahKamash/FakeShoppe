@@ -122,7 +122,7 @@ struct ForgotPasswordView: View {
                     VStack(spacing: 16) {
                         if currentPage == 1 {
                             if canResend {
-                                LongButton(text: "Send Again") {
+                                Button("Send Again") {
                                     Task {
                                         do {
                                             isLoading = true
@@ -135,12 +135,13 @@ struct ForgotPasswordView: View {
                                         }
                                     }
                                 }
+                                .buttonStyle(.primary)
                             } else {
                                 ProgressView("Resend available in \(remainingSeconds)s")
                                     .progressViewStyle(CircularProgressViewStyle())
                             }
                         } else {
-                            LongButton(text: "Next") {
+                            Button("Next") {
                                 Task {
                                     do {
                                         isLoading = true
@@ -156,9 +157,10 @@ struct ForgotPasswordView: View {
                                     }
                                 }
                             }
+                            .buttonStyle(.primary)
                         }
 
-                        LongButton(text: currentPage == 0 ? "Cancel" : "Back to start", fill: false) {
+                        Button(currentPage == 0 ? "Cancel" : "Back to start") {
                             if currentPage == 0 {
                                 // Cancel: back to the password screen this was pushed from.
                                 router.pop()
@@ -166,6 +168,7 @@ struct ForgotPasswordView: View {
                                 router.replaceWith(.start)
                             }
                         }
+                        .buttonStyle(.tertiary)
                     }
                     .padding(.horizontal)
                 }

@@ -142,14 +142,14 @@ struct VerifyEmailView: View {
                     
                     
                     VStack(spacing: 16) {
-                        LongButton(text: "Verify") {
+                        Button("Verify") {
                             submitCode()
                         }
+                        .buttonStyle(.primary)
                         .disabled(!canSubmitCode)
-                        .opacity(canSubmitCode ? 1 : 0.5)
 
                         if canResend {
-                            LongButton(text: "Send Again") {
+                            Button("Send Again") {
                                 Task {
                                     do {
                                         isLoading = true
@@ -165,14 +165,16 @@ struct VerifyEmailView: View {
                                     }
                                 }
                             }
+                            .buttonStyle(.primary)
                         } else {
                             ProgressView("Resend available in \(remainingSeconds)s")
                                 .progressViewStyle(CircularProgressViewStyle())
                         }
                         
-                        LongButton(text: "Back to start", fill: false) {
+                        Button("Back to start") {
                             router.replaceWith(.start)
                         }
+                        .buttonStyle(.tertiary)
                     }
                     .padding(.horizontal)
                 }

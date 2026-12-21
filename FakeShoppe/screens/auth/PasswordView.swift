@@ -107,9 +107,10 @@ struct PasswordView: View {
                             .font(.nunitoSans(15).weight(.light))
                     }
                     
-                    LongButton(text: "Sign in") {
+                    Button("Sign in") {
                         attemptSignIn()
                     }
+                    .buttonStyle(.primary)
                     
                     Button {
                         UIApplication.shared.closeKeyboard()

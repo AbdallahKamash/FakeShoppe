@@ -75,13 +75,15 @@ struct LoginView: View {
                     .onSubmit(handleSubmit)
                     .onChange(of: vm.email) { _, _ in vm.resetError() }
                                 
-                    LongButton(text: "Next", fill: true) { handleSubmit() }
-                        .disabled(vm.isLoading)
+                    Button("Next") { handleSubmit() }
+                        .buttonStyle(.primary)
+                        .isLoading(vm.isLoading)
                 
-                    LongButton(text: "Cancel", fill: false) {
+                    Button("Cancel") {
                         dismissKeyboard()
                         router.pop()
                     }
+                    .buttonStyle(.tertiary)
                     .disabled(vm.isLoading)
                 }
                 .padding(.horizontal)

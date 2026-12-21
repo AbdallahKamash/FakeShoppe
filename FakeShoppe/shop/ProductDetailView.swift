@@ -60,18 +60,19 @@ struct ProductDetailView: View {
         .scrollIndicators(.hidden)
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 4) {
-                LongButton(text: canAddMore ? "Add to Cart" : "Maximum in Cart") {
+                Button(canAddMore ? "Add to Cart" : "Maximum in Cart") {
                     shop.addToCart(item.id)
                     addCount += 1
                     ToastManager.shared.showToast(message: "Added \(item.name) to your cart.", type: .success)
                 }
+                .buttonStyle(.primary)
                 .disabled(!canAddMore)
-                .opacity(canAddMore ? 1 : 0.5)
 
                 if quantityInCart > 0 {
-                    LongButton(text: "Go to Cart", fill: false) {
+                    Button("Go to Cart") {
                         router.showTab(.cart)
                     }
+                    .buttonStyle(.secondary)
                 }
             }
             .padding(.horizontal)

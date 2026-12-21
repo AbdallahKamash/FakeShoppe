@@ -88,9 +88,10 @@ struct CartView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .accessibilityElement(children: .combine)
-            LongButton(text: "Checkout") {
+            Button("Checkout") {
                 ToastManager.shared.showComingSoon("Checkout")
             }
+            .buttonStyle(.primary)
         }
         .padding(.horizontal)
         .padding(.vertical, 8)

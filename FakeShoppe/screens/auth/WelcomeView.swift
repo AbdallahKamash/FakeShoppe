@@ -25,7 +25,7 @@ struct WelcomeCardView: View {
                     .fontWeight(.semibold)
                     .foregroundColor(Color.primary)
                 if i == 3 {
-                    LongButton(text: "Get Started") {
+                    Button("Get Started") {
                         guard !isLoading else { return }
                         isLoading = true
                         Task {
@@ -43,6 +43,7 @@ struct WelcomeCardView: View {
                             }
                         }
                     }
+                    .buttonStyle(.primary)
                 }
             }
         }

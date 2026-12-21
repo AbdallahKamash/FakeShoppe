@@ -89,11 +89,13 @@ struct CreateAccountView: View {
                             .submitLabel(.done)
                             .onSubmit { submit() }
                         }
-                        LongButton(text: "Done", fill: true, action: submit)
-                            .disabled(vm.isLoading)
-                        LongButton(text: "Cancel", fill: false) {
+                        Button("Done", action: submit)
+                            .buttonStyle(.primary)
+                            .isLoading(vm.isLoading)
+                        Button("Cancel") {
                             router.pop()
                         }
+                        .buttonStyle(.tertiary)
                         .disabled(vm.isLoading)
                     }
                     .padding(.horizontal)

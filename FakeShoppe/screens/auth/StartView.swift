@@ -29,9 +29,10 @@ struct StartView: View {
                 Spacer()
                 
                
-                LongButton(text: "Let's Get Started") {
+                Button("Let's Get Started") {
                     router.push(.createAccount)
                 }
+                .buttonStyle(.primary)
        
                 Button{
                     router.push(.login)
