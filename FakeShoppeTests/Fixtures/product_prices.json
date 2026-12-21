@@ -1,0 +1,14 @@
+[
+  {
+    "product_id": "item1",
+    "price_cents": 1999,
+    "sale_price_cents": null,
+    "sale_ends_at": null
+  },
+  {
+    "product_id": "item50",
+    "price_cents": 3499,
+    "sale_price_cents": 2799,
+    "sale_ends_at": "2026-12-22T09:31:54.912527+00:00"
+  }
+]

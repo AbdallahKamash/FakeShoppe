@@ -505,9 +505,14 @@ Record each step's state, its failure states and its exits.
 4.16 **Generate types and decoding tests.**
 - Keep Swift `Codable` models in step with the schema: one model per table, decoded in tests from JSON fixtures captured from a real response.
 - *Skill:* `swift-testing-pro`, `contract-testing` · *Done when:* a column rename breaks a test, not production.
+- *Status:* `Order`, `OrderItem`, `ShippingAddress` and `ProductPrice` decode fixtures captured from the local stack (`FakeShoppeTests/Fixtures`). Re-capture them after a schema change.
+
+*Phase 4 follow-ups (bag sync, for Phase 7 when the bag is rebuilt):*
+- An item added while the sign-in sync is still loading is overwritten by the server's bag. Queue changes made during `connect` and replay them.
+- After an offline launch the bag doesn't retry until the next sign-in. Retry when the app comes back to the foreground or the network returns.
 
 4.17 **Phase gate.**
-- All migrations are applied to a Supabase **branch** first, then to production. 🔑
+- All migrations are tested on the free local stack (`supabase db reset` and `scripts/test-database.sh`), then applied to production with the owner's go-ahead. 🔑 (Paid Supabase branches are out: free plans only, decided 2026-12-21.)
 - Advisors are clean (security and performance).
 - The app runs end to end against the branch.
 
