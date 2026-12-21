@@ -102,18 +102,31 @@ struct RouterTests {
     @Test("A product opens on the selected tab, and switching tabs keeps each tab's history")
     func tabsKeepTheirHistory() {
         let router = signedIn()
-        router.showTab(.search)
+        router.select(.search)
         router.push(.product(id: "item4"))
-        router.showTab(.wishlist)
+        router.select(.wishlist)
         router.push(.product(id: "item7"))
-        router.showTab(.shop)
+        router.select(.shop)
         #expect(router.tabPaths.search == [.product(id: "item4")])
         #expect(router.tabPaths.wishlist == [.product(id: "item7")])
         #expect(router.tabPaths.shop.isEmpty)
-        router.showTab(.search)
+        router.select(.search)
         router.pop()
         #expect(router.tabPaths.search.isEmpty)
         #expect(router.tabPaths.wishlist == [.product(id: "item7")])
+    }
+
+    @Test("A button that sends you to a tab (Go to Cart, Start shopping) opens its first screen")
+    func showTabOpensFirstScreen() {
+        let router = signedIn()
+        router.select(.cart)
+        router.push(.product(id: "item4"))
+        router.select(.shop)
+        router.push(.product(id: "item7"))
+        router.showTab(.cart)
+        #expect(router.selectedTab == .cart)
+        #expect(router.tabPaths.cart.isEmpty)
+        #expect(router.tabPaths.shop == [.product(id: "item7")])
     }
 
     @Test("Tapping the open tab goes back to its first screen; tapping another just switches")

@@ -89,8 +89,10 @@ final class Router {
         }
     }
 
-    /// Switches the homepage to `tab`, keeping its history.
+    /// Opens `tab` on its first screen, for buttons such as Go to Cart or Start
+    /// shopping. The tab bar uses `select`, which keeps the tab's history instead.
     func showTab(_ tab: HomeTab) {
+        tabPaths[tab] = []
         selectedTab = tab
     }
 
