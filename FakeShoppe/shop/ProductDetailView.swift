@@ -40,8 +40,7 @@ struct ProductDetailView: View {
                 Text(item.name)
                     .font(.hero)
 
-                Text(item.priceText)
-                    .font(.section)
+                PriceView(item: item, font: .title3)
 
                 Text(description)
                     .font(.callout)

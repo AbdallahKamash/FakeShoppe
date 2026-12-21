@@ -46,7 +46,7 @@ final class ShopStore {
 
     var cartTotal: Double {
         cart.reduce(0) { total, line in
-            total + (fakeItemsByID[line.itemID]?.price ?? 0) * Double(line.quantity)
+            total + (fakeItemsByID[line.itemID]?.currentPrice ?? 0) * Double(line.quantity)
         }
     }
 

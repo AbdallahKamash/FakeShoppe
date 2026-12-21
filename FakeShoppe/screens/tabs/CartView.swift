@@ -110,8 +110,8 @@ private struct CartRow: View {
         VStack(alignment: .leading, spacing: 8) {
             ProductRow(
                 item: item,
-                detail: "\(item.priceText) each · Qty \(quantity)",
-                price: (item.price * Double(quantity)).formatted(.currency(code: "USD"))
+                detail: "\(item.currentPrice.formatted(.currency(code: "USD"))) each · Qty \(quantity)",
+                price: (item.currentPrice * Double(quantity)).formatted(.currency(code: "USD"))
             )
             Stepper(
                 "Quantity of \(item.name)",

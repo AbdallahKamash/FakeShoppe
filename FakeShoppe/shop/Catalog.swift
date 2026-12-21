@@ -32,7 +32,8 @@ enum Catalog {
     static var topProducts: [Item] { Array(fakeItems.dropFirst(15).prefix(10)) }
     static var mostPopular: [Item] { Array(fakeItems.dropFirst(25).prefix(10)) }
     static var justForYou: [Item] { Array(fakeItems.dropFirst(35).prefix(10)) }
-    static var flashSale: [Item] { Array(fakeItems.dropFirst(44).prefix(12)) }
+    static let flashSale: [Item] = Array(fakeItems.dropFirst(44).prefix(12))
+    static let flashSaleIDs = Set(flashSale.map(\.id))
 
     /// The flash-sale discount shown on sale items.
     static let flashSaleDiscount = 0.2
@@ -41,6 +42,15 @@ enum Catalog {
 extension Item {
     /// The price formatted as US dollars, e.g. "$19.99".
     var priceText: String { price.formatted(.currency(code: "USD")) }
+
+    /// The flash-sale price, rounded to the cent, or nil when the item isn't on sale.
+    var salePrice: Double? {
+        guard Catalog.flashSaleIDs.contains(id) else { return nil }
+        return (price * (1 - Catalog.flashSaleDiscount) * 100).rounded() / 100
+    }
+
+    /// What the shopper pays per unit: the sale price when there is one.
+    var currentPrice: Double { salePrice ?? price }
 
     /// SF Symbol used as the product picture (the demo image URLs don't resolve).
     var symbolName: String {
