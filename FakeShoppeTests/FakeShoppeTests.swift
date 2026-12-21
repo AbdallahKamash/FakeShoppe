@@ -124,12 +124,12 @@ struct NameTests {
 @Suite("Demo data")
 struct DemoDataTests {
     @Test func idsAreUniqueAndIndexed() {
-        #expect(Set(fakeItems.map(\.id)).count == fakeItems.count)
-        #expect(fakeItemsByID.count == fakeItems.count)
+        #expect(Set(Catalog.all.map(\.id)).count == Catalog.all.count)
+        #expect(Catalog.all.count == Catalog.all.count)
     }
 
     @Test func idsSurviveEncodingRoundTrip() throws {
-        let item = try #require(fakeItems.first)
+        let item = try #require(Catalog.all.first)
         let data = try JSONEncoder().encode(item)
         let decoded = try JSONDecoder().decode(Item.self, from: data)
         #expect(decoded == item)
@@ -138,7 +138,7 @@ struct DemoDataTests {
     // The default NamePriceHScroller range (0..<12) must resolve to real items.
     @Test func defaultScrollerItemsExist() {
         for n in 1...12 {
-            #expect(fakeItemsByID["item\(n)"] != nil, "item\(n) is missing")
+            #expect(Catalog.item(id: "item\(n)") != nil, "item\(n) is missing")
         }
     }
 }

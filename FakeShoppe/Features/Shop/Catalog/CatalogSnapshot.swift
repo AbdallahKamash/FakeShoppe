@@ -6,7 +6,7 @@
 import Foundation
 
 /// The products the stores can refer to, looked up by id. Today it holds the bundled
-/// demo items; Phase 4 loads it from the backend behind a catalog service.
+/// demo catalogue; a catalog service will load it from the backend.
 nonisolated struct CatalogSnapshot: Sendable {
     let items: [Item]
     private let itemsByID: [String: Item]
@@ -25,5 +25,5 @@ nonisolated struct CatalogSnapshot: Sendable {
     }
 
     /// The bundled demo catalog.
-    static let demo = CatalogSnapshot(items: fakeItems)
+    static let demo = CatalogSnapshot(items: Catalog.all)
 }

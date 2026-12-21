@@ -51,7 +51,7 @@ struct DesignSystemGalleryView: View {
                     section("Order cards") { orders }
                     section("Rows") {
                         VStack(spacing: 0) {
-                            ProductRow(item: fakeItems[0])
+                            ProductRow(item: Catalog.all[0])
                             Divider()
                             ProductRow(item: Catalog.flashSale[0])
                         }
@@ -159,15 +159,15 @@ struct DesignSystemGalleryView: View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             ScrollView(.horizontal) {
                 HStack(alignment: .top, spacing: Spacing.md) {
-                    ProductCard(item: fakeItems[3])
+                    ProductCard(item: Catalog.all[3])
                     ProductCard(item: Catalog.flashSale[0])
-                    ProductCard(item: fakeItems[1])
+                    ProductCard(item: Catalog.all[1])
                 }
             }
             .scrollIndicators(.hidden)
             LazyVGrid(columns: gridColumns, spacing: Spacing.lg) {
                 ProductCard(item: Catalog.flashSale[2], style: .grid)
-                ProductCard(item: fakeItems[6], style: .grid)
+                ProductCard(item: Catalog.all[6], style: .grid)
             }
         }
     }
@@ -184,9 +184,9 @@ struct DesignSystemGalleryView: View {
     private var orders: some View {
         VStack(spacing: Spacing.md) {
             OrderCard(orderNumber: "FS-10482", status: "Shipped", statusDetail: "Arrives Thursday, 24 December",
-                      items: Array(fakeItems.prefix(3)))
+                      items: Array(Catalog.all.prefix(3)))
             OrderCard(orderNumber: "FS-10391", status: "Delivered", statusDetail: "Delivered 12 December",
-                      isComplete: true, items: Array(fakeItems.prefix(6)))
+                      isComplete: true, items: Array(Catalog.all.prefix(6)))
         }
     }
 

@@ -5,38 +5,49 @@
 
 import Foundation
 
-/// Read-only queries over the demo catalogue (`fakeItems`). UI-free, so it can be tested.
+/// Read-only queries over the bundled demo catalogue (`catalog.json`). UI-free, so it can be tested.
 nonisolated enum Catalog {
-    /// Categories in the order they first appear in the catalogue.
-    static let categories: [String] = {
-        var seen = Set<String>()
-        return fakeItems.map(\.category).filter { seen.insert($0).inserted }
-    }()
+    private static let file = CatalogFile.bundled
+
+    /// Every product, newest first.
+    static let all: [Item] = file.items
+    private static let byID = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
+
+    static func item(id: String) -> Item? { byID[id] }
+
+    /// Category names in the catalogue's order.
+    static let categories: [String] = file.categories.sorted { $0.sort < $1.sort }.map(\.name)
 
     /// Items whose name or category contains `query` (case- and diacritic-insensitive).
     /// An empty or whitespace-only query returns nothing.
     static func search(_ query: String) -> [Item] {
         let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return [] }
-        return fakeItems.filter {
+        return all.filter {
             $0.name.localizedStandardContains(query) || $0.category.localizedStandardContains(query)
         }
     }
 
     static func items(in category: String) -> [Item] {
-        fakeItems.filter { $0.category == category }
+        all.filter { $0.category == category }
     }
 
-    // Shop sections: fixed slices of the catalogue so each section shows different items.
-    static var newItems: [Item] { Array(fakeItems.prefix(12)) }
-    static var topProducts: [Item] { Array(fakeItems.dropFirst(15).prefix(10)) }
-    static var mostPopular: [Item] { Array(fakeItems.dropFirst(25).prefix(10)) }
-    static var justForYou: [Item] { Array(fakeItems.dropFirst(35).prefix(10)) }
-    static let flashSale: [Item] = Array(fakeItems.dropFirst(44).prefix(12))
+    // Shop sections, from the catalogue's collections.
+    static let newItems = collection("new-in")
+    static let topProducts = collection("trending")
+    static let mostPopular = collection("most-popular")
+    static let justForYou = collection("picked-for-you")
+
+    private static func collection(_ slug: String) -> [Item] {
+        file.collections.first { $0.slug == slug }?.productIds.compactMap(item(id:)) ?? []
+    }
+
+    private static let flashSalePromotion = file.promotions.first { $0.slug == "flash-sale" }
+    static let flashSale: [Item] = flashSalePromotion?.productIds.compactMap(item(id:)) ?? []
     static let flashSaleIDs = Set(flashSale.map(\.id))
 
     /// The flash-sale discount shown on sale items.
-    static let flashSaleDiscount = 0.2
+    static let flashSaleDiscount = Double(flashSalePromotion?.discountPercent ?? 0) / 100
 }
 
 nonisolated extension Item {

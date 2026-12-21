@@ -27,7 +27,8 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 ## Seed
 
 `seed.sql` is generated from the app's `FakeShoppe/Resources/catalog.json` by
-`scripts/generate_seed.py`; edit the JSON, never the SQL. The app's offline demo
+`scripts/generate_seed.py`; edit the JSON, never the SQL. To check the two are
+in step: `python3 scripts/generate_seed.py && git diff --exit-code supabase/seed.sql`. The app's offline demo
 reads the same JSON, so the two catalogs can't drift apart. Product photos aren't
 in the seed yet (the licensed stock from `docs/redesign/imagery.md` isn't
 downloaded); the app shows category symbols until they are.

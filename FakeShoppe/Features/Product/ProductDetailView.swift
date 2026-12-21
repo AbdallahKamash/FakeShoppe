@@ -102,7 +102,7 @@ struct ProductDetailView: View {
 
 #Preview {
     NavigationStack {
-        ProductDetailView(item: fakeItems[0])
+        ProductDetailView(item: Catalog.all[0])
     }
     .previewEnvironment()
 }

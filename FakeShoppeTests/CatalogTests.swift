@@ -16,7 +16,7 @@ struct CatalogTests {
 
     @Test func everyItemBelongsToAListedCategory() {
         let categories = Set(Catalog.categories)
-        #expect(fakeItems.allSatisfy { categories.contains($0.category) })
+        #expect(Catalog.all.allSatisfy { categories.contains($0.category) })
     }
 
     @Test func emptyQueryReturnsNothing() {
@@ -25,7 +25,7 @@ struct CatalogTests {
     }
 
     @Test func searchIsCaseInsensitiveAndTrimmed() throws {
-        let item = try #require(fakeItems.first)
+        let item = try #require(Catalog.all.first)
         let upper = Catalog.search("  \(item.name.uppercased())  ")
         #expect(upper.contains(item))
     }
@@ -49,6 +49,29 @@ struct CatalogTests {
     }
 
     @Test func everyItemHasASymbol() {
-        #expect(fakeItems.allSatisfy { !$0.symbolName.isEmpty })
+        #expect(Catalog.all.allSatisfy { !$0.symbolName.isEmpty })
+    }
+
+    @Test("The bundled catalog.json decodes, with every collection and sale item pointing at a real product")
+    func bundledCatalogIsConsistent() {
+        let file = CatalogFile.bundled
+        #expect(file.products.count == 95)
+        let ids = Set(file.products.map(\.id))
+        #expect(ids.count == file.products.count)
+        for collection in file.collections {
+            #expect(!collection.productIds.isEmpty, "\(collection.slug) is empty")
+            #expect(collection.productIds.allSatisfy(ids.contains), "\(collection.slug) names a missing product")
+        }
+        #expect(file.promotions.flatMap(\.productIds).allSatisfy(ids.contains))
+        let categorySlugs = Set(file.categories.map(\.slug))
+        #expect(file.products.allSatisfy { categorySlugs.contains($0.category) })
+        #expect(file.products.allSatisfy { !$0.variants.isEmpty && !$0.description.isEmpty })
+    }
+
+    @Test("Prices come through to the cent")
+    func pricesFromCents() throws {
+        let tee = try #require(Catalog.item(id: "item1"))
+        #expect(tee.price == 19.99)
+        #expect(tee.name == "Classic White T-Shirt")
     }
 }

@@ -1,0 +1,5310 @@
+{
+ "currency": "USD",
+ "categories": [
+  {
+   "slug": "shirts",
+   "name": "Shirts",
+   "sort": 0
+  },
+  {
+   "slug": "pants",
+   "name": "Pants",
+   "sort": 1
+  },
+  {
+   "slug": "hoodies",
+   "name": "Hoodies",
+   "sort": 2
+  },
+  {
+   "slug": "shoes",
+   "name": "Shoes",
+   "sort": 3
+  },
+  {
+   "slug": "bags",
+   "name": "Bags",
+   "sort": 4
+  },
+  {
+   "slug": "watches",
+   "name": "Watches",
+   "sort": 5
+  },
+  {
+   "slug": "hats",
+   "name": "Hats",
+   "sort": 6
+  },
+  {
+   "slug": "accessories",
+   "name": "Accessories",
+   "sort": 7
+  }
+ ],
+ "products": [
+  {
+   "id": "item1",
+   "slug": "classic-white-t-shirt",
+   "name": "Classic White T-Shirt",
+   "category": "shirts",
+   "priceCents": 1999,
+   "description": "A midweight cotton tee with a clean crew neck and a straight, easy fit. The one you reach for first.",
+   "rating": 4.0,
+   "ratingCount": 291,
+   "daysOld": 0,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "White",
+     "stock": 25
+    },
+    {
+     "size": "S",
+     "color": "White",
+     "stock": 11
+    },
+    {
+     "size": "M",
+     "color": "White",
+     "stock": 34
+    },
+    {
+     "size": "L",
+     "color": "White",
+     "stock": 19
+    },
+    {
+     "size": "XL",
+     "color": "White",
+     "stock": 40
+    },
+    {
+     "size": "XXL",
+     "color": "White",
+     "stock": 13
+    }
+   ]
+  },
+  {
+   "id": "item2",
+   "slug": "black-oversized-tee",
+   "name": "Black Oversized Tee",
+   "category": "shirts",
+   "priceCents": 2499,
+   "description": "Heavy cotton jersey cut wide through the body with dropped shoulders. Holds its shape wash after wash.",
+   "rating": 4.3,
+   "ratingCount": 287,
+   "daysOld": 1,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "S",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "M",
+     "color": "Black",
+     "stock": 37
+    },
+    {
+     "size": "L",
+     "color": "Black",
+     "stock": 37
+    },
+    {
+     "size": "XL",
+     "color": "Black",
+     "stock": 7
+    },
+    {
+     "size": "XXL",
+     "color": "Black",
+     "stock": 13
+    }
+   ]
+  },
+  {
+   "id": "item3",
+   "slug": "striped-long-sleeve",
+   "name": "Striped Long Sleeve",
+   "category": "shirts",
+   "priceCents": 2950,
+   "description": "Soft cotton long sleeve with even Breton stripes and ribbed cuffs.",
+   "rating": 4.3,
+   "ratingCount": 449,
+   "daysOld": 2,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Navy/White",
+     "stock": 21
+    },
+    {
+     "size": "S",
+     "color": "Navy/White",
+     "stock": 18
+    },
+    {
+     "size": "M",
+     "color": "Navy/White",
+     "stock": 2
+    },
+    {
+     "size": "L",
+     "color": "Navy/White",
+     "stock": 14
+    },
+    {
+     "size": "XL",
+     "color": "Navy/White",
+     "stock": 2
+    },
+    {
+     "size": "XXL",
+     "color": "Navy/White",
+     "stock": 2
+    },
+    {
+     "size": "XS",
+     "color": "Black/Ecru",
+     "stock": 27
+    },
+    {
+     "size": "S",
+     "color": "Black/Ecru",
+     "stock": 29
+    },
+    {
+     "size": "M",
+     "color": "Black/Ecru",
+     "stock": 18
+    },
+    {
+     "size": "L",
+     "color": "Black/Ecru",
+     "stock": 20
+    },
+    {
+     "size": "XL",
+     "color": "Black/Ecru",
+     "stock": 19
+    },
+    {
+     "size": "XXL",
+     "color": "Black/Ecru",
+     "stock": 30
+    }
+   ]
+  },
+  {
+   "id": "item4",
+   "slug": "denim-shirt",
+   "name": "Denim Shirt",
+   "category": "shirts",
+   "priceCents": 4500,
+   "description": "Mid-wash denim shirt with two chest pockets and pearl snaps. Wear it buttoned or open over a tee.",
+   "rating": 4.3,
+   "ratingCount": 133,
+   "daysOld": 3,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Mid Blue",
+     "stock": 24
+    },
+    {
+     "size": "S",
+     "color": "Mid Blue",
+     "stock": 23
+    },
+    {
+     "size": "M",
+     "color": "Mid Blue",
+     "stock": 10
+    },
+    {
+     "size": "L",
+     "color": "Mid Blue",
+     "stock": 26
+    },
+    {
+     "size": "XL",
+     "color": "Mid Blue",
+     "stock": 43
+    },
+    {
+     "size": "XXL",
+     "color": "Mid Blue",
+     "stock": 16
+    }
+   ]
+  },
+  {
+   "id": "item5",
+   "slug": "linen-button-up",
+   "name": "Linen Button-Up",
+   "category": "shirts",
+   "priceCents": 3999,
+   "description": "Breathable linen in a relaxed fit, with a soft collar that looks better a little creased.",
+   "rating": 4.7,
+   "ratingCount": 368,
+   "daysOld": 4,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "White",
+     "stock": 43
+    },
+    {
+     "size": "S",
+     "color": "White",
+     "stock": 35
+    },
+    {
+     "size": "M",
+     "color": "White",
+     "stock": 33
+    },
+    {
+     "size": "L",
+     "color": "White",
+     "stock": 2
+    },
+    {
+     "size": "XL",
+     "color": "White",
+     "stock": 30
+    },
+    {
+     "size": "XXL",
+     "color": "White",
+     "stock": 2
+    },
+    {
+     "size": "XS",
+     "color": "Sand",
+     "stock": 43
+    },
+    {
+     "size": "S",
+     "color": "Sand",
+     "stock": 43
+    },
+    {
+     "size": "M",
+     "color": "Sand",
+     "stock": 40
+    },
+    {
+     "size": "L",
+     "color": "Sand",
+     "stock": 0
+    },
+    {
+     "size": "XL",
+     "color": "Sand",
+     "stock": 6
+    },
+    {
+     "size": "XXL",
+     "color": "Sand",
+     "stock": 9
+    },
+    {
+     "size": "XS",
+     "color": "Sky",
+     "stock": 21
+    },
+    {
+     "size": "S",
+     "color": "Sky",
+     "stock": 32
+    },
+    {
+     "size": "M",
+     "color": "Sky",
+     "stock": 0
+    },
+    {
+     "size": "L",
+     "color": "Sky",
+     "stock": 40
+    },
+    {
+     "size": "XL",
+     "color": "Sky",
+     "stock": 20
+    },
+    {
+     "size": "XXL",
+     "color": "Sky",
+     "stock": 17
+    }
+   ]
+  },
+  {
+   "id": "item6",
+   "slug": "slim-fit-jeans",
+   "name": "Slim Fit Jeans",
+   "category": "pants",
+   "priceCents": 5999,
+   "description": "Stretch denim cut slim from hip to ankle, with a mid rise and a dark rinse.",
+   "rating": 4.6,
+   "ratingCount": 488,
+   "daysOld": 5,
+   "variants": [
+    {
+     "size": "28",
+     "color": "Dark Indigo",
+     "stock": 23
+    },
+    {
+     "size": "30",
+     "color": "Dark Indigo",
+     "stock": 0
+    },
+    {
+     "size": "32",
+     "color": "Dark Indigo",
+     "stock": 35
+    },
+    {
+     "size": "34",
+     "color": "Dark Indigo",
+     "stock": 43
+    },
+    {
+     "size": "36",
+     "color": "Dark Indigo",
+     "stock": 34
+    },
+    {
+     "size": "38",
+     "color": "Dark Indigo",
+     "stock": 37
+    },
+    {
+     "size": "28",
+     "color": "Black",
+     "stock": 16
+    },
+    {
+     "size": "30",
+     "color": "Black",
+     "stock": 40
+    },
+    {
+     "size": "32",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "34",
+     "color": "Black",
+     "stock": 16
+    },
+    {
+     "size": "36",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "38",
+     "color": "Black",
+     "stock": 42
+    }
+   ]
+  },
+  {
+   "id": "item7",
+   "slug": "cargo-pants",
+   "name": "Cargo Pants",
+   "category": "pants",
+   "priceCents": 4999,
+   "description": "Cotton twill cargos with deep side pockets and adjustable ankle tabs.",
+   "rating": 4.1,
+   "ratingCount": 222,
+   "daysOld": 6,
+   "variants": [
+    {
+     "size": "28",
+     "color": "Olive",
+     "stock": 2
+    },
+    {
+     "size": "30",
+     "color": "Olive",
+     "stock": 6
+    },
+    {
+     "size": "32",
+     "color": "Olive",
+     "stock": 2
+    },
+    {
+     "size": "34",
+     "color": "Olive",
+     "stock": 23
+    },
+    {
+     "size": "36",
+     "color": "Olive",
+     "stock": 0
+    },
+    {
+     "size": "38",
+     "color": "Olive",
+     "stock": 8
+    },
+    {
+     "size": "28",
+     "color": "Stone",
+     "stock": 36
+    },
+    {
+     "size": "30",
+     "color": "Stone",
+     "stock": 30
+    },
+    {
+     "size": "32",
+     "color": "Stone",
+     "stock": 24
+    },
+    {
+     "size": "34",
+     "color": "Stone",
+     "stock": 2
+    },
+    {
+     "size": "36",
+     "color": "Stone",
+     "stock": 23
+    },
+    {
+     "size": "38",
+     "color": "Stone",
+     "stock": 6
+    }
+   ]
+  },
+  {
+   "id": "item8",
+   "slug": "black-chinos",
+   "name": "Black Chinos",
+   "category": "pants",
+   "priceCents": 4499,
+   "description": "Tailored-casual chinos in brushed cotton with a little stretch. Dress them up or down.",
+   "rating": 3.9,
+   "ratingCount": 289,
+   "daysOld": 7,
+   "variants": [
+    {
+     "size": "28",
+     "color": "Black",
+     "stock": 38
+    },
+    {
+     "size": "30",
+     "color": "Black",
+     "stock": 32
+    },
+    {
+     "size": "32",
+     "color": "Black",
+     "stock": 24
+    },
+    {
+     "size": "34",
+     "color": "Black",
+     "stock": 39
+    },
+    {
+     "size": "36",
+     "color": "Black",
+     "stock": 12
+    },
+    {
+     "size": "38",
+     "color": "Black",
+     "stock": 15
+    }
+   ]
+  },
+  {
+   "id": "item9",
+   "slug": "wide-leg-trousers",
+   "name": "Wide Leg Trousers",
+   "category": "pants",
+   "priceCents": 5499,
+   "description": "High-waisted trousers with a fluid wide leg and pressed front creases.",
+   "rating": 3.9,
+   "ratingCount": 274,
+   "daysOld": 8,
+   "variants": [
+    {
+     "size": "28",
+     "color": "Charcoal",
+     "stock": 7
+    },
+    {
+     "size": "30",
+     "color": "Charcoal",
+     "stock": 34
+    },
+    {
+     "size": "32",
+     "color": "Charcoal",
+     "stock": 14
+    },
+    {
+     "size": "34",
+     "color": "Charcoal",
+     "stock": 16
+    },
+    {
+     "size": "36",
+     "color": "Charcoal",
+     "stock": 14
+    },
+    {
+     "size": "38",
+     "color": "Charcoal",
+     "stock": 20
+    },
+    {
+     "size": "28",
+     "color": "Camel",
+     "stock": 41
+    },
+    {
+     "size": "30",
+     "color": "Camel",
+     "stock": 11
+    },
+    {
+     "size": "32",
+     "color": "Camel",
+     "stock": 43
+    },
+    {
+     "size": "34",
+     "color": "Camel",
+     "stock": 5
+    },
+    {
+     "size": "36",
+     "color": "Camel",
+     "stock": 39
+    },
+    {
+     "size": "38",
+     "color": "Camel",
+     "stock": 30
+    }
+   ]
+  },
+  {
+   "id": "item10",
+   "slug": "linen-pants",
+   "name": "Linen Pants",
+   "category": "pants",
+   "priceCents": 3950,
+   "description": "Drawstring linen trousers for hot days, with a relaxed straight leg.",
+   "rating": 4.4,
+   "ratingCount": 263,
+   "daysOld": 9,
+   "variants": [
+    {
+     "size": "28",
+     "color": "Natural",
+     "stock": 24
+    },
+    {
+     "size": "30",
+     "color": "Natural",
+     "stock": 19
+    },
+    {
+     "size": "32",
+     "color": "Natural",
+     "stock": 2
+    },
+    {
+     "size": "34",
+     "color": "Natural",
+     "stock": 0
+    },
+    {
+     "size": "36",
+     "color": "Natural",
+     "stock": 44
+    },
+    {
+     "size": "38",
+     "color": "Natural",
+     "stock": 0
+    },
+    {
+     "size": "28",
+     "color": "Black",
+     "stock": 39
+    },
+    {
+     "size": "30",
+     "color": "Black",
+     "stock": 39
+    },
+    {
+     "size": "32",
+     "color": "Black",
+     "stock": 15
+    },
+    {
+     "size": "34",
+     "color": "Black",
+     "stock": 33
+    },
+    {
+     "size": "36",
+     "color": "Black",
+     "stock": 34
+    },
+    {
+     "size": "38",
+     "color": "Black",
+     "stock": 2
+    }
+   ]
+  },
+  {
+   "id": "item11",
+   "slug": "grey-pullover-hoodie",
+   "name": "Grey Pullover Hoodie",
+   "category": "hoodies",
+   "priceCents": 3499,
+   "description": "Brushed-back fleece hoodie with a lined hood and a roomy kangaroo pocket.",
+   "rating": 4.1,
+   "ratingCount": 248,
+   "daysOld": 10,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Heather Grey",
+     "stock": 0
+    },
+    {
+     "size": "S",
+     "color": "Heather Grey",
+     "stock": 24
+    },
+    {
+     "size": "M",
+     "color": "Heather Grey",
+     "stock": 16
+    },
+    {
+     "size": "L",
+     "color": "Heather Grey",
+     "stock": 14
+    },
+    {
+     "size": "XL",
+     "color": "Heather Grey",
+     "stock": 31
+    },
+    {
+     "size": "XXL",
+     "color": "Heather Grey",
+     "stock": 15
+    }
+   ]
+  },
+  {
+   "id": "item12",
+   "slug": "zip-hoodie-navy",
+   "name": "Zip Hoodie Navy",
+   "category": "hoodies",
+   "priceCents": 4200,
+   "description": "Full-zip hoodie in loopback cotton with metal hardware and ribbed hems.",
+   "rating": 4.4,
+   "ratingCount": 391,
+   "daysOld": 11,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Navy",
+     "stock": 23
+    },
+    {
+     "size": "S",
+     "color": "Navy",
+     "stock": 41
+    },
+    {
+     "size": "M",
+     "color": "Navy",
+     "stock": 35
+    },
+    {
+     "size": "L",
+     "color": "Navy",
+     "stock": 44
+    },
+    {
+     "size": "XL",
+     "color": "Navy",
+     "stock": 26
+    },
+    {
+     "size": "XXL",
+     "color": "Navy",
+     "stock": 10
+    }
+   ]
+  },
+  {
+   "id": "item13",
+   "slug": "beige-oversized-hoodie",
+   "name": "Beige Oversized Hoodie",
+   "category": "hoodies",
+   "priceCents": 4999,
+   "description": "An oversized hoodie in heavyweight cotton with dropped shoulders and a deep hood.",
+   "rating": 4.3,
+   "ratingCount": 257,
+   "daysOld": 12,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Beige",
+     "stock": 40
+    },
+    {
+     "size": "S",
+     "color": "Beige",
+     "stock": 15
+    },
+    {
+     "size": "M",
+     "color": "Beige",
+     "stock": 13
+    },
+    {
+     "size": "L",
+     "color": "Beige",
+     "stock": 38
+    },
+    {
+     "size": "XL",
+     "color": "Beige",
+     "stock": 36
+    },
+    {
+     "size": "XXL",
+     "color": "Beige",
+     "stock": 13
+    }
+   ]
+  },
+  {
+   "id": "item14",
+   "slug": "graphic-hoodie",
+   "name": "Graphic Hoodie",
+   "category": "hoodies",
+   "priceCents": 4500,
+   "description": "Midweight hoodie with a large screen-printed back graphic.",
+   "rating": 4.9,
+   "ratingCount": 445,
+   "daysOld": 13,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Black",
+     "stock": 29
+    },
+    {
+     "size": "S",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "M",
+     "color": "Black",
+     "stock": 23
+    },
+    {
+     "size": "L",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "XL",
+     "color": "Black",
+     "stock": 10
+    },
+    {
+     "size": "XXL",
+     "color": "Black",
+     "stock": 19
+    },
+    {
+     "size": "XS",
+     "color": "Off White",
+     "stock": 13
+    },
+    {
+     "size": "S",
+     "color": "Off White",
+     "stock": 0
+    },
+    {
+     "size": "M",
+     "color": "Off White",
+     "stock": 29
+    },
+    {
+     "size": "L",
+     "color": "Off White",
+     "stock": 40
+    },
+    {
+     "size": "XL",
+     "color": "Off White",
+     "stock": 39
+    },
+    {
+     "size": "XXL",
+     "color": "Off White",
+     "stock": 22
+    }
+   ]
+  },
+  {
+   "id": "item15",
+   "slug": "fleece-hoodie",
+   "name": "Fleece Hoodie",
+   "category": "hoodies",
+   "priceCents": 3999,
+   "description": "Sherpa-lined fleece hoodie that traps warmth without the bulk of a jacket.",
+   "rating": 4.0,
+   "ratingCount": 185,
+   "daysOld": 14,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Cream",
+     "stock": 29
+    },
+    {
+     "size": "S",
+     "color": "Cream",
+     "stock": 22
+    },
+    {
+     "size": "M",
+     "color": "Cream",
+     "stock": 33
+    },
+    {
+     "size": "L",
+     "color": "Cream",
+     "stock": 0
+    },
+    {
+     "size": "XL",
+     "color": "Cream",
+     "stock": 13
+    },
+    {
+     "size": "XXL",
+     "color": "Cream",
+     "stock": 5
+    },
+    {
+     "size": "XS",
+     "color": "Forest",
+     "stock": 41
+    },
+    {
+     "size": "S",
+     "color": "Forest",
+     "stock": 29
+    },
+    {
+     "size": "M",
+     "color": "Forest",
+     "stock": 22
+    },
+    {
+     "size": "L",
+     "color": "Forest",
+     "stock": 2
+    },
+    {
+     "size": "XL",
+     "color": "Forest",
+     "stock": 12
+    },
+    {
+     "size": "XXL",
+     "color": "Forest",
+     "stock": 24
+    }
+   ]
+  },
+  {
+   "id": "item21",
+   "slug": "white-sneakers",
+   "name": "White Sneakers",
+   "category": "shoes",
+   "priceCents": 7499,
+   "description": "Low-top leather sneakers with a cushioned insole and a cupsole that goes with everything.",
+   "rating": 3.8,
+   "ratingCount": 27,
+   "daysOld": 15,
+   "variants": [
+    {
+     "size": "39",
+     "color": "White",
+     "stock": 42
+    },
+    {
+     "size": "40",
+     "color": "White",
+     "stock": 2
+    },
+    {
+     "size": "41",
+     "color": "White",
+     "stock": 8
+    },
+    {
+     "size": "42",
+     "color": "White",
+     "stock": 26
+    },
+    {
+     "size": "43",
+     "color": "White",
+     "stock": 42
+    },
+    {
+     "size": "44",
+     "color": "White",
+     "stock": 7
+    },
+    {
+     "size": "45",
+     "color": "White",
+     "stock": 7
+    },
+    {
+     "size": "46",
+     "color": "White",
+     "stock": 39
+    }
+   ]
+  },
+  {
+   "id": "item22",
+   "slug": "running-shoes",
+   "name": "Running Shoes",
+   "category": "shoes",
+   "priceCents": 8999,
+   "description": "Lightweight runners with a responsive foam midsole and a breathable knit upper.",
+   "rating": 4.7,
+   "ratingCount": 363,
+   "daysOld": 16,
+   "variants": [
+    {
+     "size": "39",
+     "color": "Black/White",
+     "stock": 43
+    },
+    {
+     "size": "40",
+     "color": "Black/White",
+     "stock": 2
+    },
+    {
+     "size": "41",
+     "color": "Black/White",
+     "stock": 18
+    },
+    {
+     "size": "42",
+     "color": "Black/White",
+     "stock": 16
+    },
+    {
+     "size": "43",
+     "color": "Black/White",
+     "stock": 0
+    },
+    {
+     "size": "44",
+     "color": "Black/White",
+     "stock": 24
+    },
+    {
+     "size": "45",
+     "color": "Black/White",
+     "stock": 39
+    },
+    {
+     "size": "46",
+     "color": "Black/White",
+     "stock": 19
+    },
+    {
+     "size": "39",
+     "color": "Grey",
+     "stock": 6
+    },
+    {
+     "size": "40",
+     "color": "Grey",
+     "stock": 36
+    },
+    {
+     "size": "41",
+     "color": "Grey",
+     "stock": 16
+    },
+    {
+     "size": "42",
+     "color": "Grey",
+     "stock": 34
+    },
+    {
+     "size": "43",
+     "color": "Grey",
+     "stock": 34
+    },
+    {
+     "size": "44",
+     "color": "Grey",
+     "stock": 24
+    },
+    {
+     "size": "45",
+     "color": "Grey",
+     "stock": 2
+    },
+    {
+     "size": "46",
+     "color": "Grey",
+     "stock": 20
+    }
+   ]
+  },
+  {
+   "id": "item23",
+   "slug": "leather-boots",
+   "name": "Leather Boots",
+   "category": "shoes",
+   "priceCents": 11999,
+   "description": "Lace-up boots in waxed leather on a lugged rubber sole. They break in, not down.",
+   "rating": 4.2,
+   "ratingCount": 261,
+   "daysOld": 17,
+   "variants": [
+    {
+     "size": "39",
+     "color": "Brown",
+     "stock": 43
+    },
+    {
+     "size": "40",
+     "color": "Brown",
+     "stock": 7
+    },
+    {
+     "size": "41",
+     "color": "Brown",
+     "stock": 34
+    },
+    {
+     "size": "42",
+     "color": "Brown",
+     "stock": 43
+    },
+    {
+     "size": "43",
+     "color": "Brown",
+     "stock": 20
+    },
+    {
+     "size": "44",
+     "color": "Brown",
+     "stock": 12
+    },
+    {
+     "size": "45",
+     "color": "Brown",
+     "stock": 25
+    },
+    {
+     "size": "46",
+     "color": "Brown",
+     "stock": 2
+    },
+    {
+     "size": "39",
+     "color": "Black",
+     "stock": 31
+    },
+    {
+     "size": "40",
+     "color": "Black",
+     "stock": 42
+    },
+    {
+     "size": "41",
+     "color": "Black",
+     "stock": 39
+    },
+    {
+     "size": "42",
+     "color": "Black",
+     "stock": 41
+    },
+    {
+     "size": "43",
+     "color": "Black",
+     "stock": 10
+    },
+    {
+     "size": "44",
+     "color": "Black",
+     "stock": 10
+    },
+    {
+     "size": "45",
+     "color": "Black",
+     "stock": 32
+    },
+    {
+     "size": "46",
+     "color": "Black",
+     "stock": 40
+    }
+   ]
+  },
+  {
+   "id": "item24",
+   "slug": "sandals",
+   "name": "Sandals",
+   "category": "shoes",
+   "priceCents": 3499,
+   "description": "Two-strap sandals with a contoured footbed and adjustable buckles.",
+   "rating": 3.9,
+   "ratingCount": 316,
+   "daysOld": 18,
+   "variants": [
+    {
+     "size": "39",
+     "color": "Tan",
+     "stock": 21
+    },
+    {
+     "size": "40",
+     "color": "Tan",
+     "stock": 35
+    },
+    {
+     "size": "41",
+     "color": "Tan",
+     "stock": 22
+    },
+    {
+     "size": "42",
+     "color": "Tan",
+     "stock": 23
+    },
+    {
+     "size": "43",
+     "color": "Tan",
+     "stock": 0
+    },
+    {
+     "size": "44",
+     "color": "Tan",
+     "stock": 23
+    },
+    {
+     "size": "45",
+     "color": "Tan",
+     "stock": 24
+    },
+    {
+     "size": "46",
+     "color": "Tan",
+     "stock": 42
+    },
+    {
+     "size": "39",
+     "color": "Black",
+     "stock": 11
+    },
+    {
+     "size": "40",
+     "color": "Black",
+     "stock": 34
+    },
+    {
+     "size": "41",
+     "color": "Black",
+     "stock": 41
+    },
+    {
+     "size": "42",
+     "color": "Black",
+     "stock": 24
+    },
+    {
+     "size": "43",
+     "color": "Black",
+     "stock": 40
+    },
+    {
+     "size": "44",
+     "color": "Black",
+     "stock": 5
+    },
+    {
+     "size": "45",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "46",
+     "color": "Black",
+     "stock": 6
+    }
+   ]
+  },
+  {
+   "id": "item25",
+   "slug": "slip-on-canvas",
+   "name": "Slip-On Canvas",
+   "category": "shoes",
+   "priceCents": 2999,
+   "description": "Canvas slip-ons with elastic side gores and a vulcanised sole.",
+   "rating": 4.9,
+   "ratingCount": 111,
+   "daysOld": 19,
+   "variants": [
+    {
+     "size": "39",
+     "color": "Off White",
+     "stock": 16
+    },
+    {
+     "size": "40",
+     "color": "Off White",
+     "stock": 44
+    },
+    {
+     "size": "41",
+     "color": "Off White",
+     "stock": 0
+    },
+    {
+     "size": "42",
+     "color": "Off White",
+     "stock": 12
+    },
+    {
+     "size": "43",
+     "color": "Off White",
+     "stock": 24
+    },
+    {
+     "size": "44",
+     "color": "Off White",
+     "stock": 44
+    },
+    {
+     "size": "45",
+     "color": "Off White",
+     "stock": 7
+    },
+    {
+     "size": "46",
+     "color": "Off White",
+     "stock": 12
+    },
+    {
+     "size": "39",
+     "color": "Navy",
+     "stock": 7
+    },
+    {
+     "size": "40",
+     "color": "Navy",
+     "stock": 37
+    },
+    {
+     "size": "41",
+     "color": "Navy",
+     "stock": 30
+    },
+    {
+     "size": "42",
+     "color": "Navy",
+     "stock": 30
+    },
+    {
+     "size": "43",
+     "color": "Navy",
+     "stock": 11
+    },
+    {
+     "size": "44",
+     "color": "Navy",
+     "stock": 18
+    },
+    {
+     "size": "45",
+     "color": "Navy",
+     "stock": 0
+    },
+    {
+     "size": "46",
+     "color": "Navy",
+     "stock": 39
+    }
+   ]
+  },
+  {
+   "id": "item26",
+   "slug": "leather-backpack",
+   "name": "Leather Backpack",
+   "category": "bags",
+   "priceCents": 8999,
+   "description": "Full-grain leather backpack with a padded 15-inch laptop sleeve and magnetic straps.",
+   "rating": 4.8,
+   "ratingCount": 461,
+   "daysOld": 20,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Cognac",
+     "stock": 16
+    },
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 27
+    }
+   ]
+  },
+  {
+   "id": "item27",
+   "slug": "canvas-tote",
+   "name": "Canvas Tote",
+   "category": "bags",
+   "priceCents": 2250,
+   "description": "Heavy canvas tote with long handles and an inside zip pocket for keys.",
+   "rating": 4.7,
+   "ratingCount": 332,
+   "daysOld": 21,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Natural",
+     "stock": 11
+    },
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 39
+    }
+   ]
+  },
+  {
+   "id": "item28",
+   "slug": "messenger-bag",
+   "name": "Messenger Bag",
+   "category": "bags",
+   "priceCents": 5999,
+   "description": "Waxed canvas messenger with a wide adjustable strap and room for a 13-inch laptop.",
+   "rating": 3.9,
+   "ratingCount": 313,
+   "daysOld": 22,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Olive",
+     "stock": 0
+    },
+    {
+     "size": "One Size",
+     "color": "Brown",
+     "stock": 21
+    }
+   ]
+  },
+  {
+   "id": "item29",
+   "slug": "travel-duffel",
+   "name": "Travel Duffel",
+   "category": "bags",
+   "priceCents": 9900,
+   "description": "A weekend duffel in water-resistant nylon with a separate shoe compartment.",
+   "rating": 4.6,
+   "ratingCount": 123,
+   "daysOld": 23,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "One Size",
+     "color": "Navy",
+     "stock": 36
+    }
+   ]
+  },
+  {
+   "id": "item30",
+   "slug": "mini-crossbody",
+   "name": "Mini Crossbody",
+   "category": "bags",
+   "priceCents": 3999,
+   "description": "A compact crossbody with a zip top, front slip pocket and adjustable strap.",
+   "rating": 4.3,
+   "ratingCount": 135,
+   "daysOld": 24,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 26
+    },
+    {
+     "size": "One Size",
+     "color": "Tan",
+     "stock": 21
+    },
+    {
+     "size": "One Size",
+     "color": "Sage",
+     "stock": 24
+    }
+   ]
+  },
+  {
+   "id": "item31",
+   "slug": "chronograph-watch",
+   "name": "Chronograph Watch",
+   "category": "watches",
+   "priceCents": 14999,
+   "description": "A 42 mm chronograph with a stainless steel case, sapphire-coated glass and 100 m water resistance.",
+   "rating": 4.6,
+   "ratingCount": 353,
+   "daysOld": 25,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Steel/Black",
+     "stock": 20
+    }
+   ]
+  },
+  {
+   "id": "item32",
+   "slug": "leather-strap-watch",
+   "name": "Leather Strap Watch",
+   "category": "watches",
+   "priceCents": 8999,
+   "description": "A slim 38 mm dial on a vegetable-tanned leather strap that softens with wear.",
+   "rating": 4.1,
+   "ratingCount": 223,
+   "daysOld": 26,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Brown/White",
+     "stock": 39
+    },
+    {
+     "size": "One Size",
+     "color": "Black/Black",
+     "stock": 25
+    }
+   ]
+  },
+  {
+   "id": "item33",
+   "slug": "digital-sports-watch",
+   "name": "Digital Sports Watch",
+   "category": "watches",
+   "priceCents": 5999,
+   "description": "Digital sports watch with a stopwatch, lap timer, backlight and 200 m water resistance.",
+   "rating": 4.2,
+   "ratingCount": 469,
+   "daysOld": 27,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 42
+    },
+    {
+     "size": "One Size",
+     "color": "Olive",
+     "stock": 11
+    }
+   ]
+  },
+  {
+   "id": "item34",
+   "slug": "minimalist-watch",
+   "name": "Minimalist Watch",
+   "category": "watches",
+   "priceCents": 7999,
+   "description": "A clean 40 mm dial with no numerals, on a quick-release strap.",
+   "rating": 4.4,
+   "ratingCount": 140,
+   "daysOld": 28,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Silver/White",
+     "stock": 35
+    },
+    {
+     "size": "One Size",
+     "color": "Black/Black",
+     "stock": 37
+    }
+   ]
+  },
+  {
+   "id": "item35",
+   "slug": "luxury-gold-watch",
+   "name": "Luxury Gold Watch",
+   "category": "watches",
+   "priceCents": 24999,
+   "description": "Gold-tone 36 mm watch with a sunray dial and a link bracelet.",
+   "rating": 4.6,
+   "ratingCount": 203,
+   "daysOld": 29,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Gold",
+     "stock": 42
+    }
+   ]
+  },
+  {
+   "id": "item36",
+   "slug": "baseball-cap",
+   "name": "Baseball Cap",
+   "category": "hats",
+   "priceCents": 1999,
+   "description": "Six-panel cotton twill cap with a curved brim and a brass adjuster.",
+   "rating": 4.1,
+   "ratingCount": 277,
+   "daysOld": 30,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Navy",
+     "stock": 24
+    },
+    {
+     "size": "L/XL",
+     "color": "Navy",
+     "stock": 26
+    },
+    {
+     "size": "S/M",
+     "color": "Black",
+     "stock": 24
+    },
+    {
+     "size": "L/XL",
+     "color": "Black",
+     "stock": 37
+    },
+    {
+     "size": "S/M",
+     "color": "Khaki",
+     "stock": 6
+    },
+    {
+     "size": "L/XL",
+     "color": "Khaki",
+     "stock": 2
+    }
+   ]
+  },
+  {
+   "id": "item37",
+   "slug": "bucket-hat",
+   "name": "Bucket Hat",
+   "category": "hats",
+   "priceCents": 2299,
+   "description": "Washed cotton bucket hat with a short, soft brim that packs flat.",
+   "rating": 3.9,
+   "ratingCount": 290,
+   "daysOld": 31,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Stone",
+     "stock": 27
+    },
+    {
+     "size": "L/XL",
+     "color": "Stone",
+     "stock": 0
+    },
+    {
+     "size": "S/M",
+     "color": "Black",
+     "stock": 17
+    },
+    {
+     "size": "L/XL",
+     "color": "Black",
+     "stock": 30
+    }
+   ]
+  },
+  {
+   "id": "item38",
+   "slug": "beanie",
+   "name": "Beanie",
+   "category": "hats",
+   "priceCents": 1599,
+   "description": "Rib-knit beanie in a soft wool blend with a fold-over cuff.",
+   "rating": 3.8,
+   "ratingCount": 35,
+   "daysOld": 32,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Charcoal",
+     "stock": 11
+    },
+    {
+     "size": "L/XL",
+     "color": "Charcoal",
+     "stock": 33
+    },
+    {
+     "size": "S/M",
+     "color": "Mustard",
+     "stock": 11
+    },
+    {
+     "size": "L/XL",
+     "color": "Mustard",
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "id": "item39",
+   "slug": "wide-brim-hat",
+   "name": "Wide Brim Hat",
+   "category": "hats",
+   "priceCents": 3499,
+   "description": "Wool felt hat with a wide flat brim and a grosgrain band.",
+   "rating": 4.9,
+   "ratingCount": 263,
+   "daysOld": 33,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Camel",
+     "stock": 6
+    },
+    {
+     "size": "L/XL",
+     "color": "Camel",
+     "stock": 40
+    },
+    {
+     "size": "S/M",
+     "color": "Black",
+     "stock": 29
+    },
+    {
+     "size": "L/XL",
+     "color": "Black",
+     "stock": 24
+    }
+   ]
+  },
+  {
+   "id": "item40",
+   "slug": "corduroy-cap",
+   "name": "Corduroy Cap",
+   "category": "hats",
+   "priceCents": 2499,
+   "description": "Corduroy cap with a low crown and a fabric strap back.",
+   "rating": 4.3,
+   "ratingCount": 333,
+   "daysOld": 34,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Brown",
+     "stock": 34
+    },
+    {
+     "size": "L/XL",
+     "color": "Brown",
+     "stock": 19
+    },
+    {
+     "size": "S/M",
+     "color": "Navy",
+     "stock": 23
+    },
+    {
+     "size": "L/XL",
+     "color": "Navy",
+     "stock": 31
+    }
+   ]
+  },
+  {
+   "id": "item41",
+   "slug": "sunset-graphic-tee",
+   "name": "Sunset Graphic Tee",
+   "category": "shirts",
+   "priceCents": 2199,
+   "description": "Soft cotton tee with a faded sunset print across the chest.",
+   "rating": 4.8,
+   "ratingCount": 415,
+   "daysOld": 35,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "White",
+     "stock": 27
+    },
+    {
+     "size": "S",
+     "color": "White",
+     "stock": 17
+    },
+    {
+     "size": "M",
+     "color": "White",
+     "stock": 20
+    },
+    {
+     "size": "L",
+     "color": "White",
+     "stock": 38
+    },
+    {
+     "size": "XL",
+     "color": "White",
+     "stock": 36
+    },
+    {
+     "size": "XXL",
+     "color": "White",
+     "stock": 24
+    },
+    {
+     "size": "XS",
+     "color": "Washed Black",
+     "stock": 0
+    },
+    {
+     "size": "S",
+     "color": "Washed Black",
+     "stock": 0
+    },
+    {
+     "size": "M",
+     "color": "Washed Black",
+     "stock": 19
+    },
+    {
+     "size": "L",
+     "color": "Washed Black",
+     "stock": 26
+    },
+    {
+     "size": "XL",
+     "color": "Washed Black",
+     "stock": 30
+    },
+    {
+     "size": "XXL",
+     "color": "Washed Black",
+     "stock": 20
+    }
+   ]
+  },
+  {
+   "id": "item42",
+   "slug": "mountain-graphic-tee",
+   "name": "Mountain Graphic Tee",
+   "category": "shirts",
+   "priceCents": 2199,
+   "description": "Relaxed tee with a line-drawn mountain range on the back.",
+   "rating": 4.5,
+   "ratingCount": 160,
+   "daysOld": 36,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Sand",
+     "stock": 40
+    },
+    {
+     "size": "S",
+     "color": "Sand",
+     "stock": 2
+    },
+    {
+     "size": "M",
+     "color": "Sand",
+     "stock": 30
+    },
+    {
+     "size": "L",
+     "color": "Sand",
+     "stock": 2
+    },
+    {
+     "size": "XL",
+     "color": "Sand",
+     "stock": 36
+    },
+    {
+     "size": "XXL",
+     "color": "Sand",
+     "stock": 0
+    },
+    {
+     "size": "XS",
+     "color": "Black",
+     "stock": 24
+    },
+    {
+     "size": "S",
+     "color": "Black",
+     "stock": 19
+    },
+    {
+     "size": "M",
+     "color": "Black",
+     "stock": 37
+    },
+    {
+     "size": "L",
+     "color": "Black",
+     "stock": 25
+    },
+    {
+     "size": "XL",
+     "color": "Black",
+     "stock": 16
+    },
+    {
+     "size": "XXL",
+     "color": "Black",
+     "stock": 28
+    }
+   ]
+  },
+  {
+   "id": "item43",
+   "slug": "wave-graphic-tee",
+   "name": "Wave Graphic Tee",
+   "category": "shirts",
+   "priceCents": 2199,
+   "description": "Garment-dyed tee with a small wave print on the chest.",
+   "rating": 4.5,
+   "ratingCount": 208,
+   "daysOld": 37,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Sky",
+     "stock": 23
+    },
+    {
+     "size": "S",
+     "color": "Sky",
+     "stock": 7
+    },
+    {
+     "size": "M",
+     "color": "Sky",
+     "stock": 26
+    },
+    {
+     "size": "L",
+     "color": "Sky",
+     "stock": 7
+    },
+    {
+     "size": "XL",
+     "color": "Sky",
+     "stock": 31
+    },
+    {
+     "size": "XXL",
+     "color": "Sky",
+     "stock": 43
+    },
+    {
+     "size": "XS",
+     "color": "White",
+     "stock": 39
+    },
+    {
+     "size": "S",
+     "color": "White",
+     "stock": 0
+    },
+    {
+     "size": "M",
+     "color": "White",
+     "stock": 15
+    },
+    {
+     "size": "L",
+     "color": "White",
+     "stock": 16
+    },
+    {
+     "size": "XL",
+     "color": "White",
+     "stock": 35
+    },
+    {
+     "size": "XXL",
+     "color": "White",
+     "stock": 6
+    }
+   ]
+  },
+  {
+   "id": "item44",
+   "slug": "training-shorts",
+   "name": "Training Shorts",
+   "category": "pants",
+   "priceCents": 2599,
+   "description": "Quick-dry training shorts with a 7-inch inseam and a zip back pocket.",
+   "rating": 3.9,
+   "ratingCount": 241,
+   "daysOld": 38,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Black",
+     "stock": 41
+    },
+    {
+     "size": "S",
+     "color": "Black",
+     "stock": 32
+    },
+    {
+     "size": "M",
+     "color": "Black",
+     "stock": 38
+    },
+    {
+     "size": "L",
+     "color": "Black",
+     "stock": 36
+    },
+    {
+     "size": "XL",
+     "color": "Black",
+     "stock": 32
+    },
+    {
+     "size": "XS",
+     "color": "Navy",
+     "stock": 41
+    },
+    {
+     "size": "S",
+     "color": "Navy",
+     "stock": 38
+    },
+    {
+     "size": "M",
+     "color": "Navy",
+     "stock": 13
+    },
+    {
+     "size": "L",
+     "color": "Navy",
+     "stock": 22
+    },
+    {
+     "size": "XL",
+     "color": "Navy",
+     "stock": 18
+    }
+   ]
+  },
+  {
+   "id": "item45",
+   "slug": "mesh-sport-shorts",
+   "name": "Mesh Sport Shorts",
+   "category": "pants",
+   "priceCents": 2599,
+   "description": "Lightweight mesh shorts with an elastic drawcord waist.",
+   "rating": 4.8,
+   "ratingCount": 115,
+   "daysOld": 39,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Grey",
+     "stock": 39
+    },
+    {
+     "size": "S",
+     "color": "Grey",
+     "stock": 30
+    },
+    {
+     "size": "M",
+     "color": "Grey",
+     "stock": 19
+    },
+    {
+     "size": "L",
+     "color": "Grey",
+     "stock": 39
+    },
+    {
+     "size": "XL",
+     "color": "Grey",
+     "stock": 42
+    },
+    {
+     "size": "XS",
+     "color": "Black",
+     "stock": 39
+    },
+    {
+     "size": "S",
+     "color": "Black",
+     "stock": 27
+    },
+    {
+     "size": "M",
+     "color": "Black",
+     "stock": 11
+    },
+    {
+     "size": "L",
+     "color": "Black",
+     "stock": 39
+    },
+    {
+     "size": "XL",
+     "color": "Black",
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "id": "item46",
+   "slug": "track-pants",
+   "name": "Track Pants",
+   "category": "pants",
+   "priceCents": 3599,
+   "description": "Track pants with side stripes, tapered legs and ankle zips.",
+   "rating": 4.9,
+   "ratingCount": 409,
+   "daysOld": 40,
+   "variants": [
+    {
+     "size": "28",
+     "color": "Black/White",
+     "stock": 17
+    },
+    {
+     "size": "30",
+     "color": "Black/White",
+     "stock": 23
+    },
+    {
+     "size": "32",
+     "color": "Black/White",
+     "stock": 11
+    },
+    {
+     "size": "34",
+     "color": "Black/White",
+     "stock": 6
+    },
+    {
+     "size": "36",
+     "color": "Black/White",
+     "stock": 2
+    },
+    {
+     "size": "38",
+     "color": "Black/White",
+     "stock": 6
+    },
+    {
+     "size": "28",
+     "color": "Navy/White",
+     "stock": 16
+    },
+    {
+     "size": "30",
+     "color": "Navy/White",
+     "stock": 27
+    },
+    {
+     "size": "32",
+     "color": "Navy/White",
+     "stock": 42
+    },
+    {
+     "size": "34",
+     "color": "Navy/White",
+     "stock": 32
+    },
+    {
+     "size": "36",
+     "color": "Navy/White",
+     "stock": 19
+    },
+    {
+     "size": "38",
+     "color": "Navy/White",
+     "stock": 24
+    }
+   ]
+  },
+  {
+   "id": "item47",
+   "slug": "wind-pants",
+   "name": "Wind Pants",
+   "category": "pants",
+   "priceCents": 3399,
+   "description": "Packable wind pants in ripstop nylon with elastic cuffs.",
+   "rating": 4.5,
+   "ratingCount": 295,
+   "daysOld": 41,
+   "variants": [
+    {
+     "size": "28",
+     "color": "Black",
+     "stock": 24
+    },
+    {
+     "size": "30",
+     "color": "Black",
+     "stock": 18
+    },
+    {
+     "size": "32",
+     "color": "Black",
+     "stock": 41
+    },
+    {
+     "size": "34",
+     "color": "Black",
+     "stock": 33
+    },
+    {
+     "size": "36",
+     "color": "Black",
+     "stock": 10
+    },
+    {
+     "size": "38",
+     "color": "Black",
+     "stock": 13
+    },
+    {
+     "size": "28",
+     "color": "Olive",
+     "stock": 2
+    },
+    {
+     "size": "30",
+     "color": "Olive",
+     "stock": 10
+    },
+    {
+     "size": "32",
+     "color": "Olive",
+     "stock": 11
+    },
+    {
+     "size": "34",
+     "color": "Olive",
+     "stock": 2
+    },
+    {
+     "size": "36",
+     "color": "Olive",
+     "stock": 44
+    },
+    {
+     "size": "38",
+     "color": "Olive",
+     "stock": 8
+    }
+   ]
+  },
+  {
+   "id": "item48",
+   "slug": "joggers",
+   "name": "Joggers",
+   "category": "pants",
+   "priceCents": 2999,
+   "description": "Cotton-blend joggers with a cuffed ankle and deep pockets.",
+   "rating": 4.6,
+   "ratingCount": 369,
+   "daysOld": 42,
+   "variants": [
+    {
+     "size": "28",
+     "color": "Heather Grey",
+     "stock": 21
+    },
+    {
+     "size": "30",
+     "color": "Heather Grey",
+     "stock": 2
+    },
+    {
+     "size": "32",
+     "color": "Heather Grey",
+     "stock": 37
+    },
+    {
+     "size": "34",
+     "color": "Heather Grey",
+     "stock": 19
+    },
+    {
+     "size": "36",
+     "color": "Heather Grey",
+     "stock": 44
+    },
+    {
+     "size": "38",
+     "color": "Heather Grey",
+     "stock": 33
+    },
+    {
+     "size": "28",
+     "color": "Black",
+     "stock": 29
+    },
+    {
+     "size": "30",
+     "color": "Black",
+     "stock": 6
+    },
+    {
+     "size": "32",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "34",
+     "color": "Black",
+     "stock": 30
+    },
+    {
+     "size": "36",
+     "color": "Black",
+     "stock": 5
+    },
+    {
+     "size": "38",
+     "color": "Black",
+     "stock": 26
+    }
+   ]
+  },
+  {
+   "id": "item49",
+   "slug": "slim-joggers",
+   "name": "Slim Joggers",
+   "category": "pants",
+   "priceCents": 3199,
+   "description": "Joggers cut slim through the leg, with a smooth face that looks less like loungewear.",
+   "rating": 4.4,
+   "ratingCount": 451,
+   "daysOld": 43,
+   "variants": [
+    {
+     "size": "28",
+     "color": "Black",
+     "stock": 36
+    },
+    {
+     "size": "30",
+     "color": "Black",
+     "stock": 8
+    },
+    {
+     "size": "32",
+     "color": "Black",
+     "stock": 12
+    },
+    {
+     "size": "34",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "36",
+     "color": "Black",
+     "stock": 26
+    },
+    {
+     "size": "38",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "28",
+     "color": "Navy",
+     "stock": 44
+    },
+    {
+     "size": "30",
+     "color": "Navy",
+     "stock": 34
+    },
+    {
+     "size": "32",
+     "color": "Navy",
+     "stock": 38
+    },
+    {
+     "size": "34",
+     "color": "Navy",
+     "stock": 2
+    },
+    {
+     "size": "36",
+     "color": "Navy",
+     "stock": 36
+    },
+    {
+     "size": "38",
+     "color": "Navy",
+     "stock": 40
+    }
+   ]
+  },
+  {
+   "id": "item50",
+   "slug": "fleece-joggers",
+   "name": "Fleece Joggers",
+   "category": "pants",
+   "priceCents": 3499,
+   "description": "Brushed fleece joggers, warm and soft, with a zip pocket for your phone.",
+   "rating": 4.4,
+   "ratingCount": 17,
+   "daysOld": 44,
+   "variants": [
+    {
+     "size": "28",
+     "color": "Charcoal",
+     "stock": 9
+    },
+    {
+     "size": "30",
+     "color": "Charcoal",
+     "stock": 25
+    },
+    {
+     "size": "32",
+     "color": "Charcoal",
+     "stock": 41
+    },
+    {
+     "size": "34",
+     "color": "Charcoal",
+     "stock": 13
+    },
+    {
+     "size": "36",
+     "color": "Charcoal",
+     "stock": 2
+    },
+    {
+     "size": "38",
+     "color": "Charcoal",
+     "stock": 23
+    },
+    {
+     "size": "28",
+     "color": "Oatmeal",
+     "stock": 2
+    },
+    {
+     "size": "30",
+     "color": "Oatmeal",
+     "stock": 15
+    },
+    {
+     "size": "32",
+     "color": "Oatmeal",
+     "stock": 0
+    },
+    {
+     "size": "34",
+     "color": "Oatmeal",
+     "stock": 2
+    },
+    {
+     "size": "36",
+     "color": "Oatmeal",
+     "stock": 6
+    },
+    {
+     "size": "38",
+     "color": "Oatmeal",
+     "stock": 31
+    }
+   ]
+  },
+  {
+   "id": "item51",
+   "slug": "athletic-hoodie",
+   "name": "Athletic Hoodie",
+   "category": "hoodies",
+   "priceCents": 4499,
+   "description": "Sweat-wicking pullover hoodie with thumbholes and a fitted hood.",
+   "rating": 4.4,
+   "ratingCount": 260,
+   "daysOld": 45,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Black",
+     "stock": 13
+    },
+    {
+     "size": "S",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "M",
+     "color": "Black",
+     "stock": 39
+    },
+    {
+     "size": "L",
+     "color": "Black",
+     "stock": 18
+    },
+    {
+     "size": "XL",
+     "color": "Black",
+     "stock": 36
+    },
+    {
+     "size": "XXL",
+     "color": "Black",
+     "stock": 33
+    },
+    {
+     "size": "XS",
+     "color": "Slate",
+     "stock": 38
+    },
+    {
+     "size": "S",
+     "color": "Slate",
+     "stock": 26
+    },
+    {
+     "size": "M",
+     "color": "Slate",
+     "stock": 44
+    },
+    {
+     "size": "L",
+     "color": "Slate",
+     "stock": 39
+    },
+    {
+     "size": "XL",
+     "color": "Slate",
+     "stock": 42
+    },
+    {
+     "size": "XXL",
+     "color": "Slate",
+     "stock": 31
+    }
+   ]
+  },
+  {
+   "id": "item52",
+   "slug": "cotton-hoodie",
+   "name": "Cotton Hoodie",
+   "category": "hoodies",
+   "priceCents": 3299,
+   "description": "Everyday hoodie in 100% organic cotton with a classic fit.",
+   "rating": 3.9,
+   "ratingCount": 312,
+   "daysOld": 46,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "White",
+     "stock": 37
+    },
+    {
+     "size": "S",
+     "color": "White",
+     "stock": 25
+    },
+    {
+     "size": "M",
+     "color": "White",
+     "stock": 40
+    },
+    {
+     "size": "L",
+     "color": "White",
+     "stock": 16
+    },
+    {
+     "size": "XL",
+     "color": "White",
+     "stock": 9
+    },
+    {
+     "size": "XXL",
+     "color": "White",
+     "stock": 36
+    },
+    {
+     "size": "XS",
+     "color": "Grey",
+     "stock": 26
+    },
+    {
+     "size": "S",
+     "color": "Grey",
+     "stock": 2
+    },
+    {
+     "size": "M",
+     "color": "Grey",
+     "stock": 0
+    },
+    {
+     "size": "L",
+     "color": "Grey",
+     "stock": 2
+    },
+    {
+     "size": "XL",
+     "color": "Grey",
+     "stock": 39
+    },
+    {
+     "size": "XXL",
+     "color": "Grey",
+     "stock": 21
+    },
+    {
+     "size": "XS",
+     "color": "Black",
+     "stock": 25
+    },
+    {
+     "size": "S",
+     "color": "Black",
+     "stock": 24
+    },
+    {
+     "size": "M",
+     "color": "Black",
+     "stock": 43
+    },
+    {
+     "size": "L",
+     "color": "Black",
+     "stock": 32
+    },
+    {
+     "size": "XL",
+     "color": "Black",
+     "stock": 5
+    },
+    {
+     "size": "XXL",
+     "color": "Black",
+     "stock": 23
+    }
+   ]
+  },
+  {
+   "id": "item53",
+   "slug": "thermal-hoodie",
+   "name": "Thermal Hoodie",
+   "category": "hoodies",
+   "priceCents": 4899,
+   "description": "Waffle-knit thermal hoodie for layering on cold mornings.",
+   "rating": 4.9,
+   "ratingCount": 61,
+   "daysOld": 47,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Ecru",
+     "stock": 37
+    },
+    {
+     "size": "S",
+     "color": "Ecru",
+     "stock": 43
+    },
+    {
+     "size": "M",
+     "color": "Ecru",
+     "stock": 32
+    },
+    {
+     "size": "L",
+     "color": "Ecru",
+     "stock": 21
+    },
+    {
+     "size": "XL",
+     "color": "Ecru",
+     "stock": 40
+    },
+    {
+     "size": "XXL",
+     "color": "Ecru",
+     "stock": 0
+    },
+    {
+     "size": "XS",
+     "color": "Charcoal",
+     "stock": 6
+    },
+    {
+     "size": "S",
+     "color": "Charcoal",
+     "stock": 8
+    },
+    {
+     "size": "M",
+     "color": "Charcoal",
+     "stock": 42
+    },
+    {
+     "size": "L",
+     "color": "Charcoal",
+     "stock": 38
+    },
+    {
+     "size": "XL",
+     "color": "Charcoal",
+     "stock": 0
+    },
+    {
+     "size": "XXL",
+     "color": "Charcoal",
+     "stock": 15
+    }
+   ]
+  },
+  {
+   "id": "item54",
+   "slug": "urban-hoodie",
+   "name": "Urban Hoodie",
+   "category": "hoodies",
+   "priceCents": 5299,
+   "description": "Boxy hoodie with a double-layer hood and tonal embroidery.",
+   "rating": 4.9,
+   "ratingCount": 40,
+   "daysOld": 48,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Washed Black",
+     "stock": 19
+    },
+    {
+     "size": "S",
+     "color": "Washed Black",
+     "stock": 25
+    },
+    {
+     "size": "M",
+     "color": "Washed Black",
+     "stock": 7
+    },
+    {
+     "size": "L",
+     "color": "Washed Black",
+     "stock": 23
+    },
+    {
+     "size": "XL",
+     "color": "Washed Black",
+     "stock": 5
+    },
+    {
+     "size": "XXL",
+     "color": "Washed Black",
+     "stock": 28
+    },
+    {
+     "size": "XS",
+     "color": "Olive",
+     "stock": 43
+    },
+    {
+     "size": "S",
+     "color": "Olive",
+     "stock": 36
+    },
+    {
+     "size": "M",
+     "color": "Olive",
+     "stock": 34
+    },
+    {
+     "size": "L",
+     "color": "Olive",
+     "stock": 6
+    },
+    {
+     "size": "XL",
+     "color": "Olive",
+     "stock": 2
+    },
+    {
+     "size": "XXL",
+     "color": "Olive",
+     "stock": 9
+    }
+   ]
+  },
+  {
+   "id": "item55",
+   "slug": "street-hoodie",
+   "name": "Street Hoodie",
+   "category": "hoodies",
+   "priceCents": 4699,
+   "description": "Heavyweight hoodie with a cropped body and wide sleeves.",
+   "rating": 3.9,
+   "ratingCount": 319,
+   "daysOld": 49,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Bone",
+     "stock": 19
+    },
+    {
+     "size": "S",
+     "color": "Bone",
+     "stock": 2
+    },
+    {
+     "size": "M",
+     "color": "Bone",
+     "stock": 2
+    },
+    {
+     "size": "L",
+     "color": "Bone",
+     "stock": 30
+    },
+    {
+     "size": "XL",
+     "color": "Bone",
+     "stock": 14
+    },
+    {
+     "size": "XXL",
+     "color": "Bone",
+     "stock": 41
+    },
+    {
+     "size": "XS",
+     "color": "Black",
+     "stock": 40
+    },
+    {
+     "size": "S",
+     "color": "Black",
+     "stock": 34
+    },
+    {
+     "size": "M",
+     "color": "Black",
+     "stock": 15
+    },
+    {
+     "size": "L",
+     "color": "Black",
+     "stock": 5
+    },
+    {
+     "size": "XL",
+     "color": "Black",
+     "stock": 15
+    },
+    {
+     "size": "XXL",
+     "color": "Black",
+     "stock": 32
+    }
+   ]
+  },
+  {
+   "id": "item56",
+   "slug": "high-top-sneakers",
+   "name": "High Top Sneakers",
+   "category": "shoes",
+   "priceCents": 7999,
+   "description": "High-top canvas sneakers with a padded collar and rubber toe cap.",
+   "rating": 4.8,
+   "ratingCount": 399,
+   "daysOld": 50,
+   "variants": [
+    {
+     "size": "39",
+     "color": "White",
+     "stock": 35
+    },
+    {
+     "size": "40",
+     "color": "White",
+     "stock": 2
+    },
+    {
+     "size": "41",
+     "color": "White",
+     "stock": 22
+    },
+    {
+     "size": "42",
+     "color": "White",
+     "stock": 23
+    },
+    {
+     "size": "43",
+     "color": "White",
+     "stock": 0
+    },
+    {
+     "size": "44",
+     "color": "White",
+     "stock": 39
+    },
+    {
+     "size": "45",
+     "color": "White",
+     "stock": 10
+    },
+    {
+     "size": "46",
+     "color": "White",
+     "stock": 25
+    },
+    {
+     "size": "39",
+     "color": "Black",
+     "stock": 13
+    },
+    {
+     "size": "40",
+     "color": "Black",
+     "stock": 16
+    },
+    {
+     "size": "41",
+     "color": "Black",
+     "stock": 36
+    },
+    {
+     "size": "42",
+     "color": "Black",
+     "stock": 20
+    },
+    {
+     "size": "43",
+     "color": "Black",
+     "stock": 39
+    },
+    {
+     "size": "44",
+     "color": "Black",
+     "stock": 43
+    },
+    {
+     "size": "45",
+     "color": "Black",
+     "stock": 17
+    },
+    {
+     "size": "46",
+     "color": "Black",
+     "stock": 37
+    }
+   ]
+  },
+  {
+   "id": "item57",
+   "slug": "slip-on-sneakers",
+   "name": "Slip-On Sneakers",
+   "category": "shoes",
+   "priceCents": 4599,
+   "description": "Leather slip-on sneakers, no laces, with a cushioned footbed.",
+   "rating": 4.0,
+   "ratingCount": 256,
+   "daysOld": 51,
+   "variants": [
+    {
+     "size": "39",
+     "color": "White",
+     "stock": 6
+    },
+    {
+     "size": "40",
+     "color": "White",
+     "stock": 35
+    },
+    {
+     "size": "41",
+     "color": "White",
+     "stock": 0
+    },
+    {
+     "size": "42",
+     "color": "White",
+     "stock": 2
+    },
+    {
+     "size": "43",
+     "color": "White",
+     "stock": 23
+    },
+    {
+     "size": "44",
+     "color": "White",
+     "stock": 2
+    },
+    {
+     "size": "45",
+     "color": "White",
+     "stock": 39
+    },
+    {
+     "size": "46",
+     "color": "White",
+     "stock": 16
+    },
+    {
+     "size": "39",
+     "color": "Black",
+     "stock": 7
+    },
+    {
+     "size": "40",
+     "color": "Black",
+     "stock": 31
+    },
+    {
+     "size": "41",
+     "color": "Black",
+     "stock": 19
+    },
+    {
+     "size": "42",
+     "color": "Black",
+     "stock": 25
+    },
+    {
+     "size": "43",
+     "color": "Black",
+     "stock": 44
+    },
+    {
+     "size": "44",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "45",
+     "color": "Black",
+     "stock": 15
+    },
+    {
+     "size": "46",
+     "color": "Black",
+     "stock": 17
+    }
+   ]
+  },
+  {
+   "id": "item58",
+   "slug": "trail-runners",
+   "name": "Trail Runners",
+   "category": "shoes",
+   "priceCents": 9999,
+   "description": "Trail runners with a grippy lugged outsole and a rock plate for rough ground.",
+   "rating": 4.2,
+   "ratingCount": 83,
+   "daysOld": 52,
+   "variants": [
+    {
+     "size": "39",
+     "color": "Grey/Orange",
+     "stock": 31
+    },
+    {
+     "size": "40",
+     "color": "Grey/Orange",
+     "stock": 44
+    },
+    {
+     "size": "41",
+     "color": "Grey/Orange",
+     "stock": 40
+    },
+    {
+     "size": "42",
+     "color": "Grey/Orange",
+     "stock": 2
+    },
+    {
+     "size": "43",
+     "color": "Grey/Orange",
+     "stock": 24
+    },
+    {
+     "size": "44",
+     "color": "Grey/Orange",
+     "stock": 14
+    },
+    {
+     "size": "45",
+     "color": "Grey/Orange",
+     "stock": 32
+    },
+    {
+     "size": "46",
+     "color": "Grey/Orange",
+     "stock": 23
+    },
+    {
+     "size": "39",
+     "color": "Black",
+     "stock": 44
+    },
+    {
+     "size": "40",
+     "color": "Black",
+     "stock": 11
+    },
+    {
+     "size": "41",
+     "color": "Black",
+     "stock": 38
+    },
+    {
+     "size": "42",
+     "color": "Black",
+     "stock": 20
+    },
+    {
+     "size": "43",
+     "color": "Black",
+     "stock": 42
+    },
+    {
+     "size": "44",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "45",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "46",
+     "color": "Black",
+     "stock": 2
+    }
+   ]
+  },
+  {
+   "id": "item59",
+   "slug": "formal-oxfords",
+   "name": "Formal Oxfords",
+   "category": "shoes",
+   "priceCents": 12999,
+   "description": "Leather oxfords with closed lacing and a stitched leather sole.",
+   "rating": 3.8,
+   "ratingCount": 105,
+   "daysOld": 53,
+   "variants": [
+    {
+     "size": "39",
+     "color": "Black",
+     "stock": 11
+    },
+    {
+     "size": "40",
+     "color": "Black",
+     "stock": 16
+    },
+    {
+     "size": "41",
+     "color": "Black",
+     "stock": 27
+    },
+    {
+     "size": "42",
+     "color": "Black",
+     "stock": 40
+    },
+    {
+     "size": "43",
+     "color": "Black",
+     "stock": 44
+    },
+    {
+     "size": "44",
+     "color": "Black",
+     "stock": 42
+    },
+    {
+     "size": "45",
+     "color": "Black",
+     "stock": 13
+    },
+    {
+     "size": "46",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "39",
+     "color": "Dark Brown",
+     "stock": 18
+    },
+    {
+     "size": "40",
+     "color": "Dark Brown",
+     "stock": 36
+    },
+    {
+     "size": "41",
+     "color": "Dark Brown",
+     "stock": 11
+    },
+    {
+     "size": "42",
+     "color": "Dark Brown",
+     "stock": 21
+    },
+    {
+     "size": "43",
+     "color": "Dark Brown",
+     "stock": 10
+    },
+    {
+     "size": "44",
+     "color": "Dark Brown",
+     "stock": 35
+    },
+    {
+     "size": "45",
+     "color": "Dark Brown",
+     "stock": 2
+    },
+    {
+     "size": "46",
+     "color": "Dark Brown",
+     "stock": 25
+    }
+   ]
+  },
+  {
+   "id": "item60",
+   "slug": "loafers",
+   "name": "Loafers",
+   "category": "shoes",
+   "priceCents": 8999,
+   "description": "Suede penny loafers with a soft, unlined construction.",
+   "rating": 4.4,
+   "ratingCount": 462,
+   "daysOld": 54,
+   "variants": [
+    {
+     "size": "39",
+     "color": "Tan",
+     "stock": 24
+    },
+    {
+     "size": "40",
+     "color": "Tan",
+     "stock": 2
+    },
+    {
+     "size": "41",
+     "color": "Tan",
+     "stock": 36
+    },
+    {
+     "size": "42",
+     "color": "Tan",
+     "stock": 23
+    },
+    {
+     "size": "43",
+     "color": "Tan",
+     "stock": 17
+    },
+    {
+     "size": "44",
+     "color": "Tan",
+     "stock": 20
+    },
+    {
+     "size": "45",
+     "color": "Tan",
+     "stock": 19
+    },
+    {
+     "size": "46",
+     "color": "Tan",
+     "stock": 9
+    },
+    {
+     "size": "39",
+     "color": "Navy",
+     "stock": 21
+    },
+    {
+     "size": "40",
+     "color": "Navy",
+     "stock": 37
+    },
+    {
+     "size": "41",
+     "color": "Navy",
+     "stock": 17
+    },
+    {
+     "size": "42",
+     "color": "Navy",
+     "stock": 20
+    },
+    {
+     "size": "43",
+     "color": "Navy",
+     "stock": 22
+    },
+    {
+     "size": "44",
+     "color": "Navy",
+     "stock": 30
+    },
+    {
+     "size": "45",
+     "color": "Navy",
+     "stock": 36
+    },
+    {
+     "size": "46",
+     "color": "Navy",
+     "stock": 27
+    }
+   ]
+  },
+  {
+   "id": "item61",
+   "slug": "leather-shoulder-bag",
+   "name": "Leather Shoulder Bag",
+   "category": "bags",
+   "priceCents": 7099,
+   "description": "A structured shoulder bag in smooth leather with a magnetic flap.",
+   "rating": 3.8,
+   "ratingCount": 246,
+   "daysOld": 55,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 19
+    },
+    {
+     "size": "One Size",
+     "color": "Cognac",
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "id": "item62",
+   "slug": "tech-backpack",
+   "name": "Tech Backpack",
+   "category": "bags",
+   "priceCents": 11099,
+   "description": "Water-resistant backpack with a padded laptop sleeve and a lot of organised pockets.",
+   "rating": 4.0,
+   "ratingCount": 122,
+   "daysOld": 56,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 14
+    },
+    {
+     "size": "One Size",
+     "color": "Grey",
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "id": "item63",
+   "slug": "gym-bag",
+   "name": "Gym Bag",
+   "category": "bags",
+   "priceCents": 4999,
+   "description": "Gym bag with a ventilated shoe pocket and a wipe-clean lining.",
+   "rating": 4.8,
+   "ratingCount": 351,
+   "daysOld": 57,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 18
+    },
+    {
+     "size": "One Size",
+     "color": "Navy",
+     "stock": 20
+    }
+   ]
+  },
+  {
+   "id": "item64",
+   "slug": "mini-tote",
+   "name": "Mini Tote",
+   "category": "bags",
+   "priceCents": 2999,
+   "description": "A small canvas tote for the essentials, with a leather trim.",
+   "rating": 4.8,
+   "ratingCount": 53,
+   "daysOld": 58,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Natural",
+     "stock": 22
+    },
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 10
+    }
+   ]
+  },
+  {
+   "id": "item65",
+   "slug": "passport-pouch",
+   "name": "Passport Pouch",
+   "category": "bags",
+   "priceCents": 1999,
+   "description": "Leather passport pouch with card slots and a zip pocket for coins.",
+   "rating": 4.5,
+   "ratingCount": 205,
+   "daysOld": 59,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 15
+    },
+    {
+     "size": "One Size",
+     "color": "Tan",
+     "stock": 26
+    }
+   ]
+  },
+  {
+   "id": "item66",
+   "slug": "steel-watch",
+   "name": "Steel Watch",
+   "category": "watches",
+   "priceCents": 13999,
+   "description": "A 40 mm brushed steel watch on a matching link bracelet.",
+   "rating": 4.4,
+   "ratingCount": 394,
+   "daysOld": 60,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Steel",
+     "stock": 42
+    }
+   ]
+  },
+  {
+   "id": "item67",
+   "slug": "tide-sport-watch",
+   "name": "Tide Sport Watch",
+   "category": "watches",
+   "priceCents": 6499,
+   "description": "Sport watch with a rotating bezel, luminous hands and a rubber strap.",
+   "rating": 4.0,
+   "ratingCount": 137,
+   "daysOld": 61,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "One Size",
+     "color": "Navy",
+     "stock": 8
+    }
+   ]
+  },
+  {
+   "id": "item68",
+   "slug": "classic-watch",
+   "name": "Classic Watch",
+   "category": "watches",
+   "priceCents": 10999,
+   "description": "A classic 38 mm dial with Roman numerals on a leather strap.",
+   "rating": 4.8,
+   "ratingCount": 110,
+   "daysOld": 62,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Brown/Cream",
+     "stock": 6
+    },
+    {
+     "size": "One Size",
+     "color": "Black/White",
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "id": "item69",
+   "slug": "silver-mesh-watch",
+   "name": "Silver Mesh Watch",
+   "category": "watches",
+   "priceCents": 8999,
+   "description": "A slim watch on a fine silver mesh bracelet with a sliding clasp.",
+   "rating": 4.9,
+   "ratingCount": 131,
+   "daysOld": 63,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Silver",
+     "stock": 40
+    }
+   ]
+  },
+  {
+   "id": "item70",
+   "slug": "dual-time-watch",
+   "name": "Dual Time Watch",
+   "category": "watches",
+   "priceCents": 15999,
+   "description": "Shows two time zones at once, with a 24-hour subdial for the second.",
+   "rating": 3.8,
+   "ratingCount": 342,
+   "daysOld": 64,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Steel/Blue",
+     "stock": 26
+    },
+    {
+     "size": "One Size",
+     "color": "Steel/Black",
+     "stock": 27
+    }
+   ]
+  },
+  {
+   "id": "item71",
+   "slug": "summer-cap",
+   "name": "Summer Cap",
+   "category": "hats",
+   "priceCents": 1799,
+   "description": "A lightweight cotton cap with a mesh back for warm days.",
+   "rating": 4.2,
+   "ratingCount": 69,
+   "daysOld": 65,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "White",
+     "stock": 35
+    },
+    {
+     "size": "L/XL",
+     "color": "White",
+     "stock": 16
+    },
+    {
+     "size": "S/M",
+     "color": "Sky",
+     "stock": 10
+    },
+    {
+     "size": "L/XL",
+     "color": "Sky",
+     "stock": 6
+    }
+   ]
+  },
+  {
+   "id": "item72",
+   "slug": "winter-beanie",
+   "name": "Winter Beanie",
+   "category": "hats",
+   "priceCents": 1999,
+   "description": "Chunky cable-knit beanie, lined with fleece.",
+   "rating": 4.6,
+   "ratingCount": 50,
+   "daysOld": 66,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Cream",
+     "stock": 11
+    },
+    {
+     "size": "L/XL",
+     "color": "Cream",
+     "stock": 43
+    },
+    {
+     "size": "S/M",
+     "color": "Burgundy",
+     "stock": 2
+    },
+    {
+     "size": "L/XL",
+     "color": "Burgundy",
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "id": "item73",
+   "slug": "fisherman-hat",
+   "name": "Fisherman Hat",
+   "category": "hats",
+   "priceCents": 2399,
+   "description": "A short, cuffed fisherman beanie in ribbed merino.",
+   "rating": 4.3,
+   "ratingCount": 394,
+   "daysOld": 67,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Rust",
+     "stock": 12
+    },
+    {
+     "size": "L/XL",
+     "color": "Rust",
+     "stock": 0
+    },
+    {
+     "size": "S/M",
+     "color": "Navy",
+     "stock": 0
+    },
+    {
+     "size": "L/XL",
+     "color": "Navy",
+     "stock": 22
+    }
+   ]
+  },
+  {
+   "id": "item74",
+   "slug": "sport-cap",
+   "name": "Sport Cap",
+   "category": "hats",
+   "priceCents": 1699,
+   "description": "Technical cap with a moisture-wicking band and a reflective logo-free panel.",
+   "rating": 4.5,
+   "ratingCount": 138,
+   "daysOld": 68,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Black",
+     "stock": 26
+    },
+    {
+     "size": "L/XL",
+     "color": "Black",
+     "stock": 25
+    },
+    {
+     "size": "S/M",
+     "color": "White",
+     "stock": 39
+    },
+    {
+     "size": "L/XL",
+     "color": "White",
+     "stock": 10
+    }
+   ]
+  },
+  {
+   "id": "item75",
+   "slug": "retro-hat",
+   "name": "Retro Hat",
+   "category": "hats",
+   "priceCents": 2799,
+   "description": "A five-panel cap with a flat brim and a retro colour-blocked front.",
+   "rating": 4.3,
+   "ratingCount": 158,
+   "daysOld": 69,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Cream/Green",
+     "stock": 21
+    },
+    {
+     "size": "L/XL",
+     "color": "Cream/Green",
+     "stock": 2
+    },
+    {
+     "size": "S/M",
+     "color": "Navy/Red",
+     "stock": 41
+    },
+    {
+     "size": "L/XL",
+     "color": "Navy/Red",
+     "stock": 7
+    }
+   ]
+  },
+  {
+   "id": "item76",
+   "slug": "v-neck-shirt",
+   "name": "V-Neck Shirt",
+   "category": "shirts",
+   "priceCents": 1899,
+   "description": "A fitted V-neck tee in soft pima cotton.",
+   "rating": 4.7,
+   "ratingCount": 236,
+   "daysOld": 70,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "White",
+     "stock": 7
+    },
+    {
+     "size": "S",
+     "color": "White",
+     "stock": 10
+    },
+    {
+     "size": "M",
+     "color": "White",
+     "stock": 11
+    },
+    {
+     "size": "L",
+     "color": "White",
+     "stock": 43
+    },
+    {
+     "size": "XL",
+     "color": "White",
+     "stock": 9
+    },
+    {
+     "size": "XXL",
+     "color": "White",
+     "stock": 30
+    },
+    {
+     "size": "XS",
+     "color": "Black",
+     "stock": 24
+    },
+    {
+     "size": "S",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "M",
+     "color": "Black",
+     "stock": 13
+    },
+    {
+     "size": "L",
+     "color": "Black",
+     "stock": 41
+    },
+    {
+     "size": "XL",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "XXL",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "XS",
+     "color": "Grey",
+     "stock": 2
+    },
+    {
+     "size": "S",
+     "color": "Grey",
+     "stock": 0
+    },
+    {
+     "size": "M",
+     "color": "Grey",
+     "stock": 22
+    },
+    {
+     "size": "L",
+     "color": "Grey",
+     "stock": 2
+    },
+    {
+     "size": "XL",
+     "color": "Grey",
+     "stock": 42
+    },
+    {
+     "size": "XXL",
+     "color": "Grey",
+     "stock": 16
+    }
+   ]
+  },
+  {
+   "id": "item77",
+   "slug": "polo-shirt",
+   "name": "Polo Shirt",
+   "category": "shirts",
+   "priceCents": 2899,
+   "description": "Pique cotton polo with a two-button placket and a ribbed collar.",
+   "rating": 3.9,
+   "ratingCount": 254,
+   "daysOld": 71,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Navy",
+     "stock": 23
+    },
+    {
+     "size": "S",
+     "color": "Navy",
+     "stock": 14
+    },
+    {
+     "size": "M",
+     "color": "Navy",
+     "stock": 18
+    },
+    {
+     "size": "L",
+     "color": "Navy",
+     "stock": 31
+    },
+    {
+     "size": "XL",
+     "color": "Navy",
+     "stock": 8
+    },
+    {
+     "size": "XXL",
+     "color": "Navy",
+     "stock": 22
+    },
+    {
+     "size": "XS",
+     "color": "White",
+     "stock": 39
+    },
+    {
+     "size": "S",
+     "color": "White",
+     "stock": 39
+    },
+    {
+     "size": "M",
+     "color": "White",
+     "stock": 9
+    },
+    {
+     "size": "L",
+     "color": "White",
+     "stock": 17
+    },
+    {
+     "size": "XL",
+     "color": "White",
+     "stock": 21
+    },
+    {
+     "size": "XXL",
+     "color": "White",
+     "stock": 0
+    },
+    {
+     "size": "XS",
+     "color": "Forest",
+     "stock": 2
+    },
+    {
+     "size": "S",
+     "color": "Forest",
+     "stock": 0
+    },
+    {
+     "size": "M",
+     "color": "Forest",
+     "stock": 14
+    },
+    {
+     "size": "L",
+     "color": "Forest",
+     "stock": 32
+    },
+    {
+     "size": "XL",
+     "color": "Forest",
+     "stock": 19
+    },
+    {
+     "size": "XXL",
+     "color": "Forest",
+     "stock": 42
+    }
+   ]
+  },
+  {
+   "id": "item78",
+   "slug": "henley-shirt",
+   "name": "Henley Shirt",
+   "category": "shirts",
+   "priceCents": 2699,
+   "description": "Slub cotton henley with a three-button placket and long sleeves.",
+   "rating": 4.7,
+   "ratingCount": 120,
+   "daysOld": 72,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Oatmeal",
+     "stock": 0
+    },
+    {
+     "size": "S",
+     "color": "Oatmeal",
+     "stock": 42
+    },
+    {
+     "size": "M",
+     "color": "Oatmeal",
+     "stock": 24
+    },
+    {
+     "size": "L",
+     "color": "Oatmeal",
+     "stock": 5
+    },
+    {
+     "size": "XL",
+     "color": "Oatmeal",
+     "stock": 2
+    },
+    {
+     "size": "XXL",
+     "color": "Oatmeal",
+     "stock": 2
+    },
+    {
+     "size": "XS",
+     "color": "Charcoal",
+     "stock": 10
+    },
+    {
+     "size": "S",
+     "color": "Charcoal",
+     "stock": 17
+    },
+    {
+     "size": "M",
+     "color": "Charcoal",
+     "stock": 0
+    },
+    {
+     "size": "L",
+     "color": "Charcoal",
+     "stock": 27
+    },
+    {
+     "size": "XL",
+     "color": "Charcoal",
+     "stock": 13
+    },
+    {
+     "size": "XXL",
+     "color": "Charcoal",
+     "stock": 40
+    }
+   ]
+  },
+  {
+   "id": "item79",
+   "slug": "sleeveless-tee",
+   "name": "Sleeveless Tee",
+   "category": "shirts",
+   "priceCents": 1499,
+   "description": "A sleeveless tee in breathable cotton with deep armholes.",
+   "rating": 4.7,
+   "ratingCount": 52,
+   "daysOld": 73,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "White",
+     "stock": 28
+    },
+    {
+     "size": "S",
+     "color": "White",
+     "stock": 40
+    },
+    {
+     "size": "M",
+     "color": "White",
+     "stock": 6
+    },
+    {
+     "size": "L",
+     "color": "White",
+     "stock": 26
+    },
+    {
+     "size": "XL",
+     "color": "White",
+     "stock": 12
+    },
+    {
+     "size": "XXL",
+     "color": "White",
+     "stock": 35
+    },
+    {
+     "size": "XS",
+     "color": "Black",
+     "stock": 25
+    },
+    {
+     "size": "S",
+     "color": "Black",
+     "stock": 18
+    },
+    {
+     "size": "M",
+     "color": "Black",
+     "stock": 29
+    },
+    {
+     "size": "L",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "XL",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "XXL",
+     "color": "Black",
+     "stock": 2
+    }
+   ]
+  },
+  {
+   "id": "item80",
+   "slug": "thermal-shirt",
+   "name": "Thermal Shirt",
+   "category": "shirts",
+   "priceCents": 3299,
+   "description": "A waffle-knit thermal top to wear alone or under a shirt.",
+   "rating": 4.8,
+   "ratingCount": 208,
+   "daysOld": 74,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Ecru",
+     "stock": 22
+    },
+    {
+     "size": "S",
+     "color": "Ecru",
+     "stock": 11
+    },
+    {
+     "size": "M",
+     "color": "Ecru",
+     "stock": 28
+    },
+    {
+     "size": "L",
+     "color": "Ecru",
+     "stock": 40
+    },
+    {
+     "size": "XL",
+     "color": "Ecru",
+     "stock": 42
+    },
+    {
+     "size": "XXL",
+     "color": "Ecru",
+     "stock": 19
+    },
+    {
+     "size": "XS",
+     "color": "Grey",
+     "stock": 2
+    },
+    {
+     "size": "S",
+     "color": "Grey",
+     "stock": 39
+    },
+    {
+     "size": "M",
+     "color": "Grey",
+     "stock": 2
+    },
+    {
+     "size": "L",
+     "color": "Grey",
+     "stock": 32
+    },
+    {
+     "size": "XL",
+     "color": "Grey",
+     "stock": 18
+    },
+    {
+     "size": "XXL",
+     "color": "Grey",
+     "stock": 17
+    }
+   ]
+  },
+  {
+   "id": "item81",
+   "slug": "chelsea-boots",
+   "name": "Chelsea Boots",
+   "category": "shoes",
+   "priceCents": 13999,
+   "description": "Leather Chelsea boots with elastic sides and a pull tab.",
+   "rating": 3.8,
+   "ratingCount": 106,
+   "daysOld": 75,
+   "variants": [
+    {
+     "size": "39",
+     "color": "Black",
+     "stock": 41
+    },
+    {
+     "size": "40",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "41",
+     "color": "Black",
+     "stock": 20
+    },
+    {
+     "size": "42",
+     "color": "Black",
+     "stock": 17
+    },
+    {
+     "size": "43",
+     "color": "Black",
+     "stock": 40
+    },
+    {
+     "size": "44",
+     "color": "Black",
+     "stock": 24
+    },
+    {
+     "size": "45",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "46",
+     "color": "Black",
+     "stock": 18
+    },
+    {
+     "size": "39",
+     "color": "Brown Suede",
+     "stock": 33
+    },
+    {
+     "size": "40",
+     "color": "Brown Suede",
+     "stock": 30
+    },
+    {
+     "size": "41",
+     "color": "Brown Suede",
+     "stock": 25
+    },
+    {
+     "size": "42",
+     "color": "Brown Suede",
+     "stock": 9
+    },
+    {
+     "size": "43",
+     "color": "Brown Suede",
+     "stock": 32
+    },
+    {
+     "size": "44",
+     "color": "Brown Suede",
+     "stock": 19
+    },
+    {
+     "size": "45",
+     "color": "Brown Suede",
+     "stock": 0
+    },
+    {
+     "size": "46",
+     "color": "Brown Suede",
+     "stock": 35
+    }
+   ]
+  },
+  {
+   "id": "item82",
+   "slug": "high-performance-runner",
+   "name": "High Performance Runner",
+   "category": "shoes",
+   "priceCents": 12999,
+   "description": "A cushioned road runner with a carbon-plated midsole for faster miles.",
+   "rating": 4.4,
+   "ratingCount": 221,
+   "daysOld": 76,
+   "variants": [
+    {
+     "size": "39",
+     "color": "White/Volt",
+     "stock": 12
+    },
+    {
+     "size": "40",
+     "color": "White/Volt",
+     "stock": 14
+    },
+    {
+     "size": "41",
+     "color": "White/Volt",
+     "stock": 9
+    },
+    {
+     "size": "42",
+     "color": "White/Volt",
+     "stock": 40
+    },
+    {
+     "size": "43",
+     "color": "White/Volt",
+     "stock": 42
+    },
+    {
+     "size": "44",
+     "color": "White/Volt",
+     "stock": 7
+    },
+    {
+     "size": "45",
+     "color": "White/Volt",
+     "stock": 0
+    },
+    {
+     "size": "46",
+     "color": "White/Volt",
+     "stock": 2
+    },
+    {
+     "size": "39",
+     "color": "Black",
+     "stock": 36
+    },
+    {
+     "size": "40",
+     "color": "Black",
+     "stock": 5
+    },
+    {
+     "size": "41",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "42",
+     "color": "Black",
+     "stock": 27
+    },
+    {
+     "size": "43",
+     "color": "Black",
+     "stock": 30
+    },
+    {
+     "size": "44",
+     "color": "Black",
+     "stock": 19
+    },
+    {
+     "size": "45",
+     "color": "Black",
+     "stock": 16
+    },
+    {
+     "size": "46",
+     "color": "Black",
+     "stock": 31
+    }
+   ]
+  },
+  {
+   "id": "item83",
+   "slug": "flip-flops",
+   "name": "Flip Flops",
+   "category": "shoes",
+   "priceCents": 1299,
+   "description": "Simple rubber flip flops with a soft toe post.",
+   "rating": 4.8,
+   "ratingCount": 385,
+   "daysOld": 77,
+   "variants": [
+    {
+     "size": "39",
+     "color": "Black",
+     "stock": 21
+    },
+    {
+     "size": "40",
+     "color": "Black",
+     "stock": 32
+    },
+    {
+     "size": "41",
+     "color": "Black",
+     "stock": 43
+    },
+    {
+     "size": "42",
+     "color": "Black",
+     "stock": 11
+    },
+    {
+     "size": "43",
+     "color": "Black",
+     "stock": 39
+    },
+    {
+     "size": "44",
+     "color": "Black",
+     "stock": 22
+    },
+    {
+     "size": "45",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "46",
+     "color": "Black",
+     "stock": 44
+    },
+    {
+     "size": "39",
+     "color": "Navy",
+     "stock": 5
+    },
+    {
+     "size": "40",
+     "color": "Navy",
+     "stock": 20
+    },
+    {
+     "size": "41",
+     "color": "Navy",
+     "stock": 2
+    },
+    {
+     "size": "42",
+     "color": "Navy",
+     "stock": 16
+    },
+    {
+     "size": "43",
+     "color": "Navy",
+     "stock": 17
+    },
+    {
+     "size": "44",
+     "color": "Navy",
+     "stock": 2
+    },
+    {
+     "size": "45",
+     "color": "Navy",
+     "stock": 30
+    },
+    {
+     "size": "46",
+     "color": "Navy",
+     "stock": 40
+    }
+   ]
+  },
+  {
+   "id": "item84",
+   "slug": "formal-derby-shoes",
+   "name": "Formal Derby Shoes",
+   "category": "shoes",
+   "priceCents": 11999,
+   "description": "Polished leather derbies with open lacing and a rubber heel.",
+   "rating": 4.5,
+   "ratingCount": 287,
+   "daysOld": 78,
+   "variants": [
+    {
+     "size": "39",
+     "color": "Black",
+     "stock": 11
+    },
+    {
+     "size": "40",
+     "color": "Black",
+     "stock": 44
+    },
+    {
+     "size": "41",
+     "color": "Black",
+     "stock": 39
+    },
+    {
+     "size": "42",
+     "color": "Black",
+     "stock": 18
+    },
+    {
+     "size": "43",
+     "color": "Black",
+     "stock": 0
+    },
+    {
+     "size": "44",
+     "color": "Black",
+     "stock": 23
+    },
+    {
+     "size": "45",
+     "color": "Black",
+     "stock": 10
+    },
+    {
+     "size": "46",
+     "color": "Black",
+     "stock": 13
+    },
+    {
+     "size": "39",
+     "color": "Burgundy",
+     "stock": 33
+    },
+    {
+     "size": "40",
+     "color": "Burgundy",
+     "stock": 20
+    },
+    {
+     "size": "41",
+     "color": "Burgundy",
+     "stock": 8
+    },
+    {
+     "size": "42",
+     "color": "Burgundy",
+     "stock": 2
+    },
+    {
+     "size": "43",
+     "color": "Burgundy",
+     "stock": 35
+    },
+    {
+     "size": "44",
+     "color": "Burgundy",
+     "stock": 40
+    },
+    {
+     "size": "45",
+     "color": "Burgundy",
+     "stock": 15
+    },
+    {
+     "size": "46",
+     "color": "Burgundy",
+     "stock": 23
+    }
+   ]
+  },
+  {
+   "id": "item85",
+   "slug": "trail-boots",
+   "name": "Trail Boots",
+   "category": "shoes",
+   "priceCents": 14999,
+   "description": "Waterproof hiking boots with ankle support and a grippy outsole.",
+   "rating": 3.8,
+   "ratingCount": 100,
+   "daysOld": 79,
+   "variants": [
+    {
+     "size": "39",
+     "color": "Brown",
+     "stock": 37
+    },
+    {
+     "size": "40",
+     "color": "Brown",
+     "stock": 16
+    },
+    {
+     "size": "41",
+     "color": "Brown",
+     "stock": 35
+    },
+    {
+     "size": "42",
+     "color": "Brown",
+     "stock": 31
+    },
+    {
+     "size": "43",
+     "color": "Brown",
+     "stock": 26
+    },
+    {
+     "size": "44",
+     "color": "Brown",
+     "stock": 25
+    },
+    {
+     "size": "45",
+     "color": "Brown",
+     "stock": 34
+    },
+    {
+     "size": "46",
+     "color": "Brown",
+     "stock": 44
+    },
+    {
+     "size": "39",
+     "color": "Grey",
+     "stock": 6
+    },
+    {
+     "size": "40",
+     "color": "Grey",
+     "stock": 24
+    },
+    {
+     "size": "41",
+     "color": "Grey",
+     "stock": 41
+    },
+    {
+     "size": "42",
+     "color": "Grey",
+     "stock": 42
+    },
+    {
+     "size": "43",
+     "color": "Grey",
+     "stock": 2
+    },
+    {
+     "size": "44",
+     "color": "Grey",
+     "stock": 0
+    },
+    {
+     "size": "45",
+     "color": "Grey",
+     "stock": 15
+    },
+    {
+     "size": "46",
+     "color": "Grey",
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "id": "item86",
+   "slug": "large-tote-bag",
+   "name": "Large Tote Bag",
+   "category": "bags",
+   "priceCents": 4999,
+   "description": "An oversized tote in recycled canvas, big enough for a weekend.",
+   "rating": 4.5,
+   "ratingCount": 223,
+   "daysOld": 80,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Natural",
+     "stock": 24
+    },
+    {
+     "size": "One Size",
+     "color": "Olive",
+     "stock": 32
+    }
+   ]
+  },
+  {
+   "id": "item87",
+   "slug": "slim-wallet",
+   "name": "Slim Wallet",
+   "category": "accessories",
+   "priceCents": 1999,
+   "description": "A slim leather card wallet with four slots and a centre pocket.",
+   "rating": 4.9,
+   "ratingCount": 327,
+   "daysOld": 81,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 17
+    },
+    {
+     "size": "One Size",
+     "color": "Tan",
+     "stock": 43
+    }
+   ]
+  },
+  {
+   "id": "item88",
+   "slug": "leather-belt",
+   "name": "Leather Belt",
+   "category": "accessories",
+   "priceCents": 2999,
+   "description": "A full-grain leather belt with a brushed nickel buckle.",
+   "rating": 4.6,
+   "ratingCount": 409,
+   "daysOld": 82,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 32
+    },
+    {
+     "size": "One Size",
+     "color": "Brown",
+     "stock": 13
+    }
+   ]
+  },
+  {
+   "id": "item89",
+   "slug": "sunglasses",
+   "name": "Sunglasses",
+   "category": "accessories",
+   "priceCents": 5999,
+   "description": "Acetate sunglasses with a rounded frame and UV400 lenses.",
+   "rating": 4.4,
+   "ratingCount": 139,
+   "daysOld": 83,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Tortoise",
+     "stock": 12
+    },
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 35
+    }
+   ]
+  },
+  {
+   "id": "item90",
+   "slug": "keychain-holder",
+   "name": "Keychain Holder",
+   "category": "accessories",
+   "priceCents": 1299,
+   "description": "A leather key holder with a snap loop and a brass ring.",
+   "rating": 4.2,
+   "ratingCount": 273,
+   "daysOld": 84,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Tan",
+     "stock": 0
+    },
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 10
+    }
+   ]
+  },
+  {
+   "id": "item91",
+   "slug": "classic-scarf",
+   "name": "Classic Scarf",
+   "category": "accessories",
+   "priceCents": 2299,
+   "description": "A long woven scarf in a soft cotton blend.",
+   "rating": 4.2,
+   "ratingCount": 278,
+   "daysOld": 85,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Grey",
+     "stock": 2
+    },
+    {
+     "size": "One Size",
+     "color": "Navy",
+     "stock": 6
+    }
+   ]
+  },
+  {
+   "id": "item92",
+   "slug": "wool-scarf",
+   "name": "Wool Scarf",
+   "category": "accessories",
+   "priceCents": 2999,
+   "description": "A warm lambswool scarf with fringed ends.",
+   "rating": 4.3,
+   "ratingCount": 362,
+   "daysOld": 86,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Camel",
+     "stock": 5
+    },
+    {
+     "size": "One Size",
+     "color": "Charcoal",
+     "stock": 43
+    },
+    {
+     "size": "One Size",
+     "color": "Red Check",
+     "stock": 34
+    }
+   ]
+  },
+  {
+   "id": "item93",
+   "slug": "gloves",
+   "name": "Gloves",
+   "category": "accessories",
+   "priceCents": 2499,
+   "description": "Knit gloves with touchscreen fingertips.",
+   "rating": 4.9,
+   "ratingCount": 387,
+   "daysOld": 87,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Grey",
+     "stock": 39
+    },
+    {
+     "size": "L/XL",
+     "color": "Grey",
+     "stock": 6
+    },
+    {
+     "size": "S/M",
+     "color": "Black",
+     "stock": 21
+    },
+    {
+     "size": "L/XL",
+     "color": "Black",
+     "stock": 23
+    }
+   ]
+  },
+  {
+   "id": "item94",
+   "slug": "leather-gloves",
+   "name": "Leather Gloves",
+   "category": "accessories",
+   "priceCents": 3999,
+   "description": "Lambskin gloves lined with cashmere.",
+   "rating": 4.5,
+   "ratingCount": 358,
+   "daysOld": 88,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Black",
+     "stock": 31
+    },
+    {
+     "size": "L/XL",
+     "color": "Black",
+     "stock": 11
+    },
+    {
+     "size": "S/M",
+     "color": "Brown",
+     "stock": 0
+    },
+    {
+     "size": "L/XL",
+     "color": "Brown",
+     "stock": 11
+    }
+   ]
+  },
+  {
+   "id": "item95",
+   "slug": "neck-warmer",
+   "name": "Neck Warmer",
+   "category": "accessories",
+   "priceCents": 1899,
+   "description": "A fleece neck warmer you can also pull up as a face cover.",
+   "rating": 4.9,
+   "ratingCount": 386,
+   "daysOld": 89,
+   "variants": [
+    {
+     "size": "One Size",
+     "color": "Black",
+     "stock": 10
+    },
+    {
+     "size": "One Size",
+     "color": "Grey",
+     "stock": 7
+    }
+   ]
+  },
+  {
+   "id": "item96",
+   "slug": "rib-knit-beanie",
+   "name": "Rib Knit Beanie",
+   "category": "hats",
+   "priceCents": 1799,
+   "description": "A close-fitting rib-knit beanie in merino wool.",
+   "rating": 4.8,
+   "ratingCount": 418,
+   "daysOld": 90,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Black",
+     "stock": 16
+    },
+    {
+     "size": "L/XL",
+     "color": "Black",
+     "stock": 27
+    },
+    {
+     "size": "S/M",
+     "color": "Olive",
+     "stock": 17
+    },
+    {
+     "size": "L/XL",
+     "color": "Olive",
+     "stock": 2
+    },
+    {
+     "size": "S/M",
+     "color": "Oatmeal",
+     "stock": 32
+    },
+    {
+     "size": "L/XL",
+     "color": "Oatmeal",
+     "stock": 42
+    }
+   ]
+  },
+  {
+   "id": "item97",
+   "slug": "washed-cotton-cap",
+   "name": "Washed Cotton Cap",
+   "category": "hats",
+   "priceCents": 2199,
+   "description": "A soft, unstructured cap in garment-washed cotton.",
+   "rating": 4.1,
+   "ratingCount": 33,
+   "daysOld": 91,
+   "variants": [
+    {
+     "size": "S/M",
+     "color": "Stone",
+     "stock": 39
+    },
+    {
+     "size": "L/XL",
+     "color": "Stone",
+     "stock": 0
+    },
+    {
+     "size": "S/M",
+     "color": "Navy",
+     "stock": 5
+    },
+    {
+     "size": "L/XL",
+     "color": "Navy",
+     "stock": 40
+    }
+   ]
+  },
+  {
+   "id": "item98",
+   "slug": "oversized-shirt",
+   "name": "Oversized Shirt",
+   "category": "shirts",
+   "priceCents": 3399,
+   "description": "A boxy oversized shirt in brushed flannel.",
+   "rating": 4.1,
+   "ratingCount": 40,
+   "daysOld": 92,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "Grey Check",
+     "stock": 39
+    },
+    {
+     "size": "S",
+     "color": "Grey Check",
+     "stock": 9
+    },
+    {
+     "size": "M",
+     "color": "Grey Check",
+     "stock": 39
+    },
+    {
+     "size": "L",
+     "color": "Grey Check",
+     "stock": 41
+    },
+    {
+     "size": "XL",
+     "color": "Grey Check",
+     "stock": 33
+    },
+    {
+     "size": "XXL",
+     "color": "Grey Check",
+     "stock": 15
+    },
+    {
+     "size": "XS",
+     "color": "Brown Check",
+     "stock": 13
+    },
+    {
+     "size": "S",
+     "color": "Brown Check",
+     "stock": 0
+    },
+    {
+     "size": "M",
+     "color": "Brown Check",
+     "stock": 23
+    },
+    {
+     "size": "L",
+     "color": "Brown Check",
+     "stock": 26
+    },
+    {
+     "size": "XL",
+     "color": "Brown Check",
+     "stock": 28
+    },
+    {
+     "size": "XXL",
+     "color": "Brown Check",
+     "stock": 28
+    }
+   ]
+  },
+  {
+   "id": "item99",
+   "slug": "relaxed-pants",
+   "name": "Relaxed Pants",
+   "category": "pants",
+   "priceCents": 4199,
+   "description": "Relaxed-fit trousers with an elastic back waist and a straight leg.",
+   "rating": 4.5,
+   "ratingCount": 428,
+   "daysOld": 93,
+   "variants": [
+    {
+     "size": "28",
+     "color": "Taupe",
+     "stock": 10
+    },
+    {
+     "size": "30",
+     "color": "Taupe",
+     "stock": 34
+    },
+    {
+     "size": "32",
+     "color": "Taupe",
+     "stock": 25
+    },
+    {
+     "size": "34",
+     "color": "Taupe",
+     "stock": 23
+    },
+    {
+     "size": "36",
+     "color": "Taupe",
+     "stock": 25
+    },
+    {
+     "size": "38",
+     "color": "Taupe",
+     "stock": 9
+    },
+    {
+     "size": "28",
+     "color": "Black",
+     "stock": 14
+    },
+    {
+     "size": "30",
+     "color": "Black",
+     "stock": 41
+    },
+    {
+     "size": "32",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "34",
+     "color": "Black",
+     "stock": 2
+    },
+    {
+     "size": "36",
+     "color": "Black",
+     "stock": 41
+    },
+    {
+     "size": "38",
+     "color": "Black",
+     "stock": 14
+    }
+   ]
+  },
+  {
+   "id": "item100",
+   "slug": "running-tank",
+   "name": "Running Tank",
+   "category": "shirts",
+   "priceCents": 1999,
+   "description": "A lightweight running tank in quick-dry mesh.",
+   "rating": 4.6,
+   "ratingCount": 171,
+   "daysOld": 94,
+   "variants": [
+    {
+     "size": "XS",
+     "color": "White",
+     "stock": 36
+    },
+    {
+     "size": "S",
+     "color": "White",
+     "stock": 41
+    },
+    {
+     "size": "M",
+     "color": "White",
+     "stock": 8
+    },
+    {
+     "size": "L",
+     "color": "White",
+     "stock": 23
+    },
+    {
+     "size": "XL",
+     "color": "White",
+     "stock": 32
+    },
+    {
+     "size": "XXL",
+     "color": "White",
+     "stock": 2
+    },
+    {
+     "size": "XS",
+     "color": "Black",
+     "stock": 40
+    },
+    {
+     "size": "S",
+     "color": "Black",
+     "stock": 6
+    },
+    {
+     "size": "M",
+     "color": "Black",
+     "stock": 22
+    },
+    {
+     "size": "L",
+     "color": "Black",
+     "stock": 42
+    },
+    {
+     "size": "XL",
+     "color": "Black",
+     "stock": 19
+    },
+    {
+     "size": "XXL",
+     "color": "Black",
+     "stock": 10
+    },
+    {
+     "size": "XS",
+     "color": "Volt",
+     "stock": 32
+    },
+    {
+     "size": "S",
+     "color": "Volt",
+     "stock": 40
+    },
+    {
+     "size": "M",
+     "color": "Volt",
+     "stock": 16
+    },
+    {
+     "size": "L",
+     "color": "Volt",
+     "stock": 41
+    },
+    {
+     "size": "XL",
+     "color": "Volt",
+     "stock": 34
+    },
+    {
+     "size": "XXL",
+     "color": "Volt",
+     "stock": 26
+    }
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "slug": "new-in",
+   "title": "New In",
+   "subtitle": "Just landed this week",
+   "sort": 0,
+   "productIds": [
+    "item1",
+    "item2",
+    "item3",
+    "item4",
+    "item5",
+    "item6",
+    "item7",
+    "item8",
+    "item9",
+    "item10",
+    "item11",
+    "item12"
+   ]
+  },
+  {
+   "slug": "trending",
+   "title": "Trending",
+   "subtitle": "What everyone is adding to their bag",
+   "sort": 1,
+   "productIds": [
+    "item21",
+    "item22",
+    "item23",
+    "item24",
+    "item25",
+    "item26",
+    "item27",
+    "item28",
+    "item29",
+    "item30"
+   ]
+  },
+  {
+   "slug": "most-popular",
+   "title": "Most Popular",
+   "subtitle": "Our best sellers",
+   "sort": 2,
+   "productIds": [
+    "item31",
+    "item32",
+    "item33",
+    "item34",
+    "item35",
+    "item36",
+    "item37",
+    "item38",
+    "item39",
+    "item40"
+   ]
+  },
+  {
+   "slug": "picked-for-you",
+   "title": "Picked for You",
+   "subtitle": "Based on what you browse",
+   "sort": 3,
+   "productIds": [
+    "item41",
+    "item42",
+    "item43",
+    "item44",
+    "item45",
+    "item46",
+    "item47",
+    "item48",
+    "item49",
+    "item50"
+   ]
+  }
+ ],
+ "promotions": [
+  {
+   "slug": "flash-sale",
+   "title": "Flash Sale",
+   "discountPercent": 20,
+   "durationHours": 24,
+   "productIds": [
+    "item50",
+    "item51",
+    "item52",
+    "item53",
+    "item54",
+    "item55",
+    "item56",
+    "item57",
+    "item58",
+    "item59",
+    "item60",
+    "item61"
+   ]
+  }
+ ]
+}

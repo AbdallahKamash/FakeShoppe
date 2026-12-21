@@ -19,7 +19,7 @@ struct PricingTests {
 
     @Test("Items not in the flash sale have no sale price")
     func regularItemsAreNotDiscounted() throws {
-        let item = try #require(fakeItems.first { !Catalog.flashSaleIDs.contains($0.id) })
+        let item = try #require(Catalog.all.first { !Catalog.flashSaleIDs.contains($0.id) })
         #expect(item.salePrice == nil)
         #expect(item.currentPrice == item.price)
     }

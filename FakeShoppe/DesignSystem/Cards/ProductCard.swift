@@ -71,7 +71,7 @@ struct ProductCard: View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             ProductScroller(items: Catalog.newItems)
             ProductScroller(items: Catalog.flashSale)
-            ProductRow(item: fakeItems[0]).padding(.horizontal)
+            ProductRow(item: Catalog.all[0]).padding(.horizontal)
             ProductScroller(items: [], emptyMessage: "Items you view will show here.")
         }
     }

@@ -49,8 +49,8 @@ struct OrderCard: View {
 
 #Preview {
     VStack(spacing: Spacing.md) {
-        OrderCard(orderNumber: "FS-10482", status: "Shipped", statusDetail: "Arrives Thursday, 24 December", items: Array(fakeItems.prefix(3)))
-        OrderCard(orderNumber: "FS-10391", status: "Delivered", statusDetail: "Delivered 12 December", isComplete: true, items: Array(fakeItems.prefix(6)))
+        OrderCard(orderNumber: "FS-10482", status: "Shipped", statusDetail: "Arrives Thursday, 24 December", items: Array(Catalog.all.prefix(3)))
+        OrderCard(orderNumber: "FS-10391", status: "Delivered", statusDetail: "Delivered 12 December", isComplete: true, items: Array(Catalog.all.prefix(6)))
     }
     .padding()
     .background(Color.ground)
