@@ -515,6 +515,8 @@ Record each step's state, its failure states and its exits.
 - All migrations are tested on the free local stack (`supabase db reset` and `scripts/test-database.sh`), then applied to production with the owner's go-ahead. 🔑 (Paid Supabase branches are out: free plans only, decided 2026-12-21.)
 - Advisors are clean (security and performance).
 - The app runs end to end against the branch.
+- *Status (2026-12-21):* passed, except leaked-password protection (needs the paid Pro plan; accepted). All migrations applied to production after local testing; security advisor shows only the documented notes. On the iPhone 17e against the local stack: sign-in, catalog, real flash-sale countdown, bag and wishlist rows on the server all work. The run caught a bag saved by an older build being merged into a new account; fixed. Product photos (Unsplash, hotlinked) are still being collected.
+- *Carried to Phase 7:* the product page still shows the placeholder description; `catalog.json` has the real one.
 
 ---
 
