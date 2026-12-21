@@ -52,7 +52,7 @@
 7. **Commits:**
    - one logical change per commit
    - never a `Co-Authored-By` line or a "Generated with" line (your global rule)
-   - a branch per phase (`redesign/phase-NN-<topic>`)
+   - straight to `main`, pushed after each step (phase branches were dropped on 2026-12-21)
 
 **Step format:** `N.M` **What to do.** Details. — *Files* · *Skill* · *Done when*.
 

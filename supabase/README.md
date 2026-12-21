@@ -7,8 +7,9 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 
 - Every schema change is a file in `migrations/`, named `<timestamp>_<what>.sql`.
   Nothing is changed by hand in the dashboard.
-- A migration is applied to a Supabase **branch** first, checked (app end to end,
-  advisors), then applied to production. Each step needs the owner's go-ahead.
+- Paid services are off the table, so Supabase branches aren't used. A migration
+  is checked on a free local stack (Supabase CLI and Docker) before production.
+  Applying anything to production needs the owner's go-ahead.
 
 ## Files
 
@@ -20,4 +21,4 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 ## Local stack
 
 Running a local stack needs the Supabase CLI and Docker, which aren't installed
-yet. Until then, migrations are checked on a Supabase branch.
+yet.
