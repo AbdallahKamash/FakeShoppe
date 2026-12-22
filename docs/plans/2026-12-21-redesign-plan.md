@@ -1255,6 +1255,7 @@ Record each step's state, its failure states and its exits.
 - A short screen recording of the purchase plus Live Activity.
 - `DESIGN.md` and `PRODUCT.md` are linked.
 - *Skill:* `ux-portfolio-builder` · *Done when:* a reviewer understands the app in 60 seconds from the README.
+- ⏳ **README done:** what it is, pictures, before and after, an architecture diagram, how to run it. 56 pictures (14 screens, light and dark, default and largest text) from `scripts/take-screenshots.sh`, looked at. Left: a short recording of a purchase, and the owner's portfolio link.
 
 12.17 **Final `impeccable polish` and `verification-before-completion`.**
 - Fresh clone → build → tests → run the whole journey on a device.
