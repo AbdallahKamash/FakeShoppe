@@ -49,6 +49,8 @@ Fixed in `133d74a`:
 
 Still open:
 
+- Create account still opens with its title scrolled away, because its three fields and button fill the space above
+  the keyboard.
 - On an iPhone on its side, the tab bar covers part of the first card's button until the page is scrolled.
 - Shared links only open where the app is installed. That needs a domain (6.5).
 - iPad landscape, split view, pointer, and iPhone Duo haven't been looked at.

@@ -65,6 +65,7 @@ They match `FakeShoppe/Resources/PrivacyInfo.xcprivacy`; change both together. N
 | Device ID | Yes | The push token, only if notifications are allowed |
 | Product interaction | No | Anonymous counts, can be turned off |
 
+A search is sent to the shop's database to find products and isn't stored with the person, so it isn't listed.
 Crash reports stay on the phone until the person sends one by email. Export compliance: only Apple's own
 HTTPS and hashing, so `ITSAppUsesNonExemptEncryption` is `NO`.
 
