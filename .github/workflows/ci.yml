@@ -1,0 +1,67 @@
+# Every push to main and every pull request: the app's tests on a simulator, and the database's
+# own tests on a fresh local Supabase. No secrets: the tests use fakes and a throwaway database.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: ${{ matrix.name }}
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Unit and snapshot tests
+            tests: -only-testing:FakeShoppeTests
+          - name: UI journeys and accessibility audit
+            # Launch time on a shared machine says nothing about the app.
+            tests: -only-testing:FakeShoppeUITests -skip-testing:FakeShoppeUITests/FakeShoppeUITests/testLaunchPerformance
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: |
+          set -o pipefail
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          xcodebuild test -project FakeShoppe.xcodeproj -scheme FakeShoppe \
+            -destination "platform=iOS Simulator,name=iPhone 17e,OS=27.2" \
+            -parallel-testing-enabled NO -resultBundlePath result.xcresult \
+            CODE_SIGNING_ALLOWED=NO ${{ matrix.tests }} > build.log 2>&1 \
+            || { grep -E "error:|✘|failed" build.log | sort -u | head -60; exit 1; }
+          grep -E "Test run with|Executed .* tests" build.log | tail -3
+      - name: Keep the result to look at
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ strategy.job-index }}
+          path: |
+            result.xcresult
+            build.log
+          retention-days: 7
+
+  database:
+    name: Database rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start the database
+        run: supabase db start
+      - name: Test
+        run: ./scripts/test-database.sh
+      - name: The seed matches the catalog in the app
+        run: python3 scripts/generate_seed.py && git diff --exit-code supabase/seed.sql

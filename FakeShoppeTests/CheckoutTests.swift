@@ -148,6 +148,7 @@ struct CheckoutTests {
     @Test("Server codes become words", arguments: [
         ("invalid_promo_code", OrderFailure.invalidPromoCode), ("expired_promo_code", .expiredPromoCode),
         ("out_of_stock: item4", .outOfStock(productID: "item4")), ("price_changed: 1200", .priceChanged(totalCents: 1200)),
+        ("too_many_orders", .tooManyOrders), ("already_reviewed", .alreadyReviewed),
         ("Could not find the function public.place_order", .unavailable),
     ])
     func serverMessages(_ message: String, _ failure: OrderFailure) {

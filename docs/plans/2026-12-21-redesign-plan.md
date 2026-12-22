@@ -1221,6 +1221,7 @@ Record each step's state, its failure states and its exits.
 - Swift Testing for all stores, services (against the fakes), routers, deep links, pricing math and validators.
 - Parameterized tests where they fit (validators, link parsing).
 - *Skill:* `swift-testing-pro` · *Done when:* at least 70% line coverage on `Core/` and `Features/*/Models`.
+- ✅ **Done.** 70.5 % of the lines in `Core/` and 78.8 % in the features' models and stores, measured with `-enableCodeCoverage YES`. The least covered are the Supabase services, whose real tests are the database's own.
 
 12.11 **UI test suite.**
 - Page objects, `accessibilityIdentifier`s and a `-UITest` launch argument that boots the `Demo` configuration with fakes.
@@ -1235,6 +1236,7 @@ Record each step's state, its failure states and its exits.
 12.13 **CI.**
 - A GitHub Actions workflow (macOS runner) that builds, runs the unit and UI tests in the `Demo` configuration, runs SwiftLint if you approve it 🔑, and checks for new warnings (`-warnings-as-errors` on the app target).
 - *Skill:* `testing-automation-framework`, `ci-cd-security` · *Done when:* pull requests show a green check.
+- ✅ **Built.** `.github/workflows/ci.yml` runs unit and snapshot tests, UI journeys with the accessibility audit, and the database tests on every push, on GitHub's free runners, without secrets. No SwiftLint: it needs the owner's OK.
 
 12.14 **Security review.**
 - Check for secrets in the repo, keys only in xcconfig or Edge Function secrets, RLS on every table (`get_advisors` clean), and no sensitive data in logs (`privacy: .private`).

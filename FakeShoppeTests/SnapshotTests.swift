@@ -109,6 +109,8 @@ struct SnapshotTests {
             .environment(router).environment(account).environment(shop)
             .environment(environment.makeServices()).environment(environment.makeFlashSaleStore()).environment(environment.makeOrderStore())
             .environment(\.loadsPhotos, loadsPhotos)
+            // Twelve-hour times, whatever this simulator is set to.
+            .environment(\.locale, Locale(identifier: "en_US"))
             .environment(\.timeZone, .gmt)
             .dynamicTypeSize(style == .ax5 ? .accessibility5 : .large)
             .tint(Color.brand)

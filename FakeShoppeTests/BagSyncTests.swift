@@ -110,6 +110,22 @@ struct BagSyncTests {
         #expect(server.bags["ada"]?.count == 1)
     }
 
+    @Test("A session that ends elsewhere clears the account's bag, but never a guest's own")
+    func sessionEndedElsewhere() async {
+        let phone = device()
+        await phone.connect(userId: "ada")
+        phone.addToCart("item1")
+        phone.toggleWishlist("item2")
+        await phone.waitForPushes()
+        phone.sessionEnded()
+        #expect(phone.cart.isEmpty && phone.wishlist.isEmpty)
+        #expect(server.bags["ada"]?.count == 1)
+
+        phone.addToCart("item3")
+        phone.sessionEnded()
+        #expect(phone.quantity(of: "item3") == 1)
+    }
+
     @Test("A bag saved before bags synced isn't merged into whoever signs in next")
     func legacyBagIsDropped() async throws {
         let directory = URL.temporaryDirectory.appending(path: "BagSync-\(UUID().uuidString)")
