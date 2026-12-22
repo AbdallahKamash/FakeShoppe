@@ -1825,6 +1825,16 @@
         }
       }
     },
+    "Down %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انخفض السعر %@"
+          }
+        }
+      }
+    },
     "Download My Data" : {
       "localizations" : {
         "ar" : {
@@ -2968,16 +2978,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "لا توجد بطاقات لإدارتها"
-          }
-        }
-      }
-    },
-    "No mail app is set up. Write to %@." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا يوجد تطبيق بريد جاهز. راسلنا على %@."
           }
         }
       }

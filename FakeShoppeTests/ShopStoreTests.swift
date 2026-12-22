@@ -36,6 +36,28 @@ struct ShopStoreTests {
         #expect(store.subtotalCents == item.priceCents * 2)
     }
 
+    @Test("A saved item says how much cheaper it got, also after a relaunch, and not when it got dearer")
+    func priceDrops() throws {
+        let (store, directory) = makeStore()
+        let jeans = try #require(catalog.item(id: "jeans"))
+        store.flashSale = FlashSale(productIDs: [], discountPercent: 0)
+        store.toggleWishlist("jeans")
+        #expect(store.priceDropCents(for: jeans) == nil)
+
+        let reopened = ShopStore(catalog: catalog, directory: directory, legacyDefaults: nil)
+        reopened.flashSale = FlashSale(productIDs: ["jeans"], discountPercent: 20)
+        #expect(reopened.priceDropCents(for: jeans) == 980)
+
+        // Saved again during the sale: the sale price is now the one to beat.
+        reopened.toggleWishlist("jeans")
+        #expect(reopened.priceDropCents(for: jeans) == nil)
+        reopened.toggleWishlist("jeans")
+        reopened.flashSale = FlashSale(productIDs: [], discountPercent: 0)
+        #expect(reopened.priceDropCents(for: jeans) == nil)
+        reopened.reset()
+        #expect(reopened.savedPrices.isEmpty)
+    }
+
     @Test func newItemsGoToTheTop() {
         let (store, _) = makeStore()
         store.addToCart("tee")

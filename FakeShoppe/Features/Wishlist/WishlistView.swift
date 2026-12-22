@@ -49,6 +49,13 @@ struct WishlistView: View {
                         ForEach(items) { item in
                             VStack(spacing: Spacing.sm) {
                                 ProductCard(item: item, style: .grid, sourceID: "wishlist", showsQuickAdd: false)
+                                if let drop = shop.priceDropCents(for: item) {
+                                    Label("Down \(Money.text(drop))", systemImage: "arrow.down.circle.fill")
+                                        .modifier(WordsFirst())
+                                        .font(.footnote.weight(.semibold))
+                                        .foregroundStyle(Color.success)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                }
                                 MoveToBagButton(item: item) { Text("Move to Bag") }
                                     .buttonStyle(.secondary)
                             }

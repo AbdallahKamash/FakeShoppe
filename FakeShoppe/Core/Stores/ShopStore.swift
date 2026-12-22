@@ -18,7 +18,14 @@ final class ShopStore {
 
     private(set) var cart: [CartLine] = [] { didSet { save() } }
     /// Item ids, most recently added first.
-    private(set) var wishlist: [String] = [] { didSet { save() } }
+    private(set) var wishlist: [String] = [] {
+        didSet {
+            rememberPrices()
+            save()
+        }
+    }
+    /// What each wishlist item cost when this phone first saw it saved, for `priceDropCents`.
+    private(set) var savedPrices: [String: Int] = [:]
     /// Item ids, most recently viewed first.
     private(set) var recentlyViewed: [String] = [] { didSet { save() } }
 
@@ -201,6 +208,21 @@ final class ShopStore {
     func moveToCart(_ itemID: String, variant: ItemVariant? = nil) {
         addToCart(itemID, variant: variant)
         removeFromWishlist(itemID)
+    }
+
+    /// How much less a wishlist item costs now than when it was saved; nil when it doesn't.
+    func priceDropCents(for item: Item) -> Int? {
+        guard let saved = savedPrices[item.id] else { return nil }
+        let drop = saved - flashSale.currentPriceCents(for: item)
+        return drop > 0 ? drop : nil
+    }
+
+    private func rememberPrices() {
+        var prices: [String: Int] = [:]
+        for id in wishlist {
+            prices[id] = savedPrices[id] ?? catalog.item(id: id).map(flashSale.currentPriceCents(for:))
+        }
+        savedPrices = prices
     }
 
     var wishlistItems: [Item] { wishlist.compactMap { catalog.item(id: $0) } }
@@ -435,6 +457,7 @@ final class ShopStore {
         var ownerID: String?
         /// Missing in files from before these existed.
         var recentSearches: [String]?
+        var savedPrices: [String: Int]?
         var outbox: [PendingChange]?
         /// 1 since bags sync with the account; missing in older files, whose owner is unknown.
         var format: Int?
@@ -445,6 +468,7 @@ final class ShopStore {
         isLoading = true
         // Drop anything that no longer exists in the catalogue.
         cart = snapshot.cart.filter { catalog.contains($0.itemID) && $0.quantity > 0 }
+        savedPrices = snapshot.savedPrices ?? [:]
         wishlist = snapshot.wishlist.filter { catalog.contains($0) }
         recentlyViewed = snapshot.recentlyViewed.filter { catalog.contains($0) }
         recentSearches = snapshot.recentSearches ?? []
@@ -457,6 +481,6 @@ final class ShopStore {
     private func save() {
         guard !isLoading else { return }
         file.save(Snapshot(cart: cart, wishlist: wishlist, recentlyViewed: recentlyViewed, ownerID: ownerID,
-                           recentSearches: recentSearches, outbox: outbox, format: 1))
+                           recentSearches: recentSearches, savedPrices: savedPrices, outbox: outbox, format: 1))
     }
 }

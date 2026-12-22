@@ -86,7 +86,7 @@ struct ReviewsSection: View {
         guard let url = Support.mailURL(subject: String(localized: "Report a review"),
                                         body: String(localized: "Review \(review.id) by \(review.author):") + "\n\(review.text)\n\n") else { return }
         openURL(url) { accepted in
-            if !accepted { toast(String(localized: "No mail app is set up. Write to \(Support.email)."), type: .error) }
+            if !accepted { toast(String(localized: "Set up Mail to write to us at \(Support.email).")) }
         }
     }
 

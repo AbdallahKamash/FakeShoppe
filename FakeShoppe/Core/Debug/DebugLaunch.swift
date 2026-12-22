@@ -61,7 +61,11 @@ enum DebugLaunch {
         shop.reset()
         for id in ["item4", "item6", "item11"] { shop.addToCart(id, variant: firstInStock(id)) }
         shop.addToCart("item4", variant: firstInStock("item4"))
-        for id in ["item2", "item13", "item7"] { shop.toggleWishlist(id) }
+        // Saved before the sale began, so a price drop shows.
+        let sale = shop.flashSale
+        shop.flashSale.isRunning = false
+        for id in ["item2", "item13", "item56", "item7"] { shop.toggleWishlist(id) }
+        shop.flashSale = sale
         for id in ["item1", "item12", "item8", "item3", "item9"] { shop.markViewed(id) }
     }
 
