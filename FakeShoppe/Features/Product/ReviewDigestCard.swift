@@ -15,12 +15,8 @@ struct ReviewDigestCard: View {
             if let digest {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     Text("What reviewers say").font(.headline).accessibilityAddTraits(.isHeader)
-                    if !digest.liked.isEmpty {
-                        Label(digest.liked, systemImage: "hand.thumbsup").modifier(WordsFirst())
-                    }
-                    if !digest.lacking.isEmpty {
-                        Label(digest.lacking, systemImage: "hand.thumbsdown").modifier(WordsFirst())
-                    }
+                    if !digest.liked.isEmpty { point(String(localized: "Liked"), digest.liked) }
+                    if !digest.lacking.isEmpty { point(String(localized: "Could be better"), digest.lacking) }
                     Text("Summed up by Apple Intelligence on this device. It can be wrong.")
                         .font(.footnote)
                         .foregroundStyle(Color.textSecondary)
@@ -37,5 +33,14 @@ struct ReviewDigestCard: View {
             let new = await ReviewDigest.make(from: reviews)
             if !Task.isCancelled { withMotion(.standard) { digest = new } }
         }
+    }
+
+    /// Named in words: a thumb up or down says nothing to VoiceOver.
+    private func point(_ title: String, _ text: String) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(title).font(.footnote.weight(.semibold)).foregroundStyle(Color.textSecondary)
+            Text(text)
+        }
+        .accessibilityElement(children: .combine)
     }
 }

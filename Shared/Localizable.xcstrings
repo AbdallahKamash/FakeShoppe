@@ -1538,6 +1538,16 @@
         }
       }
     },
+    "Could be better" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكن تحسينه"
+          }
+        }
+      }
+    },
     "Couldn't finish signing in from this link. Enter the code from the email, or log in." : {
       "localizations" : {
         "ar" : {
@@ -2685,6 +2695,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "فاتح"
+          }
+        }
+      }
+    },
+    "Liked" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أعجبهم"
           }
         }
       }
