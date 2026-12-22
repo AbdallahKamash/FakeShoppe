@@ -216,6 +216,20 @@ struct ScreenModelTests {
         #expect(auth.confirmationsResent == [profile.profile.email])
     }
 
+    @Test("A wrong code empties the boxes; its message stays until the next digit")
+    func typingAfterAWrongCode() async throws {
+        let (_, _, flows) = await makeStores()
+        try await flows.signUp(email: "new@example.com", password: strong, name: "New")
+        let model = VerifyEmailModel()
+        model.code = "000000"
+        #expect(await model.confirm(using: flows) == nil)
+        #expect(model.code.isEmpty)
+        model.code = ""
+        #expect(model.confirmation.errorMessage != nil, "Tapping the field hid the error")
+        model.code = "1"
+        #expect(model.confirmation == .idle)
+    }
+
     @Test("The right code confirms a first-time user")
     func verifyRightCode() async throws {
         let (_, _, flows) = await makeStores()

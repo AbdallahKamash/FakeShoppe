@@ -43,3 +43,22 @@ These are the three journeys the redesign must make flawless. Every step lists:
 - **Errors say what happened and what to do next.** They never show a raw `Error.localizedDescription` (step 3.13 maps errors).
 - **Nothing destructive happens without a way back.** Remove-from-Bag gets an Undo toast. Delete account, sign out and clear Bag keep their confirmation dialogs.
 - **Every journey is a UI test** (step 12.11), launched through `-DebugScreen` and the seeded fakes. All three journeys are also run once with VoiceOver and at AX5.
+
+## Which test covers which failure (step 12.11)
+
+UI tests are in `FakeShoppeUITests`, unit tests in `FakeShoppeTests`, database tests in `supabase/tests`.
+
+| Journey | Can fail with | Covered by |
+|---|---|---|
+| First launch 1 | No network | UI `testOfflineShopping`, unit `ConnectivityStoreTests` |
+| First launch 3 | Email already used · weak password | UI `testSignUpProblems` · unit `AuthFlowTests` |
+| First launch 4 | Wrong code · resend limit | UI `testSignUpProblems` · unit only |
+| First launch 5 | Notifications refused | UI `testSignUpToShop` ("Not now") |
+| First launch 6 | Catalogue fetch fails | Unit `ShopHomeTests` |
+| Returning 1 | Wrong password · session ended | UI `testSignIn` · unit `AuthFlowTests` |
+| Returning 3 | Link expired or used | Unit only |
+| Purchase 1 | Product removed or sold out | Unit only |
+| Purchase 2 | No size chosen · offline | UI `testSearchToBag` · UI `testOfflineShopping` |
+| Purchase 3 and 5 | Price changed · sold out · lost answer | Unit `CheckoutTests`, database tests |
+| Purchase 4 | Address incomplete · signed out | UI `testPurchase` · UI `testGuestIsAskedToSignInAtCheckout` |
+| Purchase 7 | Offline | Unit `CheckoutTests` |

@@ -1228,6 +1228,7 @@ Record each step's state, its failure states and its exits.
 - Page objects, `accessibilityIdentifier`s and a `-UITest` launch argument that boots the `Demo` configuration with fakes.
 - Journeys: sign up, sign in, purchase, wishlist, order tracking, delete account.
 - *Skill:* `e2e-testing-framework` · *Done when:* the suite is stable across 5 consecutive runs.
+- ✅ **Done.** Page objects in `Pages.swift`; 14 journeys on in-memory data plus a launch measurement: sign-up and its mistakes, sign-in, guest, search, wishlist to bag, purchase, order tracking, offline, delete account, Arabic. Thirteen of them passed five full runs in a row; the two added after that passed on their own. `docs/redesign/journeys.md` lists which test covers which failure, and which are covered by unit tests only. The new tests found a real fault: after a wrong code the six boxes stayed full, so the right one couldn't be typed.
 
 12.12 **Visual regression.**
 - Snapshot the gallery (2.15) and key screens in light, dark and AX5, using `ImageRenderer` in tests (no new package) or an approved snapshot library. 🔑

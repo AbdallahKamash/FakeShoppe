@@ -16,6 +16,8 @@ final class VerifyEmailModel {
     /// The code so far: digits only, at most `codeLength`.
     var code = "" {
         didSet {
+            // Tapping back into the field writes the same text again; the error must stay.
+            guard code != oldValue else { return }
             let digits = String(code.filter(\.isNumber).prefix(Self.codeLength))
             if digits != code { code = digits }
             if confirmation.errorMessage != nil { confirmation = .idle }
@@ -38,6 +40,9 @@ final class VerifyEmailModel {
             confirmation = .loaded(profile.firstTime)
             return profile.firstTime
         } catch {
+            // A wrong code leaves empty boxes, ready for the right one. After a lost connection
+            // the code may be fine, so it stays for another try.
+            if case AuthFailure.invalidCode = error { code = "" }
             confirmation = .failed(AppError(error, log: .auth).message)
             return nil
         }

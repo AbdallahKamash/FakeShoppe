@@ -83,7 +83,11 @@ struct AppEnvironment {
         #else
         guard let screen = DebugLaunch.screen else { return live() }
         // The shop's screens open signed in, so checkout and orders can be used too.
-        return inMemory(auth: InMemoryAuthService(sessionUser: DebugLaunch.isShopScreen(screen) ? DebugLaunch.demoUser : nil))
+        let auth = InMemoryAuthService(sessionUser: DebugLaunch.isShopScreen(screen) ? DebugLaunch.demoUser : nil)
+        let environment = inMemory(auth: auth)
+        // An account to sign in to. It only exists in this launch's memory.
+        auth.addAccount(email: DebugLaunch.demoProfile.email, password: "Str0ng!pass", name: DebugLaunch.demoProfile.name)
+        return environment
         #endif
     }
 
