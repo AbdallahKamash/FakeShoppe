@@ -693,6 +693,7 @@ Record each step's state, its failure states and its exits.
 - `TARGETED_DEVICE_FAMILY = 1,2` is already set. On iPad, use `NavigationSplitView` (categories | grid | product) or the tab sidebar (`.sidebarAdaptable`).
 - *Skill:* `swiftui-expert-skill` (resizability), `impeccable adapt` · *Done when:* iPad split view at ⅓, ½ and full width has no clipped content.
 - ⏳ *Built, iPad not checked (2026-12-21).* `.sidebarAdaptable`, `AdaptiveGrid` (columns by width, never device), product page side by side from 640 pt. iPhone now rotates to landscape; checked on the iPhone 17e product page. iPad split-view widths still need a look on an iPad simulator.
+*2026-12-22:* looked at on an iPad Pro 11-inch in portrait: seven screens, nothing clipped. The bag now shows its summary beside it, sign-in keeps a readable width, cards react to the pointer. Landscape and split view still need a look.
 
 6.13 **iPhone Duo / large displays.**
 - A two-column reflow on the inner display (grid + detail) and a single column on the outer.

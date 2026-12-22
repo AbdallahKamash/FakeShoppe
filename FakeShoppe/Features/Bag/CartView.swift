@@ -16,11 +16,18 @@ struct CartView: View {
     @Environment(SessionStore.self) private var session
     @Environment(ProfileStore.self) private var profiles
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var confirmClear = false
     @State private var sheet: Sheet?
+    @State private var width: CGFloat = 0
 
     /// Saved items shown under the bag; the rest are in the Wishlist tab.
     private static let savedLimit = 4
+    /// From this width the summary stands beside the bag. Not on an iPhone on its side: it is
+    /// too short for the whole summary, so Checkout would hide behind the tab bar.
+    nonisolated static let sideBySideMinimumWidth: CGFloat = 700
+
+    private var isWide: Bool { width >= Self.sideBySideMinimumWidth && verticalSizeClass != .compact && !dynamicTypeSize.isAccessibilitySize }
 
     var body: some View {
         // A Group rather than a VStack, so the List is the screen's root scroll view
@@ -41,10 +48,15 @@ struct CartView: View {
                 .scrollContentBackground(.hidden)
                 .scrollsToTop(on: .cart)
                 .safeAreaInset(edge: .bottom) {
-                    if !shop.cart.isEmpty { checkoutBar }
+                    if !shop.cart.isEmpty && !isWide { checkoutBar }
+                }
+                // An inset rather than a stack: the List stays the root scroll view.
+                .safeAreaInset(edge: .trailing, spacing: 0) {
+                    if !shop.cart.isEmpty && isWide { sidePanel }
                 }
             }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .background(Color.ground)
         .navigationTitle("Bag")
         .navigationBarTitleDisplayMode(.large)
@@ -89,27 +101,57 @@ struct CartView: View {
         }
         .id(ScrollTop.id)
 
-        Section {
-            if let promo = shop.promo {
-                HStack {
-                    Label(String(localized: "\(promo.code), \(promo.percentOff)% off"), systemImage: "tag.fill")
-                        .foregroundStyle(Color.success)
-                    Spacer()
-                    Button("Remove") { withMotion(.standard) { shop.promo = nil } }
-                        .buttonStyle(.borderless)
-                        .accessibilityLabel("Remove code \(promo.code)")
-                }
-            } else {
-                Button("Have a Code?", systemImage: "tag") { sheet = .promo }.modifier(WordsFirst())
+        if !isWide {
+            Section {
+                promoRow
+                OrderSummaryCard(totals: shop.totals(), promo: shop.promo)
+                    .padding(.vertical, Spacing.sm)
+            } header: {
+                ListNote("Summary")
+            } footer: {
+                ListNote("You choose how it's delivered in the next step.")
             }
-            OrderSummaryCard(totals: shop.totals(), promo: shop.promo)
-                .padding(.vertical, Spacing.sm)
-        } header: {
-            ListNote("Summary")
-        } footer: {
-            ListNote("You choose how it's delivered in the next step.")
+            .listRowBackground(Color.surface)
         }
-        .listRowBackground(Color.surface)
+    }
+
+    @ViewBuilder
+    private var promoRow: some View {
+        if let promo = shop.promo {
+            HStack {
+                Label(String(localized: "\(promo.code), \(promo.percentOff)% off"), systemImage: "tag.fill")
+                    .foregroundStyle(Color.success)
+                Spacer()
+                Button("Remove") { withMotion(.standard) { shop.promo = nil } }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel("Remove code \(promo.code)")
+            }
+        } else {
+            Button("Have a Code?", systemImage: "tag") { sheet = .promo }.modifier(WordsFirst())
+        }
+    }
+
+    /// The summary and Checkout beside the bag, always in sight while the list scrolls.
+    private var sidePanel: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                Text("Summary").font(.section).accessibilityAddTraits(.isHeader)
+                promoRow
+                    .buttonStyle(.link)
+                    .frame(minHeight: 44)
+                OrderSummaryCard(totals: shop.totals(), promo: shop.promo)
+                checkoutButton
+                Text("You choose how it's delivered in the next step.")
+                    .font(.footnote)
+                    .foregroundStyle(Color.textSecondary)
+            }
+            .padding(Spacing.lg)
+            .background(Color.surface, in: RoundedRectangle(Radius.xl))
+            .padding(.trailing, Spacing.lg)
+            .padding(.vertical, Spacing.lg)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(width: min(360, width * 0.42))
     }
 
     @ViewBuilder
@@ -137,14 +179,18 @@ struct CartView: View {
     }
 
     private var checkoutBar: some View {
+        checkoutButton
+            .padding(.horizontal)
+            .padding(.vertical, Spacing.sm)
+            .background(.bar)
+    }
+
+    private var checkoutButton: some View {
         // At the largest sizes the amount stays in the summary, so the button leaves room for the bag.
         Button(dynamicTypeSize.isAccessibilitySize ? "Checkout" : "Checkout · \(Money.text(shop.totals().totalCents))") {
             sheet = session.currentUser == nil ? .signIn : .checkout
         }
         .buttonStyle(.primary)
-        .padding(.horizontal)
-        .padding(.vertical, Spacing.sm)
-        .background(.bar)
     }
 }
 

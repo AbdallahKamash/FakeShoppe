@@ -237,7 +237,7 @@ final class FakeShoppeUITests: XCTestCase {
         password.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12) + "Str0ng!pass\n")
         // The first sign-in on an account asks what to show; that can be skipped.
         XCTAssertTrue(app.buttons["Skip"].waitForExistence(timeout: 10), "The right password was not accepted")
-        page.declineSavingPassword()
+        page.declineSavingPassword(untilHittable: app.buttons["Skip"])
         wait(for: [expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: app.buttons["Skip"])], timeout: 5)
         app.buttons["Skip"].tap()
         XCTAssertTrue(app.tab("Shop").waitForExistence(timeout: 10), "The right password did not open the Shop")

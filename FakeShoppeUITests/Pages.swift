@@ -60,15 +60,16 @@ struct SignInPage {
     }
 
     /// iOS offers to save a password that worked. The offer belongs to the system, not to the app.
-    func declineSavingPassword() {
-        for owner in [app, XCUIApplication(bundleIdentifier: "com.apple.springboard")] {
-            let notNow = owner.buttons["Not Now"]
-            guard notNow.waitForExistence(timeout: 3) else { continue }
-            notNow.tap()
-            // Until it has gone, it swallows the next tap.
-            _ = notNow.waitForNonExistence(timeout: 5)
-            _ = app.wait(for: .runningForeground, timeout: 5)
-            return
+    func declineSavingPassword(untilHittable button: XCUIElement) {
+        let owners = [app, XCUIApplication(bundleIdentifier: "com.apple.springboard")]
+        // The dialog comes when it likes, and a tap while it slides in is lost: keep looking.
+        for _ in 0..<15 {
+            if let notNow = owners.map({ $0.buttons["Not Now"] }).first(where: { $0.exists }) {
+                notNow.tap()
+                _ = notNow.waitForNonExistence(timeout: 2)
+            } else if button.isHittable, !button.waitForNonExistence(timeout: 1), !owners.contains(where: { $0.buttons["Not Now"].exists }) {
+                return
+            }
         }
     }
 }

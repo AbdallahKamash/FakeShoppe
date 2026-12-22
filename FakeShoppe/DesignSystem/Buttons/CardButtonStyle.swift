@@ -12,6 +12,7 @@ struct CardButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+            .hoverEffect(.highlight)
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.96 : 1)
             .opacity(configuration.isPressed && reduceMotion ? 0.7 : 1)
             .animation(Motion.quick, value: configuration.isPressed)

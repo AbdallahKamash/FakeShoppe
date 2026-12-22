@@ -13,6 +13,8 @@ struct AuthScaffold<Content: View>: View {
     var subtitle: String? = nil
     @ViewBuilder var content: Content
     private let keyboard = KeyboardWatch.shared
+    /// On an iPad the form keeps a readable width, in the middle.
+    private static var columnWidth: CGFloat { 480 }
     @State private var hasFocusedField = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var height: CGFloat = 0
@@ -23,6 +25,8 @@ struct AuthScaffold<Content: View>: View {
                 VStack(alignment: .leading, spacing: 0) {
                     band
                     content
+                        .frame(maxWidth: Self.columnWidth)
+                        .frame(maxWidth: .infinity)
                         .padding(.horizontal, Spacing.lg)
                         .padding(.top, Spacing.xl)
                         .padding(.bottom, Spacing.xxl)
@@ -85,7 +89,8 @@ struct AuthScaffold<Content: View>: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: Self.columnWidth, alignment: .leading)
+        .frame(maxWidth: .infinity)
         .padding(.horizontal, Spacing.lg)
         .padding(.top, Spacing.sm)
         .padding(.bottom, Spacing.xl)

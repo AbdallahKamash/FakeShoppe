@@ -17,7 +17,7 @@
 | 4 | **Size guide** from the size picker, in cm and inches | Size is required, and nothing helps to choose it | Opens only for products with sizes; readable at AX5 |
 | 5 | **Price drops in the wishlist.** "$12 less than when you saved it" | The wishlist never gives a reason to come back | Based on the price remembered on the phone when saved |
 | 6 | **Receipt.** An order shared as a PDF | Data export is JSON, which nobody can file | One tidy page, right totals, in both languages |
-| 7 | **iPad and landscape.** Bag beside its summary, pointer and keyboard | iPad got wider columns, not a layout | Looked at on an iPad simulator, full width and narrow |
+| 7 | **iPad and landscape.** Bag beside its summary, pointer and keyboard | iPad got wider columns, not a layout | ⏳ Built. Looked at on an iPad Pro 11-inch in portrait only; landscape, split view and pointer still need a look |
 | 8 | **Tips** for the hidden things: scan a code, quick add, widgets | Nobody finds them | One at a time, never twice, off in tests |
 | 9 | **What reviewers say**, summed up by Apple's on-device model | Private, free, and only where the phone has it | Invisible where the model isn't available |
 | 10 | **Smaller stores.** `ShopStore` (460 lines) split by job | It does bag, wishlist, history, saving and sync | Same tests pass, none changed |
