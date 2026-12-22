@@ -59,7 +59,7 @@ final class ShopStore {
     @ObservationIgnored private let bagService: (any BagService)?
     @ObservationIgnored private var connectedUserID: String?
     /// Changes the server hasn't had yet, saved with the bag so they survive a relaunch.
-    @ObservationIgnored private var outbox: [PendingChange] = []
+    @ObservationIgnored private var outbox = BagOutbox()
     /// Changes on sign-out, so an answer for the previous account is ignored.
     @ObservationIgnored private var session = 0
     /// The task sending the outbox, while there is one.
@@ -259,7 +259,7 @@ final class ShopStore {
         ownerID = nil
         ownerIsKnown = true
         session += 1
-        outbox = []
+        outbox = BagOutbox()
         promo = nil
         checkoutKey = UUID()
         isLoading = true
@@ -288,22 +288,6 @@ final class ShopStore {
 
     // MARK: Server copy
 
-    /// A change the server hasn't confirmed yet: the state one line or one saved item
-    /// should end up in. A newer change to the same thing replaces it, so sending one
-    /// twice does no harm.
-    nonisolated enum PendingChange: Codable, Hashable, Sendable {
-        /// Quantity 0 removes the line.
-        case line(CartLine)
-        case saved(itemID: String, isSaved: Bool)
-
-        var key: String {
-            switch self {
-            case .line(let line): "line|\(line.id)"
-            case .saved(let itemID, _): "saved|\(itemID)"
-            }
-        }
-    }
-
     /// Starts keeping the bag and wishlist in step with `userId`'s on the server.
     /// - A guest's bag (from before signing in) is added to the server's.
     /// - A bag already saved for this user is replaced by the server's, with the changes
@@ -317,42 +301,22 @@ final class ShopStore {
         }
         let session = session
         do {
-            var remoteCart = try await bagService.fetchBag(userId: userId)
-            var remoteWishlist = try await bagService.fetchWishlist(userId: userId)
+            let remote = (cart: try await bagService.fetchBag(userId: userId), wishlist: try await bagService.fetchWishlist(userId: userId))
             // Signed out, or connected by another caller, while waiting.
             guard session == self.session, connectedUserID != userId else { return }
 
             if ownerID == nil {
                 // The merge happens here in one step and is saved with its outbox, so a
                 // connection lost halfway can't add the guest's bag twice.
-                for line in cart.reversed() {
-                    let existing = remoteCart.first { $0.id == line.id }?.quantity ?? 0
-                    var merged = line
-                    merged.quantity = min(existing + line.quantity, Self.maxQuantity)
-                    queue(.line(merged))
-                }
-                for itemID in wishlist.reversed() where !remoteWishlist.contains(itemID) {
-                    queue(.saved(itemID: itemID, isSaved: true))
-                }
+                outbox.queueMerge(cart: cart, wishlist: wishlist, into: remote, maxQuantity: Self.maxQuantity)
             }
-            for change in outbox {
-                switch change {
-                case .line(let line):
-                    let index = remoteCart.firstIndex { $0.id == line.id }
-                    if let index { remoteCart.remove(at: index) }
-                    if line.quantity > 0 { remoteCart.insert(line, at: index ?? 0) }
-                case .saved(let itemID, let isSaved):
-                    let index = remoteWishlist.firstIndex(of: itemID)
-                    if let index { remoteWishlist.remove(at: index) }
-                    if isSaved { remoteWishlist.insert(itemID, at: index ?? 0) }
-                }
-            }
+            let merged = outbox.applied(to: remote)
 
             isLoading = true
             ownerID = userId
             connectedUserID = userId
-            cart = remoteCart.filter { catalog.contains($0.itemID) && $0.quantity > 0 }
-            wishlist = remoteWishlist.filter { catalog.contains($0) }
+            cart = merged.cart.filter { catalog.contains($0.itemID) && $0.quantity > 0 }
+            wishlist = merged.wishlist.filter { catalog.contains($0) }
             isLoading = false
             save()
             flush()
@@ -384,17 +348,12 @@ final class ShopStore {
         push(.saved(itemID: itemID, isSaved: isWishlisted(itemID)))
     }
 
-    private func push(_ change: PendingChange) {
+    private func push(_ change: BagOutbox.Change) {
         // A guest's bag has no server copy; signing in sends all of it.
         guard bagService != nil, ownerID != nil else { return }
-        queue(change)
+        outbox.queue(change)
         save()
         flush()
-    }
-
-    private func queue(_ change: PendingChange) {
-        outbox.removeAll { $0.key == change.key }
-        outbox.append(change)
     }
 
     /// Sends the outbox, one change after another. Does nothing while already sending.
@@ -408,7 +367,7 @@ final class ShopStore {
         guard let bagService, let userId = connectedUserID else { return }
         let session = session
         var wasRefused = false
-        while session == self.session, let change = outbox.first {
+        while session == self.session, let change = outbox.next {
             do {
                 switch change {
                 case .line(let line):
@@ -418,15 +377,14 @@ final class ShopStore {
                 }
             } catch where error is URLError || error is CancellationError {
                 // No connection: everything stays queued for `sync`.
-                Logger.app.error("Offline; \(self.outbox.count) bag changes wait to be sent")
+                Logger.app.error("Offline; \(self.outbox.changes.count) bag changes wait to be sent")
                 return
             } catch {
                 Logger.app.error("The server refused a bag change: \(String(describing: error), privacy: .public)")
                 wasRefused = true
             }
             guard session == self.session else { return }
-            // Gone unless it was changed again meanwhile.
-            outbox.removeAll { $0 == change }
+            outbox.remove(change)
             save()
         }
         if wasRefused { await rollBack(userId: userId, session: session) }
@@ -458,7 +416,7 @@ final class ShopStore {
         /// Missing in files from before these existed.
         var recentSearches: [String]?
         var savedPrices: [String: Int]?
-        var outbox: [PendingChange]?
+        var outbox: BagOutbox?
         /// 1 since bags sync with the account; missing in older files, whose owner is unknown.
         var format: Int?
     }
@@ -472,7 +430,7 @@ final class ShopStore {
         wishlist = snapshot.wishlist.filter { catalog.contains($0) }
         recentlyViewed = snapshot.recentlyViewed.filter { catalog.contains($0) }
         recentSearches = snapshot.recentSearches ?? []
-        outbox = snapshot.outbox ?? []
+        outbox = snapshot.outbox ?? BagOutbox()
         ownerID = snapshot.ownerID
         ownerIsKnown = snapshot.format != nil
         isLoading = false
