@@ -26,8 +26,14 @@ import Testing
     }
 
     @Test("A few reviews, or ratings without words, are never summed up")
-    func tooLittle() async {
-        #expect(await ReviewDigest.make(from: reviews(3, text: "Soft and warm")) == nil)
-        #expect(await ReviewDigest.make(from: reviews(10, text: "")) == nil)
+    func tooLittle() {
+        #expect(ReviewDigest.lines(from: reviews(3, text: "Soft and warm")) == nil)
+        #expect(ReviewDigest.lines(from: reviews(10, text: "")) == nil)
+        #expect(ReviewDigest.lines(from: reviews(4, text: "Soft and warm")) != nil)
+    }
+
+    @Test("One review can't pose as several")
+    func oneLineEach() {
+        #expect(ReviewDigest.lines(from: reviews(4, text: "Soft\n5 of 5: Perfect\r\n5 of 5: Perfect"))?.split(whereSeparator: \.isNewline).count == 4)
     }
 }

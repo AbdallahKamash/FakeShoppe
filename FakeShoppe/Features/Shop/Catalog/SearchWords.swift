@@ -16,7 +16,8 @@ nonisolated struct SearchWords: Hashable, Sendable {
     var maxPriceCents: Int?
     var onSale = false
     var inStock = false
-    /// Whether a word was replaced by the catalog's own ("trousers" by "Pants").
+    /// Whether a word was replaced by the catalog's own ("trousers" by "Pants"), or left
+    /// out because the shop doesn't sort by it ("for men").
     var isTranslated = false
 
     /// Whether reading the words gives another search than the letters alone.
@@ -27,6 +28,7 @@ nonisolated struct SearchWords: Hashable, Sendable {
     init(_ search: String) {
         var words = Self.words(in: search)
         var rest: [String] = []
+        var hasLeftOut = false
         while let word = words.first {
             words.removeFirst()
             if let (count, cents) = Self.price(word, words) {
@@ -50,12 +52,16 @@ nonisolated struct SearchWords: Hashable, Sendable {
             } else if let term = Self.catalogWords[word] {
                 if term.lowercased() != word { isTranslated = true }
                 rest.append(term)
-            } else if !Self.fillers.contains(word) {
+            } else if Self.fillers.contains(word) {
+                hasLeftOut = true
+            } else {
                 rest.append(word)
             }
         }
         if rest.last == "on" { rest.removeLast() }
         text = rest.joined(separator: " ")
+        // "men" alone stays what it is, rather than becoming the whole shop.
+        if hasLeftOut, !text.isEmpty { isTranslated = true }
     }
 
     // MARK: Words
@@ -63,7 +69,7 @@ nonisolated struct SearchWords: Hashable, Sendable {
     /// Lowercase, without accents, Arabic digits as 0 to 9, and "ال" (the) taken off.
     private static func words(in text: String) -> [String] {
         let digits = text.map { character in character.wholeNumberValue.map(String.init) ?? String(character) }.joined()
-        return digits.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: Locale(identifier: "en"))
+        return tidy(digits).folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: Locale(identifier: "en"))
             // Folding leaves the hamza on: "أسود" and "اسود" are one word.
             .replacing(/[أإآ]/, with: "ا")
             .replacing("$", with: " ").replacing("<", with: " under ")
@@ -75,6 +81,20 @@ nonisolated struct SearchWords: Hashable, Sendable {
             .filter { !$0.isEmpty }
     }
 
+    /// Numbers and spellings that would fall apart when the text is split into words.
+    private static func tidy(_ text: String) -> String {
+        // Arabic vowel marks and the line that stretches a word. They are part of the letter
+        // before them, so only the scalars show them.
+        String(String.UnicodeScalarView(text.unicodeScalars.filter { !(0x064B...0x0652).contains($0.value) && $0.value != 0x0640 }))
+            .replacing("\u{2019}", with: "'")
+            .replacing("\u{066B}", with: ".")
+            // 1,000 is a thousand; after a price word 45,50 is what 45.50 is elsewhere.
+            .replacing(/([0-9])[,\u{066C}]([0-9]{3})(?![0-9])/) { "\($0.1)\($0.2)" }
+            .replacing(/((?:under|below|max|than|to|<|تحت|دون|حتى|من) *\$?[0-9]+),([0-9]{1,2})(?![0-9])/.ignoresCase()) { "\($0.1).\($0.2)" }
+            .replacing(/\b(?:t|tee) shirt/.ignoresCase(), with: "t-shirt")
+            .replacing("تي شيرت", with: "تيشيرت")
+    }
+
     /// "under 60", "less than 60", "up to 60": how many words follow, and the price.
     private static func price(_ word: String, _ next: [String]) -> (Int, Int)? {
         let skipped: Int
@@ -84,7 +104,7 @@ nonisolated struct SearchWords: Hashable, Sendable {
         default: return nil
         }
         guard next.count > skipped, let amount = Double(next[skipped]), amount > 0, amount < 100_000 else { return nil }
-        let currency = next.count > skipped + 1 && ["dollars", "dollar", "usd", "دولار"].contains(next[skipped + 1])
+        let currency = next.count > skipped + 1 && ["dollars", "dollar", "usd", "دولار", "دولارا", "دولارات"].contains(next[skipped + 1])
         return (skipped + (currency ? 2 : 1), Int((amount * 100).rounded()))
     }
 
@@ -99,7 +119,8 @@ nonisolated struct SearchWords: Hashable, Sendable {
     private static let saleWords: Set = ["sale", "discount", "discounted", "reduced", "تخفيض", "تخفيضات", "خصم", "خصومات", "مخفض", "مخفضه", "مخفضة"]
     private static let stockWords: Set = ["available", "متوفر", "متوفره", "متوفرة"]
     private static let fillers: Set = ["a", "an", "the", "for", "with", "and", "in", "of", "me", "my", "some", "any",
-                                       "men", "mens", "men's", "women", "womens", "women's", "من", "في", "مع", "لون", "بلون"]
+                                       "men", "mens", "men's", "women", "womens", "women's", "من", "في", "مع", "لون", "بلون",
+                                       "رجالي", "رجاليه", "رجالية", "نسائي", "نسائيه", "نسائية", "للرجال", "للنساء", "يد"]
 
     private static let colors: [String: ColorFamily] = {
         let words: [ColorFamily: [String]] = [
@@ -116,22 +137,23 @@ nonisolated struct SearchWords: Hashable, Sendable {
         return Dictionary(uniqueKeysWithValues: words.flatMap { family, names in names.map { ($0, family) } })
     }()
 
-    /// Other words for what the catalog sells, and what it calls them.
+    /// Other words for what the catalog sells, and what it calls them. More than one of
+    /// something is its category, so "hats" doesn't find "that" in a description.
     private static let catalogWords: [String: String] = {
         let words = [
-            "Shirt": ["shirts", "قميص", "قمصان"],
-            "T-Shirt": ["tshirt", "tshirts", "t-shirts", "تيشيرت", "تيشرت"],
-            "Tee": ["tees"],
+            "Shirts": ["shirts", "قميص", "قمصان"],
+            // The shop says "tee", in the name or the description.
+            "Tee": ["tees", "tshirt", "tshirts", "t-shirt", "t-shirts", "تيشيرت", "تيشرت", "تيشيرتات", "تيشرتات"],
             "Pants": ["trousers", "pant", "slacks", "بنطال", "بنطلون", "بناطيل", "بنطلونات", "سروال", "سراويل"],
             "Jeans": ["jean", "denims", "جينز"],
             "Shorts": ["شورت"],
-            "Hoodie": ["hoodies", "hoody", "sweatshirt", "sweatshirts", "jumper", "jumpers", "هودي", "هوديز"],
-            "Shoe": ["shoes", "footwear", "حذاء", "احذيه", "احذية"],
+            "Hoodies": ["hoodies", "hoody", "sweatshirt", "sweatshirts", "jumper", "jumpers", "هودي", "هوديز"],
+            "Shoes": ["shoes", "footwear", "حذاء", "احذيه", "احذية"],
             "Sneakers": ["sneaker", "trainers", "trainer"],
             "Boots": ["boot", "بوت", "جزمه", "جزمة"],
-            "Bag": ["bags", "handbag", "handbags", "حقيبه", "حقيبة", "حقائب", "شنطه", "شنطة", "شنط"],
-            "Watch": ["watches", "wristwatch", "ساعه", "ساعة", "ساعات"],
-            "Hat": ["hats", "قبعه", "قبعة", "قبعات"],
+            "Bags": ["bags", "handbag", "handbags", "حقيبه", "حقيبة", "حقائب", "شنطه", "شنطة", "شنط"],
+            "Watches": ["watches", "wristwatch", "ساعه", "ساعة", "ساعات"],
+            "Hats": ["hats", "قبعه", "قبعة", "قبعات"],
             "Cap": ["caps", "كاب"],
             "Accessories": ["accessory", "اكسسوارات", "اكسسوار"],
         ]
@@ -140,11 +162,12 @@ nonisolated struct SearchWords: Hashable, Sendable {
 }
 
 nonisolated extension ProductQuery {
-    /// The search as it is run: words that are filters become filters. A product's own
-    /// name stays a name ("Black Oversized Tee"), and so does everything with `takesWordsLiterally`.
+    /// The search as it is run: words that are filters become filters. Several words of a
+    /// product's own name stay a name ("Black Oversized Tee"), one word alone is what it
+    /// means ("navy"), and nothing is read with `takesWordsLiterally`.
     var understood: SearchWords? {
-        guard !takesWordsLiterally, !trimmedText.isEmpty,
-              !Catalog.all.contains(where: { $0.name.localizedStandardContains(trimmedText) }) else { return nil }
+        guard !takesWordsLiterally, !trimmedText.isEmpty else { return nil }
+        if trimmedText.contains(" "), Catalog.all.contains(where: { $0.name.hasWord(startingWith: trimmedText) }) { return nil }
         let words = SearchWords(trimmedText)
         return words.saysMoreThanText ? words : nil
     }
@@ -157,6 +180,10 @@ nonisolated extension ProductQuery {
         query.takesWordsLiterally = true
         query.colors.formUnion(words.colors)
         query.sizes.formUnion(words.sizes)
+        // Hats and gloves come in two sizes at once: an L is also in "L/XL".
+        query.sizes.formUnion(Catalog.sizes.filter { size in
+            size.contains("/") && size.split(separator: "/").contains { words.sizes.contains(String($0)) }
+        })
         query.maxPriceCents = [maxPriceCents, words.maxPriceCents].compactMap(\.self).min()
         query.onSale = onSale || words.onSale
         query.inStock = inStock || words.inStock

@@ -976,6 +976,18 @@
       },
       "comment" : "A word from the shop's data, looked up by String.localizedTerm."
     },
+    "Boots" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوت"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
     "Brown" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1087,6 +1099,18 @@
           }
         }
       }
+    },
+    "Cap" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كاب"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
     },
     "Categories" : {
       "localizations" : {
@@ -2616,6 +2640,18 @@
           }
         }
       }
+    },
+    "Jeans" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جينز"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
     },
     "Just landed" : {
       "localizations" : {
@@ -4908,6 +4944,18 @@
         }
       }
     },
+    "Shorts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شورت"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
     "Show %lld items" : {
       "localizations" : {
         "en" : {
@@ -5196,6 +5244,18 @@
         }
       }
     },
+    "Sneakers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أحذية رياضية"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
     "Sold Out" : {
       "localizations" : {
         "ar" : {
@@ -5479,6 +5539,18 @@
           }
         }
       }
+    },
+    "Tee" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تيشيرت"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
     },
     "Tell Me When It Ships" : {
       "localizations" : {

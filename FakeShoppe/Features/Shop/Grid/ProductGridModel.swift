@@ -14,6 +14,8 @@ final class ProductGridModel {
     static let pageSize = 24
 
     var query: ProductQuery
+    /// Today's sale, for prices when the phone answers instead of the server.
+    @ObservationIgnored var sale: FlashSale = .bundled
     private(set) var items: [Item] = []
     /// How many products match in all, loaded or not.
     private(set) var total = 0
@@ -66,15 +68,16 @@ final class ProductGridModel {
         do {
             let page = try await service.products(query, offset: offset, limit: Self.pageSize)
             // The server looks for the words side by side; the phone also finds them apart.
-            if page.total == 0, query.trimmedText.contains(" ") {
-                return (BundledCatalogService.page(of: query, offset: 0, limit: Catalog.all.count), false)
+            // Not for "in stock": the phone doesn't know what is left.
+            if page.total == 0, query.trimmedText.contains(" "), !query.inStock {
+                return (BundledCatalogService.page(of: query, sale: sale, offset: 0, limit: Catalog.all.count), false)
             }
             return (page, false)
         } catch {
             if !Task.isCancelled {
                 Logger.app.error("Loading products failed, using the bundled catalog: \(String(describing: error), privacy: .public)")
             }
-            return (BundledCatalogService.page(of: query, offset: offset, limit: Self.pageSize), true)
+            return (BundledCatalogService.page(of: query, sale: sale, offset: offset, limit: Self.pageSize), true)
         }
     }
 }

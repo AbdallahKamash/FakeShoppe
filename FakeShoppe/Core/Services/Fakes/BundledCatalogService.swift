@@ -50,8 +50,8 @@ final class BundledCatalogService: CatalogService {
         return Self.page(of: query, offset: offset, limit: limit)
     }
 
-    static func page(of query: ProductQuery, offset: Int, limit: Int) -> ProductPage {
-        let all = query.run()
+    static func page(of query: ProductQuery, sale: FlashSale = .bundled, offset: Int, limit: Int) -> ProductPage {
+        let all = query.run(sale: sale)
         return ProductPage(items: Array(all.dropFirst(offset).prefix(limit)), total: all.count)
     }
 }

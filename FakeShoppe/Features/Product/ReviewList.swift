@@ -36,22 +36,27 @@ nonisolated struct ReviewList: Hashable, Sendable {
     }
 }
 
-/// Reviews this person doesn't want to see again, remembered on this phone only.
+/// Reviews this person doesn't want to see again, remembered on this phone only. By product,
+/// author and words, because the server and the bundled catalog number the same review differently.
 nonisolated struct HiddenReviews: RawRepresentable, Hashable, Sendable {
-    private(set) var ids: [String] = []
+    private(set) var keys: [String] = []
     /// Enough for any one person, and small enough for the preferences file.
     static let limit = 200
 
     init() {}
-    init?(rawValue: String) { ids = rawValue.split(separator: "\n").map(String.init) }
-    var rawValue: String { ids.joined(separator: "\n") }
+    init?(rawValue: String) { keys = rawValue.split(separator: "\n").map(String.init) }
+    var rawValue: String { keys.joined(separator: "\n") }
 
-    func contains(_ review: ProductReview) -> Bool { ids.contains(review.id) }
-
-    mutating func hide(_ review: ProductReview) {
-        guard !contains(review) else { return }
-        ids = Array((ids + [review.id]).suffix(Self.limit))
+    private static func key(_ review: ProductReview, of productID: String) -> String {
+        "\(productID)|\(review.author)|\(review.text.prefix(80))".split(whereSeparator: \.isNewline).joined(separator: " ")
     }
 
-    mutating func show(_ review: ProductReview) { ids.removeAll { $0 == review.id } }
+    func contains(_ review: ProductReview, of productID: String) -> Bool { keys.contains(Self.key(review, of: productID)) }
+
+    mutating func hide(_ review: ProductReview, of productID: String) {
+        guard !contains(review, of: productID) else { return }
+        keys = Array((keys + [Self.key(review, of: productID)]).suffix(Self.limit))
+    }
+
+    mutating func show(_ review: ProductReview, of productID: String) { keys.removeAll { $0 == Self.key(review, of: productID) } }
 }

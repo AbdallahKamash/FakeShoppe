@@ -25,13 +25,19 @@ import Testing
 
     @Test("A hidden review stays hidden after a relaunch, and can be brought back")
     func hides() throws {
+        func review(_ id: String, text: String = "Fine.\nReally.") -> ProductReview {
+            ProductReview(id: id, author: "Maya R.", rating: 4, text: text, date: .now)
+        }
         var hidden = HiddenReviews()
-        hidden.hide(reviews[1])
-        hidden.hide(reviews[1])
-        #expect(hidden.ids == ["r1"])
+        hidden.hide(review("item4-2"), of: "item4")
+        hidden.hide(review("item4-2"), of: "item4")
+        #expect(hidden.keys.count == 1)
         var stored = try #require(HiddenReviews(rawValue: hidden.rawValue))
-        #expect(stored.contains(reviews[1]))
-        stored.show(reviews[1])
+        // The server's copy of the same review has another id.
+        #expect(stored.contains(review("7D0C"), of: "item4"))
+        #expect(!stored.contains(review("item4-2"), of: "item5"))
+        #expect(!stored.contains(review("item4-3", text: "Other"), of: "item4"))
+        stored.show(review("7D0C"), of: "item4")
         #expect(stored.rawValue.isEmpty)
     }
 }

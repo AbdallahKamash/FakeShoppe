@@ -116,7 +116,8 @@ final class FakeShoppeUITests: XCTestCase {
         app.buttons["Lowest Rated"].tap()
 
         let more = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'More about the review by'")).firstMatch
-        XCTAssertTrue(more.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["More about the review by Maya R."].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(more.label, "More about the review by Maya R.", "The lowest rating is not first")
         for _ in 0..<4 where !more.isHittable { app.swipeUp(velocity: .slow) }
         more.tap()
         XCTAssertTrue(app.buttons["Report Review"].waitForExistence(timeout: 5), "A review can't be reported")

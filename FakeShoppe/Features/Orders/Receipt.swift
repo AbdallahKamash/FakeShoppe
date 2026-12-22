@@ -68,7 +68,7 @@ struct ReceiptPage: View {
                         }
                         Spacer()
                         Text("\(line.quantity) × \(Money.text(line.priceCents))").foregroundStyle(.secondary)
-                        Text(Money.text(line.priceCents * line.quantity)).frame(width: 90, alignment: .trailing)
+                        Text(Money.text(line.priceCents * line.quantity)).fixedSize().frame(minWidth: 90, alignment: .trailing)
                     }
                     Divider()
                 }

@@ -42,7 +42,7 @@ nonisolated struct SizeGuide: Hashable, Sendable {
             table = (39...46).map { size in
                 // A European size is one and a half times the shoe's inner length.
                 let inner = Double(size) / 1.5
-                let foot: ClosedRange<Double> = (inner - 1.6)...(inner - 1)
+                let foot: ClosedRange<Double> = (inner - 1.6)...(inner - 1.05)
                 return (String(size), [foot])
             }
         case "Hats":
@@ -57,11 +57,11 @@ nonisolated struct SizeGuide: Hashable, Sendable {
         rows = offered.map { Row(size: $0.0, ranges: $0.1) }
     }
 
-    /// "94–101" in centimetres, "37–40" in inches; a half where that is what tells sizes apart.
+    /// "94–101" in centimetres, "37–39.8" in inches: as many decimals as it takes to keep sizes apart.
     static func text(_ range: ClosedRange<Double>, inInches: Bool, locale: Locale = .current) -> String {
         let factor = inInches ? 1 / 2.54 : 1
         let isNarrow = range.upperBound - range.lowerBound < 3
-        let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(isNarrow ? 0...1 : 0...0)).locale(locale)
+        let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(0...((isNarrow ? 1 : 0) + (inInches ? 1 : 0)))).locale(locale)
         return "\((range.lowerBound * factor).formatted(style))–\((range.upperBound * factor).formatted(style))"
     }
 }

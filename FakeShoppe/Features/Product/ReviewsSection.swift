@@ -8,6 +8,7 @@ import SwiftUI
 /// The average, how the ratings spread, and the reviews: by stars, in any order, and
 /// without the ones this person has hidden.
 struct ReviewsSection: View {
+    let productID: String
     let reviews: [ProductReview]
     @State private var showsAll = false
     @State private var list = ReviewList()
@@ -18,7 +19,7 @@ struct ReviewsSection: View {
     var body: some View {
         let summary = ReviewSummary(reviews)
         let matching = list.apply(to: reviews)
-        let shown = matching.filter { !hidden.contains($0) }
+        let shown = matching.filter { !hidden.contains($0, of: productID) }
         VStack(alignment: .leading, spacing: Spacing.lg) {
             HStack {
                 Text("Reviews")
@@ -36,7 +37,7 @@ struct ReviewsSection: View {
                     HStack(alignment: .center, spacing: Spacing.xl) { average(summary); bars(summary) }
                     VStack(alignment: .leading, spacing: Spacing.md) { average(summary); bars(summary) }
                 }
-                if ReviewDigest.isAvailable { ReviewDigestCard(reviews: reviews) }
+                if ReviewDigest.isAvailable { ReviewDigestCard(reviews: reviews.filter { !hidden.contains($0, of: productID) }) }
                 if matching.isEmpty {
                     Text("No reviews with this rating.")
                         .font(.callout)
@@ -52,7 +53,7 @@ struct ReviewsSection: View {
                 }
                 if shown.count < matching.count {
                     Button("Show hidden reviews") {
-                        withMotion(.standard) { for review in matching { hidden.show(review) } }
+                        withMotion(.standard) { for review in matching { hidden.show(review, of: productID) } }
                     }
                     .font(.subheadline)
                     .buttonStyle(.link)
@@ -128,7 +129,7 @@ struct ReviewsSection: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             Menu {
                 Button("Report Review", systemImage: "flag") { report(review) }
-                Button("Hide Review", systemImage: "eye.slash") { withMotion(.standard) { hidden.hide(review) } }
+                Button("Hide Review", systemImage: "eye.slash") { withMotion(.standard) { hidden.hide(review, of: productID) } }
             } label: {
                 Label("More about the review by \(review.author)", systemImage: "ellipsis")
                     .labelStyle(.iconOnly)

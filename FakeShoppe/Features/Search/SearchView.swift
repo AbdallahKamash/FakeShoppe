@@ -11,6 +11,7 @@ struct SearchView: View {
     @Environment(Router.self) private var router
     @Environment(ShopStore.self) private var shop
     @Environment(ShopServices.self) private var services
+    @Environment(\.flashSale) private var flashSale
     @State private var model = ProductGridModel(query: ProductQuery())
     @State private var tips = TipGroup(.ordered) {
         ShopTips.SearchLikeYouTalk()
@@ -61,6 +62,7 @@ struct SearchView: View {
                 Label(item.name, systemImage: "magnifyingglass").searchCompletion(item.name)
             }
         }
+        .onChange(of: flashSale, initial: true) { model.sale = flashSale }
         .onSubmit(of: .search) {
             shop.rememberSearch(router.searchQuery)
             if model.query.understood != nil { ShopTips.SearchLikeYouTalk().invalidate(reason: .actionPerformed) }

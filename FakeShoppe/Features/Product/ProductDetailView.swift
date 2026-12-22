@@ -69,7 +69,7 @@ struct ProductDetailView: View {
                         details
                     }
                     if let reviews = model.reviews.value {
-                        ReviewsSection(reviews: reviews)
+                        ReviewsSection(productID: item.id, reviews: reviews)
                     } else {
                         ProgressView().frame(maxWidth: .infinity, minHeight: 120)
                     }

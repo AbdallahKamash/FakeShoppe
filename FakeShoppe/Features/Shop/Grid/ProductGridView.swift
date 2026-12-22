@@ -8,6 +8,7 @@ import SwiftUI
 /// A "See all" screen: a collection, category or the flash sale, with sort and filters.
 struct ProductGridView: View {
     @Environment(ShopServices.self) private var services
+    @Environment(\.flashSale) private var flashSale
     @State private var model: ProductGridModel
 
     init(source: GridSource) {
@@ -19,6 +20,7 @@ struct ProductGridView: View {
             ProductResults(model: model)
         }
         .background(Color.ground)
+        .onChange(of: flashSale, initial: true) { model.sale = flashSale }
         .refreshable { await model.load(from: services.catalog) }
         .task(id: model.query) { await model.load(from: services.catalog) }
         .navigationTitle(model.query.source.title)

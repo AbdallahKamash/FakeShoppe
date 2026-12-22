@@ -25,3 +25,14 @@
 | 12 | **Fresh review and final checks** | | Review findings fixed; clean clone builds and passes |
 
 Phase 9 is dropped first if time runs short.
+
+## Review (phase 12)
+
+A fresh reader went through the whole diff and found twelve faults, no lost data. All twelve are fixed,
+with tests: prices like "under 1,000" and "٦٠ دولارًا", "black t-shirt", "watch for men", hats that
+matched "that", letter sizes for hats and gloves, a colour typed alone, hidden reviews that would have
+come back once reviews live on the server, a summary that used hidden reviews, sale prices when the phone
+answers instead of the server, inch sizes that overlapped, two Arabic display faults, and four weak tests.
+
+**Known and left:** the server's own search (`search_products`, not in production yet) still finds a word
+in the middle of another one, so "tees" also finds the Steel Watch there. Fixing it needs one more migration.
