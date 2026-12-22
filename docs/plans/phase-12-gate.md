@@ -8,7 +8,7 @@ iPhone or the owner.** Covers both plans: the [redesign](2026-12-21-redesign-pla
 
 | Check | Result |
 |---|---|
-| Fresh clone of `b14244a`, built and tested | Pass: 320 unit tests, 16 journeys (1 skipped), the accessibility audit and the launch tests. The audit fixes below came after it, so the clone doesn't include them. |
+| Fresh clone of `b14244a`, built and tested | Pass: 320 unit tests, 16 journeys (1 skipped), the accessibility audit and the launch tests. The audit fixes below came after it, so the clone doesn't include them. The final code was cloned and built again, but not tested again from the clone. |
 | Final code, same machine | Pass on 2026-12-22 at 06:15: 321 unit tests, 16 journeys (1 skipped: scroll performance needs an iPhone), accessibility audit with no issues. |
 | Database tests, local stack | Pass: all eight files, with `scripts/test-database.sh`. |
 | Code coverage (from the clone) | App 78 %. Stores 96 %, screen models 94 %, in-memory and device services 97 %. **Supabase services 18 %:** they need a server, so most of that code is only tried by hand. |
@@ -24,10 +24,10 @@ iPhone or the owner.** Covers both plans: the [redesign](2026-12-21-redesign-pla
 | AX5 without clipped text | Looked at on 14 screens, light and dark. No later pass over every screen. |
 | Impeccable audit at least 17/20 | **Not shown.** An independent audit scored **15/20** (it was 8/20), with two P1s. Its findings are fixed in `133d74a`, but nobody has scored it again. |
 | No high-severity swiftui-pro findings | **Met** for the files that review read. |
-| Cold launch under 1 s | **Not met on the simulator:** about 1.6 s, of which about 0.26 s is our code. Measure on an iPhone. |
+| Cold launch under 1 s | **Not met on the simulator:** about 1.6 s, of which about 0.26 s is our code (optimised build, measured before the last fixes). Debug builds from before and after those fixes both start in about 3.3 s, so they didn't slow it down. Measure on an iPhone. |
 | No scroll hitches | **Not measured.** The simulator can't; `testScrollPerformance` needs an iPhone. |
 | First photo in under 300 ms | **Not met:** 0.4 to 1.2 s on the simulator. |
-| 0 compiler warnings | **Met** in the clone's build. |
+| 0 compiler warnings | **Met.** A second fresh clone, of `4d7f775`, builds with none. |
 | Swift 6 language mode | **Met.** |
 | At least 150 tests | **Met:** 321 unit tests, plus the journeys. |
 | 0 Supabase advisor warnings | **Owner.** Leaked-password protection is a dashboard switch. |
