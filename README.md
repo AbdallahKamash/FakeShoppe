@@ -1,7 +1,5 @@
 # FakeShoppe
 
-[![CI](https://github.com/AbdallahKamash/FakeShoppe/actions/workflows/ci.yml/badge.svg)](https://github.com/AbdallahKamash/FakeShoppe/actions/workflows/ci.yml)
-
 A native iOS shop, built with SwiftUI and Supabase as a portfolio project by Abdallah Kamash.
 Nothing is sold: products, prices and orders are made up, and checkout only takes test cards.
 
