@@ -59,15 +59,18 @@ struct SignInPage {
         app.secureTextFields["Password"].enter(password + "\n")
     }
 
-    /// iOS offers to save a password that worked. The offer belongs to the system, not to the app.
-    func declineSavingPassword(untilHittable button: XCUIElement) {
+    /// Taps a button after signing in. iOS offers to save the password whenever it likes, even
+    /// between a look and a tap, so this declines the offer until the button has worked.
+    func tapDecliningToSavePassword(_ button: XCUIElement) {
         let owners = [app, XCUIApplication(bundleIdentifier: "com.apple.springboard")]
-        // The dialog comes when it likes, and a tap while it slides in is lost: keep looking.
         for _ in 0..<15 {
             if let notNow = owners.map({ $0.buttons["Not Now"] }).first(where: { $0.exists }) {
                 notNow.tap()
                 _ = notNow.waitForNonExistence(timeout: 2)
-            } else if button.isHittable, !button.waitForNonExistence(timeout: 1), !owners.contains(where: { $0.buttons["Not Now"].exists }) {
+            } else if button.exists, button.isHittable {
+                button.tap()
+                if button.waitForNonExistence(timeout: 2) { return }
+            } else if !button.waitForExistence(timeout: 1) {
                 return
             }
         }
