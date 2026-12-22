@@ -776,7 +776,7 @@ Record each step's state, its failure states and its exits.
 7.10 **Announcement / promo card.**
 - Replace the lorem-ipsum `AnnouncementBanner` (`ProfileView.swift:151-174`) with a data-driven `PromoCard`, for example "Free shipping over $50" or a promo code.
 - *Done when:* the copy comes from `collections` or `promotions`.
-- ✅ **Done.** New `announcements` table (migration 20261222090000, in production since 2026-12-22; the table is empty, so the app shows the bundled messages).
+- ✅ **Done.** New `announcements` table (migration 20261222090000, in production since 2026-12-22; the table is empty there, so the Shop shows no promo card until the messages are added).
 
 7.11 **Pull to refresh and pagination.**
 - `.refreshable` on Shop, and paged loading (`range` queries) on "See all" grids.

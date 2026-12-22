@@ -49,7 +49,7 @@ Fixed in `133d74a`:
 
 Still open:
 
-- Products in production claim 23,696 ratings, but the reviews table there is empty until the demo reviews are added.
+- Products in production claim 23,696 ratings, but the reviews table there is empty until the 375 demo reviews are added. The two announcements are missing there too, so the Shop shows no promo card.
 - Create account still opens with its title scrolled away, because its three fields and button fill the space above
   the keyboard.
 - On an iPhone on its side, the tab bar covers part of the first card's button until the page is scrolled.
