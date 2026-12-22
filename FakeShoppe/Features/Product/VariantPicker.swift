@@ -9,6 +9,12 @@ import SwiftUI
 /// so people see the product does come in their size.
 struct VariantPicker: View {
     @Binding var selection: VariantSelection
+    /// Decides which size guide is offered.
+    let category: String
+    @State private var showsGuide = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var guide: SizeGuide? { SizeGuide(category: category, sizes: selection.sizes) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
@@ -24,7 +30,7 @@ struct VariantPicker: View {
                 }
             }
             if selection.asksForSize {
-                group(String(localized: "Size"), chosen: selection.size) {
+                group(String(localized: "Size"), chosen: selection.size, showGuide: guide == nil ? nil : { showsGuide = true }) {
                     ForEach(selection.sizes, id: \.self) { size in
                         VariantChip(title: size, isOn: selection.size == size,
                                     isAvailable: selection.isAvailable(size: size)) {
@@ -39,14 +45,28 @@ struct VariantPicker: View {
                     .foregroundStyle(Color.warning)
             }
         }
+        .sheet(isPresented: $showsGuide) {
+            if let guide { SizeGuideView(guide: guide, chosen: selection.size) }
+        }
     }
 
-    private func group(_ title: String, chosen: String?, @ViewBuilder chips: () -> some View) -> some View {
+    private func group(_ title: String, chosen: String?, showGuide: (() -> Void)? = nil, @ViewBuilder chips: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(chosen.map { "\(title): \($0)" } ?? title)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.textPrimary)
-                .accessibilityAddTraits(.isHeader)
+            AdaptiveRow {
+                Text(chosen.map { "\(title): \($0)" } ?? title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if let showGuide {
+                    Button("Size Guide", systemImage: "ruler", action: showGuide)
+                        .font(.subheadline)
+                        .buttonStyle(.link)
+                        .frame(minHeight: 44)
+                        // Its 44 points reach into the space around it instead of pushing the sizes down.
+                        .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 0 : -Spacing.md)
+                }
+            }
             ChipFlow { chips() }
         }
     }

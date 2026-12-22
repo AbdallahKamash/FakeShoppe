@@ -28,7 +28,7 @@ struct VariantSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     ProductRow(item: item)
-                    VariantPicker(selection: $selection)
+                    VariantPicker(selection: $selection, category: item.category)
                 }
                 .padding(Spacing.lg)
             }

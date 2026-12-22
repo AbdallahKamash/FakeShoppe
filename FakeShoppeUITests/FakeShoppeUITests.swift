@@ -149,6 +149,11 @@ final class FakeShoppeUITests: XCTestCase {
 
         let size = app.buttons["M"]
         XCTAssertTrue(size.waitForExistence(timeout: 5) && size.isHittable, "The sizes were not scrolled into view")
+        app.buttons["Size Guide"].tap()
+        let done = app.buttons["Done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "The size guide did not open")
+        done.tap()
+        XCTAssertTrue(done.waitForNonExistence(timeout: 5))
         size.tap()
         add.tap()
         let changed = expectation(for: NSPredicate(format: "value != %@", before ?? ""), evaluatedWith: bag)

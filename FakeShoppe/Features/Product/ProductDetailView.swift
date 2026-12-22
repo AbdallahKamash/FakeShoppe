@@ -191,7 +191,7 @@ struct ProductDetailView: View {
                 .accessibilityElement(children: .combine)
             }
 
-            VariantPicker(selection: $model.selection)
+            VariantPicker(selection: $model.selection, category: item.category)
                 .id(Self.pickerID)
                 .modifier(Nudge(trigger: nudge, isOff: reduceMotion))
                 .accessibilityFocused($isPickerFocused)

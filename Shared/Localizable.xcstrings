@@ -201,6 +201,9 @@
         }
       }
     },
+    "%@: %@" : {
+      "shouldTranslate" : false
+    },
     "%lld" : {
       "shouldTranslate" : false
     },
@@ -1092,6 +1095,16 @@
         }
       }
     },
+    "Centimetres" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سنتيمتر"
+          }
+        }
+      }
+    },
     "Change Email" : {
       "localizations" : {
         "ar" : {
@@ -1198,6 +1211,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إتمام الطلب · %@"
+          }
+        }
+      }
+    },
+    "Chest" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصدر"
           }
         }
       }
@@ -2155,6 +2178,16 @@
         }
       }
     },
+    "Foot length" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طول القدم"
+          }
+        }
+      }
+    },
     "For %@" : {
       "localizations" : {
         "ar" : {
@@ -2293,6 +2326,16 @@
         }
       }
     },
+    "Head" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرأس"
+          }
+        }
+      }
+    },
     "Help & About" : {
       "localizations" : {
         "ar" : {
@@ -2329,6 +2372,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الأعلى تقييمًا"
+          }
+        }
+      }
+    },
+    "Hips" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الورك"
           }
         }
       }
@@ -2385,6 +2438,16 @@
         }
       }
     },
+    "How to measure" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طريقة القياس"
+          }
+        }
+      }
+    },
     "I have an account" : {
       "localizations" : {
         "ar" : {
@@ -2437,6 +2500,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "متوفر"
+          }
+        }
+      }
+    },
+    "Inches" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بوصة"
           }
         }
       }
@@ -2649,6 +2722,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "بلغت الحد الأقصى"
+          }
+        }
+      }
+    },
+    "Measure around the fullest part of your chest, with the tape level and your arms down. Between two sizes, take the larger one for a loose fit." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قِس محيط أعرض جزء من صدرك والشريط مستوٍ وذراعاك إلى الأسفل. إن كنت بين مقاسين فاختر الأكبر لقصّة أوسع."
+          }
+        }
+      }
+    },
+    "Measure around your head, just above your ears and eyebrows." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قِس محيط رأسك فوق الأذنين والحاجبين مباشرة."
+          }
+        }
+      }
+    },
+    "Measure around your waist where you wear your trousers, without pulling the tape tight." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قِس محيط خصرك عند موضع ارتداء البنطال دون شدّ الشريط."
           }
         }
       }
@@ -4970,6 +5073,16 @@
         }
       }
     },
+    "Size Guide" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دليل المقاسات"
+          }
+        }
+      }
+    },
     "Skip" : {
       "localizations" : {
         "ar" : {
@@ -5045,7 +5158,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الترتيب"
+            "value" : "ترتيب"
           }
         }
       }
@@ -5066,6 +5179,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "نظّف البقع بقطعة قماش رطبة وصابون لطيف. يُحفظ جافًا بعيدًا عن أشعة الشمس المباشرة."
+          }
+        }
+      }
+    },
+    "Stand on a sheet of paper, mark your heel and longest toe, and measure between them. Do it in the evening: feet are a little larger then." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قف على ورقة وضع علامة عند الكعب وعند أطول إصبع ثم قِس المسافة بينهما. افعل ذلك مساءً، فالقدم تكون أكبر قليلًا."
           }
         }
       }
@@ -5666,6 +5789,16 @@
         }
       }
     },
+    "Unit" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوحدة"
+          }
+        }
+      }
+    },
     "Up to 20% off" : {
       "localizations" : {
         "ar" : {
@@ -5734,6 +5867,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "عرض المنتج"
+          }
+        }
+      }
+    },
+    "Waist" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخصر"
           }
         }
       }
