@@ -108,7 +108,8 @@ Defined in `DesignSystem/Theme/Motion.swift`:
 
 - **SF Symbols only.** Sizes come from the font (`.imageScale`), never `.resizable().frame`.
 - **Weights:** tab bar uses the system default; toolbars `.medium`; inline symbols match their text weight.
-- **Bag fill level:** the Bag tab uses `bag` with a variable-value fill (`Image(systemName: "bag.fill", variableValue:)` or a custom symbol in Phase 9). The fill shows 0, 1–2, 3–5 and 6+ items in steps. VoiceOver reads the count, not the fill.
+- **Bag fill level:** the Bag tab's icon is drawn by `BagIcon`, because `bag.fill` has no variable value. It shows 0, 1–2, 3–5 and 6+ items in steps. VoiceOver reads the count, not the fill.
+- **App icon:** the same bag on cobalt with a yellow price tag, layered in `AppIcon.icon` with light, dark and tinted versions.
 
 ## Components
 

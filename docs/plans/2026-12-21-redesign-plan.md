@@ -1065,7 +1065,7 @@ Record each step's state, its failure states and its exits.
 10.13 **Data export (privacy).**
 - "Download my data" builds a JSON of the profile, orders, addresses and reviews and offers it via `ShareLink`.
 - *Skill:* `privacy-by-design` · *Done when:* the export opens in Files.
-- ✅ **Done.** Fails out loud rather than leaving a part out.
+- ✅ **Done.** Fails out loud rather than leaving a part out, with one exception: while production lacks `my_reviews` (migration not applied yet), it falls back to what that server can give.
 
 10.14 **Account accessibility and copy pass.**
 - Every row is a `NavigationLink` or `Button` with a label. Status counts are read as values. Copy is clarified ("To Receive", not "To Recieve", and so on).
@@ -1250,13 +1250,14 @@ Record each step's state, its failure states and its exits.
 12.15 **App Store readiness.**
 - App icon (light, dark and tinted, iOS 26 layered via Icon Composer), launch screen, screenshots (6.9" and 6.3", plus iPad), description, keywords, privacy labels, demo account for review, and the 5.1.1(v) deletion path.
 - *Skill:* `ios-app-review-prep`, `app-store-optimization` · *Done when:* a TestFlight build is uploaded. 🔑
+- ⏳ **Prepared, not uploaded.** Texts, privacy answers and a checklist in [docs/app-store](../app-store/README.md), six iPhone screenshots, icon, launch screen. An unsigned Release archive builds (13 MB app) and carries the privacy manifests of the app, the widgets and two packages. Uploading, the 6.9" and iPad screenshots, a review account and a public privacy page need the owner.
 
 12.16 **Portfolio packaging.**
 - A README with the hero, features, architecture diagram, tech stack, "Try it" (TestFlight link and demo account) and the before/after gallery (1.2 vs final).
 - A short screen recording of the purchase plus Live Activity.
 - `DESIGN.md` and `PRODUCT.md` are linked.
 - *Skill:* `ux-portfolio-builder` · *Done when:* a reviewer understands the app in 60 seconds from the README.
-- ⏳ **README done:** what it is, pictures, before and after, an architecture diagram, how to run it. 56 pictures (14 screens, light and dark, default and largest text) from `scripts/take-screenshots.sh`, looked at. Left: a short recording of a purchase, and the owner's portfolio link.
+- ⏳ **README done:** what it is, pictures, before and after, an architecture diagram, how to run it. 56 pictures (14 screens, light and dark, default and largest text) from `scripts/take-screenshots.sh`, looked at. [A 22-second recording of a purchase](../redesign/purchase.mp4). Left: the Live Activity on video, and the owner's portfolio link.
 
 12.17 **Final `impeccable polish` and `verification-before-completion`.**
 - Fresh clone → build → tests → run the whole journey on a device.

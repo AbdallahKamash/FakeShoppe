@@ -10,9 +10,11 @@ Nothing is sold: products, prices and orders are made up, and checkout only take
   <img src="docs/redesign/after/profile_iphone17e_dark_default.jpg" width="24%" alt="Account in dark mode, with order counts and settings">
 </p>
 
-- **Shop:** collections, a timed flash sale, search with filters, sizes and colours, reviews, code scanning
+**[Watch a purchase](docs/redesign/purchase.mp4)** (22 seconds, from the bag to the order).
+
+- **Shop:** collections, a timed flash sale, a search that understands "navy hoodie under 60" in English and Arabic, size guides, reviews with a summary made on the phone, code scanning
 - **Buy:** a bag that syncs and works offline, promo codes, delivery options, orders that can't be placed twice
-- **After:** order tracking, reviews, saved addresses, data export, account deletion
+- **After:** order tracking, PDF receipts, price drops on saved items, reviews, saved addresses, data export, account deletion
 - **Beyond the app:** widgets, Live Activity, Siri and Shortcuts, Spotlight, Handoff, Control Center
 
 ## Run it

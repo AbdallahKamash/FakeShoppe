@@ -74,7 +74,7 @@ HTTPS and hashing, so `ITSAppUsesNonExemptEncryption` is `NO`.
 |---|---|
 | 1.2 User content | Each review has Report (opens a mail to support) and Hide. ⏳ Owner: a support address that someone reads |
 | 2.1 Complete | No placeholder or "coming soon" screens |
-| 2.3 Accurate texts and screenshots | Screenshots in `screenshots/`, from the current app |
+| 2.3 Accurate texts and screenshots | Six in [`screenshots/`](screenshots), 1170 × 2532, from the current app. ⏳ App Store Connect also wants a 6.9" iPhone and a 13" iPad set: not made yet |
 | 3.1.3(e) Physical goods | Goods are fictional; no in-app purchase needed |
 | 4.8 Sign-in choice | Only the app's own email accounts, so no second sign-in service is required |
 | 5.1.1(v) Account deletion | In the app, with confirmation |
