@@ -31,13 +31,13 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 | `20261221130000_renew_flash_sale.sql` | A `pg_cron` job restarts the demo flash sale for 24 hours whenever it ends | Yes |
 | `20261221140000_catalog_images_bucket.sql` | Public `catalog` bucket for product photos; only the service role uploads | Yes |
 | `20261221150000_onboarding_preferences.sql` | `favorite_categories` (real categories only, at most 20) and `notifications_opt_in` on profiles, updatable by their owner | Yes |
-| `20261222090000_announcements_and_search.sql` | Shop announcements; `search_products` | **No, local only** |
-| `20261222100000_product_reviews.sql` | Reviews, `submit_review()` | **No, local only** |
-| `20261222110000_checkout.sql` | Addresses, order history, delivery options, `place_order` with a total check and a repeat-safe key | **No, local only** |
-| `20261222120000_account.sql` | Notification preferences, `my_reviews()` | **No, local only** |
-| `20261222130000_order_messages.sql` | `device_tokens` and the `order_messages` queue behind order emails and pushes | **No, local only** |
-| `20261222140000_shop_events.sql` | Anonymous visit counts and the `shop_funnel` view | **No, local only** |
-| `20261222150000_hardening.sql` | From the security review: a size must belong to its product and is required, ten orders an hour, one photo file each, name length. Fixes holes that production has too | **No, local only** |
+| `20261222090000_announcements_and_search.sql` | Shop announcements; `search_products` | Yes, 2026-12-22 |
+| `20261222100000_product_reviews.sql` | Reviews, `submit_review()` | Yes, 2026-12-22 |
+| `20261222110000_checkout.sql` | Addresses, order history, delivery options, `place_order` with a total check and a repeat-safe key | Yes, 2026-12-22 |
+| `20261222120000_account.sql` | Notification preferences, `my_reviews()` | Yes, 2026-12-22 |
+| `20261222130000_order_messages.sql` | `device_tokens` and the `order_messages` queue behind order emails and pushes | Yes, 2026-12-22 |
+| `20261222140000_shop_events.sql` | Anonymous visit counts and the `shop_funnel` view | Yes, 2026-12-22 |
+| `20261222150000_hardening.sql` | From the security review: a size must belong to its product and is required, ten orders an hour, one photo file each, name length. Fixed holes in production | Yes, 2026-12-22 |
 
 ## Seed
 

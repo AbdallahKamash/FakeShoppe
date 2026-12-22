@@ -3,7 +3,7 @@
 **Goal:** finish what the redesign promised but left out, and add the few features a shopper would miss.
 
 **Rules**
-- App only: no database changes (seven migrations still wait for the owner), no new packages, no paid services.
+- App only: no database changes (the seven waiting migrations were applied on 2026-12-22, afterwards), no new packages, no paid services.
 - Same "Carrier bag" design language and tokens ([DESIGN.md](../../DESIGN.md)).
 - Every new text gets Arabic. Every new screen is looked at in light, dark, AX5 and Arabic.
 - One commit per phase, after the build, the unit tests and the journeys it touches pass. The whole UI
@@ -36,5 +36,5 @@ answers instead of the server, inch sizes that overlapped, two Arabic display fa
 
 Final checks are in [phase-12-gate.md](phase-12-gate.md).
 
-**Known and left:** the server's own search (`search_products`, not in production yet) still finds a word
+**Known and left:** the server's own search (`search_products`) still finds a word
 in the middle of another one, so "tees" also finds the Steel Watch there. Fixing it needs one more migration.

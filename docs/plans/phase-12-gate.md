@@ -30,8 +30,8 @@ iPhone or the owner.** Covers both plans: the [redesign](2026-12-21-redesign-pla
 | 0 compiler warnings | **Met.** A second fresh clone, of `4d7f775`, builds with none. |
 | Swift 6 language mode | **Met.** |
 | At least 150 tests | **Met:** 321 unit tests, plus the journeys. |
-| 0 Supabase advisor warnings | **Owner.** Leaked-password protection is a dashboard switch. |
-| RLS on every table, with tests | On the local stack. Production still lacks seven migrations. |
+| 0 Supabase advisor warnings | **Not met:** ten. Leaked-password protection is a dashboard switch (owner). The other nine are functions meant to be called by the app. |
+| RLS on every table, with tests | **Met.** All migrations are in production since 2026-12-22, and every public table there has RLS. The policy tests run on the local stack. |
 | README with recording, architecture, TestFlight | Recording (22 s) and architecture are there. **TestFlight needs the owner.** |
 | Purchase within 60 s of install | A recorded purchase takes 22 s, starting inside the app. Not timed from install. |
 
@@ -49,6 +49,7 @@ Fixed in `133d74a`:
 
 Still open:
 
+- Products in production claim 23,696 ratings, but the reviews table there is empty until the demo reviews are added.
 - Create account still opens with its title scrolled away, because its three fields and button fill the space above
   the keyboard.
 - On an iPhone on its side, the tab bar covers part of the first card's button until the page is scrolled.

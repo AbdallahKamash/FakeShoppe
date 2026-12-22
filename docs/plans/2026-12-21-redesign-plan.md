@@ -776,7 +776,7 @@ Record each step's state, its failure states and its exits.
 7.10 **Announcement / promo card.**
 - Replace the lorem-ipsum `AnnouncementBanner` (`ProfileView.swift:151-174`) with a data-driven `PromoCard`, for example "Free shipping over $50" or a promo code.
 - *Done when:* the copy comes from `collections` or `promotions`.
-- ✅ **Done.** New `announcements` table (migration 20261222090000, **local only until the owner approves it for production**; until then the app shows the bundled messages).
+- ✅ **Done.** New `announcements` table (migration 20261222090000, in production since 2026-12-22; the table is empty, so the app shows the bundled messages).
 
 7.11 **Pull to refresh and pagination.**
 - `.refreshable` on Shop, and paged loading (`range` queries) on "See all" grids.
@@ -821,7 +821,7 @@ Record each step's state, its failure states and its exits.
 - `CatalogService.search(query:filters:sort:page:)` uses Postgres full-text or trigram search over name, description and category (4.7 index).
 - Debounced 300 ms with `.task(id: query)`, which cancels stale requests.
 - *Done when:* typing fast never shows out-of-order results.
-- ✅ **Done.** `search_products` (trigram, so "snekers" finds sneakers); local only for now. Without it, or offline, the same query runs on the bundled catalog.
+- ✅ **Done.** `search_products` (trigram, so "snekers" finds sneakers); in production since 2026-12-22. Without it, or offline, the same query runs on the bundled catalog.
 
 8.3 **Suggestions and scopes.**
 - `searchSuggestions` shows matching product names and categories. `searchScopes` covers All, Clothing, Shoes and Accessories.
@@ -867,7 +867,7 @@ Record each step's state, its failure states and its exits.
 8.10 **Reviews (read-only demo).**
 - A `product_reviews` table seeded with 3–5 reviews per product. Show the average stars, a distribution bar and the latest reviews.
 - *Done when:* reviews load for each product. A "Write a review" flow belongs to 10.5 ("To Review").
-- ✅ **Done.** `product_reviews` (migration 20261222100000, local only for now). Ratings now always equal the reviews.
+- ✅ **Done.** `product_reviews` (migration 20261222100000, in production since 2026-12-22, without the demo reviews yet). Ratings now always equal the reviews.
 
 8.11 **Related products.**
 - Same category, similar price, excluding the current product. Shown as a rail.
@@ -922,7 +922,7 @@ Record each step's state, its failure states and its exits.
 9.4 **Promo codes.**
 - A "Have a code?" field in a sheet, validated by an RPC against `promotions`, with clear invalid and expired messages.
 - *Done when:* the demo code `WELCOME10` works.
-- ✅ **Done.** `check_promo_code` (migration 20261222110000, **local only until the owner approves it for production**).
+- ✅ **Done.** `check_promo_code` (migration 20261222110000, in production since 2026-12-22).
 
 9.5 **Saved for later.**
 - "Save for later" in the bag moves the item to the wishlist (keep the existing behavior). Also show a "Saved for later" section below the bag.
@@ -946,7 +946,7 @@ Record each step's state, its failure states and its exits.
 - A MapKit address search (`MKLocalSearchCompleter`) for suggestions.
 - Saved addresses go in an `addresses` table (own-row RLS) with a default address.
 - *Skill:* `form-design-guide` · *Done when:* AutoFill fills the form in one tap.
-- ✅ **Done.** Content types for AutoFill, Apple Maps suggestions, `addresses` table (local only for now). Autofill itself wasn't tried: the simulator has no contact card.
+- ✅ **Done.** Content types for AutoFill, Apple Maps suggestions, `addresses` table (in production since 2026-12-22). Autofill itself wasn't tried: the simulator has no contact card.
 
 9.9 **Delivery options.**
 - Standard (free over the threshold), Express and Pickup (demo), each with a date estimate calculated from today.
@@ -1017,7 +1017,7 @@ Record each step's state, its failure states and its exits.
 10.4 **Order detail.**
 - A status timeline (placed → delivered with timestamps), items, address, delivery and payment summary, "Buy again" (adds the items to the bag) and "Get help".
 - *Done when:* a deep link to `/orders/<id>` opens it (6.6).
-- ✅ **Done.** Migration 20261222110000 adds `order_events` for the dates (local only for now).
+- ✅ **Done.** Migration 20261222110000 adds `order_events` for the dates (in production since 2026-12-22).
 
 10.5 **"To Review" → write a review.**
 - For delivered items: a star rating plus optional text, saved to `product_reviews` (own-row insert, one per order item).
@@ -1038,7 +1038,7 @@ Record each step's state, its failure states and its exits.
 10.8 **Notifications settings.**
 - Toggles for order updates, sale alerts and back-in-stock, saved to the profile. It shows the system permission state, with a "Turn on in Settings" deep link if denied.
 - *Skill:* `notification-ux-design` · *Done when:* the toggles reflect the real system state.
-- ⏳ **Built.** `notification_preferences` (migration 20261222120000, local only for now). Nothing is sent until push exists (11.3).
+- ⏳ **Built.** `notification_preferences` (migration 20261222120000, in production since 2026-12-22). Nothing is sent until push exists (11.3).
 
 10.9 **Appearance.**
 - System, Light or Dark (`preferredColorScheme`), stored in preferences.
@@ -1065,7 +1065,7 @@ Record each step's state, its failure states and its exits.
 10.13 **Data export (privacy).**
 - "Download my data" builds a JSON of the profile, orders, addresses and reviews and offers it via `ShareLink`.
 - *Skill:* `privacy-by-design` · *Done when:* the export opens in Files.
-- ✅ **Done.** Fails out loud rather than leaving a part out, with one exception: while production lacks `my_reviews` (migration not applied yet), it falls back to what that server can give.
+- ✅ **Done.** Fails out loud rather than leaving a part out, with one exception: on a server without `my_reviews`, it falls back to what that server can give.
 
 10.14 **Account accessibility and copy pass.**
 - Every row is a `NavigationLink` or `Button` with a label. Status counts are read as values. Copy is clarified ("To Receive", not "To Recieve", and so on).
@@ -1143,7 +1143,7 @@ Record each step's state, its failure states and its exits.
 - A tiny `AnalyticsService` protocol, with a no-op default and a self-hosted `events` table (or nothing). It records funnel steps: view product → add → checkout → order.
 - No third-party SDK without your OK. 🔑
 - *Skill:* `web-analytics-implementation` (adapted), `privacy-by-design` · *Done when:* the funnel is queryable in Supabase and the privacy label is updated.
-- ✅ **Done**, stored in our own database (`shop_events`, local only for now). No user, device or product; once per step and visit; can be turned off in Privacy & Data. Query: `select * from shop_funnel`.
+- ✅ **Done**, stored in our own database (`shop_events`, in production since 2026-12-22). No user, device or product; once per step and visit; can be turned off in Privacy & Data. Query: `select * from shop_funnel`.
 
 11.12 **Crash and error reporting.**
 - MetricKit (`MXMetricManager`) to collect diagnostics and hang reports, plus Supabase Edge Function logs.
@@ -1245,7 +1245,7 @@ Record each step's state, its failure states and its exits.
 12.14 **Security review.**
 - Check for secrets in the repo, keys only in xcconfig or Edge Function secrets, RLS on every table (`get_advisors` clean), and no sensitive data in logs (`privacy: .private`).
 - *Skill:* `security-review`, `security-audit-checklist` · *Done when:* the checklist is signed off.
-- ✅ **Done**, by code review and tests of each attack. `20261222150000_hardening.sql` (**local only**; production still has these holes until it is applied): a bag line's size must belong to its product (a cheap product with an expensive one's size was charged the cheap price), a size is required so stock is always checked, ten orders an hour, one photo file per user, size limits. Anonymous counts and devices are capped. However a session ends, the bag is cleared from the phone; sign-in links are no longer logged; Siri needs an unlocked phone to read an order. ⏳ Owner: apply it, turn on "Secure password change" in the dashboard, and look at the old `index.html`, which points at another Supabase project. Left as is: one review per order line, so buying twice allows two.
+- ✅ **Done**, by code review and tests of each attack. `20261222150000_hardening.sql` (in production since 2026-12-22): a bag line's size must belong to its product (a cheap product with an expensive one's size was charged the cheap price), a size is required so stock is always checked, ten orders an hour, one photo file per user, size limits. Anonymous counts and devices are capped. However a session ends, the bag is cleared from the phone; sign-in links are no longer logged; Siri needs an unlocked phone to read an order. ⏳ Owner: turn on "Secure password change" in the dashboard, and look at the old `index.html`, which points at another Supabase project. Left as is: one review per order line, so buying twice allows two.
 
 12.15 **App Store readiness.**
 - App icon (light, dark and tinted, iOS 26 layered via Icon Composer), launch screen, screenshots (6.9" and 6.3", plus iPad), description, keywords, privacy labels, demo account for review, and the 5.1.1(v) deletion path.
