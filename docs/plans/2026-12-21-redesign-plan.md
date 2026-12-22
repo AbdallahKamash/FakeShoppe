@@ -776,7 +776,7 @@ Record each step's state, its failure states and its exits.
 7.10 **Announcement / promo card.**
 - Replace the lorem-ipsum `AnnouncementBanner` (`ProfileView.swift:151-174`) with a data-driven `PromoCard`, for example "Free shipping over $50" or a promo code.
 - *Done when:* the copy comes from `collections` or `promotions`.
-- ✅ **Done.** New `announcements` table (migration 20261222090000, in production since 2026-12-22; the table is empty there, so the Shop shows no promo card until the messages are added).
+- ✅ **Done.** New `announcements` table (migration 20261222090000, in production since 2026-12-22, with both messages).
 
 7.11 **Pull to refresh and pagination.**
 - `.refreshable` on Shop, and paged loading (`range` queries) on "See all" grids.
@@ -867,7 +867,7 @@ Record each step's state, its failure states and its exits.
 8.10 **Reviews (read-only demo).**
 - A `product_reviews` table seeded with 3–5 reviews per product. Show the average stars, a distribution bar and the latest reviews.
 - *Done when:* reviews load for each product. A "Write a review" flow belongs to 10.5 ("To Review").
-- ✅ **Done.** `product_reviews` (migration 20261222100000, in production since 2026-12-22, without the demo reviews yet). Ratings now always equal the reviews.
+- ✅ **Done.** `product_reviews` (migration 20261222100000, in production since 2026-12-22, with the 375 demo reviews). Ratings now always equal the reviews.
 
 8.11 **Related products.**
 - Same category, similar price, excluding the current product. Shown as a rail.
