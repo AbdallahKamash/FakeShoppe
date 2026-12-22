@@ -38,7 +38,7 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 | `20261222130000_order_messages.sql` | `device_tokens` and the `order_messages` queue behind order emails and pushes | Yes, 2026-12-22 |
 | `20261222140000_shop_events.sql` | Anonymous visit counts and the `shop_funnel` view | Yes, 2026-12-22 |
 | `20261222150000_hardening.sql` | From the security review: a size must belong to its product and is required, ten orders an hour, one photo file each, name length. Fixed holes in production | Yes, 2026-12-22 |
-| `20261222160000_search_whole_words.sql` | Search matches words from their start, in any order; near misses only when nothing matches | **No, local only** |
+| `20261222160000_search_whole_words.sql` | Search matches words from their start, in any order; near misses only when nothing matches | Yes, 2026-12-22 |
 
 ## Seed
 
