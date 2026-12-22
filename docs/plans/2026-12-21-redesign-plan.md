@@ -1217,6 +1217,7 @@ Record each step's state, its failure states and its exits.
 12.9 **Performance pass (`impeccable optimize`).**
 - Instruments: time profiler on launch, SwiftUI view-body counts on Shop and Product, an allocations check for image memory, and hitches while scrolling.
 - *Skill:* `swiftui-pro` (`performance-plus.md`), `performance-optimization` · *Done when:* the 1.14 targets are met on an SE.
+- ⏳ **Built; the targets need a real iPhone.** Lists are lazy, card photos decode small and side by side off the main thread. **Launch**, optimised build in the simulator, warm cache: 1.6 s to a Shop that answers to touch, over the 1 s target. About 0.3 s is the app's own work; the rest passes before its code runs, mostly loading `AuthenticationServices` and `PhotosUI`, which cost an *empty* app the same second there. iPhones keep system frameworks preloaded, so it should be far shorter on one. **Photos:** 0.4 to 1.2 s for a first download from Unsplash (target 0.3 s, missed), at once from the cache. **Scrolling:** the simulator reports no late frames; `testScrollPerformance` measures them on a device. Owner: run it and `testLaunchPerformance` on an iPhone, and read the launch time with `log stream --predicate 'category == "launch"'`.
 
 12.10 **Unit test coverage.**
 - Swift Testing for all stores, services (against the fakes), routers, deep links, pricing math and validators.

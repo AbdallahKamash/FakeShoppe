@@ -16,6 +16,8 @@ nonisolated extension Logger {
     static let profile = Logger(subsystem: subsystem, category: "profile")
     /// Email links opened by the app.
     static let deepLinks = Logger(subsystem: subsystem, category: "deepLinks")
+    /// How long launching takes (`LaunchTime`).
+    static let launch = Logger(subsystem: subsystem, category: "launch")
     /// Anything without a feature of its own, such as unexpected errors.
     static let app = Logger(subsystem: subsystem, category: "app")
 }

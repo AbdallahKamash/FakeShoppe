@@ -47,6 +47,7 @@ struct HomepageView: View {
         // size class, so iPad split view at a narrow width gets the tab bar again.
         .tabViewStyle(.sidebarAdaptable)
         .focusedSceneValue(\.router, router)
+        .onAppear { LaunchTime.firstScreenAppeared() }
     }
 
     /// A tab's own navigation stack, bound to its history in the router.

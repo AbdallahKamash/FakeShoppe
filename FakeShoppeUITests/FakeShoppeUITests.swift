@@ -363,6 +363,22 @@ final class FakeShoppeUITests: XCTestCase {
         }
     }
 
+    /// Frames that come late while the Shop scrolls. Only a real iPhone gives numbers that count.
+    @MainActor
+    func testScrollPerformance() throws {
+        let isSimulator = ProcessInfo.processInfo.environment["SIMULATOR_UDID"] != nil
+        try XCTSkipIf(isSimulator, "The simulator reports no late frames")
+        let app = XCUIApplication.launched(on: "shop")
+        XCTAssertTrue(app.tab("Shop").waitForExistence(timeout: 10))
+        let options = XCTMeasureOptions()
+        options.invocationOptions = [.manuallyStop]
+        measure(metrics: [XCTHitchMetric(application: app)], options: options) {
+            app.swipeUp(velocity: .fast)
+            stopMeasuring()
+            app.swipeDown(velocity: .fast)
+        }
+    }
+
     /// From a tap on the icon to a Shop that answers to touch, on in-memory services.
     @MainActor
     func testLaunchPerformance() throws {
