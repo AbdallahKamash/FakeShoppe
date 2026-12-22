@@ -5,17 +5,28 @@
 
 import SwiftUI
 
-/// The average, how the ratings spread, and the newest reviews.
+/// The average, how the ratings spread, and the reviews: by stars, in any order, and
+/// without the ones this person has hidden.
 struct ReviewsSection: View {
     let reviews: [ProductReview]
     @State private var showsAll = false
+    @State private var list = ReviewList()
+    @AppStorage("hiddenReviews") private var hidden = HiddenReviews()
+    @Environment(\.openURL) private var openURL
+    @Environment(\.toast) private var toast
 
     var body: some View {
         let summary = ReviewSummary(reviews)
+        let matching = list.apply(to: reviews)
+        let shown = matching.filter { !hidden.contains($0) }
         VStack(alignment: .leading, spacing: Spacing.lg) {
-            Text("Reviews")
-                .font(.section)
-                .accessibilityAddTraits(.isHeader)
+            HStack {
+                Text("Reviews")
+                    .font(.section)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                if reviews.count > 1 { menu }
+            }
             if reviews.isEmpty {
                 Text("No reviews yet.")
                     .font(.callout)
@@ -25,15 +36,57 @@ struct ReviewsSection: View {
                     HStack(alignment: .center, spacing: Spacing.xl) { average(summary); bars(summary) }
                     VStack(alignment: .leading, spacing: Spacing.md) { average(summary); bars(summary) }
                 }
-                ForEach(showsAll ? reviews : Array(reviews.prefix(3))) { review in
+                if matching.isEmpty {
+                    Text("No reviews with this rating.")
+                        .font(.callout)
+                        .foregroundStyle(Color.textSecondary)
+                }
+                ForEach(showsAll ? shown : Array(shown.prefix(3))) { review in
                     Divider()
                     row(review)
                 }
-                if reviews.count > 3 && !showsAll {
-                    Button("Show all \(reviews.count) reviews") { withMotion(.standard) { showsAll = true } }
+                if shown.count > 3 && !showsAll {
+                    Button("Show all \(shown.count) reviews") { withMotion(.standard) { showsAll = true } }
                         .buttonStyle(.secondary)
                 }
+                if shown.count < matching.count {
+                    Button("Show hidden reviews") {
+                        withMotion(.standard) { for review in matching { hidden.show(review) } }
+                    }
+                    .font(.subheadline)
+                    .buttonStyle(.link)
+                    .frame(minHeight: 44)
+                }
             }
+        }
+    }
+
+    /// Stars and order in one menu; the icon fills while only some stars are shown.
+    private var menu: some View {
+        Menu {
+            Picker("Stars", selection: $list.stars) {
+                Text("All Stars").tag(Int?.none)
+                ForEach((1...5).reversed(), id: \.self) { Text("\($0) stars").tag(Int?.some($0)) }
+            }
+            Picker("Sort", selection: $list.sort) {
+                ForEach(ReviewList.Sort.allCases) { Text($0.title).tag($0) }
+            }
+        } label: {
+            Label("Filter and sort reviews", systemImage: list.stars == nil ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
+                .labelStyle(.iconOnly)
+                .font(.title3)
+                .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
+                .contentShape(Rectangle())
+        }
+        .foregroundStyle(Color.brand)
+    }
+
+    /// Opens a mail that says which review it is about.
+    private func report(_ review: ProductReview) {
+        guard let url = Support.mailURL(subject: String(localized: "Report a review"),
+                                        body: String(localized: "Review \(review.id) by \(review.author):") + "\n\(review.text)\n\n") else { return }
+        openURL(url) { accepted in
+            if !accepted { toast(String(localized: "No mail app is set up. Write to \(Support.email)."), type: .error) }
         }
     }
 
@@ -69,6 +122,23 @@ struct ReviewsSection: View {
     }
 
     private func row(_ review: ProductReview) -> some View {
+        HStack(alignment: .top, spacing: Spacing.sm) {
+            words(of: review)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Menu {
+                Button("Report Review", systemImage: "flag") { report(review) }
+                Button("Hide Review", systemImage: "eye.slash") { withMotion(.standard) { hidden.hide(review) } }
+            } label: {
+                Label("More about the review by \(review.author)", systemImage: "ellipsis")
+                    .labelStyle(.iconOnly)
+                    .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
+                    .contentShape(Rectangle())
+            }
+            .foregroundStyle(Color.textSecondary)
+        }
+    }
+
+    private func words(of review: ProductReview) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             AdaptiveRow {
                 StarRating(rating: Double(review.rating))

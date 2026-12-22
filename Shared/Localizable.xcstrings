@@ -803,6 +803,16 @@
         }
       }
     },
+    "All Stars" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل التقييمات"
+          }
+        }
+      }
+    },
     "Allow Notifications" : {
       "localizations" : {
         "ar" : {
@@ -2095,6 +2105,16 @@
         }
       }
     },
+    "Filter and sort reviews" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصفية المراجعات وترتيبها"
+          }
+        }
+      }
+    },
     "Filters" : {
       "localizations" : {
         "ar" : {
@@ -2283,12 +2303,32 @@
         }
       }
     },
+    "Hide Review" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إخفاء المراجعة"
+          }
+        }
+      }
+    },
     "Hide password" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "إخفاء كلمة المرور"
+          }
+        }
+      }
+    },
+    "Highest Rated" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأعلى تقييمًا"
           }
         }
       }
@@ -2573,6 +2613,16 @@
         }
       }
     },
+    "Lowest Rated" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأقل تقييمًا"
+          }
+        }
+      }
+    },
     "Machine wash cold with similar colours, inside out. Tumble dry low or hang to dry. Don't bleach." : {
       "localizations" : {
         "ar" : {
@@ -2614,6 +2664,16 @@
         }
       },
       "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "More about the review by %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المزيد عن مراجعة %@"
+          }
+        }
+      }
     },
     "Most Popular" : {
       "extractionState" : "manual",
@@ -2809,6 +2869,16 @@
         }
       }
     },
+    "No mail app is set up. Write to %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد تطبيق بريد جاهز. راسلنا على %@."
+          }
+        }
+      }
+    },
     "No order on its way" : {
       "localizations" : {
         "ar" : {
@@ -2845,6 +2915,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "بدون وعود"
+          }
+        }
+      }
+    },
+    "No reviews with this rating." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد مراجعات بهذا التقييم."
           }
         }
       }
@@ -3984,6 +4064,26 @@
         }
       }
     },
+    "Report Review" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإبلاغ عن المراجعة"
+          }
+        }
+      }
+    },
+    "Report a review" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإبلاغ عن مراجعة"
+          }
+        }
+      }
+    },
     "Resend in %@" : {
       "localizations" : {
         "ar" : {
@@ -4010,6 +4110,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "المراجعة"
+          }
+        }
+      }
+    },
+    "Review %@ by %@:" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المراجعة %@ بقلم %@:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Review %1$@ by %2$@:"
           }
         }
       }
@@ -4714,6 +4830,16 @@
         }
       }
     },
+    "Show hidden reviews" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار المراجعات المخفية"
+          }
+        }
+      }
+    },
     "Show password" : {
       "localizations" : {
         "ar" : {
@@ -4919,7 +5045,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ترتيب"
+            "value" : "الترتيب"
           }
         }
       }
@@ -4978,6 +5104,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Standard is %1$@, and free from %2$@. Express is %3$@. Pickup is free."
+          }
+        }
+      }
+    },
+    "Stars" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النجوم"
           }
         }
       }

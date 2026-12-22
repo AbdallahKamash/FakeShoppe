@@ -72,7 +72,7 @@ HTTPS and hashing, so `ITSAppUsesNonExemptEncryption` is `NO`.
 
 | Guideline | State |
 |---|---|
-| 1.2 User content | ⏳ Reviews need a way to report and to hide one: phase 3 of the [improvement plan](../plans/2026-12-22-improvement-plan.md) |
+| 1.2 User content | Each review has Report (opens a mail to support) and Hide. ⏳ Owner: a support address that someone reads |
 | 2.1 Complete | No placeholder or "coming soon" screens |
 | 2.3 Accurate texts and screenshots | Screenshots in `screenshots/`, from the current app |
 | 3.1.3(e) Physical goods | Goods are fictional; no in-app purchase needed |

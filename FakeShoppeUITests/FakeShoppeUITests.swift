@@ -105,6 +105,29 @@ final class FakeShoppeUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'No Results'")).firstMatch.waitForExistence(timeout: 5))
     }
 
+    /// Reviews: only some stars, one hidden, and it comes back.
+    @MainActor
+    func testReviews() throws {
+        let app = XCUIApplication.launched(on: "product")
+        let menu = app.buttons["Filter and sort reviews"]
+        for _ in 0..<8 where !(menu.exists && menu.isHittable) { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(menu.isHittable, "The reviews were not found")
+        menu.tap()
+        app.buttons["Lowest Rated"].tap()
+
+        let more = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'More about the review by'")).firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 5))
+        for _ in 0..<4 where !more.isHittable { app.swipeUp(velocity: .slow) }
+        more.tap()
+        XCTAssertTrue(app.buttons["Report Review"].waitForExistence(timeout: 5), "A review can't be reported")
+        app.buttons["Hide Review"].tap()
+        let show = app.buttons["Show hidden reviews"]
+        XCTAssertTrue(show.waitForExistence(timeout: 5), "The review was not hidden")
+        for _ in 0..<4 where !show.isHittable { app.swipeUp(velocity: .slow) }
+        show.tap()
+        XCTAssertTrue(show.waitForNonExistence(timeout: 5), "The hidden review did not come back")
+    }
+
     /// Search → a product → a size → the bag. Without a size nothing is added.
     @MainActor
     func testSearchToBag() throws {

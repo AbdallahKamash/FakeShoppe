@@ -10,11 +10,12 @@ nonisolated enum Support {
     /// inbox gets mail from a demo.
     static let email = "help@fakeshoppe.example"
 
-    static func mailURL(subject: String) -> URL? {
+    static func mailURL(subject: String, body: String? = nil) -> URL? {
         var components = URLComponents()
         components.scheme = "mailto"
         components.path = email
         components.queryItems = [URLQueryItem(name: "subject", value: subject)]
+        if let body { components.queryItems?.append(URLQueryItem(name: "body", value: body)) }
         return components.url
     }
 }
