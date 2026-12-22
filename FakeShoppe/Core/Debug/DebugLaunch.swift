@@ -14,6 +14,8 @@ import Foundation
 /// gallery (the design-system gallery).
 /// Always `nil` in Release builds.
 ///
+/// `-DebugSearch "navy hoodie"` with `-DebugScreen search` types that into Search.
+///
 /// `-DebugOffline YES` makes the app act as if it had no network, to check the
 /// offline banner without airplane mode. It works alone or with `-DebugScreen`.
 enum DebugLaunch {
@@ -102,6 +104,8 @@ enum DebugLaunch {
             router.selectedTab = tab
             if name == "product" { router.push(.product(id: "item4")) }
             if name == "settings" { router.push(.settings) }
+            // `-DebugSearch "navy hoodie"` opens Search with that typed.
+            if name == "search" { router.searchQuery = UserDefaults.standard.string(forKey: "DebugSearch") ?? "" }
         default:
             return false
         }

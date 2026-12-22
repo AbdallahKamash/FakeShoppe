@@ -129,6 +129,9 @@ nonisolated enum Catalog {
     /// Every colour name in the catalog, once each.
     static let colorNames: [String] = Set(file.products.flatMap { $0.variants.map(\.color) }).sorted()
 
+    /// Every size in the catalog, once each.
+    static let sizes: [String] = Set(file.products.flatMap { $0.variants.map(\.size) }).sorted()
+
     private static let flashSalePromotion = file.promotions.first { $0.slug == "flash-sale" }
     static let flashSale: [Item] = flashSalePromotion?.productIds.compactMap(item(id:)) ?? []
     static let flashSaleIDs = Set(flashSale.map(\.id))

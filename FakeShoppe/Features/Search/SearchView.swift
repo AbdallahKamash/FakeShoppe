@@ -25,7 +25,10 @@ struct SearchView: View {
         ScrollView {
             Group {
                 if isSearching {
-                    ProductResults(model: model)
+                    VStack(alignment: .leading, spacing: 0) {
+                        scopes
+                        ProductResults(model: model)
+                    }
                 } else {
                     home
                 }
@@ -43,9 +46,6 @@ struct SearchView: View {
         .searchable(text: $router.searchQuery,
                     placement: .navigationBarDrawer(displayMode: .always),
                     prompt: String(localized: "Products or categories"))
-        .searchScopes($model.query.scope, activation: .onTextEntry) {
-            ForEach(ProductQuery.Scope.allCases) { Text($0.rawValue.localizedTerm).tag($0) }
-        }
         .autocorrectionDisabled()
         .textInputAutocapitalization(.never)
         .searchSuggestions {
@@ -69,7 +69,11 @@ struct SearchView: View {
         .sheet(isPresented: $router.isScanning) {
             CodeScannerView { id in router.push(.product(id: id)) }
         }
-        .onChange(of: router.searchQuery, initial: true) { _, text in model.query.text = text }
+        .onChange(of: router.searchQuery, initial: true) { _, text in
+            guard text != model.query.text else { return }
+            model.query.text = text
+            model.query.takesWordsLiterally = false
+        }
         // Each keystroke cancels the search before it; only a 300 ms pause sends one.
         .task(id: model.query) {
             guard isSearching else { return }
@@ -78,6 +82,22 @@ struct SearchView: View {
             try? await Task.sleep(for: .seconds(2))
             if !Task.isCancelled, !model.items.isEmpty { shop.rememberSearch(model.query.text) }
         }
+    }
+
+    /// The parts of the shop to search in. On the page rather than in `.searchScopes`: for a
+    /// tapped chip or a restored search, the system's bar lies over the first result.
+    private var scopes: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: Spacing.sm) {
+                ForEach(ProductQuery.Scope.allCases) { scope in
+                    CategoryChip(title: scope.rawValue.localizedTerm, isOn: model.query.scope == scope) {
+                        withMotion(.standard) { model.query.scope = scope }
+                    }
+                }
+            }
+            .padding(.horizontal, Spacing.lg)
+        }
+        .scrollIndicators(.hidden)
     }
 
     private var home: some View {

@@ -63,6 +63,8 @@ nonisolated struct ProductQuery: Hashable, Codable, Sendable {
     var onSale = false
     var inStock = false
     var sort: Sort = .relevance
+    /// Set when the shopper asks for their exact words instead of what was understood (`SearchWords`).
+    var takesWordsLiterally = false
 
     var trimmedText: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
@@ -116,7 +118,10 @@ nonisolated struct ProductQuery: Hashable, Codable, Sendable {
         if item.name.localizedStandardContains(text) { return 1 }
         if item.category.localizedStandardContains(text) { return 2 }
         if Catalog.details(of: item.id).description.localizedStandardContains(text) { return 3 }
-        return nil
+        // The same words in another order: "shirt linen" is the Linen Shirt.
+        let words = text.split(separator: " ")
+        let about = "\(item.name) \(item.category) \(Catalog.details(of: item.id).description)"
+        return words.count > 1 && words.allSatisfy { about.localizedStandardContains($0) } ? 4 : nil
     }
 
     private func matchesFilters(_ item: Item, sale: FlashSale) -> Bool {

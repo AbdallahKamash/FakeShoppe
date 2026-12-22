@@ -39,6 +39,9 @@ struct ProductResults: View {
             if model.query.filterCount > 0 {
                 ActiveFilterChips(query: $model.query)
             }
+            if let words = model.query.understood {
+                UnderstoodSearch(words: words) { model.query.takesWordsLiterally = true }
+            }
             if model.isLoading && model.items.isEmpty {
                 LoadingStateView(shape: .grid)
             } else if model.items.isEmpty {

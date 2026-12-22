@@ -4264,6 +4264,16 @@
         }
       }
     },
+    "Search my exact words" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابحث عن كلماتي كما هي"
+          }
+        }
+      }
+    },
     "Search products" : {
       "localizations" : {
         "ar" : {
@@ -4710,6 +4720,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إظهار كلمة المرور"
+          }
+        }
+      }
+    },
+    "Showing %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض %@"
           }
         }
       }

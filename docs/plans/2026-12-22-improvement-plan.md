@@ -12,8 +12,8 @@
 | # | Phase | Why | Done when |
 |---|---|---|---|
 | 1 | **The bag fills up.** The Bag tab's icon shows 0, 1–2, 3–5 and 6+ items | `DESIGN.md` calls it the signature, and it was never built | The four levels are visible in the tab bar; VoiceOver still reads the count |
-| 2 | **Search understands people.** "navy hoodie under $60", "size M shirts", "on sale", Arabic category and colour words | Today only whole names match, so two words in the wrong order find nothing | Words become filters the shopper sees and can remove; tests cover English and Arabic |
-| 3 | **Reviews you can use.** Tap a bar to see only those stars, sort, report by mail, hide on this phone | Long lists can't be narrowed; App Store rule 1.2 asks for report and hide | Works offline; hidden reviews stay hidden after a relaunch |
+| 2 | **Search understands people.** "navy hoodie under $60", "size M shirts", "on sale", Arabic category and colour words | Today only whole names match, so two words in the wrong order find nothing | Words become filters the shopper sees and can turn off; tests cover English and Arabic |
+| 3 | **Reviews you can use.** One menu to see only some stars and to sort, report by mail, hide on this phone | Long lists can't be narrowed; App Store rule 1.2 asks for report and hide | Works offline; hidden reviews stay hidden after a relaunch |
 | 4 | **Size guide** from the size picker, in cm and inches | Size is required, and nothing helps to choose it | Opens only for products with sizes; readable at AX5 |
 | 5 | **Price drops in the wishlist.** "$12 less than when you saved it" | The wishlist never gives a reason to come back | Based on the price remembered on the phone when saved |
 | 6 | **Receipt.** An order shared as a PDF | Data export is JSON, which nobody can file | One tidy page, right totals, in both languages |

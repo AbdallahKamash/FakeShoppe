@@ -95,6 +95,14 @@ final class FakeShoppeUITests: XCTestCase {
 
         let watch = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Chronograph Watch'")).firstMatch
         XCTAssertTrue(watch.waitForExistence(timeout: 5), "Typing in the search field found nothing")
+
+        // Words that are really filters are read as such, and the shopper can take them back.
+        app.buttons["Clear text"].firstMatch.tap()
+        field.typeText("navy hoodie under 60\n")
+        XCTAssertTrue(app.text(containing: "Showing Hoodie, Blue").waitForExistence(timeout: 5), "The search was not understood")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Zip Hoodie Navy'")).firstMatch.waitForExistence(timeout: 5))
+        app.buttons["Search my exact words"].tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'No Results'")).firstMatch.waitForExistence(timeout: 5))
     }
 
     /// Search → a product → a size → the bag. Without a size nothing is added.

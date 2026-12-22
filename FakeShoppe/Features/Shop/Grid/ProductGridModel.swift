@@ -62,8 +62,14 @@ final class ProductGridModel {
     }
 
     private func fetch(_ query: ProductQuery, offset: Int, from service: any CatalogService) async -> (ProductPage, offline: Bool) {
+        let query = query.resolved
         do {
-            return (try await service.products(query, offset: offset, limit: Self.pageSize), false)
+            let page = try await service.products(query, offset: offset, limit: Self.pageSize)
+            // The server looks for the words side by side; the phone also finds them apart.
+            if page.total == 0, query.trimmedText.contains(" ") {
+                return (BundledCatalogService.page(of: query, offset: 0, limit: Catalog.all.count), false)
+            }
+            return (page, false)
         } catch {
             if !Task.isCancelled {
                 Logger.app.error("Loading products failed, using the bundled catalog: \(String(describing: error), privacy: .public)")
