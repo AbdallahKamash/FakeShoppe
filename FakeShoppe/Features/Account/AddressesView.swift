@@ -145,11 +145,13 @@ private struct AddressEditor: View {
             .navigationTitle(isNew ? "New Address" : "Edit Address")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .cancel) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { DiscardButton(title: "Cancel", hasChanges: hasChanges) }
             }
         }
-        .interactiveDismissDisabled(isSaving)
+        .interactiveDismissDisabled(isSaving || hasChanges)
     }
+
+    private var hasChanges: Bool { draft.address != AddressDraft(address.address).address || isDefault != address.isDefault }
 
     private func save() {
         focus = nil

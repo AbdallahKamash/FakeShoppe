@@ -79,7 +79,7 @@ nonisolated enum LegalText: String, Hashable, Codable, Sendable {
         switch self {
         case .privacy: [
             (String(localized: "What we keep"), String(localized: "Your name, email and photo; your addresses; your bag and wishlist; your orders and reviews; and what you want to be notified about. If you allow notifications, also your phone's address for them, until you sign out. It is stored with Supabase, which runs the shop's database.")),
-            (String(localized: "What stays on your device"), String(localized: "The products you viewed, what you searched for, the appearance you chose, and reports of crashes, unless you send one.")),
+            (String(localized: "What stays on your device"), String(localized: "The lists of products you viewed and of your searches, the appearance you chose, and reports of crashes, unless you send one. A search itself is sent to the shop's database to find products.")),
             (String(localized: "Anonymous counts"), String(localized: "We count how many visits reach a product, the bag, checkout and an order. No name, device or product is attached. You can turn this off in Privacy & Data.")),
             (String(localized: "What we never ask for"), String(localized: "Real payment details. Checkout only accepts test card numbers and doesn't save or send them.")),
             (String(localized: "Who else is involved"), String(localized: "Product photos load from Unsplash, and address suggestions come from Apple Maps. Both see that a request was made, not who you are. There are no ads and no tracking.")),

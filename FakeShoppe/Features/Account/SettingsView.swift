@@ -31,7 +31,7 @@ struct SettingsView: View {
                 } header: {
                     ListNote("On this device")
                 } footer: {
-                    ListNote("What you viewed and searched for never leaves this device.")
+                    ListNote("The lists of what you viewed and searched for stay on this device. A search itself is sent to the shop to find products.")
                 }
 
                 Section {

@@ -30,6 +30,8 @@ struct ProductShareLink: View {
             ShareLink(
                 item: url,
                 subject: Text(item.name),
+                // The link opens only where the app is installed, so say what it is.
+                message: Text("\(item.name) at FakeShoppe"),
                 preview: SharePreview(item.name, image: previewImage)
             )
             .task(id: item.imageUrl) { await loadPhoto() }

@@ -17,7 +17,9 @@ struct AuthScaffold<Content: View>: View {
     private static var columnWidth: CGFloat { 480 }
     @State private var hasFocusedField = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// What is left between the bar and the keyboard.
     @State private var height: CGFloat = 0
+    @Environment(\.self) private var environment
 
     var body: some View {
         ScrollViewReader { scroller in
@@ -28,14 +30,14 @@ struct AuthScaffold<Content: View>: View {
                         .frame(maxWidth: Self.columnWidth)
                         .frame(maxWidth: .infinity)
                         .padding(.horizontal, Spacing.lg)
-                        .padding(.top, Spacing.xl)
+                        .padding(.top, Spacing.lg)
                         .padding(.bottom, Spacing.xxl)
                 }
             }
             // Make room for the keyboard ourselves: on a screen you come back to, SwiftUI
             // leaves the keyboard's safe area off, so the form couldn't scroll at all.
             .ignoresSafeArea(.keyboard)
-            .contentMargins(.bottom, keyboard.height, for: .scrollContent)
+            .contentMargins(.bottom, keyboard.margin + (keyboard.margin > 0 ? Spacing.md : 0), for: .scrollContent)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
             .onPreferenceChange(AuthFocusedField.Key.self) { [$hasFocusedField] in $hasFocusedField.wrappedValue = $0 }
             // Let the new margin lay out first, or there is nothing to scroll past yet.
@@ -52,7 +54,8 @@ struct AuthScaffold<Content: View>: View {
         .background(Color.ground)
         // The bar is the band's colour, so the title scrolls under solid cobalt
         // instead of colliding with the back button.
-        .toolbarBackground(Color.brandBand, for: .navigationBar)
+        // Resolved here, because the bar's dark scheme would pick the darker cobalt.
+        .toolbarBackground(Color(Color.brandBand.resolve(in: environment)), for: .navigationBar)
         .toolbarBackgroundVisibility(.visible, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
     }
@@ -64,7 +67,7 @@ struct AuthScaffold<Content: View>: View {
         Task {
             try? await Task.sleep(for: delay)
             guard keyboard.height > 0 else { return }
-            let isTight = dynamicTypeSize.isAccessibilitySize || height - keyboard.height < 320
+            let isTight = dynamicTypeSize.isAccessibilitySize || height < 320
             withMotion(.standard) {
                 if isTight && hasFocusedField {
                     scroller.scrollTo(AuthFocusedField.id, anchor: .top)
@@ -111,6 +114,8 @@ final class KeyboardWatch {
     static let shared = KeyboardWatch()
     /// The keyboard's height over the screen; zero when it is down.
     private(set) var height: CGFloat = 0
+    /// The same without the home indicator's strip, which a scroll view already leaves free.
+    private(set) var margin: CGFloat = 0
     @ObservationIgnored private var observer: NSObjectProtocol?
 
     private init() {
@@ -121,7 +126,10 @@ final class KeyboardWatch {
             let screen = note.object as? UIScreen
             MainActor.assumeIsolated {
                 let screenHeight = screen?.bounds.height ?? end.maxY
-                KeyboardWatch.shared.height = max(0, screenHeight - end.minY)
+                let height = max(0, screenHeight - end.minY)
+                let window = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
+                KeyboardWatch.shared.height = height
+                KeyboardWatch.shared.margin = max(0, height - (window?.safeAreaInsets.bottom ?? 0))
             }
         }
     }

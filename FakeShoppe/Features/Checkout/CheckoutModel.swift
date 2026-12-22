@@ -50,6 +50,11 @@ final class CheckoutModel {
 
     var step: Step { path.last ?? .delivery }
 
+    /// Whether closing would lose something the shopper typed.
+    var hasEntries: Bool {
+        [draft.line1, draft.line2, draft.city, draft.postcode, card.number].contains { !$0.isEmpty }
+    }
+
     /// The address the order goes to.
     var address: ShippingAddress {
         savedAddresses.first { $0.id == selectedAddressID }?.address ?? draft.address

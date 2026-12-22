@@ -116,6 +116,8 @@ struct ProductDetailView: View {
         .scrollIndicators(.hidden)
         .background(Color.ground)
         .toolbarBackgroundVisibility(showsTitle || sideBySide ? .automatic : .hidden, for: .navigationBar)
+        // Over the photo the buttons are dark on light glass, in dark mode too.
+        .toolbarColorScheme(showsTitle || sideBySide ? nil : .light, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Text(item.name)
@@ -133,7 +135,7 @@ struct ProductDetailView: View {
                     shop.toggleWishlist(item.id)
                 } label: {
                     Image(systemName: isWishlisted ? "heart.fill" : "heart")
-                        .foregroundStyle(isWishlisted ? Color.danger : Color.primary)
+                        .foregroundStyle(isWishlisted ? Color.brand : Color.primary)
                         .contentTransition(.symbolEffect(.replace))
                         .symbolEffect(.bounce, options: reduceMotion ? .speed(100) : .default, value: heartTaps)
                 }

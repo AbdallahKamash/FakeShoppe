@@ -8,6 +8,7 @@ import SwiftUI
 /// The Shop: the newest collections in the cobalt band, then rails to browse
 /// (docs/redesign/direction.md → FIRST VIEWPORT).
 struct ShopView: View {
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(ShopServices.self) private var services
     @Environment(ProfileStore.self) private var profileStore
     @Environment(ShopStore.self) private var shop
@@ -112,7 +113,7 @@ struct ShopView: View {
             } else {
                 RoundedRectangle(Radius.xl)
                     .fill(Color.onBrand.opacity(0.12))
-                    .frame(height: HeroCarousel.height)
+                    .frame(height: HeroCarousel.height(in: verticalSizeClass))
                     .padding(.horizontal, Spacing.lg)
                     .accessibilityLabel("Loading collections")
             }

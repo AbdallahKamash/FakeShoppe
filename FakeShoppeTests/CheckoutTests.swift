@@ -47,6 +47,17 @@ struct CheckoutTests {
         await model.placeOrder(shop: shop.store, userID: userID, orders: shop.orders, addresses: shop.addresses)
     }
 
+    @Test("Closing asks only when something was typed")
+    func entries() {
+        let model = CheckoutModel(name: "Ada Lovelace")
+        #expect(!model.hasEntries)
+        model.draft.city = "Amman"
+        #expect(model.hasEntries)
+        model.draft.city = ""
+        model.card.number = "4242"
+        #expect(model.hasEntries)
+    }
+
     @Test("Each step opens only when the one before it is complete")
     func steps() {
         let model = CheckoutModel(name: "Ada")

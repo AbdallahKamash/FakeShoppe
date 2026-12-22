@@ -104,7 +104,7 @@ struct StartView: View {
     private func tile(_ index: Int, heightShare: CGFloat) -> some View {
         if Self.featured.indices.contains(index) {
             ProductImage(item: Self.featured[index], cornerRadius: Radius.xl)
-                .containerRelativeFrame(.vertical) { height, _ in height * 0.5 * heightShare - Spacing.md }
+                .containerRelativeFrame(.vertical) { height, _ in max(0, height * 0.5 * heightShare - Spacing.md) }
                 .frame(maxWidth: .infinity)
                 .offset(y: appeared || reduceMotion ? 0 : 24)
                 .opacity(appeared ? 1 : 0)

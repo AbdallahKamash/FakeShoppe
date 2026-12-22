@@ -10,7 +10,6 @@ import SwiftUI
 struct CheckoutView: View {
     @Environment(ShopStore.self) private var shop
     @Environment(ShopServices.self) private var services
-    @Environment(\.dismiss) private var dismiss
     @State private var model: CheckoutModel
 
     /// - Parameter path: the steps after Delivery that are already open (previews and tests).
@@ -31,7 +30,7 @@ struct CheckoutView: View {
                     step(.delivery)
                         .toolbar {
                             ToolbarItem(placement: .cancellationAction) {
-                                Button("Close", systemImage: "xmark") { dismiss() }
+                                DiscardButton(title: "Close", systemImage: "xmark", hasChanges: model.hasEntries)
                             }
                         }
                         .navigationDestination(for: CheckoutModel.Step.self) { step($0) }
@@ -39,8 +38,8 @@ struct CheckoutView: View {
             }
         }
         .animation(Motion.standard, value: model.placedOrder?.id)
-        // Swiping down mustn't leave it unclear whether an order was placed.
-        .interactiveDismissDisabled(model.isPlacing)
+        // Swiping down mustn't leave it unclear whether an order was placed, or lose an address.
+        .interactiveDismissDisabled(model.isPlacing || (model.hasEntries && model.placedOrder == nil))
         .task {
             shop.onEvent(.startCheckout)
             await model.loadAddresses(from: services.addresses)

@@ -105,6 +105,7 @@ struct NavigationRootView: View {
         .tint(Color.brand)
         .preferredColorScheme(appearance.colorScheme)
         .environment(connectivity)
+        .environment(\.isOnline, connectivity.isOnline)
         .onAppear { connectivity.start() }
         // Sends bag and wishlist changes made offline once the network, or the app, is back.
         .task(id: SyncMoment(isOnline: connectivity.isOnline, isActive: scenePhase == .active, userID: session.currentUser?.id)) {

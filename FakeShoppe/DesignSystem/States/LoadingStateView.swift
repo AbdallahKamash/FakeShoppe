@@ -30,8 +30,8 @@ struct LoadingStateView: View {
                 .scrollDisabled(true)
                 .scrollIndicators(.hidden)
             case .grid:
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: Spacing.md), GridItem(.flexible())], spacing: Spacing.lg) {
-                    ForEach(0..<4, id: \.self) { _ in card }
+                AdaptiveGrid {
+                    ForEach(0..<6, id: \.self) { _ in card }
                 }
                 .padding(.horizontal, Spacing.lg)
             case .list:

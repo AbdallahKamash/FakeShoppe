@@ -8,13 +8,15 @@ import SwiftUI
 /// The collections, one card at a time, with native swiping. It never moves by itself:
 /// moving content needs a way to stop it (WCAG 2.2.2), and the next card already peeks in.
 struct HeroCarousel: View {
-    static let height: CGFloat = 420
+    /// Shorter on an iPhone on its side, so the title and the button are on the screen.
+    static func height(in sizeClass: UserInterfaceSizeClass?) -> CGFloat { sizeClass == .compact ? 220 : 420 }
 
     let collections: [ShopCollection]
     let open: (ShopCollection) -> Void
 
     @State private var currentID: String?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     private var index: Int { collections.firstIndex { $0.slug == currentID } ?? 0 }
 
@@ -56,7 +58,7 @@ struct HeroCarousel: View {
                   sticker: position == 0 ? String(localized: "Just landed") : nil,
                   imageURL: cover(of: collection)?.imageUrl,
                   fallbackSymbol: cover(of: collection)?.symbolName ?? "tshirt",
-                  minHeight: Self.height, actionTitle: String(localized: "Shop the edit")) { open(collection) }
+                  minHeight: Self.height(in: verticalSizeClass), actionTitle: String(localized: "Shop the edit")) { open(collection) }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Collection \(position + 1) of \(collections.count): \(collection.title.localizedTerm). \(collection.subtitle.localizedTerm)")
             .accessibilityInputLabels([String(localized: "Shop the edit"), collection.title.localizedTerm])

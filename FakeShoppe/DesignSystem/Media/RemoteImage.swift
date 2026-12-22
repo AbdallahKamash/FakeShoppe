@@ -24,6 +24,8 @@ struct RemoteImage: View {
     }
 
     @State private var phase = Phase.loading
+    @State private var loadedURL: URL?
+    @Environment(\.isOnline) private var isOnline
     @Environment(\.loadsPhotos) private var loadsPhotos
 
     /// What to draw now. A large photo starts as the card's copy, so opening a product
@@ -55,16 +57,24 @@ struct RemoteImage: View {
             // Smart Invert leaves photos as they are.
             .accessibilityIgnoresInvertColors()
             .animation(Motion.standard, value: phase)
-            .task(id: url) { await load() }
+            // Again when the connection comes back, for photos that failed without it.
+            .task(id: Attempt(url: url, isOnline: isOnline)) { await load() }
+    }
+
+    private struct Attempt: Hashable {
+        let url: URL?
+        let isOnline: Bool
     }
 
     private func load() async {
+        if url != nil, loadedURL == url { return }
         guard let url, loadsPhotos else {
             phase = .failed
             return
         }
         do {
             phase = .loaded(try await ImagePipeline.shared.image(for: url, maxPixels: maxPixels))
+            loadedURL = url
         } catch {
             if !Task.isCancelled { phase = .failed }
         }
@@ -74,4 +84,6 @@ struct RemoteImage: View {
 extension EnvironmentValues {
     /// Off in snapshot tests, which must look the same without a network.
     @Entry var loadsPhotos = true
+    /// Whether the phone has a connection, so that views can try again when it returns.
+    @Entry var isOnline = true
 }

@@ -171,6 +171,8 @@ final class FakeShoppeUITests: XCTestCase {
         checkout.continueToPayment()
         XCTAssertTrue(app.staticTexts["Enter the city."].waitForExistence(timeout: 5), "Empty fields were accepted")
         checkout.fillInAddress()
+        checkout.chooseCountry("Jordan")
+        checkout.closeButKeepEditing()
         checkout.continueToPayment()
         checkout.payWithDemoCard()
         checkout.placeOrder()

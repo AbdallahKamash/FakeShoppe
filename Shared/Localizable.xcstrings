@@ -17,6 +17,16 @@
         }
       }
     },
+    "%@ at FakeShoppe" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ في FakeShoppe"
+          }
+        }
+      }
+    },
     "%@ delivery" : {
       "localizations" : {
         "ar" : {
@@ -1192,6 +1202,16 @@
         }
       }
     },
+    "Check your connection and open it again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحقق من اتصالك وافتحها مرة أخرى."
+          }
+        }
+      }
+    },
     "Check your connection and try again." : {
       "localizations" : {
         "ar" : {
@@ -1838,6 +1858,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "هل تقصد %@؟"
+          }
+        }
+      }
+    },
+    "Discard" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجاهل"
+          }
+        }
+      }
+    },
+    "Discard what you entered?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد تجاهل ما أدخلته؟"
           }
         }
       }
@@ -2674,6 +2714,16 @@
         }
       },
       "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Keep Editing" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متابعة التعديل"
+          }
+        }
+      }
     },
     "Keep Shopping" : {
       "localizations" : {
@@ -5722,12 +5772,32 @@
         }
       }
     },
-    "The products you viewed, what you searched for, the appearance you chose, and reports of crashes, unless you send one." : {
+    "The lists of products you viewed and of your searches, the appearance you chose, and reports of crashes, unless you send one. A search itself is sent to the shop's database to find products." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المنتجات التي شاهدتها وما بحثت عنه والمظهر الذي اخترته وتقارير الأعطال ما لم ترسل أحدها."
+            "value" : "قائمتا المنتجات التي شاهدتها وعمليات بحثك، والمظهر الذي اخترته، وتقارير الأعطال ما لم ترسل أحدها. أما البحث نفسه فيُرسل إلى قاعدة بيانات المتجر للعثور على المنتجات."
+          }
+        }
+      }
+    },
+    "The lists of what you viewed and searched for stay on this device. A search itself is sent to the shop to find products." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تبقى قائمة ما شاهدته وما بحثت عنه على هذا الجهاز. أما البحث نفسه فيُرسل إلى المتجر للعثور على المنتجات."
+          }
+        }
+      }
+    },
+    "The photo didn't load" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم تُحمَّل الصورة"
           }
         }
       }
@@ -6316,16 +6386,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ما حفظته. اضغط على القلب لإزالته."
-          }
-        }
-      }
-    },
-    "What you viewed and searched for never leaves this device." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ما شاهدته وبحثت عنه لا يغادر هذا الجهاز أبدًا."
           }
         }
       }

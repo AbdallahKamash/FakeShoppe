@@ -13,11 +13,6 @@ struct AddressForm: View {
 
     @State private var search = AddressSearch()
 
-    private static let countries: [(code: String, name: String)] = Locale.Region.isoRegions
-        .filter { $0.subRegions.isEmpty && $0.identifier.count == 2 && $0.identifier.allSatisfy(\.isLetter) }
-        .compactMap { region in Locale.current.localizedString(forRegionCode: region.identifier).map { (region.identifier, $0) } }
-        .sorted { $0.1.localizedStandardCompare($1.1) == .orderedAscending }
-
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             FormField(label: String(localized: "Full name"), text: $draft.name, kind: .name, error: $draft.nameError, focus: focus, field: .name)
@@ -50,16 +45,7 @@ struct AddressForm: View {
     }
 
     private var country: some View {
-        Picker("Country or region", selection: $draft.country) {
-            ForEach(Self.countries, id: \.code) { Text($0.name).tag($0.code) }
-        }
-        .pickerStyle(.navigationLink)
-        .buttonStyle(.plain)
-        .foregroundStyle(Color.textPrimary)
-        .padding(.horizontal, Spacing.md)
-        .frame(minHeight: 50)
-        .background(Color.surface, in: RoundedRectangle(Radius.md))
-        .overlay { RoundedRectangle(Radius.md).strokeBorder(Color.hairline) }
+        CountryField(code: $draft.country)
     }
 
     @ViewBuilder

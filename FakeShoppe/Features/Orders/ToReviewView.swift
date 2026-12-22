@@ -88,7 +88,7 @@ struct ReviewSheet: View {
             .navigationTitle("Write a Review")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .cancel) { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { DiscardButton(title: "Cancel", hasChanges: !text.isEmpty) }
             }
         }
         .interactiveDismissDisabled(isSending || !text.isEmpty)

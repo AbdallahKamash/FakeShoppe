@@ -66,9 +66,7 @@ private struct PhotoViewer: View {
         NavigationStack {
             TabView(selection: $page) {
                 ForEach(photos.indices, id: \.self) { index in
-                    ZoomablePhoto(url: photos[index])
-                        .ignoresSafeArea()
-                        .accessibilityLabel(label)
+                    FullScreenPhoto(url: photos[index], label: label)
                         .tag(index)
                 }
             }
@@ -86,18 +84,41 @@ private struct PhotoViewer: View {
     }
 }
 
+/// One photo, with a sign of life while it loads and words when it can't.
+private struct FullScreenPhoto: View {
+    let url: URL
+    let label: String
+    /// nil while it loads.
+    @State private var hasLoaded: Bool?
+
+    var body: some View {
+        ZoomablePhoto(url: url) { hasLoaded = $0 }
+            .ignoresSafeArea()
+            .accessibilityLabel(label)
+            .overlay {
+                switch hasLoaded {
+                case nil: ProgressView().tint(.white)
+                case false?: ContentUnavailableView("The photo didn't load", systemImage: "photo", description: Text("Check your connection and open it again."))
+                default: EmptyView()
+                }
+            }
+    }
+}
+
 /// UIKit's scroll view, because it zooms around the fingers, rubber-bands and
 /// decelerates the way Photos does.
 private struct ZoomablePhoto: UIViewRepresentable {
     let url: URL
+    /// Called once, with whether the photo arrived.
+    let didLoad: (Bool) -> Void
 
-    func makeUIView(context: Context) -> ZoomView { ZoomView(url: url) }
+    func makeUIView(context: Context) -> ZoomView { ZoomView(url: url, didLoad: didLoad) }
     func updateUIView(_ view: ZoomView, context: Context) {}
 
     final class ZoomView: UIScrollView, UIScrollViewDelegate {
         private let imageView = UIImageView()
 
-        init(url: URL) {
+        init(url: URL, didLoad: @escaping (Bool) -> Void) {
             super.init(frame: .zero)
             delegate = self
             maximumZoomScale = 4
@@ -107,7 +128,7 @@ private struct ZoomablePhoto: UIViewRepresentable {
             imageView.contentMode = .scaleAspectFit
             imageView.accessibilityIgnoresInvertColors = true
             isAccessibilityElement = true
-            accessibilityTraits = .image
+            accessibilityTraits = [.image, .supportsZoom]
             addSubview(imageView)
             let doubleTap = UITapGestureRecognizer(target: self, action: #selector(toggleZoom))
             doubleTap.numberOfTapsRequired = 2
@@ -115,6 +136,7 @@ private struct ZoomablePhoto: UIViewRepresentable {
             Task { [weak self] in
                 let image = try? await ImagePipeline.shared.image(for: url)
                 self?.imageView.image = image
+                didLoad(image != nil)
             }
         }
 
@@ -126,6 +148,16 @@ private struct ZoomablePhoto: UIViewRepresentable {
             guard zoomScale == 1, imageView.frame.size != bounds.size else { return }
             imageView.frame = CGRect(origin: .zero, size: bounds.size)
             contentSize = bounds.size
+        }
+
+        override func accessibilityZoomIn(at point: CGPoint) -> Bool { zoomForVoiceOver(by: 2) }
+        override func accessibilityZoomOut(at point: CGPoint) -> Bool { zoomForVoiceOver(by: 0.5) }
+
+        private func zoomForVoiceOver(by factor: CGFloat) -> Bool {
+            let scale = min(max(zoomScale * factor, 1), maximumZoomScale)
+            guard scale != zoomScale else { return false }
+            setZoomScale(scale, animated: true)
+            return true
         }
 
         func viewForZooming(in scrollView: UIScrollView) -> UIView? { imageView }

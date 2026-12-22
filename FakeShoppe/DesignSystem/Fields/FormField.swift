@@ -100,9 +100,9 @@ struct FormField<Field: Hashable>: View {
         HStack(spacing: Spacing.sm) {
             Group {
                 if case .password = kind, isSecure {
-                    SecureField(label, text: $text, prompt: Text(resolvedPrompt))
+                    SecureField(label, text: $text, prompt: Text(resolvedPrompt).foregroundStyle(Color.textSecondary))
                 } else {
-                    TextField(label, text: $text, prompt: Text(resolvedPrompt))
+                    TextField(label, text: $text, prompt: Text(resolvedPrompt).foregroundStyle(Color.textSecondary))
                 }
             }
             .focused(focus, equals: field)

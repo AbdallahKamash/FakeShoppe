@@ -95,6 +95,25 @@ struct CheckoutPage {
         }
     }
 
+    /// The list opens over the form, and can be searched.
+    func chooseCountry(_ name: String) {
+        app.button(startingWith: "Country or region").press("The country")
+        app.searchFields.firstMatch.enter(name)
+        app.buttons.matching(NSPredicate(format: "label == %@", name)).firstMatch.press(name)
+        XCTAssertTrue(app.buttons["Continue to Payment"].waitForExistence(timeout: 5), "Choosing a country did not lead back")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label == 'Country or region' AND value == %@", name)).firstMatch.waitForExistence(timeout: 5), "The country was not taken")
+    }
+
+    /// Closing asks before it throws away a typed address.
+    func closeButKeepEditing() {
+        app.buttons["Close"].firstMatch.press("Close")
+        XCTAssertTrue(app.buttons["Discard"].waitForExistence(timeout: 5), "A typed address was thrown away without asking")
+        let keep = app.buttons["Keep Editing"]
+        if keep.exists { keep.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+        XCTAssertTrue(app.buttons["Discard"].waitForNonExistence(timeout: 5))
+        XCTAssertEqual(app.textFields["City"].value as? String, "London", "The address was lost")
+    }
+
     func payWithDemoCard() {
         app.buttons["Fill In the Demo Card"].press("Payment's demo card")
         app.buttons["Review Order"].press("Review Order")
