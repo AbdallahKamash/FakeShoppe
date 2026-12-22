@@ -104,3 +104,10 @@ The last two need the local database (`supabase start`).
 
 No ads, no tracking, no third-party analytics. Visits are counted anonymously and can be turned off
 in Account, Privacy & Data.
+
+## License
+
+Copyright © 2025–2026 Abdallah Kamash. **All rights reserved.**
+
+This code is not open source. You may not use, copy, modify or distribute any
+part of it without written permission from me. See [LICENSE](LICENSE).
