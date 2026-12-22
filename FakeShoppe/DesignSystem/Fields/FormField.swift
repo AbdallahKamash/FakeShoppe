@@ -191,7 +191,7 @@ struct FormField<Field: Hashable>: View {
 
     private var borderColor: Color {
         if showsError { return .danger }
-        return isFocused ? .brand : .hairline
+        return isFocused ? .brand : .fieldOutline
     }
 
     private func validate() {

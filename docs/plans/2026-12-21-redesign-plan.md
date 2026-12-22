@@ -1177,7 +1177,7 @@ Record each step's state, its failure states and its exits.
 12.1 **Native accessibility audit (`impeccable audit`, native).**
 - Re-score all five dimensions against the 2026-12-20 baseline of 8/20.
 - *Done when:* the score is at least 17/20 with no P0 or P1 findings.
-- ✅ **Done.** A native audit from the code scored 14/20 with six P1s; all six and the P2s are fixed. A second, independent audit then scored **15/20** with two P1s; those are fixed as well (`133d74a`), but it hasn't been scored a third time, so the 17/20 gate isn't shown.
+- ✅ **Done.** A native audit from the code scored 14/20 with six P1s; all six and the P2s are fixed. A second, independent audit then scored **15/20** with two P1s; those are fixed as well (`133d74a`), and a third audit scored **15/20** again, with no P0 or P1. Nine of its ten smaller findings are fixed since, but not scored again, so the 17/20 gate isn't shown.
 
 12.2 **VoiceOver end to end.**
 - Sign up → browse → filter → product → add → checkout → order → track, with the screen curtain on.

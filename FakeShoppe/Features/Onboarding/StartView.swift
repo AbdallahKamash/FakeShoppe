@@ -60,6 +60,8 @@ struct StartView: View {
                     Button("Browse as a guest") { router.replaceWith(.homepage) }
                         .buttonStyle(.onBandText)
                 }
+                .frame(maxWidth: 480)
+                .frame(maxWidth: .infinity)
                 .padding(.horizontal, Spacing.lg)
                 .padding(.bottom, Spacing.lg)
             }

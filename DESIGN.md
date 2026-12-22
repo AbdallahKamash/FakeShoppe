@@ -27,6 +27,7 @@ Every colour is a named colour set in `Assets.xcassets/Colors/`, with Any, Dark,
 | `surfaceSunken` | `#EBEBE8` | `#141416` | `#E0E0DC` / `#0F0F11` | Image wells, input fills, skeletons |
 | `textPrimary` | `#111111` | `#F2F2F4` | `#000000` / `#FFFFFF` | Primary text (17.2:1 / 17.6:1) |
 | `textSecondary` | `#5C5C63` | `#A3A3AD` | `#3D3D42` / `#C7C7CF` | Meta text and captions (6.0:1 on ground / 6.8:1 on dark surface) |
+| `fieldOutline` | `#858581` | `#72727A` | `#5F5F5C` / `#9C9CA4` | The outline of anything typed or picked in a form, at least 3:1 |
 | `hairline` | `#E2E2DE` | `#2C2C30` | `#9A9A96` / `#5A5A60` | Hairlines (decorative, so no text contrast required) |
 | `success` | `#1B7F3A` | `#4CD27A` | `#146B30` / `#6FE095` | Delivered, in stock, verified (5.1:1 / 8.8:1) |
 | `warning` | `#9A5200` | `#FFB547` | `#7F4400` / `#FFC86E` | Low stock, price changed (5.9:1 / 9.7:1) |

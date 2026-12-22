@@ -19,8 +19,8 @@ struct SignInToCheckOutSheet: View {
                     .foregroundStyle(Color.textSecondary)
                     .multilineTextAlignment(.center)
                 VStack(spacing: Spacing.sm) {
-                    Button("Sign In") { open(.signIn) }.buttonStyle(.primary)
-                    Button("Create Account") { open(.createAccount) }.buttonStyle(.secondary)
+                    Button("Sign in") { open(.signIn) }.buttonStyle(.primary)
+                    Button("Create account") { open(.createAccount) }.buttonStyle(.secondary)
                     Button("Not Now", role: .cancel) { dismiss() }.buttonStyle(.tertiary)
                 }
             }

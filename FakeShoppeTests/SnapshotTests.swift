@@ -120,6 +120,8 @@ struct SnapshotTests {
             .dynamicTypeSize(style == .ax5 ? .accessibility5 : .large)
             .tint(Color.brand)
             .addGlobalToastSupport()
+            // A busy Mac would catch an animation at another moment each time.
+            .transaction { $0.disablesAnimations = true }
         let frame = CGRect(x: 0, y: 0, width: 375, height: height)
         let window = UIWindow(windowScene: UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first!)
         window.overrideUserInterfaceStyle = style == .dark ? .dark : .light
@@ -131,8 +133,19 @@ struct SnapshotTests {
         try? await Task.sleep(for: settle)
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
-        let image = UIGraphicsImageRenderer(size: frame.size, format: format).image { _ in
-            window.drawHierarchy(in: frame, afterScreenUpdates: true)
+        func picture() -> UIImage {
+            UIGraphicsImageRenderer(size: frame.size, format: format).image { _ in
+                window.drawHierarchy(in: frame, afterScreenUpdates: true)
+            }
+        }
+        // Taken once the page stands still; a loading spinner is smaller than the tolerance.
+        var image = picture()
+        for _ in 0..<10 {
+            try? await Task.sleep(for: .milliseconds(200))
+            let next = picture()
+            let moved = Self.difference(image, next)
+            image = next
+            if moved < 0.0005 { break }
         }
         window.isHidden = true
         window.rootViewController = nil

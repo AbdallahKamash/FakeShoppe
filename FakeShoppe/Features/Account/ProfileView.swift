@@ -68,8 +68,8 @@ struct ProfileView: View {
                 Text("You're browsing as a guest").font(.section).accessibilityAddTraits(.isHeader)
                 Text("Sign in to check out, follow orders and keep your bag on every device.")
                     .foregroundStyle(Color.textSecondary)
-                Button("Sign In") { router.signIn(with: .signIn, returningTo: .profile) }.buttonStyle(.primary)
-                Button("Create Account") { router.signIn(with: .createAccount, returningTo: .profile) }.buttonStyle(.secondary)
+                Button("Sign in") { router.signIn(with: .signIn, returningTo: .profile) }.buttonStyle(.primary)
+                Button("Create account") { router.signIn(with: .createAccount, returningTo: .profile) }.buttonStyle(.secondary)
             }
             .padding(.vertical, Spacing.sm)
         }

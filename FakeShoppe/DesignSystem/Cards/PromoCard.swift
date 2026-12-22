@@ -19,13 +19,27 @@ struct PromoCard: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     let actionTitle: String
     let action: () -> Void
 
+    /// On an iPhone on its side the button sits beside the text, so the tab bar doesn't cover it.
+    private var isLow: Bool { verticalSizeClass == .compact && !dynamicTypeSize.isAccessibilitySize }
+    private var layout: AnyLayout {
+        isLow ? AnyLayout(HStackLayout(alignment: .bottom, spacing: Spacing.md))
+            : AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.md))
+    }
+
     var body: some View {
+        Button(action: action) { card }
+            .buttonStyle(.card)
+    }
+
+    private var card: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
                 if let sticker { Sticker(text: sticker) }
-                Spacer(minLength: Spacing.xxl)
+                Spacer(minLength: isLow ? 0 : Spacing.xxl)
+                layout {
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text(headline)
                         .font(.display)
@@ -39,17 +53,16 @@ struct PromoCard: View {
                 .foregroundStyle(Color.onBrand)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
-                Button(action: action) {
-                    Text(actionTitle)
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(Color.ink)
-                        .padding(.horizontal, dynamicTypeSize.isAccessibilitySize ? Spacing.xl : Spacing.lg)
-                        .padding(.vertical, Spacing.sm)
-                        .frame(minHeight: 44)
-                        .background(Color.onBrand, in: Capsule())
-                        .contentShape(Capsule())
+                .frame(maxWidth: isLow ? .infinity : nil, alignment: .leading)
+                // Looks like the button, but the whole card is one: a photo this big gets tapped.
+                Text(actionTitle)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Color.ink)
+                    .padding(.horizontal, dynamicTypeSize.isAccessibilitySize ? Spacing.xl : Spacing.lg)
+                    .padding(.vertical, Spacing.sm)
+                    .frame(minHeight: 44)
+                    .background(Color.onBrand, in: Capsule())
                 }
-                .buttonStyle(.card)
         }
         .padding(Spacing.lg)
         .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .bottomLeading)
@@ -72,7 +85,7 @@ struct PromoCard: View {
                 }
         }
         .clipShape(RoundedRectangle(Radius.xl))
-        .accessibilityElement(children: .contain)
+        .contentShape(RoundedRectangle(Radius.xl))
     }
 }
 

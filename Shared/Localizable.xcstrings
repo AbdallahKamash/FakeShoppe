@@ -920,12 +920,12 @@
         }
       }
     },
-    "Back in Stock" : {
+    "Back" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "عودة المنتجات للتوفر"
+            "value" : "رجوع"
           }
         }
       }
@@ -1668,16 +1668,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "يحسب عدد الزيارات التي تصل إلى منتج أو الحقيبة أو إتمام الطلب أو طلب. لا يسجل أبدًا من أنت ولا أي منتج."
-          }
-        }
-      }
-    },
-    "Create Account" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إنشاء حساب"
           }
         }
       }
@@ -4412,26 +4402,6 @@
         }
       }
     },
-    "Sale Alerts" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تنبيهات التخفيضات"
-          }
-        }
-      }
-    },
-    "Sale alerts and back-in-stock news are off until you ask for them." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تنبيهات التخفيضات وعودة المنتجات متوقفة إلى أن تطلبها."
-          }
-        }
-      }
-    },
     "Sale ends in %@" : {
       "localizations" : {
         "ar" : {
@@ -5170,16 +5140,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تظهر في صفحة المنتج مع اسمك الأول."
-          }
-        }
-      }
-    },
-    "Sign In" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تسجيل الدخول"
           }
         }
       }

@@ -71,7 +71,7 @@ struct OneTimeCodeField: View {
         .background(Color.surface, in: RoundedRectangle(Radius.md))
         .overlay {
             RoundedRectangle(Radius.md)
-                .strokeBorder(hasError ? Color.danger : (isCurrent ? Color.brand : Color.hairline),
+                .strokeBorder(hasError ? Color.danger : (isCurrent ? Color.brand : Color.fieldOutline),
                               lineWidth: hasError || isCurrent ? 2 : 1)
         }
         .animation(Motion.quick, value: code)

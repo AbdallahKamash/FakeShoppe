@@ -68,7 +68,7 @@ struct ReviewSheet: View {
                             .lineLimit(4...10)
                             .padding(Spacing.md)
                             .background(Color.surface, in: RoundedRectangle(Radius.md))
-                            .overlay { RoundedRectangle(Radius.md).strokeBorder(Color.hairline) }
+                            .overlay { RoundedRectangle(Radius.md).strokeBorder(Color.fieldOutline) }
                             .onChange(of: text) { _, new in
                                 if new.count > Self.characterLimit { text = String(new.prefix(Self.characterLimit)) }
                             }

@@ -40,6 +40,12 @@ struct WelcomeView: View {
         .onChange(of: step) { isTitleFocused = true }
         .background(Color.ground)
         .toolbar {
+            if step == .notifications {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Back", systemImage: "chevron.backward") { withMotion(.standard) { step = .categories } }
+                        .disabled(isAsking || model.state.isLoading)
+                }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Skip") { finish(notificationsOptIn: nil) }
                     .disabled(model.state.isLoading)
@@ -143,6 +149,8 @@ struct WelcomeView: View {
                     .disabled(model.state.isLoading)
             }
         }
+        .frame(maxWidth: 480)
+        .frame(maxWidth: .infinity)
         .padding(.horizontal, Spacing.lg)
         .padding(.bottom, Spacing.md)
     }

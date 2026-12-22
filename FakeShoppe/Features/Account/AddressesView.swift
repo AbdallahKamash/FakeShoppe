@@ -33,7 +33,7 @@ private struct AddressList: View {
                     ForEach(model.addresses) { address in
                         row(address)
                     }
-                    .listRowBackground(Color.surfaceSunken)
+                    .listRowBackground(Color.surface)
                 }
                 .scrollContentBackground(.hidden)
                 .refreshable { await model.load() }

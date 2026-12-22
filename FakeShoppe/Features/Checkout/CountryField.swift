@@ -33,7 +33,7 @@ struct CountryField: View {
             .padding(.vertical, Spacing.sm)
             .frame(maxWidth: .infinity, minHeight: 50)
             .background(Color.surface, in: RoundedRectangle(Radius.md))
-            .overlay { RoundedRectangle(Radius.md).strokeBorder(Color.hairline) }
+            .overlay { RoundedRectangle(Radius.md).strokeBorder(Color.fieldOutline) }
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)

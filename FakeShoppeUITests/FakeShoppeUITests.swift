@@ -61,6 +61,13 @@ final class FakeShoppeUITests: XCTestCase {
     func testShopKeepsItsPlaceAndOpensGrids() throws {
         let app = XCUIApplication.launched(on: "shop")
 
+        // The whole card opens the collection, so this taps the photo, well above its label.
+        let hero = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Shop the edit'")).firstMatch
+        XCTAssertTrue(hero.waitForExistence(timeout: 10), "The big card is not a button")
+        hero.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
+        XCTAssertTrue(app.navigationBars["New In"].waitForExistence(timeout: 5), "The big card's photo did not open New In")
+        app.navigationBars.buttons.firstMatch.tap()
+
         let shoes = app.buttons["Shoes, 15 items"]
         XCTAssertTrue(shoes.waitForExistence(timeout: 10), "The Shop has no categories")
         shoes.tap()
@@ -198,7 +205,7 @@ final class FakeShoppeUITests: XCTestCase {
         XCTAssertTrue(checkout.waitForExistence(timeout: 5), "The guest's bag is empty")
         checkout.tap()
         XCTAssertTrue(app.staticTexts["Sign in to check out"].waitForExistence(timeout: 5), "The guest was not asked to sign in")
-        app.buttons["Sign In"].tap()
+        app.buttons["Sign in"].tap()
         XCTAssertTrue(app.textFields["Email"].waitForExistence(timeout: 5), "Sign in did not open")
     }
 
@@ -342,6 +349,9 @@ final class FakeShoppeUITests: XCTestCase {
         XCTAssertTrue(categories.waitForExistence(timeout: 10), "Onboarding did not appear")
         app.buttons["Watches"].tap()
         app.buttons["Continue with 1"].tap()
+        // Back keeps what was picked.
+        app.navigationBars.buttons["Back"].press("Back on the second step")
+        app.buttons["Continue with 1"].press("The pick after going back")
 
         let notNow = app.buttons["Not now"]
         XCTAssertTrue(notNow.waitForExistence(timeout: 5), "The notifications step did not appear")

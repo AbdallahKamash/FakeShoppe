@@ -9,7 +9,7 @@ import SwiftUI
 /// moving content needs a way to stop it (WCAG 2.2.2), and the next card already peeks in.
 struct HeroCarousel: View {
     /// Shorter on an iPhone on its side, so the title and the button are on the screen.
-    static func height(in sizeClass: UserInterfaceSizeClass?) -> CGFloat { sizeClass == .compact ? 220 : 420 }
+    static func height(in sizeClass: UserInterfaceSizeClass?) -> CGFloat { sizeClass == .compact ? 170 : 420 }
 
     let collections: [ShopCollection]
     let open: (ShopCollection) -> Void

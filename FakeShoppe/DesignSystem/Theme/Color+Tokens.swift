@@ -16,6 +16,6 @@ nonisolated enum ColorToken: String, CaseIterable, Sendable {
     case onBrand, onBrandSecondary, onBrandTint
     case sticker, ink
     case ground, surface, surfaceSunken
-    case textPrimary, textSecondary, hairline
+    case textPrimary, textSecondary, hairline, fieldOutline
     case success, warning, danger
 }

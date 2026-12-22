@@ -22,7 +22,7 @@ iPhone or the owner.** Covers both plans: the [redesign](2026-12-21-redesign-pla
 | Three journeys as UI tests, with every failure path | **Partly.** First launch, returning and purchase are covered, with wrong passwords, a used email, offline and empty forms. Not every failure path has a UI test; declined payments, stock and price changes are unit tests. |
 | Purchase with VoiceOver alone | **Not shown.** Needs a real iPhone. The automatic accessibility audit passes. |
 | AX5 without clipped text | Looked at on 14 screens, light and dark. No later pass over every screen. |
-| Impeccable audit at least 17/20 | **Not shown.** An independent audit scored **15/20** (it was 8/20), with two P1s. Its findings are fixed in `133d74a`, but nobody has scored it again. |
+| Impeccable audit at least 17/20 | **Not shown.** An independent audit scored **15/20** (it was 8/20), with two P1s. Those are fixed in `133d74a`. A third audit, from the code and screenshots, scored **15/20** again, with no P0 or P1 and ten smaller findings. Nine of those are fixed; the tenth (shared links) needs a domain. It hasn't been scored since. |
 | No high-severity swiftui-pro findings | **Met** for the files that review read. |
 | Cold launch under 1 s | **Not met on the simulator:** about 1.6 s, of which about 0.26 s is our code (optimised build, measured before the last fixes). Debug builds from before and after those fixes both start in about 3.3 s, so they didn't slow it down. Measure on an iPhone. |
 | No scroll hitches | **Not measured.** The simulator can't; `testScrollPerformance` needs an iPhone. |
@@ -49,8 +49,5 @@ Fixed in `133d74a`:
 
 Still open:
 
-- Create account still opens with its title scrolled away, because its three fields and button fill the space above
-  the keyboard.
-- On an iPhone on its side, the tab bar covers part of the first card's button until the page is scrolled.
 - Shared links only open where the app is installed. That needs a domain (6.5).
 - iPad landscape, split view, pointer, and iPhone Duo haven't been looked at.

@@ -53,7 +53,8 @@ struct CreateAccountView: View {
                 .frame(maxWidth: .infinity, minHeight: 44)
             }
         }
-        .onAppear { if model.name.isEmpty { focus = .name } }
+        // No field is focused at first: with the keyboard up, three fields and the button leave
+        // no room for the title, and the screen would open without saying what it is.
     }
 
     private func submit() {

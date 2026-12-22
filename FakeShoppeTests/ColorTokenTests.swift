@@ -45,6 +45,17 @@ struct ColorTokenTests {
         }
     }
 
+    /// Outlines say where to type, so WCAG 1.4.11 asks for 3:1.
+    @Test("Field outlines meet 3:1 in every appearance", arguments: [ColorToken.ground, .surface])
+    func fieldOutline(_ background: ColorToken) throws {
+        for traits in Self.appearances {
+            let outline = try #require(UIColor(named: ColorToken.fieldOutline.rawValue, in: .main, compatibleWith: traits))
+            let behind = try #require(UIColor(named: background.rawValue, in: .main, compatibleWith: traits))
+            let ratio = Self.contrastRatio(outline.resolvedColor(with: traits), behind.resolvedColor(with: traits))
+            #expect(ratio >= 3, "\(background): \(ratio):1 (style \(traits.userInterfaceStyle.rawValue), contrast \(traits.accessibilityContrast.rawValue))")
+        }
+    }
+
     static func contrastRatio(_ a: UIColor, _ b: UIColor) -> Double {
         let la = luminance(a), lb = luminance(b)
         return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)

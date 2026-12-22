@@ -64,7 +64,13 @@ struct ProductsWidgetView: View {
 
     private func photo(_ product: WidgetSnapshot.Product, showsName: Bool) -> some View {
         ProductPhoto(id: product.id)
-            .overlay { LinearGradient(colors: [.clear, .black.opacity(0.7)], startPoint: .center, endPoint: .bottom) }
+            .overlay {
+                // A two-line name starts near the middle, so the dark has to be there already.
+                LinearGradient(stops: showsName
+                               ? [.init(color: .clear, location: 0.1), .init(color: .black.opacity(0.6), location: 0.45), .init(color: .black.opacity(0.85), location: 1)]
+                               : [.init(color: .clear, location: 0.5), .init(color: .black.opacity(0.65), location: 0.8), .init(color: .black.opacity(0.8), location: 1)],
+                               startPoint: .top, endPoint: .bottom)
+            }
             .overlay(alignment: .bottomLeading) {
                 VStack(alignment: .leading, spacing: 0) {
                     if showsName { Text(product.name).font(.headline).lineLimit(2) }

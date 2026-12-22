@@ -36,5 +36,5 @@ answers instead of the server, inch sizes that overlapped, two Arabic display fa
 
 Final checks are in [phase-12-gate.md](phase-12-gate.md).
 
-**Known and left:** the server's own search (`search_products`) still finds a word
-in the middle of another one, so "tees" also finds the Steel Watch there. Fixing it needs one more migration.
+**Fixed since:** the server's own search matches words from their start, so "tee" no longer finds the Steel Watch
+(`20261222160000`, in production since 2026-12-22).

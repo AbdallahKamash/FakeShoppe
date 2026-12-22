@@ -56,9 +56,12 @@ struct WishlistView: View {
                                         .foregroundStyle(Color.success)
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                 }
+                                // A badge or price drop makes a card taller; the buttons of a row still line up.
+                                Spacer(minLength: 0)
                                 MoveToBagButton(item: item) { Text("Move to Bag") }
                                     .buttonStyle(.secondary)
                             }
+                            .frame(maxHeight: .infinity)
                         }
                     }
                     .padding(Spacing.lg)
