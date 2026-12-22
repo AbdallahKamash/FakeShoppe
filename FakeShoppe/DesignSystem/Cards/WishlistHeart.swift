@@ -20,15 +20,10 @@ struct WishlistHeart: View {
             taps += 1
             withMotion(.quick) { shop.toggleWishlist(item.id) }
         }
-        .labelStyle(.iconOnly)
+        .buttonStyle(PhotoButtonStyle(color: isSaved ? .brand : .textPrimary))
         .contentTransition(.symbolEffect(.replace))
         .symbolEffect(.bounce, options: reduceMotion ? .speed(100) : .default, value: taps)
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(isSaved ? Color.brand : Color.textPrimary)
-        .frame(width: 32, height: 32)
-        .background(Color.surface.opacity(0.9), in: Circle())
-        .frame(width: 44, height: 44)
-        .contentShape(Rectangle())
         .padding(Spacing.xxs)
         .sensoryFeedback(.selection, trigger: taps)
     }

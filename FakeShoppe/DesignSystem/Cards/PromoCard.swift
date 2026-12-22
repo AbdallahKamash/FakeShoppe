@@ -17,6 +17,8 @@ struct PromoCard: View {
     /// The card grows past this when large text needs more room.
     var minHeight: CGFloat = 340
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.colorSchemeContrast) private var contrast
     let actionTitle: String
     let action: () -> Void
 
@@ -37,13 +39,17 @@ struct PromoCard: View {
                 .foregroundStyle(Color.onBrand)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
-                Button(actionTitle, action: action)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Color.ink)
-                    .padding(.horizontal, Spacing.lg)
-                    .frame(minHeight: 44)
-                    .background(Color.onBrand, in: Capsule())
-                    .buttonStyle(.card)
+                Button(action: action) {
+                    Text(actionTitle)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Color.ink)
+                        .padding(.horizontal, dynamicTypeSize.isAccessibilitySize ? Spacing.xl : Spacing.lg)
+                        .padding(.vertical, Spacing.sm)
+                        .frame(minHeight: 44)
+                        .background(Color.onBrand, in: Capsule())
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.card)
         }
         .padding(Spacing.lg)
         .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .bottomLeading)
@@ -57,8 +63,12 @@ struct PromoCard: View {
                         .offset(x: reduceMotion ? 0 : max(-1, min(1, x / max(proxy.size.width, 1))) * -proxy.size.width * 0.08)
                 }
                 .overlay {
-                    // A scrim so white text stays readable on any photo.
-                    LinearGradient(colors: [.black.opacity(0), .black.opacity(0.25), .black.opacity(0.78)], startPoint: .top, endPoint: .bottom)
+                    // A scrim so white text stays readable on any photo. Large text reaches the
+                    // top of the card, so it needs the dark all the way up.
+                    let isEven = dynamicTypeSize.isAccessibilitySize || contrast == .increased
+                    LinearGradient(colors: isEven ? [.black.opacity(0.6), .black.opacity(0.8)]
+                                       : [.black.opacity(0), .black.opacity(0.3), .black.opacity(0.8)],
+                                   startPoint: .top, endPoint: .bottom)
                 }
         }
         .clipShape(RoundedRectangle(Radius.xl))

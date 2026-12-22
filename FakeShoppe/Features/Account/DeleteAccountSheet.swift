@@ -34,7 +34,7 @@ struct DeleteAccountSheet: View {
                     }
                     FormField(label: "Type \(Self.confirmation) to confirm", text: $text, error: .constant(""), focus: $focus, field: true)
                     if let message = model.state.errorMessage {
-                        Label(message, systemImage: "exclamationmark.circle.fill").font(.callout).foregroundStyle(Color.danger)
+                        FormErrorText(message: message)
                     }
                     Button("Delete My Account", action: delete)
                         .buttonStyle(.destructive)

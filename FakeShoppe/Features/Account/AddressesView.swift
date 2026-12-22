@@ -134,7 +134,7 @@ private struct AddressEditor: View {
                     // The default changes by choosing another one, so there always is one.
                     Toggle("Use as my default address", isOn: $isDefault).disabled(address.isDefault)
                     if let errorText {
-                        Label(errorText, systemImage: "exclamationmark.circle.fill").font(.callout).foregroundStyle(Color.danger)
+                        FormErrorText(message: errorText)
                     }
                     Button("Save Address", action: save).buttonStyle(.primary).isLoading(isSaving)
                 }

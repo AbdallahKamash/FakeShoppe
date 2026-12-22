@@ -235,7 +235,9 @@ struct ProductDetailView: View {
                 if quantityInBag > 0 {
                     Button("\(quantityInBag) in bag") { router.showTab(.cart) }
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Color.brand)
+                        .buttonStyle(.link)
+                        // The bar keeps its height; the tap area reaches into the padding.
+                        .padding(.vertical, -Spacing.md)
                         .accessibilityHint("Opens your bag")
                 }
             }

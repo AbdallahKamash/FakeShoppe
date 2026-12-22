@@ -105,6 +105,7 @@ private struct ZoomablePhoto: UIViewRepresentable {
             showsHorizontalScrollIndicator = false
             contentInsetAdjustmentBehavior = .never
             imageView.contentMode = .scaleAspectFit
+            imageView.accessibilityIgnoresInvertColors = true
             isAccessibilityElement = true
             accessibilityTraits = .image
             addSubview(imageView)

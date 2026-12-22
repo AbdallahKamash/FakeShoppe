@@ -32,7 +32,7 @@ struct OrderLiveActivity: Widget {
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Image(systemName: context.state.symbolName).font(.title2.weight(.semibold)).foregroundStyle(Color.sticker)
+                    Image(systemName: context.state.symbolName).font(.title2.weight(.semibold)).foregroundStyle(Color.sticker).accessibilityHidden(true)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     Text("\(context.state.step) of \(DeliveryProgress.stepCount)").font(.footnote.monospacedDigit())
@@ -46,11 +46,13 @@ struct OrderLiveActivity: Widget {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             } compactLeading: {
-                Image(systemName: context.state.symbolName).foregroundStyle(Color.sticker)
+                Image(systemName: context.state.symbolName).foregroundStyle(Color.sticker).accessibilityLabel(context.state.title)
             } compactTrailing: {
                 Text("\(context.state.step)/\(DeliveryProgress.stepCount)").monospacedDigit()
+                    .accessibilityLabel("Step \(context.state.step) of \(DeliveryProgress.stepCount)")
             } minimal: {
                 Image(systemName: context.state.symbolName).foregroundStyle(Color.sticker)
+                    .accessibilityLabel("Order: \(context.state.title)")
             }
             .widgetURL(ShopLink.order(context.attributes.orderID))
         }

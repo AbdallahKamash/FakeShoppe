@@ -22,6 +22,7 @@ struct FlashSaleWidget: Widget {
 struct FlashSaleWidgetView: View {
     let entry: ShopEntry
     @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetRenderingMode) private var renderingMode
 
     private var end: Date? { entry.snapshot.isSaleRunning(at: entry.date) ? entry.snapshot.saleEndsAt : nil }
 
@@ -37,7 +38,10 @@ struct FlashSaleWidgetView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         default:
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                if end != nil { Sticker(text: "Up to 20% off") }
+                if end != nil {
+                    // A tinted Home Screen would fill the sticker in and hide its words.
+                    if renderingMode == .fullColor { Sticker(text: "Up to 20% off") } else { Text("Up to 20% off").font(.footnote.bold()) }
+                }
                 Spacer(minLength: 0)
                 Text("Flash Sale").font(family == .systemSmall ? .section : .display).minimumScaleFactor(0.6).lineLimit(2)
                 if let end {

@@ -28,7 +28,7 @@ struct HelpView: View {
     var body: some View {
         List {
             Group {
-                Section("Questions") {
+                Section(heading: "Questions") {
                     ForEach(Self.questions, id: \.0) { question, answer in
                         DisclosureGroup(question) { Text(answer).foregroundStyle(Color.textSecondary) }
                     }
@@ -46,9 +46,9 @@ struct HelpView: View {
                     NavigationLink("Open-Source Licenses", value: TabRoute.licenses)
                     LabeledContent("Version", value: Self.version)
                 } header: {
-                    Text("About")
+                    ListNote("About")
                 } footer: {
-                    Text("Built by Abdallah Kamash as a portfolio project.")
+                    ListNote("Built by Abdallah Kamash as a portfolio project.")
                 }
             }
             .listRowBackground(Color.surface)

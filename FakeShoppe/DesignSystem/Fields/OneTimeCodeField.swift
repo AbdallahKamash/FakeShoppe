@@ -35,6 +35,8 @@ struct OneTimeCodeField: View {
                     box(at: index)
                 }
             }
+            // Codes read left to right in every language.
+            .environment(\.layoutDirection, .leftToRight)
             .accessibilityHidden(true)
         }
         .contentShape(Rectangle())

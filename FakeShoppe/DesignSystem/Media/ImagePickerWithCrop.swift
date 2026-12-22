@@ -31,7 +31,7 @@ struct ImagePickerWithCrop: View {
             Group {
                 if let img = finalImage {
                     // scaledToFill keeps the photo's proportions instead of stretching it.
-                    Image(uiImage: img).resizable().scaledToFill()
+                    Image(uiImage: img).resizable().scaledToFill().accessibilityIgnoresInvertColors()
                         .frame(width: size, height: size).clipShape(Circle())
 
                 } else {

@@ -29,14 +29,14 @@ struct ProfileView: View {
             Group {
                 if !isGuest {
                     ordersSection
-                    Section("Account") {
+                    Section(heading: "Account") {
                         row("Addresses", "house", .addresses)
                         row("Payment", "creditcard", .payment)
                         row("Notifications", "bell", .notifications)
                         row("Privacy & Data", "hand.raised", .settings)
                     }
                 }
-                Section("App") {
+                Section(heading: "App") {
                     row("Appearance", "circle.lefthalf.filled", .appearance)
                     row("Help & About", "questionmark.circle", .help)
                 }
@@ -58,6 +58,7 @@ struct ProfileView: View {
     private func row(_ title: String, _ symbol: String, _ route: TabRoute) -> some View {
         NavigationLink(value: route) {
             Label { Text(title) } icon: { Image(systemName: symbol).foregroundStyle(Color.brand) }
+                .modifier(WordsFirst())
         }
     }
 
@@ -77,8 +78,9 @@ struct ProfileView: View {
     private var headerSection: some View {
         Section {
             NavigationLink(value: TabRoute.editProfile) {
-                HStack(spacing: Spacing.md) {
+                AdaptiveRow(spacing: Spacing.md) {
                     Avatar(size: 72)
+                        .accessibilityHidden(true)
                         .overlay { Circle().strokeBorder(Color.onBrand, lineWidth: 3) }
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(profiles.profile.name.isEmpty ? "Your account" : profiles.profile.name).font(.hero)
@@ -95,7 +97,7 @@ struct ProfileView: View {
     }
 
     private var ordersSection: some View {
-        Section("Orders") {
+        Section(heading: "Orders") {
             AdaptiveGrid(spacing: Spacing.sm, rowSpacing: Spacing.sm) {
                 shortcut("Preparing", "shippingbox", orders.count(.placed, .packed), .orders)
                 shortcut("On the Way", "truck.box", orders.count(.shipped, .outForDelivery), .orders)
@@ -109,9 +111,10 @@ struct ProfileView: View {
 
     private func shortcut(_ title: String, _ symbol: String, _ count: Int, _ route: TabRoute) -> some View {
         Button { router.push(route) } label: {
-            HStack {
+            AdaptiveRow {
                 Label(title, systemImage: symbol).font(.footnote.weight(.semibold))
-                Spacer(minLength: Spacing.xs)
+                    .modifier(WordsFirst())
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 Text("\(count)").font(.headline).monospacedDigit()
             }
             .foregroundStyle(count > 0 ? Color.brand : Color.textSecondary)

@@ -60,7 +60,7 @@ struct OrderSummaryCard: View {
                 Text(value).monospacedDigit().fixedSize()
             }
             VStack(alignment: .leading) {
-                Text(title)
+                Text(title).fixedSize(horizontal: false, vertical: true)
                 Text(value).monospacedDigit()
             }
             .frame(maxWidth: .infinity, alignment: .leading)

@@ -128,8 +128,7 @@ struct ActiveFilterChips: View {
                 }
                 Button("Clear all") { withMotion(.standard) { query.clearFilters() } }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.brand)
-                    .frame(minHeight: 44)
+                    .buttonStyle(.link)
             }
             .padding(.horizontal, Spacing.lg)
         }

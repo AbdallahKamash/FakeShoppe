@@ -53,6 +53,7 @@ struct FakeShoppeApp: App {
                     }
                 }
         }
+        .commands { ShopCommands() }
         .backgroundTask(.appRefresh(BackgroundRefresh.id)) { await refreshInBackground() }
     }
 

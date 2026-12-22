@@ -46,6 +46,7 @@ struct HomepageView: View {
         // A tab bar on iPhone; on iPad the tabs can turn into a sidebar. This follows the
         // size class, so iPad split view at a narrow width gets the tab bar again.
         .tabViewStyle(.sidebarAdaptable)
+        .focusedSceneValue(\.router, router)
     }
 
     /// A tab's own navigation stack, bound to its history in the router.

@@ -10,9 +10,10 @@ struct ReturningAccountCard: View {
     let account: ProfileStore.LastAccount
     let photo: UIImage?
     let notYou: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack(spacing: Spacing.md) {
+        AdaptiveRow(spacing: Spacing.md) {
             avatar
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(account.name.isEmpty ? account.email : account.name)
@@ -24,12 +25,12 @@ struct ReturningAccountCard: View {
                         .foregroundStyle(Color.textSecondary)
                 }
             }
-            .lineLimit(1)
+            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
-            Spacer(minLength: Spacing.sm)
             Button("Not you?", action: notYou)
                 .font(.subheadline.weight(.semibold))
-                .frame(minHeight: 44)
+                .buttonStyle(.link)
                 .accessibilityHint("Forgets this account on this device")
         }
         .padding(.horizontal, Spacing.md)
@@ -41,7 +42,7 @@ struct ReturningAccountCard: View {
     private var avatar: some View {
         Group {
             if let photo {
-                Image(uiImage: photo).resizable().scaledToFill()
+                Image(uiImage: photo).resizable().scaledToFill().accessibilityIgnoresInvertColors()
             } else {
                 Text(initials)
                     .font(.headline)

@@ -47,7 +47,7 @@ struct SignInView: View {
                         router.push(.forgotPassword(email: model.email))
                     }
                     .font(.subheadline.weight(.semibold))
-                    .frame(minHeight: 44)
+                    .buttonStyle(.link)
                 }
 
                 if let formError = model.formError {
@@ -59,10 +59,11 @@ struct SignInView: View {
                     .authPrimaryAction()
                     .isLoading(model.isLoading)
 
-                HStack(spacing: Spacing.xs) {
+                AdaptiveRow(columnAlignment: .center, spacing: Spacing.xs) {
                     Text("New here?").foregroundStyle(Color.textSecondary)
                     Button("Create an account") { router.push(.createAccount) }
                         .fontWeight(.semibold)
+                        .buttonStyle(.link)
                 }
                 .font(.subheadline)
                 .frame(maxWidth: .infinity, minHeight: 44)

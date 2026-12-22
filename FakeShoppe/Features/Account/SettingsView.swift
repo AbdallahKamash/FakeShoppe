@@ -29,15 +29,15 @@ struct SettingsView: View {
                             }
                         }
                 } header: {
-                    Text("On this device")
+                    ListNote("On this device")
                 } footer: {
-                    Text("What you viewed and searched for never leaves this device.")
+                    ListNote("What you viewed and searched for never leaves this device.")
                 }
 
                 Section {
                     Toggle("Share Anonymous Counts", isOn: $sharesUsage)
                 } footer: {
-                    Text("Counts how many visits reach a product, the bag, checkout and an order. Never who, or which product.")
+                    ListNote("Counts how many visits reach a product, the bag, checkout and an order. Never who, or which product.")
                 }
 
                 Section {
@@ -58,12 +58,16 @@ struct SettingsView: View {
                 } footer: {
                     Text(export.errorMessage ?? "A JSON file with your profile, orders, addresses, reviews, bag and wishlist.")
                         .foregroundStyle(export.errorMessage == nil ? Color.textSecondary : Color.danger)
+                        .onChange(of: export.isLoading) { _, isLoading in
+                            guard !isLoading else { return }
+                            AccessibilityNotification.Announcement(export.errorMessage ?? "Your data is ready to save or share.").post()
+                        }
                 }
 
                 Section {
-                    Button("Delete Account", role: .destructive) { isDeleting = true }
+                    Button("Delete Account", role: .destructive) { isDeleting = true }.foregroundStyle(Color.danger)
                 } footer: {
-                    Text("Removes your account and personal data for good.")
+                    ListNote("Removes your account and personal data for good.")
                 }
             }
             .listRowBackground(Color.surface)

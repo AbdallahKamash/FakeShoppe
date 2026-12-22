@@ -9,6 +9,7 @@ import SwiftUI
 struct OrderTimeline: View {
     let order: Order
     let events: [OrderEvent]
+    @ScaledMetric(relativeTo: .footnote) private var circle = 32.0
 
     nonisolated struct Step: Hashable, Identifiable {
         let status: Order.Status
@@ -51,7 +52,7 @@ struct OrderTimeline: View {
                         Image(systemName: step.isDone ? step.status.symbolName : "circle")
                             .font(.footnote.weight(.bold))
                             .foregroundStyle(step.isDone ? Color.onBrandTint : Color.textSecondary)
-                            .frame(width: 32, height: 32)
+                            .frame(width: circle, height: circle)
                             .background(step.isDone ? (step.status == .cancelled ? Color.danger : Color.brand) : Color.surfaceSunken, in: Circle())
                         if step != steps.last {
                             Rectangle()

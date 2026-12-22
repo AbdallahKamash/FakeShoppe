@@ -19,6 +19,7 @@ struct WelcomeView: View {
     @State private var model = WelcomeModel()
     @State private var step = Step.categories
     @State private var isAsking = false
+    @AccessibilityFocusState private var isTitleFocused: Bool
 
     var body: some View {
         VStack(spacing: 0) {
@@ -35,6 +36,8 @@ struct WelcomeView: View {
 
             footer
         }
+        // VoiceOver moves to the new step's title.
+        .onChange(of: step) { isTitleFocused = true }
         .background(Color.ground)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -109,6 +112,7 @@ struct WelcomeView: View {
             Text(title)
                 .font(.screenTitle)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($isTitleFocused)
             Text(subtitle)
                 .font(.body)
                 .foregroundStyle(Color.textSecondary)

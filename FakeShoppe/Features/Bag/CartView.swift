@@ -51,7 +51,7 @@ struct CartView: View {
         .toolbar {
             if !shop.cart.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Clear", role: .destructive) { confirmClear = true }
+                    Button("Clear", role: .destructive) { confirmClear = true }.tint(Color.danger)
                         // Attached to the button so the popover points at it.
                         .confirmationDialog("Remove everything from your bag?", isPresented: $confirmClear, titleVisibility: .visible) {
                             Button("Clear Bag", role: .destructive) { withMotion(.standard) { shop.clearCart() } }
@@ -100,14 +100,14 @@ struct CartView: View {
                         .accessibilityLabel("Remove code \(promo.code)")
                 }
             } else {
-                Button("Have a Code?", systemImage: "tag") { sheet = .promo }
+                Button("Have a Code?", systemImage: "tag") { sheet = .promo }.modifier(WordsFirst())
             }
             OrderSummaryCard(totals: shop.totals(), promo: shop.promo)
                 .padding(.vertical, Spacing.sm)
         } header: {
-            Text("Summary")
+            ListNote("Summary")
         } footer: {
-            Text("You choose how it's delivered in the next step.")
+            ListNote("You choose how it's delivered in the next step.")
         }
         .listRowBackground(Color.surface)
     }
@@ -116,7 +116,7 @@ struct CartView: View {
     private var savedSection: some View {
         let saved = shop.wishlistItems
         if !saved.isEmpty {
-            Section("Saved for Later") {
+            Section(heading: "Saved for Later") {
                 ForEach(saved.prefix(Self.savedLimit)) { item in
                     VStack(alignment: .leading, spacing: 0) {
                         Button { router.push(.product(id: item.id)) } label: {
@@ -125,9 +125,7 @@ struct CartView: View {
                         .buttonStyle(.plain)
                         MoveToBagButton(item: item) { Text("Move to Bag") }
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(Color.brand)
-                            .buttonStyle(.borderless)
-                            .frame(minHeight: 44)
+                            .buttonStyle(.link)
                     }
                 }
                 if saved.count > Self.savedLimit {

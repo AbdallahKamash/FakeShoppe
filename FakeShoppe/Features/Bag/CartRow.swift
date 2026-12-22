@@ -40,10 +40,9 @@ struct CartRow: View {
             controls {
                 Button("Save for Later") { saveForLater() }
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Color.brand)
-                    .buttonStyle(.borderless)
-                    .frame(minHeight: 44)
+                    .buttonStyle(.link)
                     .accessibilityLabel("Save \(item.name) for later")
+                    .accessibilityInputLabels(["Save for Later", "Save \(item.name) for later"])
                 if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: Spacing.sm) }
                 QuantityStepper(itemName: item.name, quantity: line.quantity) { quantity in
                     if quantity == 0 { remove() } else { withMotion(.standard) { shop.setQuantity(quantity, for: line.id) } }

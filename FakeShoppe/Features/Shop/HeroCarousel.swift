@@ -59,6 +59,7 @@ struct HeroCarousel: View {
                   minHeight: Self.height, actionTitle: "Shop the edit") { open(collection) }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Collection \(position + 1) of \(collections.count): \(collection.title). \(collection.subtitle)")
+            .accessibilityInputLabels(["Shop the edit", collection.title])
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { open(collection) }
     }

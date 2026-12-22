@@ -52,7 +52,8 @@ final class ToastManager {
 
     private func present(_ toast: ToastData) {
         withMotion(.standard) { currentToast = toast }
-        AccessibilityNotification.Announcement(toast.message).post()
+        AccessibilityNotification.Announcement([toast.message, toast.action.map { "\($0.title) is available at the top." }]
+            .compactMap(\.self).joined(separator: " ")).post()
         dismissTask = Task { [weak self] in
             try? await Task.sleep(for: toast.duration)
             guard !Task.isCancelled, let self, self.currentToast?.id == toast.id else { return }

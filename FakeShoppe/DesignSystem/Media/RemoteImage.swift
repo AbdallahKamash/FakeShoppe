@@ -24,12 +24,13 @@ struct RemoteImage: View {
     }
 
     @State private var phase = Phase.loading
+    @Environment(\.loadsPhotos) private var loadsPhotos
 
     /// What to draw now. A large photo starts as the card's copy, so opening a product
     /// never flashes the symbol.
     private var image: UIImage? {
         if case .loaded(let image) = phase { return image }
-        guard let url else { return nil }
+        guard let url, loadsPhotos else { return nil }
         return ImagePipeline.shared.cached(url, maxPixels: maxPixels)
             ?? ImagePipeline.shared.cached(url, maxPixels: Self.cardPixels)
     }
@@ -51,12 +52,14 @@ struct RemoteImage: View {
                 }
             }
             .clipped()
+            // Smart Invert leaves photos as they are.
+            .accessibilityIgnoresInvertColors()
             .animation(Motion.standard, value: phase)
             .task(id: url) { await load() }
     }
 
     private func load() async {
-        guard let url else {
+        guard let url, loadsPhotos else {
             phase = .failed
             return
         }
@@ -66,4 +69,9 @@ struct RemoteImage: View {
             if !Task.isCancelled { phase = .failed }
         }
     }
+}
+
+extension EnvironmentValues {
+    /// Off in snapshot tests, which must look the same without a network.
+    @Entry var loadsPhotos = true
 }

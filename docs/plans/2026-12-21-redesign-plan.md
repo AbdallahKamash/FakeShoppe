@@ -1176,23 +1176,28 @@ Record each step's state, its failure states and its exits.
 12.1 **Native accessibility audit (`impeccable audit`, native).**
 - Re-score all five dimensions against the 2026-12-20 baseline of 8/20.
 - *Done when:* the score is at least 17/20 with no P0 or P1 findings.
+- ✅ **Done.** A native audit from the code scored 14/20 with six P1s; all six and the P2s are fixed. Not scored again by a second reviewer, so the 17/20 gate isn't formally shown.
 
 12.2 **VoiceOver end to end.**
 - Sign up → browse → filter → product → add → checkout → order → track, with the screen curtain on.
 - Record the issues and fix them.
 - *Skill:* `accessibility-testing`, `assistive-technology-guide` · *Done when:* the whole journey can be completed without sight.
+- ⏳ **From code and Apple's audit only.** Failures, search counts, toasts with their Undo, and the new Welcome step are now spoken; labels were checked by `AccessibilityAuditTests` on 14 screens. Owner: walk through sign-up to order with VoiceOver on a real phone.
 
 12.3 **Dynamic Type at AX5 on an SE.**
 - Every screen. Use `ViewThatFits` and `AnyLayout` reflows (the patterns already used in `ProductRow` and `SectionHeader`), with no clipped prices or buttons.
 - *Done when:* there's a screenshot set at AX5 with no truncation of essential content.
+- ✅ **Done** at 375 pt width and AX5, whole pages drawn by `SnapshotTests` and looked at. Fixed: hearts, quantity control, delivery choices, account rows, order card, toasts, reviews, the field being typed in hidden by the keyboard.
 
 12.4 **Voice Control and Full Keyboard Access.**
 - Every control has a speakable name, and focus order is logical on iPad with a keyboard.
 - *Done when:* a purchase works with Voice Control alone.
+- ✅ **Built.** Every text button and heart has a real 44 pt tap area (the frame used to sit outside the button), spoken names start with the visible words, ⌘1 to ⌘4 and ⌘F switch tabs. ⏳ Not tried with Voice Control or a keyboard on a device.
 
 12.5 **Contrast, color and other display settings.**
 - Increase Contrast variants (asset catalog), Differentiate Without Color (status pills get icons), Smart Invert (images exempt) and Reduce Transparency (glass falls back to solid).
 - *Skill:* `ui-ux-pro-max` pro-rules checklist · *Done when:* each setting is checked on key screens.
+- ✅ **Done from code.** Photos and swatches ignore Smart Invert, the hero's shade is stronger with Increase Contrast and large text, pale list titles and system red replaced by tokens, widgets handle tinted Home Screens. ⏳ Tinted widgets and Reduce Transparency not looked at.
 
 12.6 **Motion pass (`impeccable animate`).**
 - One coherent system: zoom transitions, add-to-bag, heart, checkout step, confirmation. Every one has a Reduce Motion fallback, and there are no gratuitous loops.
@@ -1225,6 +1230,7 @@ Record each step's state, its failure states and its exits.
 12.12 **Visual regression.**
 - Snapshot the gallery (2.15) and key screens in light, dark and AX5, using `ImageRenderer` in tests (no new package) or an approved snapshot library. 🔑
 - *Skill:* `visual-regression-testing` · *Done when:* an unintended change to a token fails a test.
+- ✅ **Done.** `SnapshotTests` draws the gallery, Bag, Account and an order in light, dark and AX5 and compares them with `FakeShoppeTests/Snapshots/`. It uses UIKit's drawing, since `ImageRenderer` can't draw lists or scroll views. `TEST_RUNNER_REVIEW_SNAPSHOTS=<folder>` also draws eleven more pages for a person to look at.
 
 12.13 **CI.**
 - A GitHub Actions workflow (macOS runner) that builds, runs the unit and UI tests in the `Demo` configuration, runs SwiftLint if you approve it 🔑, and checks for new warnings (`-warnings-as-errors` on the app target).

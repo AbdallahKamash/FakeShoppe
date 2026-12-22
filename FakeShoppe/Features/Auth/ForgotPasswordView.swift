@@ -80,7 +80,7 @@ struct ForgotPasswordView: View {
             } else {
                 Button("Send again", action: send)
                     .font(.subheadline.weight(.semibold))
-                    .frame(minHeight: 44)
+                    .buttonStyle(.link)
                     .disabled(model.isLoading)
             }
         }

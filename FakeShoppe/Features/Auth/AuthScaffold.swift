@@ -13,6 +13,9 @@ struct AuthScaffold<Content: View>: View {
     var subtitle: String? = nil
     @ViewBuilder var content: Content
     private let keyboard = KeyboardWatch.shared
+    @State private var hasFocusedField = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var height: CGFloat = 0
 
     var body: some View {
         ScrollViewReader { scroller in
@@ -29,25 +32,15 @@ struct AuthScaffold<Content: View>: View {
             // leaves the keyboard's safe area off, so the form couldn't scroll at all.
             .ignoresSafeArea(.keyboard)
             .contentMargins(.bottom, keyboard.height, for: .scrollContent)
-            // When the keyboard comes up, bring the main button above it. The title
-            // scrolls under the cobalt bar; a form that already fits doesn't move.
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+            .onPreferenceChange(AuthFocusedField.Key.self) { [$hasFocusedField] in $hasFocusedField.wrappedValue = $0 }
+            // Let the new margin lay out first, or there is nothing to scroll past yet.
             .onChange(of: keyboard.height > 0) { _, shown in
-                guard shown else { return }
-                Task {
-                    // Let the new margin lay out first, or there is nothing to scroll past yet.
-                    try? await Task.sleep(for: .milliseconds(100))
-                    withMotion(.standard) { scroller.scrollTo(AuthPrimaryAction.id, anchor: .bottom) }
-                }
+                if shown { reveal(scroller, after: .milliseconds(100)) }
             }
             // Going back to a screen whose keyboard never went down: nothing changes, so
             // check each time it appears, once the pop has settled.
-            .onAppear {
-                Task {
-                    try? await Task.sleep(for: .milliseconds(400))
-                    guard keyboard.height > 0 else { return }
-                    withMotion(.standard) { scroller.scrollTo(AuthPrimaryAction.id, anchor: .bottom) }
-                }
-            }
+            .onAppear { reveal(scroller, after: .milliseconds(400)) }
         }
         .scrollDismissesKeyboard(.interactively)
         .scrollBounceBehavior(.basedOnSize)
@@ -58,6 +51,24 @@ struct AuthScaffold<Content: View>: View {
         .toolbarBackground(Color.brandBand, for: .navigationBar)
         .toolbarBackgroundVisibility(.visible, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
+    }
+
+    /// Brings the main button above the keyboard; the title scrolls under the cobalt bar, and
+    /// a form that already fits doesn't move. Where there isn't room for the form and its
+    /// button (large text, a small phone), the field being typed in matters more.
+    private func reveal(_ scroller: ScrollViewProxy, after delay: Duration) {
+        Task {
+            try? await Task.sleep(for: delay)
+            guard keyboard.height > 0 else { return }
+            let isTight = dynamicTypeSize.isAccessibilitySize || height - keyboard.height < 320
+            withMotion(.standard) {
+                if isTight && hasFocusedField {
+                    scroller.scrollTo(AuthFocusedField.id, anchor: .top)
+                } else {
+                    scroller.scrollTo(AuthPrimaryAction.id, anchor: .bottom)
+                }
+            }
+        }
     }
 
     private var band: some View {
@@ -88,7 +99,6 @@ struct AuthScaffold<Content: View>: View {
     }
 }
 
-/// Marks a screen's main button, so `AuthScaffold` can keep it above the keyboard.
 /// How much of the screen the keyboard covers, for screens that make room for it themselves.
 @MainActor
 @Observable
@@ -115,6 +125,17 @@ final class KeyboardWatch {
     static func start() { _ = shared }
 }
 
+/// Marks the field being typed in, for `AuthScaffold`.
+enum AuthFocusedField {
+    static let id = "auth-focused-field"
+
+    nonisolated struct Key: PreferenceKey {
+        static let defaultValue = false
+        static func reduce(value: inout Bool, nextValue: () -> Bool) { value = value || nextValue() }
+    }
+}
+
+/// Marks a screen's main button, so `AuthScaffold` can keep it above the keyboard.
 enum AuthPrimaryAction {
     static let id = "auth-primary-action"
 }

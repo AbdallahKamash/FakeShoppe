@@ -61,8 +61,7 @@ struct ShopView: View {
                     SectionHeader(title: "Recently Viewed") {
                         Button("Clear") { withMotion(.standard) { shop.clearRecentlyViewed() } }
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.brand)
-                            .frame(minWidth: 44, minHeight: 44)
+                            .buttonStyle(.link)
                             .padding(.trailing, Spacing.lg)
                             .accessibilityLabel("Clear recently viewed")
                     }

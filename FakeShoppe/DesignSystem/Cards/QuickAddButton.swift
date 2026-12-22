@@ -24,13 +24,8 @@ struct QuickAddButton: View {
                 add(variants.first?.variant)
             }
         }
-        .labelStyle(.iconOnly)
+        .buttonStyle(PhotoButtonStyle())
         .font(.subheadline.weight(.bold))
-        .foregroundStyle(Color.textPrimary)
-        .frame(width: 32, height: 32)
-        .background(Color.surface.opacity(0.9), in: Circle())
-        .frame(width: 44, height: 44)
-        .contentShape(Rectangle())
         .padding(Spacing.xxs)
         .sensoryFeedback(.success, trigger: addCount)
         .sheet(isPresented: $isChoosing) {

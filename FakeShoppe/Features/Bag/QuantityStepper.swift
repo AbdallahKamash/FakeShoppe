@@ -10,6 +10,9 @@ struct QuantityStepper: View {
     let itemName: String
     let quantity: Int
     let onChange: (Int) -> Void
+    /// Grows with the text, up to twice the size.
+    @ScaledMetric(relativeTo: .footnote) private var scaledSide = 44.0
+    private var side: CGFloat { min(max(scaledSide, 44), 88) }
 
     var body: some View {
         HStack(spacing: 0) {
@@ -18,6 +21,7 @@ struct QuantityStepper: View {
                 .font(.callout.weight(.semibold))
                 .monospacedDigit()
                 .frame(minWidth: 28)
+                .padding(.horizontal, side > 60 ? Spacing.sm : 0)
             button("plus", quantity + 1)
                 .disabled(quantity >= ShopStore.maxQuantity)
         }
@@ -42,7 +46,7 @@ struct QuantityStepper: View {
         Button { onChange(newValue) } label: {
             Image(systemName: symbol)
                 .font(.footnote.weight(.bold))
-                .frame(width: 44, height: 44)
+                .frame(width: side, height: side)
                 .contentShape(Rectangle())
         }
         // In a list row, a plain style keeps each button tappable on its own.

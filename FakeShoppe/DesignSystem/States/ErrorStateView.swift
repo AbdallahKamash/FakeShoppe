@@ -36,5 +36,6 @@ struct ErrorStateView: View {
             .frame(maxWidth: 320)
         }
         .frame(maxHeight: .infinity)
+        .onAppear { AccessibilityNotification.Announcement("\(title). \(message)").post() }
     }
 }

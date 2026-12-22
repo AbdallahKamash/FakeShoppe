@@ -59,8 +59,7 @@ struct FlashSaleSection: View {
     private var seeAll: some View {
         Button("See all") { router.push(.products(.flashSale)) }
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color.onBrand)
-            .frame(minWidth: 44, minHeight: 44)
+            .buttonStyle(.link(.onBrand))
             .accessibilityLabel("See all, Flash Sale")
     }
 }

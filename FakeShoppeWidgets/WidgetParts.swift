@@ -12,7 +12,7 @@ struct ProductPhoto: View {
 
     var body: some View {
         if let url = SharedStore.group?.photoURL(of: id), let image = UIImage(contentsOfFile: url.path(percentEncoded: false)) {
-            Color.surfaceSunken.overlay { Image(uiImage: image).resizable().scaledToFill() }.clipped()
+            Color.surfaceSunken.overlay { Image(uiImage: image).resizable().widgetAccentedRenderingMode(.desaturated).scaledToFill() }.clipped()
         } else {
             Color.surfaceSunken.overlay { Image(systemName: "tshirt").font(.title2).foregroundStyle(Color.brand) }
         }

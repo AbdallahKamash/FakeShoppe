@@ -68,6 +68,9 @@ struct ProductResults: View {
         .padding(.vertical, Spacing.sm)
         // Loading ends together with the new items, also when their number stays the same.
         .animation(Motion.standard, value: model.isLoading)
+        .onChange(of: model.total) { _, total in
+            AccessibilityNotification.Announcement(total == 1 ? "1 item" : "\(total) items").post()
+        }
     }
 
     @ViewBuilder

@@ -40,7 +40,7 @@ struct AppearanceView: View {
                 .pickerStyle(.inline)
                 .labelsHidden()
             } footer: {
-                Text("System follows the setting of your device.")
+                ListNote("System follows the setting of your device.")
             }
             .listRowBackground(Color.surface)
         }

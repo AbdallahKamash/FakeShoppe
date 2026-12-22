@@ -43,10 +43,11 @@ struct CreateAccountView: View {
                     .isLoading(model.isLoading)
                     .padding(.top, Spacing.sm)
 
-                HStack(spacing: Spacing.xs) {
+                AdaptiveRow(columnAlignment: .center, spacing: Spacing.xs) {
                     Text("Already have one?").foregroundStyle(Color.textSecondary)
                     Button("Sign in") { router.push(.signIn) }
                         .fontWeight(.semibold)
+                        .buttonStyle(.link)
                 }
                 .font(.subheadline)
                 .frame(maxWidth: .infinity, minHeight: 44)

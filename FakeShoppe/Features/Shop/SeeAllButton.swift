@@ -13,8 +13,7 @@ struct SeeAllButton: View {
     var body: some View {
         Button("See all", action: action)
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color.brand)
-            .frame(minWidth: 44, minHeight: 44)
+            .buttonStyle(.link)
             .padding(.trailing, Spacing.lg)
             .accessibilityLabel("See all, \(title)")
     }

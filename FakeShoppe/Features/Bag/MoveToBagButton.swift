@@ -20,6 +20,7 @@ struct MoveToBagButton<Label: View>: View {
             if variants.count > 1 { isChoosing = true } else { move(variants.first?.variant) }
         } label: { label }
         .accessibilityLabel("Move \(item.name) to Bag")
+        .accessibilityInputLabels(["Move to Bag", "Move \(item.name) to Bag"])
         .sheet(isPresented: $isChoosing) {
             VariantSheet(item: item, actionTitle: "Move to Bag") { move($0) }
         }

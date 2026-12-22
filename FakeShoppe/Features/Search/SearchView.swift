@@ -86,8 +86,7 @@ struct SearchView: View {
                 SectionHeader(title: "Recent") {
                     Button("Clear") { withMotion(.standard) { shop.clearRecentSearches() } }
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.brand)
-                        .frame(minWidth: 44, minHeight: 44)
+                        .buttonStyle(.link)
                         .padding(.trailing, Spacing.lg)
                         .accessibilityLabel("Clear recent searches")
                 }

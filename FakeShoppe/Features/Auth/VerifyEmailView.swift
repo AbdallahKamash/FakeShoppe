@@ -48,9 +48,8 @@ struct VerifyEmailView: View {
                     .buttonStyle(.secondary)
                     .padding(.top, Spacing.sm)
 
-                HStack(spacing: Spacing.xs) {
+                AdaptiveRow(spacing: Spacing.md) {
                     resendControl
-                    Text("·").foregroundStyle(Color.textSecondary).accessibilityHidden(true)
                     Button("Wrong email?") {
                         Task {
                             await auth.signOut()
@@ -59,9 +58,9 @@ struct VerifyEmailView: View {
                         }
                     }
                     .fontWeight(.semibold)
+                    .buttonStyle(.link)
                 }
                 .font(.subheadline)
-                .frame(minHeight: 44)
             }
         }
         .onAppear {
@@ -89,6 +88,7 @@ struct VerifyEmailView: View {
         } else {
             Button("Send a new code", action: resendCode)
                 .fontWeight(.semibold)
+                .buttonStyle(.link)
                 .disabled(model.isWorking)
         }
     }

@@ -67,6 +67,7 @@ private struct VariantChip: View {
                     Circle().fill(swatch)
                         .overlay { Circle().strokeBorder(Color.hairline) }
                         .frame(width: 18, height: 18)
+                        .accessibilityIgnoresInvertColors()
                 }
                 Text(title).strikethrough(!isAvailable)
             }

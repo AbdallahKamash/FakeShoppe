@@ -25,7 +25,7 @@ struct CategoryTile: View {
             .aspectRatio(4 / 5, contentMode: .fit)
             // A scrim so the white name stays readable on any photo.
             .overlay {
-                LinearGradient(colors: [.black.opacity(0), .black.opacity(0.2), .black.opacity(0.75)], startPoint: .top, endPoint: .bottom)
+                LinearGradient(colors: [.black.opacity(0), .black.opacity(0.3), .black.opacity(0.8)], startPoint: .top, endPoint: .bottom)
             }
             .overlay(alignment: .bottomLeading) {
                 VStack(alignment: .leading, spacing: 0) {

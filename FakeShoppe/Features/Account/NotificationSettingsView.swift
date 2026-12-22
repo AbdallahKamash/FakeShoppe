@@ -31,6 +31,7 @@ struct NotificationSettingsView: View {
                     } footer: {
                         Text(permission == .notDetermined ? "iOS asks you once. You can change it later."
                              : "Notifications are off for FakeShoppe in iOS Settings, so none of these arrive.")
+                            .foregroundStyle(Color.textSecondary)
                     }
                 }
                 if let value = preferences.value {
@@ -39,12 +40,12 @@ struct NotificationSettingsView: View {
                         toggle("Sale Alerts", \.saleAlerts, in: value)
                         toggle("Back in Stock", \.backInStock, in: value)
                     } footer: {
-                        Text("Sale alerts and back-in-stock news are off until you ask for them.")
+                        ListNote("Sale alerts and back-in-stock news are off until you ask for them.")
                     }
                     .disabled(!isAllowed)
                 } else if let message = preferences.errorMessage {
                     Section {
-                        Label(message, systemImage: "exclamationmark.circle").foregroundStyle(Color.danger)
+                        FormErrorText(message: message)
                         Button("Try Again") { Task { await load() } }
                     }
                 } else {

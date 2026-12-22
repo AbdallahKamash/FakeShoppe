@@ -64,12 +64,17 @@ struct FormField<Field: Hashable>: View {
             footer
         }
         .animation(Motion.quick, value: showsError)
+        // Lets the sign-in screens keep this field above the keyboard.
+        .background {
+            if isFocused { Color.clear.id(AuthFocusedField.id).preference(key: AuthFocusedField.Key.self, value: true) }
+        }
         .onChange(of: text) { _, newValue in
             if let characterLimit, newValue.count > characterLimit {
                 text = String(newValue.prefix(characterLimit))
             }
             // Typing never adds an error, but fixing the input clears one at once.
-            if showsError, isValid(newValue) { error = "" }
+            // An empty field is the screen clearing it, such as after a wrong password.
+            if showsError, !newValue.isEmpty, isValid(newValue) { error = "" }
         }
         .onChange(of: isFocused) { _, focused in
             if focused {
@@ -124,9 +129,7 @@ struct FormField<Field: Hashable>: View {
                     }
                 }
                 .labelStyle(.iconOnly)
-                .foregroundStyle(Color.textSecondary)
-                .frame(minWidth: 44, minHeight: 44)
-                .contentShape(Rectangle())
+                .buttonStyle(.link(.textSecondary))
             }
         }
         .padding(.leading, Spacing.md)
@@ -166,6 +169,7 @@ struct FormField<Field: Hashable>: View {
                 if let characterLimit {
                     Text("\(text.count)/\(characterLimit)")
                         .monospacedDigit()
+                        .fixedSize()
                         .accessibilityLabel("\(text.count) of \(characterLimit) characters")
                 }
             }

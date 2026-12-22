@@ -70,9 +70,9 @@ struct ReviewsSection: View {
 
     private func row(_ review: ProductReview) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            HStack {
+            AdaptiveRow {
                 StarRating(rating: Double(review.rating))
-                Spacer()
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 Text(review.date, format: .relative(presentation: .named))
                     .font(.caption)
                     .foregroundStyle(Color.textSecondary)

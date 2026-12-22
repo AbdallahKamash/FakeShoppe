@@ -57,6 +57,7 @@ struct CodeScannerView: View {
                             dismiss()
                             onFind(id)
                         } else {
+                            if !isUnknown { AccessibilityNotification.Announcement("That code isn't one of our products.").post() }
                             isUnknown = true
                         }
                     }

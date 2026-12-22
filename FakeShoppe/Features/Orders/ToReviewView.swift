@@ -75,7 +75,7 @@ struct ReviewSheet: View {
                         Text("Shown on the product page with your first name.").font(.footnote).foregroundStyle(Color.textSecondary)
                     }
                     if let errorText {
-                        Label(errorText, systemImage: "exclamationmark.circle.fill").font(.callout).foregroundStyle(Color.danger)
+                        FormErrorText(message: errorText)
                     }
                     Button("Post Review", action: send)
                         .buttonStyle(.primary)

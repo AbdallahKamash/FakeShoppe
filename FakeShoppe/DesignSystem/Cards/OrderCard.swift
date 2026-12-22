@@ -17,11 +17,11 @@ struct OrderCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            HStack(alignment: .firstTextBaseline) {
+            AdaptiveRow(alignment: .firstTextBaseline) {
                 Text("Order \(orderNumber)")
                     .font(.headline)
                     .foregroundStyle(Color.textPrimary)
-                Spacer(minLength: Spacing.sm)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 Label(status, systemImage: isComplete ? "checkmark.circle.fill" : "shippingbox.fill")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(isComplete ? Color.success : Color.brand)

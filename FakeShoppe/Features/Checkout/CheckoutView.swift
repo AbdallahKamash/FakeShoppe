@@ -13,8 +13,11 @@ struct CheckoutView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var model: CheckoutModel
 
-    init(name: String) {
-        _model = State(initialValue: CheckoutModel(name: name))
+    /// - Parameter path: the steps after Delivery that are already open (previews and tests).
+    init(name: String, path: [CheckoutModel.Step] = []) {
+        let model = CheckoutModel(name: name)
+        model.path = path
+        _model = State(initialValue: model)
     }
 
     var body: some View {
@@ -65,8 +68,11 @@ struct CheckoutView: View {
 
 /// A step's content over its button, which stays above the keyboard.
 struct CheckoutPage<Content: View, Action: View>: View {
+    /// Changing it scrolls back to the top.
+    var topTrigger = 0
     @ViewBuilder let content: Content
     @ViewBuilder let action: Action
+    @State private var position = ScrollPosition(edge: .top)
 
     var body: some View {
         ScrollView {
@@ -75,6 +81,8 @@ struct CheckoutPage<Content: View, Action: View>: View {
                 .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)
         }
+        .scrollPosition($position)
+        .onChange(of: topTrigger) { withMotion(.standard) { position.scrollTo(edge: .top) } }
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: Spacing.sm) { action }
@@ -95,6 +103,10 @@ struct ChoiceRow: View {
     var symbolName: String?
     let isOn: Bool
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// The amount goes under the text when there is no room beside it.
+    private var isLarge: Bool { dynamicTypeSize.isAccessibilitySize }
 
     var body: some View {
         Button(action: action) {
@@ -104,15 +116,16 @@ struct ChoiceRow: View {
                     .font(.title3)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     HStack {
-                        if let symbolName { Image(systemName: symbolName) }
+                        if let symbolName, !isLarge { Image(systemName: symbolName) }
                         Text(title)
                     }
                     .font(.callout.weight(.semibold))
                     .foregroundStyle(Color.textPrimary)
                     Text(detail).font(.footnote).foregroundStyle(Color.textSecondary)
+                    if let value, isLarge { Text(value).font(.callout).foregroundStyle(Color.textPrimary) }
                 }
                 Spacer(minLength: Spacing.sm)
-                if let value { Text(value).font(.callout).foregroundStyle(Color.textPrimary) }
+                if let value, !isLarge { Text(value).font(.callout).foregroundStyle(Color.textPrimary) }
             }
             .multilineTextAlignment(.leading)
             .padding(Spacing.lg)
@@ -219,6 +232,8 @@ private struct ReviewStep: View {
     @Environment(\.flashSale) private var flashSale
     @Environment(\.dismiss) private var dismiss
     @AccessibilityFocusState private var isErrorFocused: Bool
+    /// Each one scrolls up to the message, which is above the summary.
+    @State private var failures = 0
 
     private var errorText: String? {
         switch model.failure {
@@ -241,7 +256,7 @@ private struct ReviewStep: View {
     }
 
     var body: some View {
-        CheckoutPage {
+        CheckoutPage(topTrigger: failures) {
             if let errorText {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     Label(errorText, systemImage: "exclamationmark.circle.fill")
@@ -267,14 +282,14 @@ private struct ReviewStep: View {
             }
             OrderSummaryCard(totals: shop.totals(delivery: model.delivery), promo: shop.promo, delivery: model.delivery,
                              agreedTotalCents: model.agreedTotalCents, showsFreeShippingBar: false)
+            Text("Demo order: nothing is charged or shipped.")
+                .font(.footnote)
+                .foregroundStyle(Color.textSecondary)
         } action: {
             Button("Place Order · \(Money.text(model.totalCents(in: shop)))") { place() }
                 .buttonStyle(.primary)
                 .isLoading(model.isPlacing)
                 .disabled(shop.cart.isEmpty)
-            Text("Demo order: nothing is charged or shipped.")
-                .font(.footnote)
-                .foregroundStyle(Color.textSecondary)
         }
         .navigationBarBackButtonHidden(model.isPlacing)
     }
@@ -286,6 +301,7 @@ private struct ReviewStep: View {
                 orders.add(order)
                 await orders.load()
             } else if model.failure != nil {
+                failures += 1
                 isErrorFocused = true
                 if case .priceChanged = model.failure { await flashSaleStore.refresh() }
             }
@@ -299,7 +315,7 @@ private struct ReviewStep: View {
                 Spacer()
                 if let step {
                     Button("Edit") { model.edit(step) }
-                        .frame(minHeight: 44)
+                        .buttonStyle(.link)
                         .accessibilityLabel("Edit \(step.title.lowercased())")
                 }
             }
