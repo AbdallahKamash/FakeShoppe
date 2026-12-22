@@ -24,6 +24,14 @@ begin
   assert n > 0, 'a typo should still find sneakers';
   select count(*) into n from public.search_products('%');
   assert n < 95, 'a percent sign must not match everything';
+  assert not exists (select 1 from public.search_products('tee', page_limit => 100) s join public.products p on p.id = s.product_id where p.name = 'Steel Watch'),
+    'letters inside a word are no match';
+  assert (select count(*) from public.search_products('tees')) > 0, 'a plural finds the singular';
+  assert (select p.name from public.search_products('shirt denim') s join public.products p on p.id = s.product_id limit 1) = 'Denim Shirt', 'word order does not matter';
+  assert not exists (select 1 from public.search_products('black tee', page_limit => 100) s join public.products p on p.id = s.product_id where p.name = 'Black Chinos'),
+    'near misses only when nothing matches';
+  perform public.search_products(q) from unnest(array['(', '[a', '\', '*', 'a|b', '.*', '-20%', '_']) q;
+  assert (select count(*) from public.search_products('.*')) = 0, 'a pattern is taken as plain text';
   select array_agg(coalesce(pp.sale_price_cents, pp.price_cents) order by s.ord) into prices
   from (select product_id, row_number() over () as ord from public.search_products(sort_by => 'price_low', page_limit => 100)) s
   join public.product_prices pp using (product_id);
