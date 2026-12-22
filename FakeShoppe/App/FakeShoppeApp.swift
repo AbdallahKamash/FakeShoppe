@@ -27,6 +27,7 @@ struct FakeShoppeApp: App {
         account.coordinator.willSignOut = { await PushRegistration.shared.stop() }
         KeyboardWatch.start()
         LargeTitleFont.install()
+        ShopTips.configure()
     }
 
     var body: some Scene {

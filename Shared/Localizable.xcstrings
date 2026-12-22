@@ -2349,6 +2349,16 @@
         }
       }
     },
+    "Have the product at hand?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل المنتج بين يديك؟"
+          }
+        }
+      }
+    },
     "Head" : {
       "localizations" : {
         "ar" : {
@@ -2625,6 +2635,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "متابعة التسوق"
+          }
+        }
+      }
+    },
+    "Keep your order in sight" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أبقِ طلبك أمام عينيك"
           }
         }
       }
@@ -4466,6 +4486,16 @@
         }
       }
     },
+    "Scan its code to open it here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امسح رمزه لفتحه هنا."
+          }
+        }
+      }
+    },
     "Scanning needs a camera" : {
       "localizations" : {
         "ar" : {
@@ -4532,6 +4562,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "البحث في المنتجات"
+          }
+        }
+      }
+    },
+    "Search the way you'd say it" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابحث كما تتكلم"
           }
         }
       }
@@ -5350,6 +5390,16 @@
         }
       }
     },
+    "Summed up by Apple Intelligence on this device. It can be wrong." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لخّصه Apple Intelligence على هذا الجهاز، وقد يخطئ."
+          }
+        }
+      }
+    },
     "System" : {
       "localizations" : {
         "ar" : {
@@ -5730,6 +5780,16 @@
         }
       }
     },
+    "Touch and hold the Home Screen, tap Edit, then Add Widget, and look for FakeShoppe." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط مطولًا على الشاشة الرئيسية ثم «تعديل» ثم «إضافة أداة» وابحث عن FakeShoppe."
+          }
+        }
+      }
+    },
     "Track My Order" : {
       "localizations" : {
         "ar" : {
@@ -5778,6 +5838,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "جرّب إزالة أحد عوامل التصفية."
+          }
+        }
+      }
+    },
+    "Try “navy hoodie under 60” or “shoes size 42”." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب «هودي كحلي أقل من 60» أو «حذاء مقاس 42»."
           }
         }
       }
@@ -6107,6 +6177,16 @@
         }
       },
       "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "What reviewers say" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما يقوله المراجعون"
+          }
+        }
+      }
     },
     "What stays on your device" : {
       "localizations" : {

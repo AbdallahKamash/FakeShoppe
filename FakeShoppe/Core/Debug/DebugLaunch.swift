@@ -19,7 +19,7 @@ import Foundation
 /// `-DebugOffline YES` makes the app act as if it had no network, to check the
 /// offline banner without airplane mode. It works alone or with `-DebugScreen`.
 enum DebugLaunch {
-    static var screen: String? {
+    nonisolated static var screen: String? {
         #if DEBUG
         UserDefaults.standard.string(forKey: "DebugScreen")
         #else

@@ -4,6 +4,7 @@
 //
 
 import SwiftUI
+import TipKit
 
 /// Search: recent and popular searches and the categories, then results as you type.
 struct SearchView: View {
@@ -11,6 +12,10 @@ struct SearchView: View {
     @Environment(ShopStore.self) private var shop
     @Environment(ShopServices.self) private var services
     @State private var model = ProductGridModel(query: ProductQuery())
+    @State private var tips = TipGroup(.ordered) {
+        ShopTips.SearchLikeYouTalk()
+        ShopTips.Scan()
+    }
 
     private static let popular = ["Denim", "Sneakers", "Leather", "Hoodie", "Watch", "Black"]
 
@@ -56,13 +61,19 @@ struct SearchView: View {
                 Label(item.name, systemImage: "magnifyingglass").searchCompletion(item.name)
             }
         }
-        .onSubmit(of: .search) { shop.rememberSearch(router.searchQuery) }
+        .onSubmit(of: .search) {
+            shop.rememberSearch(router.searchQuery)
+            if model.query.understood != nil { ShopTips.SearchLikeYouTalk().invalidate(reason: .actionPerformed) }
+        }
         .toolbar {
             if isSearching {
                 ProductQueryToolbar(query: $model.query, total: model.total)
             } else {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Scan a product code", systemImage: "barcode.viewfinder") { router.isScanning = true }
+                    Button("Scan a product code", systemImage: "barcode.viewfinder") {
+                        ShopTips.Scan().invalidate(reason: .actionPerformed)
+                        router.isScanning = true
+                    }
                 }
             }
         }
@@ -102,6 +113,9 @@ struct SearchView: View {
 
     private var home: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
+            TipView(tips.currentTip)
+                .shopTipStyle()
+                .padding(.horizontal, Spacing.lg)
             if !shop.recentSearches.isEmpty {
                 SectionHeader(title: String(localized: "Recent")) {
                     Button("Clear") { withMotion(.standard) { shop.clearRecentSearches() } }

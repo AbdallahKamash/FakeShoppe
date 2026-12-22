@@ -4,6 +4,7 @@
 //
 
 import SwiftUI
+import TipKit
 
 struct OrdersView: View {
     @Environment(OrderStore.self) private var store
@@ -17,6 +18,7 @@ struct OrdersView: View {
             if !store.orders.isEmpty {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: Spacing.xl) {
+                        if !active.isEmpty { TipView(ShopTips.Widgets()).shopTipStyle() }
                         section(String(localized: "On the way"), active)
                         section(String(localized: "Past orders"), past)
                     }
