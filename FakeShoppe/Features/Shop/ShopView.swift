@@ -123,6 +123,8 @@ struct ShopView: View {
             UnevenRoundedRectangle(bottomLeadingRadius: Radius.band, bottomTrailingRadius: Radius.band, style: .continuous)
                 .fill(Color.brandBand)
                 .padding(.top, -1000)
+                // To the edges of an iPhone on its side, too.
+                .ignoresSafeArea(.container, edges: .horizontal)
         }
     }
 

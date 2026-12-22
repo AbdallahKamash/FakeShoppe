@@ -1263,6 +1263,7 @@ Record each step's state, its failure states and its exits.
 - Fresh clone → build → tests → run the whole journey on a device.
 - Every success metric from 1.14 is checked, with evidence attached.
 - *Done when:* every metric is shown with output or screenshots, not assumed.
+- ⏳ **Checked, not all met.** Results in [phase-12-gate.md](phase-12-gate.md). A real iPhone and the owner are needed for the rest.
 
 ---
 

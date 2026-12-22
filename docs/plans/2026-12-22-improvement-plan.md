@@ -34,5 +34,7 @@ matched "that", letter sizes for hats and gloves, a colour typed alone, hidden r
 come back once reviews live on the server, a summary that used hidden reviews, sale prices when the phone
 answers instead of the server, inch sizes that overlapped, two Arabic display faults, and four weak tests.
 
+Final checks are in [phase-12-gate.md](phase-12-gate.md).
+
 **Known and left:** the server's own search (`search_products`, not in production yet) still finds a word
 in the middle of another one, so "tees" also finds the Steel Watch there. Fixing it needs one more migration.

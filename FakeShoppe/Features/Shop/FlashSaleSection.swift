@@ -33,7 +33,11 @@ struct FlashSaleSection: View {
             .padding(.horizontal, Spacing.lg)
             .padding(.vertical, Spacing.xl)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.brandBand, in: UnevenRoundedRectangle(topLeadingRadius: Radius.band, topTrailingRadius: Radius.band))
+            .background {
+                UnevenRoundedRectangle(topLeadingRadius: Radius.band, topTrailingRadius: Radius.band)
+                    .fill(Color.brandBand)
+                    .ignoresSafeArea(.container, edges: .horizontal)
+            }
 
             ProductScroller(id: "flash-sale", items: items)
                 .background(alignment: .top) {
@@ -42,6 +46,7 @@ struct FlashSaleSection: View {
                         .frame(height: Self.overlap)
                         // Meets the block above without a hairline between them.
                         .padding(.top, -1)
+                        .ignoresSafeArea(.container, edges: .horizontal)
                 }
         }
     }
