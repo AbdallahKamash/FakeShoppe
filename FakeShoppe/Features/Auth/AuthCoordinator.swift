@@ -72,7 +72,7 @@ final class AuthCoordinator {
         do {
             user = try await session.openSession(from: url)
         } catch {
-            Logger.deepLinks.error("Opening an email link failed: \(String(describing: error), privacy: .public)")
+            Logger.deepLinks.error("Opening an email link failed: \(String(describing: error), privacy: .private)")
             return .linkFailed(link)
         }
         switch link {

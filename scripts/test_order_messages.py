@@ -91,8 +91,9 @@ with tempfile.TemporaryDirectory() as folder:
           insert into public.device_tokens (token, user_id, is_sandbox) values ('{GOOD}', '{user}', true), ('{DEAD}', '{user}', true);
           insert into public.orders (id, user_id, subtotal_cents, shipping_cents, discount_cents, total_cents, address)
             values ('{order}', '{user}', 5000, 599, 500, 5099, '{{}}');
-          insert into public.order_items (order_id, line, product_id, name_snapshot, price_cents, quantity)
-            values ('{order}', 1, 'item1', 'Tee <b>& Co</b>', 2500, 2);""")
+          insert into public.order_items (order_id, line, product_id, variant_id, name_snapshot, price_cents, quantity)
+            select '{order}', 1, product_id, id, 'Tee <b>& Co</b>', 2500, 2
+            from public.product_variants where product_id = 'item1' order by id limit 1;""")
 
         def mine():
             return [body for key, body in mails if key.startswith(order)]

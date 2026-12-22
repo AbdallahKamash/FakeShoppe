@@ -29,7 +29,6 @@ struct OrderSummaryCard: View {
                     ProgressView(value: Double(min(totals.subtotalCents - totals.discountCents, DeliveryOption.freeShippingThresholdCents)),
                                  total: Double(DeliveryOption.freeShippingThresholdCents))
                         .tint(totals.centsToFreeShipping == nil ? Color.success : Color.brand)
-                        .animation(Motion.standard, value: totals.subtotalCents)
                         .accessibilityHidden(true)
                 }
                 Divider()
@@ -50,6 +49,7 @@ struct OrderSummaryCard: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(spokenTotals)
         }
+        .animation(Motion.standard, value: totals)
     }
 
     private func row(_ title: String, _ value: String, font: Font = .callout, color: Color = .textPrimary) -> some View {

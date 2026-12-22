@@ -19,6 +19,8 @@ struct ProductDetailView: View {
     @State private var model: ProductModel
     /// Bumped on each add, to trigger the success haptic.
     @State private var addCount = 0
+    @State private var confirmedAdds = 0
+    @State private var heartTaps = 0
     /// Bumped when "Add to Bag" is tapped without a size, to point at the picker.
     @State private var nudge = 0
     /// The width the page is given (not the device's), which picks the layout.
@@ -127,12 +129,13 @@ struct ProductDetailView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
+                    heartTaps += 1
                     shop.toggleWishlist(item.id)
                 } label: {
                     Image(systemName: isWishlisted ? "heart.fill" : "heart")
                         .foregroundStyle(isWishlisted ? Color.danger : Color.primary)
                         .contentTransition(.symbolEffect(.replace))
-                        .symbolEffect(.bounce, options: reduceMotion ? .speed(100) : .default, value: isWishlisted)
+                        .symbolEffect(.bounce, options: reduceMotion ? .speed(100) : .default, value: heartTaps)
                 }
                 .accessibilityLabel(isWishlisted ? "Remove from wishlist" : "Add to wishlist")
             }
@@ -142,7 +145,7 @@ struct ProductDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.success, trigger: addCount)
         .sensoryFeedback(.error, trigger: nudge)
-        .sensoryFeedback(.selection, trigger: isWishlisted)
+        .sensoryFeedback(.selection, trigger: heartTaps)
         .onAppear { shop.markViewed(item.id) }
         .userActivity(ShopUserActivity.viewProduct) { activity in
             ShopUserActivity.fill(activity, title: item.name, link: ShopLink.product(item.id), isPublicProduct: true)
@@ -241,7 +244,7 @@ struct ProductDetailView: View {
                 add(proxy)
             } label: {
                 if justAdded {
-                    Label("Added", systemImage: "checkmark").transition(.scale(scale: 0.6).combined(with: .opacity))
+                    Label("Added", systemImage: "checkmark").transition(reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity))
                 } else {
                     Text(buttonTitle).transition(.opacity)
                 }
@@ -249,7 +252,9 @@ struct ProductDetailView: View {
             .buttonStyle(.primary)
             .accessibilityLabel(buttonTitle)
             .task(id: addCount) {
-                guard addCount > 0 else { return }
+                // Also runs when the page comes back, with nothing new added.
+                guard addCount > confirmedAdds else { return justAdded = false }
+                confirmedAdds = addCount
                 withMotion(.emphasized) { justAdded = true }
                 try? await Task.sleep(for: .seconds(1.4))
                 if !Task.isCancelled { withMotion(.standard) { justAdded = false } }
@@ -271,7 +276,7 @@ struct ProductDetailView: View {
             toast((model.selection.missing ?? "Choose a size") + ".", type: .info)
             return
         }
-        shop.addToCart(item.id, variant: variant)
+        withMotion(.standard) { shop.addToCart(item.id, variant: variant) }
         addCount += 1
         toast("Added \(item.name), \(variant.label).", type: .success,
               action: ToastAction(title: "View Bag") { router.showTab(.cart) })

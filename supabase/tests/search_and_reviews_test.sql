@@ -13,8 +13,9 @@ begin
     (ada, 'ada-review@example.com', '{"name":"Ada Lovelace"}'), (bob, 'bob-review@example.com', '{"name":"Bob"}');
   insert into public.orders (user_id, status, subtotal_cents, total_cents) values (ada, 'delivered', 1999, 1999) returning id into delivered;
   insert into public.orders (user_id, status, subtotal_cents, total_cents) values (ada, 'shipped', 1999, 1999) returning id into pending;
-  insert into public.order_items (order_id, line, product_id, name_snapshot, price_cents, quantity) values
-    (delivered, 1, 'item1', 'Tee', 1999, 1), (pending, 1, 'item1', 'Tee', 1999, 1);
+  insert into public.order_items (order_id, line, product_id, variant_id, name_snapshot, price_cents, quantity)
+    select o, 1, 'item1', (select id from public.product_variants where product_id = 'item1' order by id limit 1), 'Tee', 1999, 1
+    from unnest(array[delivered, pending]) o;
   select rating_count into before_count from public.products where id = 'item1';
 
   -- Search

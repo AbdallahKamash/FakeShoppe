@@ -15,7 +15,9 @@ struct RemoteImage: View {
     var fallbackSymbol = "photo"
     /// The longest side to decode, in pixels: enough for a card by default. nil for a
     /// photo that fills the screen.
-    var maxPixels: Int? = 640
+    var maxPixels: Int? = Self.cardPixels
+
+    static let cardPixels = 640
 
     private enum Phase: Equatable {
         case loading, loaded(UIImage), failed
@@ -23,16 +25,24 @@ struct RemoteImage: View {
 
     @State private var phase = Phase.loading
 
+    /// What to draw now. A large photo starts as the card's copy, so opening a product
+    /// never flashes the symbol.
+    private var image: UIImage? {
+        if case .loaded(let image) = phase { return image }
+        guard let url else { return nil }
+        return ImagePipeline.shared.cached(url, maxPixels: maxPixels)
+            ?? ImagePipeline.shared.cached(url, maxPixels: Self.cardPixels)
+    }
+
     var body: some View {
         Color.surfaceSunken
             .overlay {
-                switch phase {
-                case .loaded(let image):
+                if let image {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFill()
                         .transition(.opacity)
-                case .loading, .failed:
+                } else {
                     Image(systemName: fallbackSymbol)
                         .resizable()
                         .scaledToFit()

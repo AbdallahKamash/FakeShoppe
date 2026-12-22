@@ -16,9 +16,11 @@ begin
   assert (select order_updates and sale_alerts and not back_in_stock from public.notification_preferences), 'defaults: order updates only';
   insert into public.addresses (name, line1, city, postcode, country) values ('Ada', '1 Way', 'London', 'N1', 'GB');
   insert into public.wishlist_items (product_id) values ('item2');
-  insert into public.bag_items (product_id, quantity) values ('item1', 1);
+  insert into public.bag_items (product_id, variant_id, quantity)
+    select product_id, id, 1 from public.product_variants where product_id = 'item1' order by stock desc, id limit 1;
   placed := public.place_order('{"name":"Ada","line1":"1 Way","city":"London","postcode":"N1","country":"GB"}');
-  insert into public.bag_items (product_id, quantity) values ('item1', 1);
+  insert into public.bag_items (product_id, variant_id, quantity)
+    select product_id, id, 1 from public.product_variants where product_id = 'item1' order by stock desc, id limit 1;
   perform set_config('role', 'postgres', true);
   update public.orders set status = 'delivered' where id = placed.id;
   perform set_config('role', 'authenticated', true);

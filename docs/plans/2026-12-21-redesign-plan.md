@@ -1197,6 +1197,7 @@ Record each step's state, its failure states and its exits.
 12.6 **Motion pass (`impeccable animate`).**
 - One coherent system: zoom transitions, add-to-bag, heart, checkout step, confirmation. Every one has a Reduce Motion fallback, and there are no gratuitous loops.
 - *Skill:* `impeccable-motion-reviewer` agent · *Done when:* the motion review returns no material fixes.
+- ✅ **Done from code.** A photo already in memory draws in the first frame (it used to flash its placeholder), "Added" plays once per add, hearts bounce for taps and not for syncs, one haptic per choice, bag, promo, filter and address changes move instead of jumping, and every scale has a Reduce Motion fade. The hero no longer advances by itself (WCAG 2.2.2). Not built: the Bag tab icon that fills in steps, which needs a custom symbol. Not timed on a device.
 
 12.7 **Delight pass (`impeccable delight`).**
 - Small, earned moments: the confirmation, empty-state art, the free-shipping bar filling. No confetti spam.
@@ -1232,6 +1233,7 @@ Record each step's state, its failure states and its exits.
 12.14 **Security review.**
 - Check for secrets in the repo, keys only in xcconfig or Edge Function secrets, RLS on every table (`get_advisors` clean), and no sensitive data in logs (`privacy: .private`).
 - *Skill:* `security-review`, `security-audit-checklist` · *Done when:* the checklist is signed off.
+- ✅ **Done**, by code review and tests of each attack. `20261222150000_hardening.sql` (**local only**; production still has these holes until it is applied): a bag line's size must belong to its product (a cheap product with an expensive one's size was charged the cheap price), a size is required so stock is always checked, ten orders an hour, one photo file per user, size limits. Anonymous counts and devices are capped. However a session ends, the bag is cleared from the phone; sign-in links are no longer logged; Siri needs an unlocked phone to read an order. ⏳ Owner: apply it, turn on "Secure password change" in the dashboard, and look at the old `index.html`, which points at another Supabase project. Left as is: one review per order line, so buying twice allows two.
 
 12.15 **App Store readiness.**
 - App icon (light, dark and tinted, iOS 26 layered via Icon Composer), launch screen, screenshots (6.9" and 6.3", plus iPad), description, keywords, privacy labels, demo account for review, and the 5.1.1(v) deletion path.

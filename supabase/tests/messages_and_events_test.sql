@@ -13,7 +13,8 @@ begin
   perform set_config('role', 'authenticated', true);
   perform set_config('request.jwt.claims', json_build_object('sub', ada, 'role', 'authenticated')::text, true);
   perform public.register_device(phone, true);
-  insert into public.bag_items (product_id, quantity) values ('item1', 2);
+  insert into public.bag_items (product_id, variant_id, quantity)
+    select product_id, id, 2 from public.product_variants where product_id = 'item1' order by stock desc, id limit 1;
   placed := public.place_order('{"name":"Ada","line1":"1 Way","city":"London","postcode":"N1","country":"GB"}');
   begin
     perform count(*) from public.device_tokens; assert false, 'tokens must not be readable';

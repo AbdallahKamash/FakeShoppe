@@ -54,7 +54,7 @@ struct CartView: View {
                     Button("Clear", role: .destructive) { confirmClear = true }
                         // Attached to the button so the popover points at it.
                         .confirmationDialog("Remove everything from your bag?", isPresented: $confirmClear, titleVisibility: .visible) {
-                            Button("Clear Bag", role: .destructive) { shop.clearCart() }
+                            Button("Clear Bag", role: .destructive) { withMotion(.standard) { shop.clearCart() } }
                         }
                 }
             }
@@ -95,7 +95,7 @@ struct CartView: View {
                     Label("\(promo.code), \(promo.percentOff)% off", systemImage: "tag.fill")
                         .foregroundStyle(Color.success)
                     Spacer()
-                    Button("Remove") { shop.promo = nil }
+                    Button("Remove") { withMotion(.standard) { shop.promo = nil } }
                         .buttonStyle(.borderless)
                         .accessibilityLabel("Remove code \(promo.code)")
                 }

@@ -37,7 +37,8 @@ grant select on addr to authenticated;
 
 -- Bag and wishlist: own rows only
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
-insert into public.bag_items (product_id, quantity) values ('item1', 2);                         -- $19.99, not on sale
+insert into public.bag_items (product_id, variant_id, quantity)
+    select product_id, id, 2 from public.product_variants where product_id = 'item1' order by stock desc, id limit 1;                         -- $19.99, not on sale
 insert into public.bag_items (product_id, variant_id, quantity)
   select 'item23', id, 1 from public.product_variants where product_id = 'item23' and stock >= 1 limit 1;  -- leather boots
 insert into public.wishlist_items (product_id) values ('item2');
@@ -54,8 +55,8 @@ select pg_temp.check(pg_temp.error_as('11111111-1111-1111-1111-111111111111',
   $$insert into public.bag_items (product_id, quantity) values ('item4', 11)$$) is not null,
   'a bag line is capped at 10');
 select pg_temp.check(pg_temp.error_as('11111111-1111-1111-1111-111111111111',
-  $$insert into public.bag_items (product_id, quantity) values ('item1', 1)$$) is not null,
-  'the same product (no size) can''t be added as two lines');
+  $$insert into public.bag_items (product_id, variant_id, quantity) select product_id, variant_id, 1 from public.bag_items where product_id = 'item1'$$) is not null,
+  'the same product and size can''t be added as two lines');
 
 -- Orders can't be written directly
 select pg_temp.check(pg_temp.error_as('11111111-1111-1111-1111-111111111111',
@@ -78,7 +79,7 @@ select pg_temp.check((select count(*) = 2 from public.bag_items where user_id = 
 create temp table boots as
   select v.id, v.stock from public.product_variants v
   join public.bag_items b on b.variant_id = v.id
-  where b.user_id = '11111111-1111-1111-1111-111111111111';
+  where b.user_id = '11111111-1111-1111-1111-111111111111' and b.product_id = 'item23';
 update public.product_variants set stock = 0 where id = (select id from boots);
 select pg_temp.check(pg_temp.error_as('11111111-1111-1111-1111-111111111111',
   $$select public.place_order((select a from addr))$$) like 'out_of_stock%', 'a sold-out size stops the order');
@@ -104,8 +105,9 @@ select pg_temp.check((select count(*) = 0 from public.bag_items where user_id = 
 
 -- Sale prices and shipping under $75
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
-insert into public.bag_items (product_id, quantity)
-  select product_id, 1 from public.promotion_products where promotion_slug = 'flash-sale' order by product_id limit 1;
+insert into public.bag_items (product_id, variant_id, quantity)
+  select v.product_id, v.id, 1 from public.promotion_products p join public.product_variants v using (product_id)
+  where p.promotion_slug = 'flash-sale' and v.stock >= 1 order by v.product_id, v.id limit 1;
 create temp table sale_order as select * from public.place_order((select a from addr));
 reset role;
 select pg_temp.check((select o.subtotal_cents = pp.sale_price_cents and pp.sale_price_cents < pp.price_cents
@@ -135,7 +137,8 @@ select pg_temp.check((select count(*) = 1 from cron.job where jobname = 'advance
 
 -- Deleting the account
 select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
-insert into public.bag_items (product_id, quantity) values ('item5', 1);
+insert into public.bag_items (product_id, variant_id, quantity)
+    select product_id, id, 1 from public.product_variants where product_id = 'item5' order by stock desc, id limit 1;
 select public.delete_user();
 reset role;
 select pg_temp.check((select count(*) = 0 from public.profiles where id = '11111111-1111-1111-1111-111111111111'), 'the profile is gone');

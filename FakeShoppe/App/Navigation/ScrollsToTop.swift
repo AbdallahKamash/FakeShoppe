@@ -31,7 +31,7 @@ private struct ScrollsToTop: ViewModifier {
             content
                 .scrollPosition($position)
                 .onChange(of: router.scrollToTopRequests[tab]) {
-                    withAnimation {
+                    withMotion(.standard) {
                         position.scrollTo(edge: .top)
                         proxy.scrollTo(ScrollTop.id, anchor: .top)
                     }

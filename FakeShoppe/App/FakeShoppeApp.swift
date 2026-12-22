@@ -42,6 +42,7 @@ struct FakeShoppeApp: App {
                 // Once the stored session is known; signing out forgets the orders.
                 .task(id: account.session.authState) {
                     guard account.session.authState != .loading else { return }
+                    if account.session.currentUser == nil { shop.sessionEnded() }
                     await orders.follow(userID: account.session.currentUser?.id)
                 }
                 // Keeps the bag in step with the signed-in account; signing out

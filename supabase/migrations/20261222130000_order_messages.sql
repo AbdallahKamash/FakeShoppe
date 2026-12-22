@@ -26,6 +26,9 @@ begin
   insert into public.device_tokens (token, user_id, is_sandbox)
   values (lower(device_token), auth.uid(), sandbox)
   on conflict (token) do update set user_id = excluded.user_id, is_sandbox = excluded.is_sandbox, updated_at = now();
+  -- Nobody carries more than ten phones; made-up tokens must not slow down the sender.
+  delete from public.device_tokens where token in (
+    select d.token from public.device_tokens d where d.user_id = auth.uid() order by d.updated_at desc, d.token offset 10);
 end;
 $$;
 create function public.unregister_device(device_token text)

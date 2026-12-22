@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The collections, one card at a time, with native swiping. It moves on by itself every
-/// 6 seconds, but never while touched, and not at all with Reduce Motion or VoiceOver on.
+/// The collections, one card at a time, with native swiping. It never moves by itself:
+/// moving content needs a way to stop it (WCAG 2.2.2), and the next card already peeks in.
 struct HeroCarousel: View {
     static let height: CGFloat = 420
 
@@ -14,22 +14,9 @@ struct HeroCarousel: View {
     let open: (ShopCollection) -> Void
 
     @State private var currentID: String?
-    @State private var isTouched = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
-    @Environment(\.scenePhase) private var scenePhase
 
     private var index: Int { collections.firstIndex { $0.slug == currentID } ?? 0 }
-
-    /// Restarts the timer when any of these change.
-    private struct Advance: Equatable {
-        let index: Int
-        let isAllowed: Bool
-    }
-
-    private var canAdvance: Bool {
-        !isTouched && !reduceMotion && !voiceOver && scenePhase == .active && collections.count > 1
-    }
 
     var body: some View {
         VStack(spacing: Spacing.sm) {
@@ -50,9 +37,6 @@ struct HeroCarousel: View {
             .contentMargins(.horizontal, Spacing.lg, for: .scrollContent)
             .scrollIndicators(.hidden)
             .scrollClipDisabled()
-            .onScrollPhaseChange { _, phase in
-                isTouched = phase == .tracking || phase == .interacting || phase == .decelerating
-            }
 
             HStack(spacing: Spacing.xs + 2) {
                 ForEach(collections.indices, id: \.self) { dot in
@@ -64,12 +48,6 @@ struct HeroCarousel: View {
             .animation(Motion.standard, value: index)
             // Each card already says which one of how many it is.
             .accessibilityHidden(true)
-        }
-        .task(id: Advance(index: index, isAllowed: canAdvance)) {
-            guard canAdvance else { return }
-            try? await Task.sleep(for: .seconds(6))
-            guard !Task.isCancelled else { return }
-            withMotion(.standard) { currentID = collections[(index + 1) % collections.count].slug }
         }
     }
 

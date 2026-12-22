@@ -8,12 +8,28 @@ create table public.shop_events (
   visit uuid not null,
   day date not null default current_date
 );
-create index shop_events_day_idx on public.shop_events (day, name);
+create index shop_events_day_idx on public.shop_events (day, id);
 alter table public.shop_events enable row level security;
 create policy "Anyone adds events dated today" on public.shop_events for insert to anon, authenticated
   with check (day = current_date);
 revoke all on public.shop_events from anon, authenticated;
 grant insert (name, visit) on public.shop_events to anon, authenticated;
+
+-- Anyone can add events, so a flood is possible; past 20,000 a day they are quietly dropped.
+create function public.limit_shop_events()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if (select max(id) - min(id) from public.shop_events where day = current_date) >= 20000 then return null; end if;
+  return new;
+end;
+$$;
+revoke execute on function public.limit_shop_events() from public, anon, authenticated;
+create trigger shop_events_limit before insert on public.shop_events
+for each row execute function public.limit_shop_events();
 
 -- For the owner, in the dashboard: select * from shop_funnel;
 create view public.shop_funnel with (security_invoker = true) as

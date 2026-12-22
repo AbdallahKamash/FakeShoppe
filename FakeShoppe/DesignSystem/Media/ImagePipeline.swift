@@ -15,7 +15,8 @@ actor ImagePipeline {
     static let shared = ImagePipeline()
 
     private let session: URLSession
-    private let memory = NSCache<NSURL, UIImage>()
+    /// NSCache is safe to use from any thread.
+    nonisolated(unsafe) private let memory = NSCache<NSURL, UIImage>()
     private var inFlight: [URL: Task<UIImage, Error>] = [:]
 
     init(configuration: URLSessionConfiguration = .default) {
@@ -29,11 +30,21 @@ actor ImagePipeline {
         memory.totalCostLimit = 60 * 1024 * 1024
     }
 
+    /// The decoded image if it is in memory, without waiting, so a view that comes back
+    /// draws its photo in the first frame.
+    nonisolated func cached(_ url: URL, maxPixels: Int? = nil) -> UIImage? {
+        memory.object(forKey: Self.key(url, maxPixels) as NSURL)
+    }
+
+    /// Only names the decoded copy in memory; the request uses the URL itself.
+    private nonisolated static func key(_ url: URL, _ maxPixels: Int?) -> URL {
+        maxPixels.map { url.appending(queryItems: [URLQueryItem(name: "decoded", value: "\($0)")]) } ?? url
+    }
+
     /// - Parameter maxPixels: the longest side to decode, for small views; nil keeps the
     ///   photo's own size. Decoding small costs a third of the memory and time.
     func image(for url: URL, maxPixels: Int? = nil) async throws -> UIImage {
-        // Only names the decoded copy in memory; the request below uses `url`.
-        let key = maxPixels.map { url.appending(queryItems: [URLQueryItem(name: "decoded", value: "\($0)")]) } ?? url
+        let key = Self.key(url, maxPixels)
         if let cached = memory.object(forKey: key as NSURL) {
             return cached
         }

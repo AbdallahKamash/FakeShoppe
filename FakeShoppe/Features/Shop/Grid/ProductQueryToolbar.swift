@@ -126,7 +126,7 @@ struct ActiveFilterChips: View {
                 ForEach(query.sizes.sorted(), id: \.self) { size in
                     chip("Size \(size)") { query.sizes.remove(size) }
                 }
-                Button("Clear all") { query.clearFilters() }
+                Button("Clear all") { withMotion(.standard) { query.clearFilters() } }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.brand)
                     .frame(minHeight: 44)
@@ -137,7 +137,7 @@ struct ActiveFilterChips: View {
     }
 
     private func chip(_ title: String, remove: @escaping () -> Void) -> some View {
-        Button(action: remove) {
+        Button { withMotion(.standard) { remove() } } label: {
             HStack(spacing: Spacing.xs) {
                 Text(title)
                 Image(systemName: "xmark").font(.caption2.weight(.bold))

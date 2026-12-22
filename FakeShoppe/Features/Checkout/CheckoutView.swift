@@ -149,6 +149,7 @@ private struct DeliveryStep: View {
                     Toggle("Save this address for next time", isOn: $model.savesAddress)
                 }
             }
+            .animation(Motion.standard, value: model.selectedAddressID)
             VStack(alignment: .leading, spacing: Spacing.md) {
                 Text("How fast?").font(.section).accessibilityAddTraits(.isHeader)
                 ForEach(DeliveryOption.allCases) { option in

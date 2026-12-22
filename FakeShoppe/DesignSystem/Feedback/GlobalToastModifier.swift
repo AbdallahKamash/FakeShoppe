@@ -21,17 +21,20 @@ struct GlobalToastModifier: ViewModifier {
                             DragGesture()
                                 .onChanged { dragOffset = $0.translation.height }
                                 .onEnded { value in
-                                    if value.translation.height < -60 { manager.dismissCurrent() }
-                                    dragOffset = 0
+                                    if value.translation.height < -60 {
+                                        manager.dismissCurrent()
+                                    } else {
+                                        withMotion(.quick) { dragOffset = 0 }
+                                    }
                                 }
                         )
                         .accessibilityAction(named: "Dismiss") { manager.dismissCurrent() }
                         .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
                         .padding(.top, Spacing.sm)
                         .padding(.horizontal, Spacing.sm)
+                        .onAppear { dragOffset = 0 }
                         .id(toast.id)
                 }
             }
-            .animation(Motion.standard, value: manager.currentToast?.id)
     }
 }

@@ -65,6 +65,8 @@ struct SearchProductsIntent: AppIntent {
 struct TrackOrderIntent: AppIntent {
     static let title: LocalizedStringResource = "Track My Order"
     static let description = IntentDescription("Tells you where your latest order is.")
+    /// Not read out on a locked phone.
+    static let authenticationPolicy = IntentAuthenticationPolicy.requiresLocalDeviceAuthentication
 
     nonisolated static func answer(for delivery: WidgetSnapshot.Delivery?) -> String {
         guard let delivery else { return "You have no order on its way." }

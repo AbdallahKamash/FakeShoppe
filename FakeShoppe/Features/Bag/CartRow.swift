@@ -46,7 +46,7 @@ struct CartRow: View {
                     .accessibilityLabel("Save \(item.name) for later")
                 if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: Spacing.sm) }
                 QuantityStepper(itemName: item.name, quantity: line.quantity) { quantity in
-                    if quantity == 0 { remove() } else { shop.setQuantity(quantity, for: line.id) }
+                    if quantity == 0 { remove() } else { withMotion(.standard) { shop.setQuantity(quantity, for: line.id) } }
                 }
             }
         }

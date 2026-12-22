@@ -54,7 +54,7 @@ struct OneTimeCodeField: View {
                     .font(.title.weight(.semibold).monospacedDigit())
                     .minimumScaleFactor(0.5)
                     .foregroundStyle(Color.textPrimary)
-                    .transition(.scale(scale: 0.6).combined(with: .opacity))
+                    .transition(reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity))
             } else if isCurrent {
                 Capsule()
                     .fill(Color.brand)

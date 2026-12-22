@@ -55,7 +55,7 @@ struct PromoCodeSheet: View {
             defer { isChecking = false }
             do {
                 let promo = try await services.orders.checkPromoCode(code)
-                shop.promo = promo
+                withMotion(.standard) { shop.promo = promo }
                 toast("\(promo.code) takes \(promo.percentOff)% off.", type: .success)
                 dismiss()
             } catch let failure as OrderFailure {

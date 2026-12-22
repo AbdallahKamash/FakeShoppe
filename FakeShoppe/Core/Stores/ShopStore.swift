@@ -223,6 +223,12 @@ final class ShopStore {
 
     // MARK: Reset
 
+    /// However a session ended (signing out, elsewhere, or the account deleted), the next
+    /// person to use this phone must not see the last one's bag. A guest's own bag stays.
+    func sessionEnded() {
+        if ownerID != nil { reset() }
+    }
+
     /// Clears everything, e.g. when the user signs out or deletes their account.
     /// Forgets the bag, wishlist and history on this device (signing out, or a
     /// different user signing in). The server copy is untouched.

@@ -47,6 +47,7 @@ nonisolated enum OrderFailure: Error, Hashable {
     /// The total the server works out now, when it said.
     case priceChanged(totalCents: Int?)
     case alreadyReviewed
+    case tooManyOrders
     case offline
     /// The server doesn't have checkout yet, or something unexpected went wrong.
     case unavailable
@@ -63,6 +64,7 @@ nonisolated enum OrderFailure: Error, Hashable {
         case "out_of_stock": self = .outOfStock(productID: parts.count > 1 ? parts[1] : "")
         case "price_changed": self = .priceChanged(totalCents: parts.count > 1 ? Int(parts[1]) : nil)
         case "already_reviewed": self = .alreadyReviewed
+        case "too_many_orders": self = .tooManyOrders
         default: self = .unavailable
         }
     }
@@ -77,6 +79,7 @@ nonisolated enum OrderFailure: Error, Hashable {
         case .outOfStock: "Something in your bag just sold out."
         case .priceChanged: "A price changed while you were checking out."
         case .alreadyReviewed: "You've already reviewed this item."
+        case .tooManyOrders: "That's a lot of orders in one hour. Please try again later."
         case .offline: "You're offline. Your order wasn't placed; try again when you're connected."
         case .unavailable: "Something went wrong and nothing was ordered. Please try again."
         }

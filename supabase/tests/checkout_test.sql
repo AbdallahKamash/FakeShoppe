@@ -38,7 +38,8 @@ begin
   raise notice 'ok: promo codes';
 
   -- The price the shopper saw
-  insert into public.bag_items (product_id, quantity) values ('item1', 1);
+  insert into public.bag_items (product_id, variant_id, quantity)
+    select product_id, id, 1 from public.product_variants where product_id = 'item1' order by stock desc, id limit 1;
   begin
     perform public.place_order(a, expected_total_cents => item);
     assert false, 'a different total must be refused';
@@ -48,7 +49,8 @@ begin
   -- Placing twice
   first := public.place_order(a, delivery => 'express', payment_label => 'Demo card 4242', idempotency_key => key);
   assert first.shipping_cents = 1499 and first.delivery = 'express', 'express costs $14.99';
-  insert into public.bag_items (product_id, quantity) values ('item1', 1);
+  insert into public.bag_items (product_id, variant_id, quantity)
+    select product_id, id, 1 from public.product_variants where product_id = 'item1' order by stock desc, id limit 1;
   second := public.place_order(a, idempotency_key => key);
   assert second.id = first.id, 'the same key returns the same order';
   assert (select count(*) from public.orders) = 1, 'and places nothing new';
@@ -66,7 +68,8 @@ begin
   loop
     update public.products set price_cents = c.price where id = 'item1';
     delete from public.bag_items where user_id = ada;
-    insert into public.bag_items (user_id, product_id, quantity) values (ada, 'item1', c.quantity);
+    insert into public.bag_items (user_id, product_id, variant_id, quantity)
+      select ada, product_id, id, c.quantity from public.product_variants where product_id = 'item1' order by stock desc, id limit 1;
     first := public.place_order(a, c.code, c.delivery);
     assert (first.subtotal_cents, first.discount_cents, first.shipping_cents) = (c.subtotal, c.discount, c.shipping),
       format('totals for %s x%s %s %s: %s', c.price, c.quantity, c.code, c.delivery, row_to_json(first));

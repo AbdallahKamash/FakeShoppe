@@ -8,6 +8,7 @@ import SwiftUI
 /// Ask for a reset link (step 5.9). The button turns into a "Check your inbox"
 /// card on the same screen.
 struct ForgotPasswordView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.toast) private var toast
     @Environment(\.openURL) private var openURL
     @Environment(SessionStore.self) private var session
@@ -74,7 +75,7 @@ struct ForgotPasswordView: View {
                     .font(.subheadline)
                     .monospacedDigit()
                     .foregroundStyle(Color.textSecondary)
-                    .contentTransition(.numericText(countsDown: true))
+                    .contentTransition(reduceMotion ? .identity : .numericText(countsDown: true))
                     .frame(minHeight: 44)
             } else {
                 Button("Send again", action: send)

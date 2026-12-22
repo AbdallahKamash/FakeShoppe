@@ -61,7 +61,7 @@ private struct VariantChip: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
+        Button { withMotion(.quick) { action() } } label: {
             HStack(spacing: Spacing.xs) {
                 if let swatch {
                     Circle().fill(swatch)
@@ -82,6 +82,6 @@ private struct VariantChip: View {
         .disabled(!isAvailable && !isOn)
         .accessibilityLabel(isAvailable ? title : "\(title), sold out")
         .accessibilityAddTraits(isOn ? .isSelected : [])
-        .sensoryFeedback(.selection, trigger: isOn)
+        .sensoryFeedback(.selection, trigger: isOn) { _, isOn in isOn }
     }
 }

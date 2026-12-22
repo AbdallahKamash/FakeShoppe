@@ -31,6 +31,7 @@ struct ProductGridView: View {
 /// Shared by "See all" and Search.
 struct ProductResults: View {
     @Bindable var model: ProductGridModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(ShopServices.self) private var services
 
     var body: some View {
@@ -46,7 +47,7 @@ struct ProductResults: View {
                 Text("\(model.total) \(model.total == 1 ? "item" : "items")")
                     .font(.footnote)
                     .foregroundStyle(Color.textSecondary)
-                    .contentTransition(.numericText())
+                    .contentTransition(reduceMotion ? .identity : .numericText())
                     .padding(.horizontal, Spacing.lg)
                 AdaptiveGrid {
                     ForEach(model.items) { item in
@@ -65,7 +66,8 @@ struct ProductResults: View {
             }
         }
         .padding(.vertical, Spacing.sm)
-        .animation(Motion.standard, value: model.total)
+        // Loading ends together with the new items, also when their number stays the same.
+        .animation(Motion.standard, value: model.isLoading)
     }
 
     @ViewBuilder

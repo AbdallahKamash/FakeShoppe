@@ -24,8 +24,8 @@ nonisolated struct ShopTimeline: TimelineProvider {
     func placeholder(in context: Context) -> ShopEntry { ShopEntry(date: .now, snapshot: .sample) }
 
     func getSnapshot(in context: Context, completion: @escaping @Sendable (ShopEntry) -> Void) {
-        let saved = store?.snapshot
-        completion(ShopEntry(date: .now, snapshot: context.isPreview ? .sample : saved ?? WidgetSnapshot()))
+        let saved = store?.snapshot ?? WidgetSnapshot()
+        completion(ShopEntry(date: .now, snapshot: context.isPreview ? saved.filledForGallery : saved))
     }
 
     func getTimeline(in context: Context, completion: @escaping @Sendable (Timeline<ShopEntry>) -> Void) {
@@ -34,7 +34,13 @@ nonisolated struct ShopTimeline: TimelineProvider {
 }
 
 nonisolated extension WidgetSnapshot {
-    /// What the widget gallery shows.
+    /// For the widget gallery: the user's own things, with examples where there are none yet.
+    var filledForGallery: WidgetSnapshot {
+        let sample = Self.sample
+        return WidgetSnapshot(saleEndsAt: isSaleRunning(at: .now) ? saleEndsAt : sample.saleEndsAt, delivery: delivery ?? sample.delivery,
+                              picks: picks.isEmpty ? sample.picks : picks, wishlist: wishlist.isEmpty ? sample.wishlist : wishlist)
+    }
+
     static var sample: WidgetSnapshot {
         let products = [("item4", "Denim Shirt", "$45.00"), ("item21", "White Sneakers", "$79.99"), ("item1", "Classic White T-Shirt", "$19.99")]
             .map { Product(id: $0.0, name: $0.1, price: $0.2) }

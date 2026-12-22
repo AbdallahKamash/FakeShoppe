@@ -37,6 +37,7 @@ project `bpsowhqurvvshfifqmat` (eu-central-1).
 | `20261222120000_account.sql` | Notification preferences, `my_reviews()` | **No, local only** |
 | `20261222130000_order_messages.sql` | `device_tokens` and the `order_messages` queue behind order emails and pushes | **No, local only** |
 | `20261222140000_shop_events.sql` | Anonymous visit counts and the `shop_funnel` view | **No, local only** |
+| `20261222150000_hardening.sql` | From the security review: a size must belong to its product and is required, ten orders an hour, one photo file each, name length. Fixes holes that production has too | **No, local only** |
 
 ## Seed
 

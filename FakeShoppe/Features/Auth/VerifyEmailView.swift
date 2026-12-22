@@ -8,6 +8,7 @@ import SwiftUI
 /// Confirm the email with the 6-digit code (step 5.7). A full code is sent straight
 /// away, whether typed or filled in from Mail.
 struct VerifyEmailView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.toast) private var toast
     @Environment(\.openURL) private var openURL
     @Environment(Router.self) private var router
@@ -84,7 +85,7 @@ struct VerifyEmailView: View {
             Text("Resend in \(Duration.seconds(secondsLeft).formatted(.time(pattern: .minuteSecond)))")
                 .monospacedDigit()
                 .foregroundStyle(Color.textSecondary)
-                .contentTransition(.numericText(countsDown: true))
+                .contentTransition(reduceMotion ? .identity : .numericText(countsDown: true))
         } else {
             Button("Send a new code", action: resendCode)
                 .fontWeight(.semibold)

@@ -12,6 +12,7 @@ struct CategoryChip: View {
     /// A colour dot before the name, for colour choices.
     var swatch: Color? = nil
     let action: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(title: String, isOn: Bool, swatch: Color? = nil, action: @escaping () -> Void) {
         self.title = title
@@ -21,12 +22,12 @@ struct CategoryChip: View {
     }
 
     var body: some View {
-        Button(action: action) {
+        Button { withMotion(.quick) { action() } } label: {
             HStack(spacing: Spacing.xs) {
                 if isOn {
                     Image(systemName: "checkmark")
                         .font(.subheadline.weight(.bold))
-                        .transition(.scale.combined(with: .opacity))
+                        .transition(reduceMotion ? .opacity : .scale.combined(with: .opacity))
                 }
                 if let swatch {
                     Circle().fill(swatch)
@@ -45,6 +46,7 @@ struct CategoryChip: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isOn ? .isSelected : [])
-        .sensoryFeedback(.selection, trigger: isOn)
+        // Only the chip that turns on: a switch changes two at once.
+        .sensoryFeedback(.selection, trigger: isOn) { _, isOn in isOn }
     }
 }
