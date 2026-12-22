@@ -24,7 +24,7 @@ struct CartRow: View {
     private var unitCents: Int { flashSale.currentPriceCents(for: item) }
 
     private var detail: String {
-        [line.variant?.label, line.quantity > 1 ? "\(Money.text(unitCents)) each" : nil].compactMap(\.self).joined(separator: " · ")
+        [line.variant?.label, line.quantity > 1 ? String(localized: "\(Money.text(unitCents)) each") : nil].compactMap(\.self).joined(separator: " · ")
     }
 
     var body: some View {
@@ -65,13 +65,13 @@ struct CartRow: View {
         guard let index = shop.cart.firstIndex(where: { $0.id == line.id }) else { return }
         let removed = shop.cart[index]
         withMotion(.quick) { shop.removeFromCart(line.id) }
-        toast("Removed \(item.name).", action: ToastAction(title: "Undo") {
+        toast(String(localized: "Removed \(item.name)."), action: ToastAction(title: String(localized: "Undo")) {
             withMotion(.quick) { shop.restore(removed, at: index) }
         })
     }
 
     private func saveForLater() {
         withMotion(.quick) { shop.saveForLater(line.id) }
-        toast("Saved \(item.name) for later.", type: .success)
+        toast(String(localized: "Saved \(item.name) for later."), type: .success)
     }
 }

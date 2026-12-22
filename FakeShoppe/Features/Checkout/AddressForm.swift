@@ -20,25 +20,25 @@ struct AddressForm: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
-            FormField(label: "Full name", text: $draft.name, kind: .name, error: $draft.nameError, focus: focus, field: .name)
+            FormField(label: String(localized: "Full name"), text: $draft.name, kind: .name, error: $draft.nameError, focus: focus, field: .name)
                 .submitLabel(.next)
                 .onSubmit { focus.wrappedValue = .line1 }
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                FormField(label: "Street and number", text: $draft.line1, kind: .name, contentType: .streetAddressLine1,
+                FormField(label: String(localized: "Street and number"), text: $draft.line1, kind: .name, contentType: .streetAddressLine1,
                           error: $draft.line1Error, focus: focus, field: .line1)
                     .submitLabel(.next)
                     .onSubmit { focus.wrappedValue = .line2 }
                 if focus.wrappedValue == .line1 { suggestions }
             }
-            FormField(label: "Flat, floor or company (optional)", text: $draft.line2, kind: .name, contentType: .streetAddressLine2,
+            FormField(label: String(localized: "Flat, floor or company (optional)"), text: $draft.line2, kind: .name, contentType: .streetAddressLine2,
                       error: .constant(""), focus: focus, field: .line2)
                 .submitLabel(.next)
                 .onSubmit { focus.wrappedValue = .city }
-            FormField(label: "City", text: $draft.city, kind: .name, contentType: .addressCity, error: $draft.cityError,
+            FormField(label: String(localized: "City"), text: $draft.city, kind: .name, contentType: .addressCity, error: $draft.cityError,
                       focus: focus, field: .city)
                 .submitLabel(.next)
                 .onSubmit { focus.wrappedValue = .postcode }
-            FormField(label: "Postcode", text: $draft.postcode, kind: .name, contentType: .postalCode, keyboard: .numbersAndPunctuation,
+            FormField(label: String(localized: "Postcode"), text: $draft.postcode, kind: .name, contentType: .postalCode, keyboard: .numbersAndPunctuation,
                       error: $draft.postcodeError, focus: focus, field: .postcode)
                 .submitLabel(.done)
             country

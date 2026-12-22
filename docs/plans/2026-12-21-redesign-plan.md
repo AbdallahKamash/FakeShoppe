@@ -1212,6 +1212,7 @@ Record each step's state, its failure states and its exits.
 - String Catalogs (`Localizable.xcstrings`), no concatenated strings (today `"Hello, " + firstName(...)` in `ProfileView.swift:18` and the plural "item"/"items" code in `CartView.swift:66`), automatic grammar agreement for plurals, and locale-aware currency and dates.
 - Add one extra language (Arabic, to test right-to-left). 🔑 Choose the language.
 - *Skill:* `i18n-implementation`, `swiftui-pro` (`localization.md`) · *Done when:* the app runs fully mirrored in RTL with no layout bugs.
+- ✅ **Done.** `Shared/Localizable.xcstrings` holds every text of the app and widgets with Arabic translations; plurals (six forms in Arabic) and word order live there, not in code. Words from the data (categories, colours, collections) go through `String.localizedTerm`. Every page was drawn in Arabic, also at AX5, and looked at. Fixed: ranges of days that read backwards, email and card fields, and titles in a face without Arabic letters. `LocalizationTests` fails when a text has no translation. In English by choice: product names, descriptions and reviews. Not translated: Siri phrases, emails and pushes. ⏳ Owner, or another Arabic reader: read the translations once; they were written by the assistant.
 
 12.9 **Performance pass (`impeccable optimize`).**
 - Instruments: time profiler on launch, SwiftUI view-body counts on Shop and Product, an allocations check for image memory, and hitches while scrolling.

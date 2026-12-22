@@ -22,7 +22,7 @@ struct OrderConfirmationView: View {
             VStack(spacing: Spacing.xl) {
                 photos
                     .overlay(alignment: .bottom) {
-                        Sticker(text: "Order placed")
+                        Sticker(text: String(localized: "Order placed"))
                             .scaleEffect(2)
                             .rotationEffect(.degrees(-6))
                             // The sticker is pressed onto the order, once.
@@ -41,7 +41,7 @@ struct OrderConfirmationView: View {
                         .accessibilityFocused($isTitleFocused)
                     Text("Order \(order.number)").font(.title3.weight(.semibold))
                     if let delivery = order.delivery {
-                        Text("\(delivery == .pickup ? "Ready" : "Arrives") \(delivery.estimateText(from: order.placedAt))")
+                        Text(delivery.arrivalText(from: order.placedAt))
                     }
                     Text("This is a demo, so nothing was charged and nothing will be sent. You can still follow the order as if it were real.")
                         .font(.footnote)

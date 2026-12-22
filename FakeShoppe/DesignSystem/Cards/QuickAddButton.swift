@@ -29,14 +29,14 @@ struct QuickAddButton: View {
         .padding(Spacing.xxs)
         .sensoryFeedback(.success, trigger: addCount)
         .sheet(isPresented: $isChoosing) {
-            VariantSheet(item: item, actionTitle: "Add to Bag") { add($0) }
+            VariantSheet(item: item, actionTitle: String(localized: "Add to Bag")) { add($0) }
         }
     }
 
     private func add(_ variant: ItemVariant?) {
         shop.addToCart(item.id, variant: variant)
         addCount += 1
-        toast("Added \(item.name) to your bag.", type: .success,
-              action: ToastAction(title: "View Bag") { router.showTab(.cart) })
+        toast(String(localized: "Added \(item.name) to your bag."), type: .success,
+              action: ToastAction(title: String(localized: "View Bag")) { router.showTab(.cart) })
     }
 }

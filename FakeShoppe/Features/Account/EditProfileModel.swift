@@ -30,7 +30,7 @@ final class EditProfileModel {
     func saveName(in profiles: ProfileStore) async -> Bool {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else {
-            nameError = "Enter your name."
+            nameError = String(localized: "Enter your name.")
             return false
         }
         return await run(.name) { try await profiles.update(ProfileChanges(name: name)) } failed: { self.nameError = $0 }
@@ -43,14 +43,14 @@ final class EditProfileModel {
             return false
         }
         guard email.caseInsensitiveCompare(current) != .orderedSame else {
-            emailError = "That's already your email."
+            emailError = String(localized: "That's already your email.")
             return false
         }
         return await run(.email) { try await session.updateEmail(email) } failed: { self.emailError = $0 }
     }
 
     func savePassword(session: SessionStore) async -> Bool {
-        currentPasswordError = currentPassword.isEmpty ? "Enter your current password." : ""
+        currentPasswordError = currentPassword.isEmpty ? String(localized: "Enter your current password.") : ""
         newPasswordError = Validation.isStrongPassword(newPassword) ? "" : Validation.weakPasswordMessage
         guard currentPasswordError.isEmpty, newPasswordError.isEmpty, saving == nil else { return false }
         saving = .newPassword
@@ -61,7 +61,7 @@ final class EditProfileModel {
             newPassword = ""
             return true
         } catch AuthFailure.wrongCredentials {
-            currentPasswordError = "That isn't your current password."
+            currentPasswordError = String(localized: "That isn't your current password.")
         } catch {
             newPasswordError = AppError(error, log: .auth).message
         }

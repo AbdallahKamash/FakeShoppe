@@ -7,7 +7,7 @@ import SwiftUI
 
 /// Something failed to load: what happened and a Retry button.
 struct ErrorStateView: View {
-    var title = "Couldn't load this"
+    var title = String(localized: "Couldn't load this")
     let message: String
     let retry: () async -> Void
 

@@ -41,6 +41,7 @@ struct FormField<Field: Hashable>: View {
     var focus: FocusState<Field?>.Binding
     var field: Field
 
+    @Environment(\.layoutDirection) private var layoutDirection
     @State private var isTogglingVisibility = false
     @State private var isSecure = true
     /// Set once the user has left the field, so errors don't appear mid-typing.
@@ -105,6 +106,8 @@ struct FormField<Field: Hashable>: View {
                 }
             }
             .focused(focus, equals: field)
+            // An address or a number is written left to right in every language.
+            .environment(\.layoutDirection, isLeftToRight ? .leftToRight : layoutDirection)
             .font(.body)
             .foregroundStyle(Color.textPrimary)
             .keyboardType(keyboard ?? (kind == .email ? .emailAddress : .default))
@@ -183,6 +186,8 @@ struct FormField<Field: Hashable>: View {
     private var resolvedPrompt: String {
         prompt ?? (kind == .email ? "name@example.com" : "")
     }
+
+    private var isLeftToRight: Bool { kind == .email || keyboard == .numberPad }
 
     private var borderColor: Color {
         if showsError { return .danger }

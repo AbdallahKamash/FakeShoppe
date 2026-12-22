@@ -28,9 +28,9 @@ struct DeleteAccountSheet: View {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     Text("This can't be undone.").font(.section)
                     VStack(alignment: .leading, spacing: Spacing.sm) {
-                        fact("trash", "Your profile, photo, addresses, bag and wishlist are deleted.")
-                        fact("shippingbox", "Your orders are kept for the shop's records, without your name or address.")
-                        fact("star", "Your reviews stay, without your name.")
+                        fact("trash", String(localized: "Your profile, photo, addresses, bag and wishlist are deleted."))
+                        fact("shippingbox", String(localized: "Your orders are kept for the shop's records, without your name or address."))
+                        fact("star", String(localized: "Your reviews stay, without your name."))
                     }
                     FormField(label: "Type \(Self.confirmation) to confirm", text: $text, error: .constant(""), focus: $focus, field: true)
                     if let message = model.state.errorMessage {
@@ -64,7 +64,7 @@ struct DeleteAccountSheet: View {
             guard await model.deleteAccount(auth: auth, shop: shop) else { return }
             dismiss()
             router.replaceWith(.start)
-            toast("Your account was deleted.", type: .success)
+            toast(String(localized: "Your account was deleted."), type: .success)
         }
     }
 }

@@ -37,8 +37,8 @@ struct OrderTimeline: View {
     private func title(_ status: Order.Status) -> String {
         guard order.isPickup else { return status.title }
         return switch status {
-        case .outForDelivery: "Ready for Pickup"
-        case .delivered: "Picked Up"
+        case .outForDelivery: String(localized: "Ready for Pickup")
+        case .delivered: String(localized: "Picked Up")
         default: status.title
         }
     }

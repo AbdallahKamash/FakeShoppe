@@ -13,7 +13,7 @@ struct VariantPicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             if selection.asksForColor {
-                group("Colour", chosen: selection.color) {
+                group(String(localized: "Colour"), chosen: selection.color) {
                     ForEach(selection.colors, id: \.self) { color in
                         VariantChip(title: color, isOn: selection.color == color,
                                     isAvailable: selection.isAvailable(color: color),
@@ -24,7 +24,7 @@ struct VariantPicker: View {
                 }
             }
             if selection.asksForSize {
-                group("Size", chosen: selection.size) {
+                group(String(localized: "Size"), chosen: selection.size) {
                     ForEach(selection.sizes, id: \.self) { size in
                         VariantChip(title: size, isOn: selection.size == size,
                                     isAvailable: selection.isAvailable(size: size)) {
@@ -81,7 +81,7 @@ private struct VariantChip: View {
         }
         .buttonStyle(.plain)
         .disabled(!isAvailable && !isOn)
-        .accessibilityLabel(isAvailable ? title : "\(title), sold out")
+        .accessibilityLabel(isAvailable ? title : String(localized: "\(title), sold out"))
         .accessibilityAddTraits(isOn ? .isSelected : [])
         .sensoryFeedback(.selection, trigger: isOn) { _, isOn in isOn }
     }

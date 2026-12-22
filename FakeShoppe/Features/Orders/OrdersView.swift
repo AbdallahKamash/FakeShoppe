@@ -17,21 +17,21 @@ struct OrdersView: View {
             if !store.orders.isEmpty {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: Spacing.xl) {
-                        section("On the way", active)
-                        section("Past orders", past)
+                        section(String(localized: "On the way"), active)
+                        section(String(localized: "Past orders"), past)
                     }
                     .padding(Spacing.lg)
                 }
                 .refreshable { await store.load() }
             } else if let message = store.state.errorMessage {
-                ErrorStateView(title: "Couldn't load your orders", message: message) { await store.load() }
+                ErrorStateView(title: String(localized: "Couldn't load your orders"), message: message) { await store.load() }
             } else if store.state.isLoading {
                 ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity)
                     .accessibilityLabel("Loading orders")
             } else {
-                EmptyStateView(title: "No orders yet", systemImage: "shippingbox",
-                               message: "When you place an order, you can follow it here.",
-                               actionTitle: "Start Shopping") { router.showTab(.shop) }
+                EmptyStateView(title: String(localized: "No orders yet"), systemImage: "shippingbox",
+                               message: String(localized: "When you place an order, you can follow it here."),
+                               actionTitle: String(localized: "Start Shopping")) { router.showTab(.shop) }
             }
         }
         .background(Color.ground)

@@ -33,7 +33,7 @@ struct OrderWidgetView: View {
             .accessibilityLabel(delivery.map { "Order: \($0.progress.title)" } ?? "No order on its way")
         case .accessoryRectangular:
             VStack(alignment: .leading) {
-                Label(delivery?.progress.title ?? "No order on its way", systemImage: delivery?.progress.symbolName ?? "bag")
+                Label(delivery?.progress.title ?? String(localized: "No order on its way"), systemImage: delivery?.progress.symbolName ?? "bag")
                     .font(.headline)
                     .widgetAccentable()
                 if let delivery { Text(delivery.progress.detail) }
@@ -43,7 +43,7 @@ struct OrderWidgetView: View {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 Image(systemName: delivery?.progress.symbolName ?? "bag").font(.title2.weight(.semibold)).accessibilityHidden(true)
                 Spacer(minLength: 0)
-                Text(delivery?.progress.title ?? "Nothing on its way").font(.section).minimumScaleFactor(0.6).lineLimit(2)
+                Text(delivery?.progress.title ?? String(localized: "Nothing on its way")).font(.section).minimumScaleFactor(0.6).lineLimit(2)
                 if let delivery {
                     Text(delivery.progress.detail).font(.footnote).foregroundStyle(Color.onBrandSecondary).lineLimit(2)
                     StepBar(step: delivery.progress.step)

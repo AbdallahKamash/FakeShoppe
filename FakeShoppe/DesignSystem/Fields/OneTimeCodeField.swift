@@ -28,7 +28,7 @@ struct OneTimeCodeField: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .opacity(0.02)
                 .accessibilityLabel("Confirmation code, \(length) digits")
-                .accessibilityValue(code.isEmpty ? "Empty" : code.map(String.init).joined(separator: " "))
+                .accessibilityValue(code.isEmpty ? String(localized: "Empty") : code.map(String.init).joined(separator: " "))
 
             HStack(spacing: Spacing.sm) {
                 ForEach(0..<length, id: \.self) { index in

@@ -53,11 +53,11 @@ struct WelcomeView: View {
     private var categoriesStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                header(title: "What are you shopping for?",
-                       subtitle: "Pick a few. We'll put them first in Picked for you.")
+                header(title: String(localized: "What are you shopping for?"),
+                       subtitle: String(localized: "Pick a few. We'll put them first in Picked for you."))
                 ChipFlow(spacing: Spacing.sm) {
                     ForEach(Catalog.categories, id: \.self) { category in
-                        CategoryChip(title: category, isOn: model.isPicked(category)) {
+                        CategoryChip(title: category.localizedTerm, isOn: model.isPicked(category)) {
                             withMotion(.quick) { model.toggle(category) }
                         }
                     }
@@ -78,8 +78,8 @@ struct WelcomeView: View {
                     .background(Color.brandSoft, in: Circle())
                     .padding(.top, Spacing.xl)
                     .accessibilityHidden(true)
-                header(title: "Know when it's on its way",
-                       subtitle: "We'll only tell you about your orders: packed, shipped, delivered. Never ads.",
+                header(title: String(localized: "Know when it's on its way"),
+                       subtitle: String(localized: "We'll only tell you about your orders: packed, shipped, delivered. Never ads."),
                        alignment: .center)
                 orderPreview
             }

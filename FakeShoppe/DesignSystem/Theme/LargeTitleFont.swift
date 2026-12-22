@@ -3,6 +3,7 @@
 //  FakeShoppe
 //
 
+import SwiftUI
 import UIKit
 
 /// Sets the display typeface for the system's large titles. SwiftUI has no way to do
@@ -10,6 +11,7 @@ import UIKit
 @MainActor
 enum LargeTitleFont {
     static func install() {
+        guard Font.hasBrandLetters else { return }
         let descriptor = UIFontDescriptor(fontAttributes: [
             .family: "Bricolage Grotesque",
             .traits: [UIFontDescriptor.TraitKey.weight: UIFont.Weight.heavy],

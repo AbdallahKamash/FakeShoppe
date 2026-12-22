@@ -46,10 +46,10 @@ nonisolated struct AddressDraft: Hashable, Sendable {
     /// - Returns: the first field to fix, or nil when the address is complete.
     mutating func validate() -> AddressField? {
         let address = address
-        nameError = address.name.isEmpty ? "Enter the name on the parcel." : ""
-        line1Error = address.line1.isEmpty ? "Enter the street and number." : ""
-        cityError = address.city.isEmpty ? "Enter the city." : ""
-        postcodeError = address.postcode.isEmpty ? "Enter the postcode." : ""
+        nameError = address.name.isEmpty ? String(localized: "Enter the name on the parcel.") : ""
+        line1Error = address.line1.isEmpty ? String(localized: "Enter the street and number.") : ""
+        cityError = address.city.isEmpty ? String(localized: "Enter the city.") : ""
+        postcodeError = address.postcode.isEmpty ? String(localized: "Enter the postcode.") : ""
         let checks: [(String, AddressField)] = [(nameError, .name), (line1Error, .line1), (cityError, .city), (postcodeError, .postcode)]
         return checks.first { !$0.0.isEmpty }?.1
     }

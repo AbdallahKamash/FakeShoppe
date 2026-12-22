@@ -23,7 +23,7 @@ struct CategoryRail: View {
                                 ProductImage(item: cover, cornerRadius: diameter / 2)
                                     .frame(width: min(diameter, 140), height: min(diameter, 140))
                             }
-                            Text(category)
+                            Text(category.localizedTerm)
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(Color.textPrimary)
                                 .lineLimit(1)
@@ -32,7 +32,7 @@ struct CategoryRail: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.card)
-                    .accessibilityLabel("\(category), \(items.count) items")
+                    .accessibilityLabel("\(category.localizedTerm), \(String(localized: "\(items.count) items"))")
                 }
             }
             .padding(.horizontal, Spacing.lg)

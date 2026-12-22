@@ -14,10 +14,10 @@ nonisolated enum GridSource: Hashable, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .all: "All Products"
-        case .category(let name): name
-        case .collection(_, let title): title
-        case .flashSale: "Flash Sale"
+        case .all: String(localized: "All Products")
+        case .category(let name): name.localizedTerm
+        case .collection(_, let title): title.localizedTerm
+        case .flashSale: String(localized: "Flash Sale")
         }
     }
 }
@@ -30,11 +30,11 @@ nonisolated struct ProductQuery: Hashable, Codable, Sendable {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .relevance: "Recommended"
-            case .newest: "Newest"
-            case .priceLow: "Price: Low to High"
-            case .priceHigh: "Price: High to Low"
-            case .rating: "Top Rated"
+            case .relevance: String(localized: "Recommended")
+            case .newest: String(localized: "Newest")
+            case .priceLow: String(localized: "Price: Low to High")
+            case .priceHigh: String(localized: "Price: High to Low")
+            case .rating: String(localized: "Top Rated")
             }
         }
     }

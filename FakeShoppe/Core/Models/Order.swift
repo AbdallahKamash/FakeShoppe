@@ -48,12 +48,12 @@ nonisolated extension Order.Status: Identifiable {
 
     var title: String {
         switch self {
-        case .placed: "Placed"
-        case .packed: "Packed"
-        case .shipped: "Shipped"
-        case .outForDelivery: "Out for Delivery"
-        case .delivered: "Delivered"
-        case .cancelled: "Cancelled"
+        case .placed: String(localized: "Placed")
+        case .packed: String(localized: "Packed")
+        case .shipped: String(localized: "Shipped")
+        case .outForDelivery: String(localized: "Out for Delivery")
+        case .delivered: String(localized: "Delivered")
+        case .cancelled: String(localized: "Cancelled")
         }
     }
 

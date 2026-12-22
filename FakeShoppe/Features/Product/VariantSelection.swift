@@ -58,10 +58,10 @@ nonisolated struct VariantSelection: Hashable, Sendable {
     /// What still has to be chosen, as a prompt; nil when the choice is complete.
     var missing: String? {
         switch (size == nil, color == nil) {
-        case (true, true): "Choose a size and colour"
-        case (true, false): "Choose a size"
-        case (false, true): "Choose a colour"
-        case (false, false): variant == nil ? "That combination is sold out" : nil
+        case (true, true): String(localized: "Choose a size and colour")
+        case (true, false): String(localized: "Choose a size")
+        case (false, true): String(localized: "Choose a colour")
+        case (false, false): variant == nil ? String(localized: "That combination is sold out") : nil
         }
     }
 

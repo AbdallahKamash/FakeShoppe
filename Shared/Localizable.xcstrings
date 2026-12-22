@@ -1,0 +1,6384 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+      "shouldTranslate" : false
+    },
+    "%@" : {
+      "shouldTranslate" : false
+    },
+    "%@\n\nThis is a demo product: it can be ordered, but nothing is charged or shipped." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@\n\nهذا منتج تجريبي: يمكن طلبه، لكن لا يُخصم أي مبلغ ولا يُشحن أي شيء."
+          }
+        }
+      }
+    },
+    "%@ delivery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توصيل: %@"
+          }
+        }
+      }
+    },
+    "%@ delivery %@" : {
+      "comment" : "Spoken. The delivery option, then its price or Free.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توصيل %1$@: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ delivery %2$@"
+          }
+        }
+      }
+    },
+    "%@ each" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ للقطعة"
+          }
+        }
+      }
+    },
+    "%@ is available at the top." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» متاح في الأعلى."
+          }
+        }
+      }
+    },
+    "%@ just sold out in your size. Change your bag to continue." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نفد %@ بمقاسك للتو. عدّل حقيبتك للمتابعة."
+          }
+        }
+      }
+    },
+    "%@ out of 5 stars" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ من 5 نجوم"
+          }
+        }
+      }
+    },
+    "%@ takes %lld%% off." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمنحك %1$@ خصم %2$lld%%."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ takes %2$lld%% off."
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏%1$@ · %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ – %@" : {
+      "comment" : "A range of days, the earlier one first.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏%1$@ – %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ – %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏%1$@، %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, %lld%% off" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@، خصم %2$lld%%"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$lld%% off"
+          }
+        }
+      }
+    },
+    "%@, filter" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@، عامل تصفية"
+          }
+        }
+      }
+    },
+    "%@, sold out" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@، نفد"
+          }
+        }
+      }
+    },
+    "%@, was %@, %lld%% off" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@، كان %2$@، خصم %3$lld%%"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, was %2$@, %3$lld%% off"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld in bag" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld في الحقيبة"
+          }
+        }
+      }
+    },
+    "%lld items" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld items"
+                }
+              }
+            }
+          }
+        },
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا منتجات"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "منتج واحد"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "منتجان"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld منتجات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld منتجًا"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld منتج"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld من %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld characters" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld من %2$lld حرفًا"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld characters"
+          }
+        }
+      }
+    },
+    "%lld on" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld مفعّلة"
+          }
+        }
+      }
+    },
+    "%lld orders" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld order"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld orders"
+                }
+              }
+            }
+          }
+        },
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا طلبات"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "طلب واحد"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "طلبان"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld طلبات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld طلبًا"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld طلب"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld reviews" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld review"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld reviews"
+                }
+              }
+            }
+          }
+        },
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا مراجعات"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "مراجعة واحدة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "مراجعتان"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld مراجعات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld مراجعة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld مراجعة"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld stars" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld star"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld stars"
+                }
+              }
+            }
+          }
+        },
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "بدون نجوم"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "نجمة واحدة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "نجمتان"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld نجوم"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld نجمة"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld نجمة"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld/%lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏%1$lld/%2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "+%lld" : {
+      "shouldTranslate" : false
+    },
+    "10% off your first order" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خصم 10% على طلبك الأول"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "8+ characters" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8 أحرف أو أكثر"
+          }
+        }
+      }
+    },
+    "A JSON file with your profile, orders, addresses, reviews, bag and wishlist." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملف JSON يضم ملفك الشخصي وطلباتك وعناوينك ومراجعاتك وحقيبتك وقائمة أمنياتك."
+          }
+        }
+      }
+    },
+    "A demo" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخة تجريبية"
+          }
+        }
+      }
+    },
+    "A number" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رقم"
+          }
+        }
+      }
+    },
+    "A price changed while you were checking out." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيّر أحد الأسعار أثناء إتمام الطلب."
+          }
+        }
+      }
+    },
+    "A symbol" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رمز"
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حول"
+          }
+        }
+      }
+    },
+    "Accessories" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إكسسوارات"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Account" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحساب"
+          }
+        }
+      }
+    },
+    "Add %@ to Bag" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة %@ إلى الحقيبة"
+          }
+        }
+      }
+    },
+    "Add %@ to Wishlist" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة %@ إلى قائمة الأمنيات"
+          }
+        }
+      }
+    },
+    "Add Address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة عنوان"
+          }
+        }
+      }
+    },
+    "Add profile photo" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة صورة شخصية"
+          }
+        }
+      }
+    },
+    "Add to Bag" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة إلى الحقيبة"
+          }
+        }
+      }
+    },
+    "Add to wishlist" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إضافة إلى قائمة الأمنيات"
+          }
+        }
+      }
+    },
+    "Added" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمت الإضافة"
+          }
+        }
+      }
+    },
+    "Added %@ to your bag." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُضيف %@ إلى حقيبتك."
+          }
+        }
+      }
+    },
+    "Added %@, %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُضيف %1$@، %2$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Added %1$@, %2$@."
+          }
+        }
+      }
+    },
+    "Added to your bag." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تمت الإضافة إلى حقيبتك."
+          }
+        }
+      }
+    },
+    "Added what we still have to your bag." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضفنا ما زال متوفرًا إلى حقيبتك."
+          }
+        }
+      }
+    },
+    "Address deleted." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حُذف العنوان."
+          }
+        }
+      }
+    },
+    "Addresses" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العناوين"
+          }
+        }
+      }
+    },
+    "All" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكل"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "All Orders" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل الطلبات"
+          }
+        }
+      }
+    },
+    "All Products" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل المنتجات"
+          }
+        }
+      }
+    },
+    "Allow Notifications" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح بالإشعارات"
+          }
+        }
+      }
+    },
+    "Allow the camera in Settings to scan product codes." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمح باستخدام الكاميرا في الإعدادات لمسح رموز المنتجات."
+          }
+        }
+      }
+    },
+    "Already have one?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لديك حساب بالفعل؟"
+          }
+        }
+      }
+    },
+    "Anonymous counts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أعداد مجهولة الهوية"
+          }
+        }
+      }
+    },
+    "Any published test number works." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يصلح أي رقم اختبار منشور."
+          }
+        }
+      }
+    },
+    "App" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التطبيق"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المظهر"
+          }
+        }
+      }
+    },
+    "Apply Code" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تطبيق الرمز"
+          }
+        }
+      }
+    },
+    "Arrives %@" : {
+      "comment" : "When an order arrives. The placeholder is a day or a range of days.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يصل %@"
+          }
+        }
+      }
+    },
+    "Back in Stock" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عودة المنتجات للتوفر"
+          }
+        }
+      }
+    },
+    "Back soon" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعود قريبًا"
+          }
+        }
+      }
+    },
+    "Bag" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحقيبة"
+          }
+        }
+      }
+    },
+    "Bags" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حقائب"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Black" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسود"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Blue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أزرق"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Brown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بني"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Browse Products" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصفّح المنتجات"
+          }
+        }
+      }
+    },
+    "Browse as a guest" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التصفّح كضيف"
+          }
+        }
+      }
+    },
+    "Built by Abdallah Kamash as a portfolio project." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من تطوير Abdallah Kamash كمشروع لمعرض أعماله."
+          }
+        }
+      }
+    },
+    "Buy Again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الشراء مجددًا"
+          }
+        }
+      }
+    },
+    "Camera access is off" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوصول إلى الكاميرا متوقف"
+          }
+        }
+      }
+    },
+    "Can I shop without an account?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل يمكنني التسوق بدون حساب؟"
+          }
+        }
+      }
+    },
+    "Can I use a promo code?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل يمكنني استخدام رمز ترويجي؟"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء"
+          }
+        }
+      }
+    },
+    "Cancelled" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُلغي"
+          }
+        }
+      }
+    },
+    "Cancelled %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُلغي في %@"
+          }
+        }
+      }
+    },
+    "Categories" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفئات"
+          }
+        }
+      }
+    },
+    "Change Email" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيير البريد الإلكتروني"
+          }
+        }
+      }
+    },
+    "Change Password" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيير كلمة المرور"
+          }
+        }
+      }
+    },
+    "Change or remove profile photo" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيير الصورة الشخصية أو إزالتها"
+          }
+        }
+      }
+    },
+    "Check %@ for a link to confirm the change." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ستجد رابط تأكيد التغيير في %@."
+          }
+        }
+      }
+    },
+    "Check back soon." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عد إلينا قريبًا."
+          }
+        }
+      }
+    },
+    "Check the delivery address: something is missing." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحقق من عنوان التوصيل: هناك شيء ناقص."
+          }
+        }
+      }
+    },
+    "Check your connection and try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحقق من اتصالك وحاول مجددًا."
+          }
+        }
+      }
+    },
+    "Check your email" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحقق من بريدك الإلكتروني"
+          }
+        }
+      }
+    },
+    "Check your inbox" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحقق من صندوق الوارد"
+          }
+        }
+      }
+    },
+    "Checkout" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إتمام الطلب"
+          }
+        }
+      }
+    },
+    "Checkout · %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إتمام الطلب · %@"
+          }
+        }
+      }
+    },
+    "Choose Options" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار المواصفات"
+          }
+        }
+      }
+    },
+    "Choose Photo" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار صورة"
+          }
+        }
+      }
+    },
+    "Choose a colour" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر لونًا"
+          }
+        }
+      }
+    },
+    "Choose a new password" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر كلمة مرور جديدة"
+          }
+        }
+      }
+    },
+    "Choose a password." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر كلمة مرور."
+          }
+        }
+      }
+    },
+    "Choose a size" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر مقاسًا"
+          }
+        }
+      }
+    },
+    "Choose a size and colour" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر مقاسًا ولونًا"
+          }
+        }
+      }
+    },
+    "Chosen for your favourites" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مختارة لمفضلاتك"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "City" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المدينة"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح"
+          }
+        }
+      }
+    },
+    "Clear Bag" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إفراغ الحقيبة"
+          }
+        }
+      }
+    },
+    "Clear Filters" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح عوامل التصفية"
+          }
+        }
+      }
+    },
+    "Clear Viewed Items and Searches" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح المنتجات المعروضة وعمليات البحث"
+          }
+        }
+      }
+    },
+    "Clear all" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح الكل"
+          }
+        }
+      }
+    },
+    "Clear recent searches" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح عمليات البحث الأخيرة"
+          }
+        }
+      }
+    },
+    "Clear recently viewed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح المعروضة مؤخرًا"
+          }
+        }
+      }
+    },
+    "Clear viewed items and searches?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد مسح المنتجات المعروضة وعمليات البحث؟"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق"
+          }
+        }
+      }
+    },
+    "Clothing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملابس"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Clothing size" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقاس الملابس"
+          }
+        }
+      }
+    },
+    "Code %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرمز %@"
+          }
+        }
+      }
+    },
+    "Collection %lld of %lld: %@. %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المجموعة %1$lld من %2$lld: %3$@. %4$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Collection %1$lld of %2$lld: %3$@. %4$@"
+          }
+        }
+      }
+    },
+    "Colour" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اللون"
+          }
+        }
+      }
+    },
+    "Confirm password" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأكيد كلمة المرور"
+          }
+        }
+      }
+    },
+    "Confirm your email first. We've sent you a new code." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أكّد بريدك الإلكتروني أولًا. أرسلنا إليك رمزًا جديدًا."
+          }
+        }
+      }
+    },
+    "Confirmation code, %lld digits" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رمز التأكيد، عدد الأرقام %lld"
+          }
+        }
+      }
+    },
+    "Contact Us" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تواصل معنا"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متابعة"
+          }
+        }
+      }
+    },
+    "Continue to Payment" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المتابعة إلى الدفع"
+          }
+        }
+      }
+    },
+    "Continue with %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المتابعة مع %lld"
+          }
+        }
+      }
+    },
+    "Couldn't finish signing in from this link. Enter the code from the email, or log in." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر إكمال تسجيل الدخول من هذا الرابط. أدخل الرمز من الرسالة أو سجّل الدخول."
+          }
+        }
+      }
+    },
+    "Couldn't load this" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر التحميل"
+          }
+        }
+      }
+    },
+    "Couldn't load this order" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر تحميل هذا الطلب"
+          }
+        }
+      }
+    },
+    "Couldn't load your addresses" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر تحميل عناوينك"
+          }
+        }
+      }
+    },
+    "Couldn't load your orders" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر تحميل طلباتك"
+          }
+        }
+      }
+    },
+    "Couldn't open Mail on this device." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر فتح تطبيق البريد على هذا الجهاز."
+          }
+        }
+      }
+    },
+    "Country or region" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البلد أو المنطقة"
+          }
+        }
+      }
+    },
+    "Counts how many visits reach a product, the bag, checkout and an order. Never who, or which product." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحسب عدد الزيارات التي تصل إلى منتج أو الحقيبة أو إتمام الطلب أو طلب. لا يسجل أبدًا من أنت ولا أي منتج."
+          }
+        }
+      }
+    },
+    "Create Account" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنشاء حساب"
+          }
+        }
+      }
+    },
+    "Create account" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنشاء حساب"
+          }
+        }
+      }
+    },
+    "Create an account" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنشاء حساب"
+          }
+        }
+      }
+    },
+    "Create your account" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنشئ حسابك"
+          }
+        }
+      }
+    },
+    "Current password" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كلمة المرور الحالية"
+          }
+        }
+      }
+    },
+    "Dark" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "داكن"
+          }
+        }
+      }
+    },
+    "Default" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الافتراضي"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف"
+          }
+        }
+      }
+    },
+    "Delete Account" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف الحساب"
+          }
+        }
+      }
+    },
+    "Delete My Account" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف حسابي"
+          }
+        }
+      }
+    },
+    "Deliver to" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوصيل إلى"
+          }
+        }
+      }
+    },
+    "Delivered" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم التوصيل"
+          }
+        }
+      }
+    },
+    "Delivered %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وصل في %@"
+          }
+        }
+      }
+    },
+    "Delivery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوصيل"
+          }
+        }
+      }
+    },
+    "Demo card %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بطاقة تجريبية %@"
+          }
+        }
+      }
+    },
+    "Demo card number" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رقم البطاقة التجريبية"
+          }
+        }
+      }
+    },
+    "Demo order: nothing is charged or shipped." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طلب تجريبي: لا يُخصم أي مبلغ ولا يُشحن أي شيء."
+          }
+        }
+      }
+    },
+    "Details & Care" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التفاصيل والعناية"
+          }
+        }
+      }
+    },
+    "Did you mean %@?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تقصد %@؟"
+          }
+        }
+      }
+    },
+    "Dismiss" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم"
+          }
+        }
+      }
+    },
+    "Download My Data" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنزيل بياناتي"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعديل"
+          }
+        }
+      }
+    },
+    "Edit %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعديل %@"
+          }
+        }
+      }
+    },
+    "Edit Address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعديل العنوان"
+          }
+        }
+      }
+    },
+    "Edit Bag" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعديل الحقيبة"
+          }
+        }
+      }
+    },
+    "Edit Profile" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعديل الملف الشخصي"
+          }
+        }
+      }
+    },
+    "Edit profile" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعديل الملف الشخصي"
+          }
+        }
+      }
+    },
+    "Edits this address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعدّل هذا العنوان"
+          }
+        }
+      }
+    },
+    "Email" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البريد الإلكتروني"
+          }
+        }
+      }
+    },
+    "Empty" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فارغ"
+          }
+        }
+      }
+    },
+    "Ends in %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنتهي خلال %@"
+          }
+        }
+      }
+    },
+    "Enter a code." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل رمزًا."
+          }
+        }
+      }
+    },
+    "Enter a full email, like name@example.com." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل بريدًا إلكترونيًا كاملًا، مثل name@example.com."
+          }
+        }
+      }
+    },
+    "Enter a test card number, or use the demo card." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل رقم بطاقة اختبار أو استخدم البطاقة التجريبية."
+          }
+        }
+      }
+    },
+    "Enter the city." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل المدينة."
+          }
+        }
+      }
+    },
+    "Enter the name on the parcel." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل الاسم الذي سيُكتب على الطرد."
+          }
+        }
+      }
+    },
+    "Enter the postcode." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل الرمز البريدي."
+          }
+        }
+      }
+    },
+    "Enter the street and number." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل الشارع والرقم."
+          }
+        }
+      }
+    },
+    "Enter your current password." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل كلمة مرورك الحالية."
+          }
+        }
+      }
+    },
+    "Enter your email." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل بريدك الإلكتروني."
+          }
+        }
+      }
+    },
+    "Enter your name." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل اسمك."
+          }
+        }
+      }
+    },
+    "Enter your password." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدخل كلمة مرورك."
+          }
+        }
+      }
+    },
+    "Example: Order FS-10482 shipped. It arrives Thursday." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مثال: شُحن الطلب FS-10482. يصل يوم الخميس."
+          }
+        }
+      }
+    },
+    "Express" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سريع"
+          }
+        }
+      }
+    },
+    "FakeShoppe" : {
+      "shouldTranslate" : false
+    },
+    "FakeShoppe is a demo. At checkout you use a test card such as %@. Nothing is charged, and card numbers are never saved." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FakeShoppe تطبيق تجريبي. تستخدم عند إتمام الطلب بطاقة اختبار مثل %@. لا يُخصم أي مبلغ ولا تُحفظ أرقام البطاقات أبدًا."
+          }
+        }
+      }
+    },
+    "FakeShoppe is a portfolio project. Products, prices, reviews in the starting catalog and orders are made up. Nothing is sold, charged or delivered." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FakeShoppe مشروع لمعرض أعمال. المنتجات والأسعار والطلبات ومراجعات الكتالوج الأولي كلها غير حقيقية. لا شيء يُباع أو يُحصّل ثمنه أو يُسلَّم."
+          }
+        }
+      }
+    },
+    "FakeShoppe is loading" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تحميل FakeShoppe"
+          }
+        }
+      }
+    },
+    "Fill In the Demo Card" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعبئة البطاقة التجريبية"
+          }
+        }
+      }
+    },
+    "Fills in this address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعبّئ هذا العنوان"
+          }
+        }
+      }
+    },
+    "Filter" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصفية"
+          }
+        }
+      }
+    },
+    "Filters" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عوامل التصفية"
+          }
+        }
+      }
+    },
+    "Finishes setup and opens the Shop" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ينهي الإعداد ويفتح المتجر"
+          }
+        }
+      }
+    },
+    "Flash Sale" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تخفيضات سريعة"
+          }
+        }
+      }
+    },
+    "Flat, floor or company (optional)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الشقة أو الطابق أو الشركة (اختياري)"
+          }
+        }
+      }
+    },
+    "For %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للحساب %@"
+          }
+        }
+      }
+    },
+    "Forgets this account on this device" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ينسى هذا الحساب على هذا الجهاز"
+          }
+        }
+      }
+    },
+    "Forgot password?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسيت كلمة المرور؟"
+          }
+        }
+      }
+    },
+    "Free" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مجاني"
+          }
+        }
+      }
+    },
+    "Free shipping over $75" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شحن مجاني فوق 75 دولارًا"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Free standard delivery from %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توصيل عادي مجاني ابتداءً من %@"
+          }
+        }
+      }
+    },
+    "Full name" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم الكامل"
+          }
+        }
+      }
+    },
+    "Get Help" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحصول على مساعدة"
+          }
+        }
+      }
+    },
+    "Go" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتقال"
+          }
+        }
+      }
+    },
+    "Green" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أخضر"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Grey" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رمادي"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Hats" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قبعات"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Have a Code?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لديك رمز؟"
+          }
+        }
+      }
+    },
+    "Help & About" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساعدة وحول التطبيق"
+          }
+        }
+      }
+    },
+    "Hide password" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إخفاء كلمة المرور"
+          }
+        }
+      }
+    },
+    "Hoodies" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هوديز"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "How do I pay?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كيف أدفع؟"
+          }
+        }
+      }
+    },
+    "How does it fit? How is the quality?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كيف المقاس؟ وكيف الجودة؟"
+          }
+        }
+      }
+    },
+    "How fast?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما سرعة التوصيل؟"
+          }
+        }
+      }
+    },
+    "How long the sale still runs." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الوقت المتبقي على انتهاء التخفيضات."
+          }
+        }
+      }
+    },
+    "I have an account" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لدي حساب"
+          }
+        }
+      }
+    },
+    "If an account exists for that email, we've sent a reset link." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إن كان هناك حساب بهذا البريد، فقد أرسلنا رابط إعادة التعيين."
+          }
+        }
+      }
+    },
+    "Image %lld of %lld, %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصورة %1$lld من %2$lld، %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Image %1$lld of %2$lld, %3$@"
+          }
+        }
+      }
+    },
+    "In Account, then Privacy & Data, you can download your data or delete your account. Orders and reviews then stay without your name or address." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من «الحساب» ثم «الخصوصية والبيانات» يمكنك تنزيل بياناتك أو حذف حسابك. تبقى الطلبات والمراجعات عندئذٍ بدون اسمك أو عنوانك."
+          }
+        }
+      }
+    },
+    "In stock" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوفر"
+          }
+        }
+      }
+    },
+    "Is this a real shop?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل هذا متجر حقيقي؟"
+          }
+        }
+      }
+    },
+    "It arrives Thursday." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يصل يوم الخميس."
+          }
+        }
+      }
+    },
+    "It isn't in the account you're signed in to." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس ضمن الحساب الذي سجّلت الدخول به."
+          }
+        }
+      }
+    },
+    "Item not found" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المنتج غير موجود"
+          }
+        }
+      }
+    },
+    "Items" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المنتجات"
+          }
+        }
+      }
+    },
+    "Items you add to your bag will show up here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ستظهر هنا المنتجات التي تضيفها إلى حقيبتك."
+          }
+        }
+      }
+    },
+    "Just landed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وصل للتو"
+          }
+        }
+      }
+    },
+    "Just landed this week" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وصل هذا الأسبوع"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Keep Shopping" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متابعة التسوق"
+          }
+        }
+      }
+    },
+    "Keep your password to yourself, and use an email address that is yours." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احتفظ بكلمة مرورك لنفسك واستخدم عنوان بريد إلكتروني يخصك."
+          }
+        }
+      }
+    },
+    "Know when it's on its way" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرف متى يكون في الطريق"
+          }
+        }
+      }
+    },
+    "Licenses" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التراخيص"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فاتح"
+          }
+        }
+      }
+    },
+    "Loading" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ التحميل"
+          }
+        }
+      }
+    },
+    "Loading collections" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تحميل المجموعات"
+          }
+        }
+      }
+    },
+    "Loading more" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تحميل المزيد"
+          }
+        }
+      }
+    },
+    "Loading orders" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تحميل الطلبات"
+          }
+        }
+      }
+    },
+    "Machine wash cold with similar colours, inside out. Tumble dry low or hang to dry. Don't bleach." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُغسل في الغسالة بماء بارد مقلوبًا مع ألوان مشابهة. يُجفف على حرارة منخفضة أو يُعلّق ليجف. لا تستخدم المبيّض."
+          }
+        }
+      }
+    },
+    "Make Default" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعيين كافتراضي"
+          }
+        }
+      }
+    },
+    "Maximum in Bag" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بلغت الحد الأقصى"
+          }
+        }
+      }
+    },
+    "Metal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معدني"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Most Popular" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأكثر مبيعًا"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Move %@ to Bag" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقل %@ إلى الحقيبة"
+          }
+        }
+      }
+    },
+    "Move to Bag" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نقل إلى الحقيبة"
+          }
+        }
+      }
+    },
+    "Moved %@ to your bag." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نُقل %@ إلى حقيبتك."
+          }
+        }
+      }
+    },
+    "My FakeShoppe wishlist" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قائمة أمنياتي في FakeShoppe"
+          }
+        }
+      }
+    },
+    "My Order" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طلبي"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاسم"
+          }
+        }
+      }
+    },
+    "Name saved." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حُفظ الاسم."
+          }
+        }
+      }
+    },
+    "New Address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنوان جديد"
+          }
+        }
+      }
+    },
+    "New In" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وصل حديثًا"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "New address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنوان جديد"
+          }
+        }
+      }
+    },
+    "New code sent. Use the latest email." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُرسل رمز جديد. استخدم أحدث رسالة."
+          }
+        }
+      }
+    },
+    "New here?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جديد هنا؟"
+          }
+        }
+      }
+    },
+    "New in" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جديدنا"
+          }
+        }
+      }
+    },
+    "New in every week. Your bag, on every device." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جديد كل أسبوع. وحقيبتك على كل أجهزتك."
+          }
+        }
+      }
+    },
+    "New password" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كلمة المرور الجديدة"
+          }
+        }
+      }
+    },
+    "Newest" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأحدث"
+          }
+        }
+      }
+    },
+    "No addresses yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد عناوين بعد"
+          }
+        }
+      }
+    },
+    "No cards to manage" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد بطاقات لإدارتها"
+          }
+        }
+      }
+    },
+    "No order on its way" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد طلب في الطريق"
+          }
+        }
+      }
+    },
+    "No orders yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد طلبات بعد"
+          }
+        }
+      }
+    },
+    "No photos yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد صور بعد"
+          }
+        }
+      }
+    },
+    "No promises" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدون وعود"
+          }
+        }
+      }
+    },
+    "No reviews yet." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد مراجعات بعد."
+          }
+        }
+      }
+    },
+    "No sale right now" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد تخفيضات الآن"
+          }
+        }
+      }
+    },
+    "No saved items yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد منتجات محفوظة بعد"
+          }
+        }
+      }
+    },
+    "No. FakeShoppe is a demo: nothing is sold, charged or shipped." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا. FakeShoppe تطبيق تجريبي: لا شيء يُباع أو يُحصّل ثمنه أو يُشحن."
+          }
+        }
+      }
+    },
+    "Not Found" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير موجود"
+          }
+        }
+      }
+    },
+    "Not Now" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس الآن"
+          }
+        }
+      }
+    },
+    "Not now" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس الآن"
+          }
+        }
+      }
+    },
+    "Not yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس بعد"
+          }
+        }
+      }
+    },
+    "Not you?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لست أنت؟"
+          }
+        }
+      }
+    },
+    "Nothing here right now" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد شيء هنا الآن"
+          }
+        }
+      }
+    },
+    "Nothing here yet." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد شيء هنا بعد."
+          }
+        }
+      }
+    },
+    "Nothing matches your filters" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا شيء يطابق عوامل التصفية"
+          }
+        }
+      }
+    },
+    "Nothing on its way" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا شيء في الطريق"
+          }
+        }
+      }
+    },
+    "Nothing to review" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يوجد ما تراجعه"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإشعارات"
+          }
+        }
+      }
+    },
+    "Notifications are off for FakeShoppe in iOS Settings, so none of these arrive." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إشعارات FakeShoppe متوقفة في إعدادات iOS، لذا لن يصلك أي منها."
+          }
+        }
+      }
+    },
+    "On sale" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضمن التخفيضات"
+          }
+        }
+      }
+    },
+    "On the Way" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في الطريق"
+          }
+        }
+      }
+    },
+    "On the way" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في الطريق"
+          }
+        }
+      }
+    },
+    "On this device" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "على هذا الجهاز"
+          }
+        }
+      }
+    },
+    "Once an order is delivered, you can say what you think of it here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعد توصيل طلبك يمكنك كتابة رأيك فيه هنا."
+          }
+        }
+      }
+    },
+    "One code per order." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رمز واحد لكل طلب."
+          }
+        }
+      }
+    },
+    "Only %lld left" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بقي %lld فقط"
+          }
+        }
+      }
+    },
+    "Only test cards work here. Please don't enter a real card; try %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعمل هنا بطاقات الاختبار فقط. يُرجى عدم إدخال بطاقة حقيقية؛ جرّب %@."
+          }
+        }
+      }
+    },
+    "Open Account, then Orders. A demo order moves from Placed to Delivered in about 15 minutes." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح «الحساب» ثم «الطلبات». ينتقل الطلب التجريبي من «تم الطلب» إلى «تم التوصيل» خلال 15 دقيقة تقريبًا."
+          }
+        }
+      }
+    },
+    "Open Bag" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح الحقيبة"
+          }
+        }
+      }
+    },
+    "Open FakeShoppe for the latest" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح FakeShoppe لمعرفة آخر المستجدات"
+          }
+        }
+      }
+    },
+    "Open FakeShoppe to see your picks." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح FakeShoppe لترى ما اخترناه لك."
+          }
+        }
+      }
+    },
+    "Open Mail" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح البريد"
+          }
+        }
+      }
+    },
+    "Open Product" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح منتج"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فتح الإعدادات"
+          }
+        }
+      }
+    },
+    "Open-Source Licenses" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تراخيص البرمجيات المفتوحة المصدر"
+          }
+        }
+      }
+    },
+    "Opens a product's page." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح صفحة منتج."
+          }
+        }
+      }
+    },
+    "Opens the camera to scan a product code." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح الكاميرا لمسح رمز منتج."
+          }
+        }
+      }
+    },
+    "Opens the photo full screen" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح الصورة بملء الشاشة"
+          }
+        }
+      }
+    },
+    "Opens the photo on Unsplash" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح الصورة على Unsplash"
+          }
+        }
+      }
+    },
+    "Opens the product page" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح صفحة المنتج"
+          }
+        }
+      }
+    },
+    "Opens your FakeShoppe bag." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح حقيبتك في FakeShoppe."
+          }
+        }
+      }
+    },
+    "Opens your bag" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح حقيبتك"
+          }
+        }
+      }
+    },
+    "Opens your bag." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفتح حقيبتك."
+          }
+        }
+      }
+    },
+    "Order" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الطلب"
+          }
+        }
+      }
+    },
+    "Order %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الطلب %@"
+          }
+        }
+      }
+    },
+    "Order %@: %@. %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الطلب %1$@: %2$@. %3$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Order %1$@: %2$@. %3$@."
+          }
+        }
+      }
+    },
+    "Order FS-10482 shipped" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شُحن الطلب FS-10482"
+          }
+        }
+      }
+    },
+    "Order Updates" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحديثات الطلبات"
+          }
+        }
+      }
+    },
+    "Order not found" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الطلب غير موجود"
+          }
+        }
+      }
+    },
+    "Order placed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الطلب"
+          }
+        }
+      }
+    },
+    "Order: %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الطلب: %@"
+          }
+        }
+      }
+    },
+    "Orders" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الطلبات"
+          }
+        }
+      }
+    },
+    "Our best sellers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أكثر منتجاتنا مبيعًا"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Out for Delivery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خرج للتوصيل"
+          }
+        }
+      }
+    },
+    "Packed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم التغليف"
+          }
+        }
+      }
+    },
+    "Pants" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بناطيل"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Password" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كلمة المرور"
+          }
+        }
+      }
+    },
+    "Password changed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيّرت كلمة المرور."
+          }
+        }
+      }
+    },
+    "Password changed. You're signed in." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تغيّرت كلمة المرور. أنت الآن مسجّل الدخول."
+          }
+        }
+      }
+    },
+    "Password meets every rule" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كلمة المرور تستوفي كل الشروط"
+          }
+        }
+      }
+    },
+    "Password still needs: %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما زالت كلمة المرور تحتاج إلى: %@"
+          }
+        }
+      }
+    },
+    "Passwords match" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كلمتا المرور متطابقتان"
+          }
+        }
+      }
+    },
+    "Past orders" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الطلبات السابقة"
+          }
+        }
+      }
+    },
+    "Pay with" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الدفع باستخدام"
+          }
+        }
+      }
+    },
+    "Payment" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الدفع"
+          }
+        }
+      }
+    },
+    "Photo Credits" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مصادر الصور"
+          }
+        }
+      }
+    },
+    "Photo removed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُزيلت الصورة."
+          }
+        }
+      }
+    },
+    "Photo saved." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حُفظت الصورة."
+          }
+        }
+      }
+    },
+    "Pick a few. We'll put them first in Picked for you." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر بعضها وسنضعها أولًا في «اخترنا لك»."
+          }
+        }
+      }
+    },
+    "Picked Up" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الاستلام"
+          }
+        }
+      }
+    },
+    "Picked for You" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اخترنا لك"
+          }
+        }
+      }
+    },
+    "Picked up %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استُلم في %@"
+          }
+        }
+      }
+    },
+    "Pickup" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استلام من المتجر"
+          }
+        }
+      }
+    },
+    "Place Order · %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأكيد الطلب · %@"
+          }
+        }
+      }
+    },
+    "Placed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الطلب"
+          }
+        }
+      }
+    },
+    "Please try again in a moment." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُرجى المحاولة مجددًا بعد قليل."
+          }
+        }
+      }
+    },
+    "Point the camera at a product code." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وجّه الكاميرا نحو رمز منتج."
+          }
+        }
+      }
+    },
+    "Popular" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأكثر بحثًا"
+          }
+        }
+      }
+    },
+    "Post Review" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نشر المراجعة"
+          }
+        }
+      }
+    },
+    "Postcode" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرمز البريدي"
+          }
+        }
+      }
+    },
+    "Preparing" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد التحضير"
+          }
+        }
+      }
+    },
+    "Price" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السعر"
+          }
+        }
+      }
+    },
+    "Price: High to Low" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السعر: من الأعلى إلى الأقل"
+          }
+        }
+      }
+    },
+    "Price: Low to High" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السعر: من الأقل إلى الأعلى"
+          }
+        }
+      }
+    },
+    "Privacy & Data" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخصوصية والبيانات"
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سياسة الخصوصية"
+          }
+        }
+      }
+    },
+    "Product" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المنتج"
+          }
+        }
+      }
+    },
+    "Product photos from Unsplash" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صور المنتجات من Unsplash"
+          }
+        }
+      }
+    },
+    "Product photos load from Unsplash, and address suggestions come from Apple Maps. Both see that a request was made, not who you are. There are no ads and no tracking." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُحمّل صور المنتجات من Unsplash وتأتي اقتراحات العناوين من خرائط Apple. كلاهما يرى أن طلبًا قد أُرسل، لا من أنت. لا توجد إعلانات ولا تتبّع."
+          }
+        }
+      }
+    },
+    "Products chosen from what you like." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منتجات مختارة مما يعجبك."
+          }
+        }
+      }
+    },
+    "Products or categories" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منتجات أو فئات"
+          }
+        }
+      }
+    },
+    "Products show their category symbol until a photo is picked." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يظهر رمز الفئة مكان المنتج حتى تُختار له صورة."
+          }
+        }
+      }
+    },
+    "Profile Photo" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصورة الشخصية"
+          }
+        }
+      }
+    },
+    "Project page" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صفحة المشروع"
+          }
+        }
+      }
+    },
+    "Promo code" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرمز الترويجي"
+          }
+        }
+      }
+    },
+    "Qty %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكمية %lld"
+          }
+        }
+      }
+    },
+    "Quantity of %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كمية %@"
+          }
+        }
+      }
+    },
+    "Questions" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسئلة"
+          }
+        }
+      }
+    },
+    "Ready %@" : {
+      "comment" : "When an order can be picked up. The placeholder is a day or a range of days.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاهز %@"
+          }
+        }
+      }
+    },
+    "Ready for Pickup" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاهز للاستلام"
+          }
+        }
+      }
+    },
+    "Real payment details. Checkout only accepts test card numbers and doesn't save or send them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بيانات دفع حقيقية. لا يقبل إتمام الطلب سوى أرقام بطاقات الاختبار، ولا يحفظها ولا يرسلها."
+          }
+        }
+      }
+    },
+    "Recent" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأخيرة"
+          }
+        }
+      }
+    },
+    "Recently Added" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُضيفت مؤخرًا"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Recently Viewed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شاهدتها مؤخرًا"
+          }
+        }
+      }
+    },
+    "Recommended" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المقترحة"
+          }
+        }
+      }
+    },
+    "Red" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أحمر"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Remove" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة"
+          }
+        }
+      }
+    },
+    "Remove %@ from Wishlist" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة %@ من قائمة الأمنيات"
+          }
+        }
+      }
+    },
+    "Remove Photo" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة الصورة"
+          }
+        }
+      }
+    },
+    "Remove code %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة الرمز %@"
+          }
+        }
+      }
+    },
+    "Remove everything from your bag?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد إزالة كل ما في حقيبتك؟"
+          }
+        }
+      }
+    },
+    "Remove from wishlist" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة من قائمة الأمنيات"
+          }
+        }
+      }
+    },
+    "Removed %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُزيل %@."
+          }
+        }
+      }
+    },
+    "Removes this filter" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يزيل عامل التصفية هذا"
+          }
+        }
+      }
+    },
+    "Removes your account and personal data for good." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يزيل حسابك وبياناتك الشخصية نهائيًا."
+          }
+        }
+      }
+    },
+    "Resend in %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة الإرسال خلال %@"
+          }
+        }
+      }
+    },
+    "Reset your password" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة تعيين كلمة المرور"
+          }
+        }
+      }
+    },
+    "Review" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المراجعة"
+          }
+        }
+      }
+    },
+    "Review Order" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعة الطلب"
+          }
+        }
+      }
+    },
+    "Reviews" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المراجعات"
+          }
+        }
+      }
+    },
+    "Sale Alerts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنبيهات التخفيضات"
+          }
+        }
+      }
+    },
+    "Sale alerts and back-in-stock news are off until you ask for them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنبيهات التخفيضات وعودة المنتجات متوقفة إلى أن تطلبها."
+          }
+        }
+      }
+    },
+    "Sale ends in %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنتهي التخفيضات خلال %@"
+          }
+        }
+      }
+    },
+    "Save %@ for later" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ %@ لوقت لاحق"
+          }
+        }
+      }
+    },
+    "Save Address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ العنوان"
+          }
+        }
+      }
+    },
+    "Save Name" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ الاسم"
+          }
+        }
+      }
+    },
+    "Save and continue" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ ومتابعة"
+          }
+        }
+      }
+    },
+    "Save for Later" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ لوقت لاحق"
+          }
+        }
+      }
+    },
+    "Save one, and checkout fills it in for you." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احفظ عنوانًا وسنعبّئه لك عند إتمام الطلب."
+          }
+        }
+      }
+    },
+    "Save or Remove" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ أو إزالة"
+          }
+        }
+      }
+    },
+    "Save or Share Your Data" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ بياناتك أو مشاركتها"
+          }
+        }
+      }
+    },
+    "Save this address for next time" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ هذا العنوان للمرة القادمة"
+          }
+        }
+      }
+    },
+    "Saved %@ for later." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حُفظ %@ لوقت لاحق."
+          }
+        }
+      }
+    },
+    "Saved for Later" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محفوظ لوقت لاحق"
+          }
+        }
+      }
+    },
+    "Scan Code" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح رمز"
+          }
+        }
+      }
+    },
+    "Scan a Code" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح رمز"
+          }
+        }
+      }
+    },
+    "Scan a Product Code" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح رمز منتج"
+          }
+        }
+      }
+    },
+    "Scan a product code" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح رمز منتج"
+          }
+        }
+      }
+    },
+    "Scanning needs a camera" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج المسح إلى كاميرا"
+          }
+        }
+      }
+    },
+    "Scans a product code in FakeShoppe." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمسح رمز منتج في FakeShoppe."
+          }
+        }
+      }
+    },
+    "Search" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بحث"
+          }
+        }
+      }
+    },
+    "Search Products" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث في المنتجات"
+          }
+        }
+      }
+    },
+    "Search for" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث عن"
+          }
+        }
+      }
+    },
+    "Search products" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث في المنتجات"
+          }
+        }
+      }
+    },
+    "Searches for %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبحث عن %@"
+          }
+        }
+      }
+    },
+    "Searches the shop." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبحث في المتجر."
+          }
+        }
+      }
+    },
+    "See All %lld Saved Items" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "See %lld Saved Item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "See All %lld Saved Items"
+                }
+              }
+            }
+          }
+        },
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا منتجات محفوظة"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض المنتج المحفوظ"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض المنتجين المحفوظين"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض كل المنتجات المحفوظة (%lld)"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض كل المنتجات المحفوظة (%lld)"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض كل المنتجات المحفوظة (%lld)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "See Your Orders" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض طلباتك"
+          }
+        }
+      }
+    },
+    "See all" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض الكل"
+          }
+        }
+      }
+    },
+    "See all, %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض الكل، %@"
+          }
+        }
+      }
+    },
+    "See all, Flash Sale" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض الكل، تخفيضات سريعة"
+          }
+        }
+      }
+    },
+    "See what's trending" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض الرائج"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Send a new code" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال رمز جديد"
+          }
+        }
+      }
+    },
+    "Send again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة الإرسال"
+          }
+        }
+      }
+    },
+    "Send again in %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة الإرسال خلال %@"
+          }
+        }
+      }
+    },
+    "Send reset link" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال رابط إعادة التعيين"
+          }
+        }
+      }
+    },
+    "Send the Last Problem Report" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال آخر تقرير مشكلة"
+          }
+        }
+      }
+    },
+    "Send this order somewhere else" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال هذا الطلب إلى مكان آخر"
+          }
+        }
+      }
+    },
+    "Sent again. Use the newest email." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أُرسل مجددًا. استخدم أحدث رسالة."
+          }
+        }
+      }
+    },
+    "Set up Mail to write to us at %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أعدّ تطبيق البريد لمراسلتنا على %@."
+          }
+        }
+      }
+    },
+    "Share Anonymous Counts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاركة أعداد مجهولة الهوية"
+          }
+        }
+      }
+    },
+    "Shipped" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم الشحن"
+          }
+        }
+      }
+    },
+    "Shirts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قمصان"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Shoe size (EU)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقاس الحذاء (أوروبي)"
+          }
+        }
+      }
+    },
+    "Shoes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أحذية"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Shop" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المتجر"
+          }
+        }
+      }
+    },
+    "Shop new in" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسوّق الجديد"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Shop the edit" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسوّق المجموعة"
+          }
+        }
+      }
+    },
+    "Show %lld items" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Show %lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Show %lld items"
+                }
+              }
+            }
+          }
+        },
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا منتجات"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض منتج واحد"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض منتجين"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض %lld منتجات"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض %lld منتجًا"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض %lld منتج"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Show all %lld reviews" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Show %lld review"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Show all %lld reviews"
+                }
+              }
+            }
+          }
+        },
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "لا مراجعات"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض المراجعة"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض المراجعتين"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض كل المراجعات (%lld)"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض كل المراجعات (%lld)"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "عرض كل المراجعات (%lld)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Show password" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار كلمة المرور"
+          }
+        }
+      }
+    },
+    "Shown on the product page with your first name." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تظهر في صفحة المنتج مع اسمك الأول."
+          }
+        }
+      }
+    },
+    "Sign In" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل الدخول"
+          }
+        }
+      }
+    },
+    "Sign Out" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل الخروج"
+          }
+        }
+      }
+    },
+    "Sign in" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تسجيل الدخول"
+          }
+        }
+      }
+    },
+    "Sign in to check out" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل الدخول لإتمام الطلب"
+          }
+        }
+      }
+    },
+    "Sign in to check out, follow orders and keep your bag on every device." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل الدخول لإتمام الطلب ومتابعة طلباتك والاحتفاظ بحقيبتك على كل أجهزتك."
+          }
+        }
+      }
+    },
+    "Sign in to place your order." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل الدخول لتأكيد طلبك."
+          }
+        }
+      }
+    },
+    "Sign in to see your bag." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سجّل الدخول لترى حقيبتك."
+          }
+        }
+      }
+    },
+    "Sign out of FakeShoppe?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد تسجيل الخروج من FakeShoppe؟"
+          }
+        }
+      }
+    },
+    "Size" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المقاس"
+          }
+        }
+      }
+    },
+    "Size %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المقاس %@"
+          }
+        }
+      }
+    },
+    "Skip" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تخطٍّ"
+          }
+        }
+      }
+    },
+    "Sold Out" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نفد"
+          }
+        }
+      }
+    },
+    "Something in your bag just sold out in your size. Change your bag to continue." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نفد للتو أحد منتجات حقيبتك بمقاسك. عدّل حقيبتك للمتابعة."
+          }
+        }
+      }
+    },
+    "Something in your bag just sold out." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نفد للتو أحد منتجات حقيبتك."
+          }
+        }
+      }
+    },
+    "Something went wrong and nothing was ordered. Please try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدث خطأ ولم يُسجّل أي طلب. يُرجى المحاولة مجددًا."
+          }
+        }
+      }
+    },
+    "Something went wrong on our end." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدث خطأ من جانبنا."
+          }
+        }
+      }
+    },
+    "Something went wrong. Check your connection and try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حدث خطأ. تحقق من اتصالك وحاول مجددًا."
+          }
+        }
+      }
+    },
+    "Sort" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترتيب"
+          }
+        }
+      }
+    },
+    "Sort by" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الترتيب حسب"
+          }
+        }
+      }
+    },
+    "Spot clean with a damp cloth and mild soap. Store dry and out of direct sun." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نظّف البقع بقطعة قماش رطبة وصابون لطيف. يُحفظ جافًا بعيدًا عن أشعة الشمس المباشرة."
+          }
+        }
+      }
+    },
+    "Standard" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عادي"
+          }
+        }
+      }
+    },
+    "Standard delivery is on us when your bag reaches $75." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوصيل العادي علينا عندما تصل حقيبتك إلى 75 دولارًا."
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Standard is %@, and free from %@. Express is %@. Pickup is free." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوصيل العادي بسعر %1$@، ومجاني ابتداءً من %2$@. السريع بسعر %3$@. الاستلام من المتجر مجاني."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Standard is %1$@, and free from %2$@. Express is %3$@. Pickup is free."
+          }
+        }
+      }
+    },
+    "Start Shopping" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدء التسوق"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخطوة %1$lld من %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Step %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Street and number" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الشارع والرقم"
+          }
+        }
+      }
+    },
+    "Subtotal" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المجموع الفرعي"
+          }
+        }
+      }
+    },
+    "Subtotal %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المجموع الفرعي %@"
+          }
+        }
+      }
+    },
+    "Summary" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الملخص"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النظام"
+          }
+        }
+      }
+    },
+    "System follows the setting of your device." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتبع خيار «النظام» إعداد جهازك."
+          }
+        }
+      }
+    },
+    "Takes a minute. Your bag follows you to any device." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لن يستغرق سوى دقيقة. وترافقك حقيبتك على أي جهاز."
+          }
+        }
+      }
+    },
+    "Tap a heart in FakeShoppe to save something." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على القلب في FakeShoppe لحفظ منتج."
+          }
+        }
+      }
+    },
+    "Tap the code when it shows above the keyboard. Nothing after a minute? Check spam." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على الرمز عند ظهوره فوق لوحة المفاتيح. لم يصل شيء بعد دقيقة؟ تحقق من البريد غير الهام."
+          }
+        }
+      }
+    },
+    "Tap the heart on a product to save it here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على القلب في أي منتج لحفظه هنا."
+          }
+        }
+      }
+    },
+    "Tell Me When It Ships" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أخبرني عند الشحن"
+          }
+        }
+      }
+    },
+    "Tells you where your latest order is." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يخبرك أين وصل أحدث طلب لك."
+          }
+        }
+      }
+    },
+    "Terms" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الشروط"
+          }
+        }
+      }
+    },
+    "Thank you!" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شكرًا لك!"
+          }
+        }
+      }
+    },
+    "Thanks! Your review is on the product page." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شكرًا! مراجعتك الآن في صفحة المنتج."
+          }
+        }
+      }
+    },
+    "That code has expired." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتهت صلاحية هذا الرمز."
+          }
+        }
+      }
+    },
+    "That code is wrong or has expired. Check the latest email, or send a new code." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرمز خاطئ أو انتهت صلاحيته. تحقق من أحدث رسالة أو أرسل رمزًا جديدًا."
+          }
+        }
+      }
+    },
+    "That code isn't one of our products." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الرمز ليس لأحد منتجاتنا."
+          }
+        }
+      }
+    },
+    "That code isn't valid. Check the spelling." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الرمز غير صالح. تحقق من كتابته."
+          }
+        }
+      }
+    },
+    "That combination is sold out" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نفدت هذه التركيبة"
+          }
+        }
+      }
+    },
+    "That email and password don't match. Check them and try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البريد الإلكتروني وكلمة المرور غير متطابقين. تحقق منهما وحاول مجددًا."
+          }
+        }
+      }
+    },
+    "That isn't your current password." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذه ليست كلمة مرورك الحالية."
+          }
+        }
+      }
+    },
+    "That number isn't complete. Try %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الرقم غير مكتمل. جرّب %@."
+          }
+        }
+      }
+    },
+    "That took too long." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استغرق ذلك وقتًا طويلًا."
+          }
+        }
+      }
+    },
+    "That's a lot of orders in one hour. Please try again later." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا عدد كبير من الطلبات في ساعة واحدة. يُرجى المحاولة لاحقًا."
+          }
+        }
+      }
+    },
+    "That's already your email." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا هو بريدك الإلكتروني بالفعل."
+          }
+        }
+      }
+    },
+    "The demo is offered as it is and may change or stop at any time." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُقدَّم النسخة التجريبية كما هي، وقد تتغير أو تتوقف في أي وقت."
+          }
+        }
+      }
+    },
+    "The products you viewed, what you searched for, the appearance you chose, and reports of crashes, unless you send one." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المنتجات التي شاهدتها وما بحثت عنه والمظهر الذي اخترته وتقارير الأعطال ما لم ترسل أحدها."
+          }
+        }
+      }
+    },
+    "These items are no longer sold." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم تعد هذه المنتجات تُباع."
+          }
+        }
+      }
+    },
+    "These passwords don't match." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كلمتا المرور غير متطابقتين."
+          }
+        }
+      }
+    },
+    "They are free photos from Unsplash that stand in for products that don't exist." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنها صور مجانية من Unsplash تمثّل منتجات غير موجودة."
+          }
+        }
+      }
+    },
+    "This can't be undone." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن التراجع عن هذا."
+          }
+        }
+      }
+    },
+    "This device can't scan codes. Search by name instead." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يستطيع هذا الجهاز مسح الرموز. ابحث بالاسم بدلًا من ذلك."
+          }
+        }
+      }
+    },
+    "This email already has an account. Sign in instead?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يوجد حساب بهذا البريد بالفعل. هل تريد تسجيل الدخول؟"
+          }
+        }
+      }
+    },
+    "This is a demo shop. Nothing is charged, and card numbers aren't saved or sent. Please don't enter a real card." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا متجر تجريبي. لا يُخصم أي مبلغ ولا تُحفظ أرقام البطاقات أو تُرسل. يُرجى عدم إدخال بطاقة حقيقية."
+          }
+        }
+      }
+    },
+    "This is a demo, so nothing was charged and nothing will be sent. You can still follow the order as if it were real." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذه نسخة تجريبية، لذا لم يُخصم أي مبلغ ولن يُرسل أي شيء. يمكنك مع ذلك متابعة الطلب كأنه حقيقي."
+          }
+        }
+      }
+    },
+    "This link is invalid or has expired. Please request a new one." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الرابط غير صالح أو انتهت صلاحيته. يُرجى طلب رابط جديد."
+          }
+        }
+      }
+    },
+    "This product is no longer available." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يعد هذا المنتج متوفرًا."
+          }
+        }
+      }
+    },
+    "To Review" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بانتظار مراجعتك"
+          }
+        }
+      }
+    },
+    "Too many tries. Wait a minute, then try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محاولات كثيرة. انتظر دقيقة ثم حاول مجددًا."
+          }
+        }
+      }
+    },
+    "Top Rated" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأعلى تقييمًا"
+          }
+        }
+      }
+    },
+    "Total" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإجمالي"
+          }
+        }
+      }
+    },
+    "Track My Order" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتبّع طلبي"
+          }
+        }
+      }
+    },
+    "Track Order" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتبّع الطلب"
+          }
+        }
+      }
+    },
+    "Trending" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الرائج"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Try Again" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعادة المحاولة"
+          }
+        }
+      }
+    },
+    "Try removing a filter or two." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرّب إزالة أحد عوامل التصفية."
+          }
+        }
+      }
+    },
+    "Turn On in Settings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التفعيل من الإعدادات"
+          }
+        }
+      }
+    },
+    "Turn on notifications" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تفعيل الإشعارات"
+          }
+        }
+      }
+    },
+    "Type the password again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب كلمة المرور مرة أخرى."
+          }
+        }
+      }
+    },
+    "Under %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أقل من %@"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تراجع"
+          }
+        }
+      }
+    },
+    "Up to 20% off" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خصم حتى 20%"
+          }
+        }
+      }
+    },
+    "Upper and lower case" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أحرف لاتينية كبيرة وصغيرة"
+          }
+        }
+      }
+    },
+    "Use as my default address" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدامه كعنواني الافتراضي"
+          }
+        }
+      }
+    },
+    "Use the code WELCOME10 at checkout." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم الرمز WELCOME10 عند إتمام الطلب."
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Version" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإصدار"
+          }
+        }
+      }
+    },
+    "View Bag" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض الحقيبة"
+          }
+        }
+      }
+    },
+    "View Product" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض المنتج"
+          }
+        }
+      }
+    },
+    "Watches" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ساعات"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "We couldn't check the code. Please try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر التحقق من الرمز. يُرجى المحاولة مجددًا."
+          }
+        }
+      }
+    },
+    "We couldn't gather all of your data. Check your connection and try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر جمع كل بياناتك. تحقق من اتصالك وحاول مجددًا."
+          }
+        }
+      }
+    },
+    "We couldn't post your review. Please try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر نشر مراجعتك. يُرجى المحاولة مجددًا."
+          }
+        }
+      }
+    },
+    "We couldn't send the email just now. Try again in a moment." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر إرسال الرسالة الآن. حاول مجددًا بعد قليل."
+          }
+        }
+      }
+    },
+    "We count how many visits reach a product, the bag, checkout and an order. No name, device or product is attached. You can turn this off in Privacy & Data." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نحسب عدد الزيارات التي تصل إلى منتج أو الحقيبة أو إتمام الطلب أو طلب. لا يرتبط بها اسم ولا جهاز ولا منتج. يمكنك إيقاف ذلك من «الخصوصية والبيانات»."
+          }
+        }
+      }
+    },
+    "We sent a 6-digit code to %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أرسلنا رمزًا من 6 أرقام إلى %@."
+          }
+        }
+      }
+    },
+    "We sent you a 6-digit code." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أرسلنا إليك رمزًا من 6 أرقام."
+          }
+        }
+      }
+    },
+    "We'll email you a link to choose a new one." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سنرسل إليك رابطًا لاختيار كلمة مرور جديدة."
+          }
+        }
+      }
+    },
+    "We'll only tell you about your orders: packed, shipped, delivered. Never ads." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سنخبرك بشأن طلباتك فقط: عند التغليف والشحن والتوصيل. بدون أي إعلانات."
+          }
+        }
+      }
+    },
+    "We'll send a link to the new address. Your email changes when you open it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سنرسل رابطًا إلى العنوان الجديد. يتغير بريدك الإلكتروني عند فتحه."
+          }
+        }
+      }
+    },
+    "We've sent you a new code." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أرسلنا إليك رمزًا جديدًا."
+          }
+        }
+      }
+    },
+    "Welcome back" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرحبًا بعودتك"
+          }
+        }
+      }
+    },
+    "Welcome back, %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مرحبًا بعودتك، %@"
+          }
+        }
+      }
+    },
+    "What are you looking for?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عمّ تبحث؟"
+          }
+        }
+      }
+    },
+    "What are you shopping for?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ماذا تريد أن تتسوّق؟"
+          }
+        }
+      }
+    },
+    "What does delivery cost?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كم تكلفة التوصيل؟"
+          }
+        }
+      }
+    },
+    "What everyone is adding to their bag" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما يضيفه الجميع إلى حقائبهم"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "What stays on your device" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما يبقى على جهازك"
+          }
+        }
+      }
+    },
+    "What we keep" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما نحتفظ به"
+          }
+        }
+      }
+    },
+    "What we never ask for" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما لا نطلبه أبدًا"
+          }
+        }
+      }
+    },
+    "What you saved. Tap a heart to remove it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما حفظته. اضغط على القلب لإزالته."
+          }
+        }
+      }
+    },
+    "What you viewed and searched for never leaves this device." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما شاهدته وبحثت عنه لا يغادر هذا الجهاز أبدًا."
+          }
+        }
+      }
+    },
+    "When you place an order, you can follow it here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عندما تطلب، يمكنك متابعة طلبك هنا."
+          }
+        }
+      }
+    },
+    "Where is my order?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أين طلبي؟"
+          }
+        }
+      }
+    },
+    "Where to?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلى أين؟"
+          }
+        }
+      }
+    },
+    "Where your latest order is." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أين وصل أحدث طلب لك."
+          }
+        }
+      }
+    },
+    "White" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أبيض"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Who else is involved" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "من يشارك أيضًا"
+          }
+        }
+      }
+    },
+    "Why don't the photos match the products?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لماذا لا تطابق الصور المنتجات؟"
+          }
+        }
+      }
+    },
+    "Wipe with a damp cloth and let them dry away from heat. Keep them out of the washing machine." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امسحها بقطعة قماش رطبة واتركها تجف بعيدًا عن الحرارة. لا تضعها في الغسالة."
+          }
+        }
+      }
+    },
+    "Wipe with a soft, dry cloth. Splash resistant; take it off before swimming." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امسحها بقطعة قماش ناعمة وجافة. مقاومة لرذاذ الماء؛ اخلعها قبل السباحة."
+          }
+        }
+      }
+    },
+    "Wishlist" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قائمة الأمنيات"
+          }
+        }
+      }
+    },
+    "With a test card, such as %@. Please never enter a real card." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ببطاقة اختبار مثل %@. يُرجى عدم إدخال بطاقة حقيقية أبدًا."
+          }
+        }
+      }
+    },
+    "Write a Review" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كتابة مراجعة"
+          }
+        }
+      }
+    },
+    "Write about the product, politely, and leave out personal details. Reviews are public with your first name." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اكتب عن المنتج بلطف ودون تفاصيل شخصية. تظهر المراجعات للجميع مع اسمك الأول."
+          }
+        }
+      }
+    },
+    "Wrong email?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البريد الإلكتروني خاطئ؟"
+          }
+        }
+      }
+    },
+    "Yellow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أصفر"
+          }
+        }
+      },
+      "comment" : "A word from the shop's data, looked up by String.localizedTerm."
+    },
+    "Yes. Try WELCOME10 in your bag for 10% off." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نعم. جرّب WELCOME10 في حقيبتك لخصم 10%."
+          }
+        }
+      }
+    },
+    "You May Also Like" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قد يعجبك أيضًا"
+          }
+        }
+      }
+    },
+    "You can browse, save and fill a bag. You only sign in to check out, and your bag comes with you." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكنك التصفّح والحفظ وملء الحقيبة. تسجّل الدخول عند إتمام الطلب فقط، وترافقك حقيبتك."
+          }
+        }
+      }
+    },
+    "You choose how it's delivered in the next step." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تختار طريقة التوصيل في الخطوة التالية."
+          }
+        }
+      }
+    },
+    "You have no order on its way." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ليس لديك طلب في الطريق."
+          }
+        }
+      }
+    },
+    "You save" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وفّرت"
+          }
+        }
+      }
+    },
+    "You're %@ away from free delivery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يفصلك %@ عن التوصيل المجاني"
+          }
+        }
+      }
+    },
+    "You're browsing as a guest" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنت تتصفح كضيف"
+          }
+        }
+      }
+    },
+    "You're offline." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنت غير متصل بالإنترنت."
+          }
+        }
+      }
+    },
+    "You're offline. Your order wasn't placed; try again when you're connected." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنت غير متصل بالإنترنت. لم يُسجّل طلبك؛ حاول مجددًا عند الاتصال."
+          }
+        }
+      }
+    },
+    "You're offline: showing saved items" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنت غير متصل: نعرض المنتجات المحفوظة"
+          }
+        }
+      }
+    },
+    "You've already reviewed this item." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "راجعت هذا المنتج من قبل."
+          }
+        }
+      }
+    },
+    "You've been signed out. Sign in again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سُجّل خروجك. سجّل الدخول مجددًا."
+          }
+        }
+      }
+    },
+    "You've got free standard delivery" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حصلت على توصيل عادي مجاني"
+          }
+        }
+      }
+    },
+    "Your account" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حسابك"
+          }
+        }
+      }
+    },
+    "Your account was deleted." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حُذف حسابك."
+          }
+        }
+      }
+    },
+    "Your bag and saved items come with you, and you can follow your order from your account." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ترافقك حقيبتك ومنتجاتك المحفوظة، ويمكنك متابعة طلبك من حسابك."
+          }
+        }
+      }
+    },
+    "Your bag is empty" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حقيبتك فارغة"
+          }
+        }
+      }
+    },
+    "Your bag is empty." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حقيبتك فارغة."
+          }
+        }
+      }
+    },
+    "Your bag is saved to your account and comes back when you sign in." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حقيبتك محفوظة في حسابك وتعود عند تسجيل الدخول."
+          }
+        }
+      }
+    },
+    "Your bag was updated: a price changed while you were checking out. The total was %@ and is now %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حُدّثت حقيبتك: تغيّر أحد الأسعار أثناء إتمام الطلب. كان الإجمالي %1$@ وأصبح %2$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your bag was updated: a price changed while you were checking out. The total was %1$@ and is now %2$@."
+          }
+        }
+      }
+    },
+    "Your choices" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خياراتك"
+          }
+        }
+      }
+    },
+    "Your data is ready to save or share." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بياناتك جاهزة للحفظ أو المشاركة."
+          }
+        }
+      }
+    },
+    "Your email is confirmed, but we couldn't update your profile. Please try again." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأكد بريدك الإلكتروني، لكن تعذّر تحديث ملفك الشخصي. يُرجى المحاولة مجددًا."
+          }
+        }
+      }
+    },
+    "Your latest bag changes haven't reached your account yet and will be lost. Connect to the internet first to keep them." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم تصل آخر تغييرات حقيبتك إلى حسابك بعد وستضيع. اتصل بالإنترنت أولًا للاحتفاظ بها."
+          }
+        }
+      }
+    },
+    "Your name, email and photo; your addresses; your bag and wishlist; your orders and reviews; and what you want to be notified about. If you allow notifications, also your phone's address for them, until you sign out. It is stored with Supabase, which runs the shop's database." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسمك وبريدك الإلكتروني وصورتك؛ وعناوينك؛ وحقيبتك وقائمة أمنياتك؛ وطلباتك ومراجعاتك؛ وما تريد أن نشعرك به. وإن سمحت بالإشعارات، فعنوان هاتفك الخاص بها أيضًا حتى تسجّل الخروج. تُخزَّن هذه البيانات لدى Supabase التي تشغّل قاعدة بيانات المتجر."
+          }
+        }
+      }
+    },
+    "Your next order shows here." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يظهر طلبك القادم هنا."
+          }
+        }
+      }
+    },
+    "Your orders are kept for the shop's records, without your name or address." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نحتفظ بطلباتك في سجلات المتجر بدون اسمك أو عنوانك."
+          }
+        }
+      }
+    },
+    "Your password needs 8+ characters, upper and lower case, a number and a symbol." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحتاج كلمة المرور إلى 8 أحرف أو أكثر، بينها أحرف لاتينية كبيرة وصغيرة ورقم ورمز."
+          }
+        }
+      }
+    },
+    "Your profile, photo, addresses, bag and wishlist are deleted." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُحذف ملفك الشخصي وصورتك وعناوينك وحقيبتك وقائمة أمنياتك."
+          }
+        }
+      }
+    },
+    "Your promo code no longer works, so it was removed. Check the new total." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يعد رمزك الترويجي صالحًا فأزلناه. تحقق من الإجمالي الجديد."
+          }
+        }
+      }
+    },
+    "Your review (optional)" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعتك (اختياري)"
+          }
+        }
+      }
+    },
+    "Your reviews stay, without your name." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تبقى مراجعاتك بدون اسمك."
+          }
+        }
+      }
+    },
+    "discount %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخصم %@"
+          }
+        }
+      }
+    },
+    "hours" : {
+      "comment" : "Under the hours of a countdown",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ساعة"
+          }
+        }
+      }
+    },
+    "iOS asks you once. You can change it later." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يسألك iOS مرة واحدة. يمكنك تغيير ذلك لاحقًا."
+          }
+        }
+      }
+    },
+    "min" : {
+      "comment" : "Under the minutes of a countdown",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دقيقة"
+          }
+        }
+      }
+    },
+    "on sale, was %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضمن التخفيضات، كان %@"
+          }
+        }
+      }
+    },
+    "sec" : {
+      "comment" : "Under the seconds of a countdown",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ثانية"
+          }
+        }
+      }
+    },
+    "total %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإجمالي %@"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

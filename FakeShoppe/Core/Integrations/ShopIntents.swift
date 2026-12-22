@@ -69,8 +69,8 @@ struct TrackOrderIntent: AppIntent {
     static let authenticationPolicy = IntentAuthenticationPolicy.requiresLocalDeviceAuthentication
 
     nonisolated static func answer(for delivery: WidgetSnapshot.Delivery?) -> String {
-        guard let delivery else { return "You have no order on its way." }
-        return "Order \(delivery.number): \(delivery.progress.title). \(delivery.progress.detail)."
+        guard let delivery else { return String(localized: "You have no order on its way.") }
+        return String(localized: "Order \(delivery.number): \(delivery.progress.title). \(delivery.progress.detail).")
     }
 
     func perform() async throws -> some IntentResult & ProvidesDialog {

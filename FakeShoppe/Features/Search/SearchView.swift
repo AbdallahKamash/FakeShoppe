@@ -42,15 +42,15 @@ struct SearchView: View {
         // the keyboard, clear and cancel buttons itself.
         .searchable(text: $router.searchQuery,
                     placement: .navigationBarDrawer(displayMode: .always),
-                    prompt: "Products or categories")
+                    prompt: String(localized: "Products or categories"))
         .searchScopes($model.query.scope, activation: .onTextEntry) {
-            ForEach(ProductQuery.Scope.allCases) { Text($0.rawValue).tag($0) }
+            ForEach(ProductQuery.Scope.allCases) { Text($0.rawValue.localizedTerm).tag($0) }
         }
         .autocorrectionDisabled()
         .textInputAutocapitalization(.never)
         .searchSuggestions {
             ForEach(SearchSuggestions.categories(matching: router.searchQuery), id: \.self) { category in
-                Label(category, systemImage: "square.grid.2x2").searchCompletion(category)
+                Label(category.localizedTerm, systemImage: "square.grid.2x2").searchCompletion(category)
             }
             ForEach(SearchSuggestions.products(matching: router.searchQuery)) { item in
                 Label(item.name, systemImage: "magnifyingglass").searchCompletion(item.name)
@@ -83,7 +83,7 @@ struct SearchView: View {
     private var home: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             if !shop.recentSearches.isEmpty {
-                SectionHeader(title: "Recent") {
+                SectionHeader(title: String(localized: "Recent")) {
                     Button("Clear") { withMotion(.standard) { shop.clearRecentSearches() } }
                         .font(.subheadline.weight(.semibold))
                         .buttonStyle(.link)
@@ -92,9 +92,9 @@ struct SearchView: View {
                 }
                 searchChips(shop.recentSearches)
             }
-            SectionHeader(title: "Popular")
+            SectionHeader(title: String(localized: "Popular"))
             searchChips(Self.popular)
-            SectionHeader(title: "Categories")
+            SectionHeader(title: String(localized: "Categories"))
             AdaptiveGrid {
                 ForEach(Catalog.categories, id: \.self) { category in
                     let items = Catalog.items(in: category)

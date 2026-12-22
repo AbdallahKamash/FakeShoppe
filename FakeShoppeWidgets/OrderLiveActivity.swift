@@ -14,7 +14,7 @@ struct OrderLiveActivity: Widget {
                 HStack(alignment: .top) {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(context.state.title).font(.hero)
-                        Text(context.isStale ? "Open FakeShoppe for the latest" : context.state.detail)
+                        Text(context.isStale ? String(localized: "Open FakeShoppe for the latest") : context.state.detail)
                             .font(.subheadline)
                             .foregroundStyle(Color.onBrandSecondary)
                     }

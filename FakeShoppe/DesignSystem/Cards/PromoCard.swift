@@ -11,7 +11,7 @@ import SwiftUI
 struct PromoCard: View {
     let headline: String
     var message: String? = nil
-    var sticker: String? = "New in"
+    var sticker: String? = String(localized: "New in")
     var imageURL: URL? = nil
     var fallbackSymbol = "tshirt"
     /// The card grows past this when large text needs more room.

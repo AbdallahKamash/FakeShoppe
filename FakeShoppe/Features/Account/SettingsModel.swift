@@ -31,7 +31,7 @@ final class SettingsModel {
             return true
         } catch {
             Logger.auth.error("Deleting the account failed: \(String(describing: error), privacy: .public)")
-            state = .failed("Something went wrong. Check your connection and try again.")
+            state = .failed(String(localized: "Something went wrong. Check your connection and try again."))
             return false
         }
     }

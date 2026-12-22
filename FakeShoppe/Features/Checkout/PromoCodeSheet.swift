@@ -20,7 +20,7 @@ struct PromoCodeSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    FormField(label: "Promo code", text: $code, helper: "One code per order.", contentType: .init(rawValue: ""),
+                    FormField(label: String(localized: "Promo code"), text: $code, helper: String(localized: "One code per order."), contentType: .init(rawValue: ""),
                               error: $error, focus: $focus, field: true)
                         .textInputAutocapitalization(.characters)
                         .autocorrectionDisabled()
@@ -47,7 +47,7 @@ struct PromoCodeSheet: View {
     private func apply() {
         guard !isChecking else { return }
         guard !code.trimmingCharacters(in: .whitespaces).isEmpty else {
-            error = "Enter a code."
+            error = String(localized: "Enter a code.")
             return
         }
         isChecking = true
@@ -56,13 +56,13 @@ struct PromoCodeSheet: View {
             do {
                 let promo = try await services.orders.checkPromoCode(code)
                 withMotion(.standard) { shop.promo = promo }
-                toast("\(promo.code) takes \(promo.percentOff)% off.", type: .success)
+                toast(String(localized: "\(promo.code) takes \(promo.percentOff)% off."), type: .success)
                 dismiss()
             } catch let failure as OrderFailure {
                 error = failure == .unavailable || failure == .offline
-                    ? "We couldn't check the code. Please try again." : failure.message
+                    ? String(localized: "We couldn't check the code. Please try again.") : failure.message
             } catch {
-                self.error = "We couldn't check the code. Please try again."
+                self.error = String(localized: "We couldn't check the code. Please try again.")
             }
         }
     }

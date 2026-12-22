@@ -114,7 +114,7 @@ nonisolated enum CartBadge {
     /// "1 item" or "3 items"; empty when the cart is empty, as the badge is hidden then.
     static func accessibilityValue(count: Int) -> String {
         guard count > 0 else { return "" }
-        return count == 1 ? "1 item" : "\(count) items"
+        return String(localized: "\(count) items")
     }
 }
 

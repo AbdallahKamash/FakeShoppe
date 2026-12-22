@@ -74,7 +74,7 @@ struct ProductCard: View {
 
     private var accessibilityLabel: String {
         var parts = [item.name, Money.text(flashSale.currentPriceCents(for: item))]
-        if flashSale.salePriceCents(for: item) != nil { parts.append("on sale, was \(item.priceText)") }
+        if flashSale.salePriceCents(for: item) != nil { parts.append(String(localized: "on sale, was \(item.priceText)")) }
         return parts.joined(separator: ", ")
     }
 }

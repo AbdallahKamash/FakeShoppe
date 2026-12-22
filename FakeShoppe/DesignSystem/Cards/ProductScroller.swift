@@ -12,7 +12,7 @@ struct ProductScroller: View {
     let items: [Item]
     var cardWidth: CGFloat = 168
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    var emptyMessage: String = "Nothing here yet."
+    var emptyMessage: String = String(localized: "Nothing here yet.")
 
     var body: some View {
         if items.isEmpty {

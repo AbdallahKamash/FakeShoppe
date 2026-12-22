@@ -71,17 +71,17 @@ nonisolated enum OrderFailure: Error, Hashable {
 
     var message: String {
         switch self {
-        case .notSignedIn: "Sign in to place your order."
-        case .emptyBag: "Your bag is empty."
-        case .invalidAddress: "Check the delivery address: something is missing."
-        case .invalidPromoCode: "That code isn't valid. Check the spelling."
-        case .expiredPromoCode: "That code has expired."
-        case .outOfStock: "Something in your bag just sold out."
-        case .priceChanged: "A price changed while you were checking out."
-        case .alreadyReviewed: "You've already reviewed this item."
-        case .tooManyOrders: "That's a lot of orders in one hour. Please try again later."
-        case .offline: "You're offline. Your order wasn't placed; try again when you're connected."
-        case .unavailable: "Something went wrong and nothing was ordered. Please try again."
+        case .notSignedIn: String(localized: "Sign in to place your order.")
+        case .emptyBag: String(localized: "Your bag is empty.")
+        case .invalidAddress: String(localized: "Check the delivery address: something is missing.")
+        case .invalidPromoCode: String(localized: "That code isn't valid. Check the spelling.")
+        case .expiredPromoCode: String(localized: "That code has expired.")
+        case .outOfStock: String(localized: "Something in your bag just sold out.")
+        case .priceChanged: String(localized: "A price changed while you were checking out.")
+        case .alreadyReviewed: String(localized: "You've already reviewed this item.")
+        case .tooManyOrders: String(localized: "That's a lot of orders in one hour. Please try again later.")
+        case .offline: String(localized: "You're offline. Your order wasn't placed; try again when you're connected.")
+        case .unavailable: String(localized: "Something went wrong and nothing was ordered. Please try again.")
         }
     }
 }

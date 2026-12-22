@@ -13,9 +13,9 @@ struct ToReviewView: View {
     var body: some View {
         Group {
             if store.toReview.isEmpty {
-                EmptyStateView(title: "Nothing to review", systemImage: "star",
-                               message: "Once an order is delivered, you can say what you think of it here.",
-                               actionTitle: "See Your Orders") { router.push(.orders) }
+                EmptyStateView(title: String(localized: "Nothing to review"), systemImage: "star",
+                               message: String(localized: "Once an order is delivered, you can say what you think of it here."),
+                               actionTitle: String(localized: "See Your Orders")) { router.push(.orders) }
             } else {
                 List(store.toReview, id: \.self) { line in
                     if let item = line.productId.flatMap(Catalog.item(id:)) {
@@ -104,7 +104,7 @@ struct ReviewSheet: View {
                         .frame(minWidth: 48, minHeight: 48)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(star == 1 ? "1 star" : "\(star) stars")
+                .accessibilityLabel("\(star) stars")
                 .accessibilityAddTraits(star == rating ? .isSelected : [])
             }
         }
@@ -119,9 +119,9 @@ struct ReviewSheet: View {
             do {
                 try await store.review(line.id, rating: rating, text: text.trimmingCharacters(in: .whitespacesAndNewlines))
                 dismiss()
-                toast("Thanks! Your review is on the product page.", type: .success)
+                toast(String(localized: "Thanks! Your review is on the product page."), type: .success)
             } catch let failure as OrderFailure {
-                errorText = failure == .unavailable ? "We couldn't post your review. Please try again." : failure.message
+                errorText = failure == .unavailable ? String(localized: "We couldn't post your review. Please try again.") : failure.message
             } catch {
                 errorText = AppError(error, log: .app).message
             }

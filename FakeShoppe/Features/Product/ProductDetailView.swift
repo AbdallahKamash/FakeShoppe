@@ -81,7 +81,7 @@ struct ProductDetailView: View {
                 .background(Color.ground, in: UnevenRoundedRectangle(topLeadingRadius: Radius.band, topTrailingRadius: Radius.band))
                 .padding(.top, sideBySide ? 0 : -(Radius.band + Spacing.lg))
 
-                SectionHeader(title: "You May Also Like")
+                SectionHeader(title: String(localized: "You May Also Like"))
                 ProductScroller(id: "related-\(item.id)", items: Catalog.related(to: item))
                     .padding(.bottom, Spacing.xl)
             }
@@ -203,7 +203,7 @@ struct ProductDetailView: View {
 
             Label {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text("Arrives \(DeliveryOption.standard.estimateText())")
+                    Text(DeliveryOption.standard.arrivalText())
                         .font(.subheadline.weight(.semibold))
                     Text("Free standard delivery from \(Money.text(DeliveryOption.freeShippingThresholdCents))")
                         .font(.footnote)
@@ -267,7 +267,7 @@ struct ProductDetailView: View {
     }
 
     private var buttonTitle: String {
-        model.selection.isSoldOut ? "Sold Out" : canAddMore ? "Add to Bag" : "Maximum in Bag"
+        model.selection.isSoldOut ? String(localized: "Sold Out") : canAddMore ? String(localized: "Add to Bag") : String(localized: "Maximum in Bag")
     }
 
     private func add(_ proxy: ScrollViewProxy) {
@@ -275,13 +275,13 @@ struct ProductDetailView: View {
             withMotion(.standard) { proxy.scrollTo(Self.pickerID, anchor: .center) }
             nudge += 1
             isPickerFocused = true
-            toast((model.selection.missing ?? "Choose a size") + ".", type: .info)
+            toast(model.selection.missing ?? String(localized: "Choose a size"), type: .info)
             return
         }
         withMotion(.standard) { shop.addToCart(item.id, variant: variant) }
         addCount += 1
-        toast("Added \(item.name), \(variant.label).", type: .success,
-              action: ToastAction(title: "View Bag") { router.showTab(.cart) })
+        toast(String(localized: "Added \(item.name), \(variant.label)."), type: .success,
+              action: ToastAction(title: String(localized: "View Bag")) { router.showTab(.cart) })
     }
 }
 

@@ -36,8 +36,8 @@ struct PasswordRulesList: View {
 
     private var accessibilityText: String {
         let unmet = Validation.unmetRules(password)
-        if unmet.isEmpty { return "Password meets every rule" }
-        return "Password still needs: " + unmet.map(\.label).joined(separator: ", ")
+        if unmet.isEmpty { return String(localized: "Password meets every rule") }
+        return String(localized: "Password still needs: \(unmet.map(\.label).formatted(.list(type: .and, width: .narrow)))")
     }
 }
 

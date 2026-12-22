@@ -15,7 +15,7 @@ struct ProductGallery: View {
     @State private var isFullScreen = false
 
     private var spokenLabel: String {
-        "Image \((page ?? 0) + 1) of \(max(photos.count, 1)), \(Catalog.details(of: item.id).imageAlt ?? item.name)"
+        String(localized: "Image \((page ?? 0) + 1) of \(max(photos.count, 1)), \(Catalog.details(of: item.id).imageAlt ?? item.name)")
     }
 
     var body: some View {

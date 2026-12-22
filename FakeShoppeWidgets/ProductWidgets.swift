@@ -10,7 +10,7 @@ import WidgetKit
 struct PicksWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WidgetKind.picks, provider: ShopTimeline()) { entry in
-            ProductsWidgetView(title: "Picked for You", products: entry.snapshot.picks, empty: "Open FakeShoppe to see your picks.", showsHearts: false)
+            ProductsWidgetView(title: String(localized: "Picked for You"), products: entry.snapshot.picks, empty: String(localized: "Open FakeShoppe to see your picks."), showsHearts: false)
                 .containerBackground(Color.ground, for: .widget)
         }
         .configurationDisplayName("Picked for You")
@@ -23,7 +23,7 @@ struct PicksWidget: Widget {
 struct WishlistWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WidgetKind.wishlist, provider: ShopTimeline()) { entry in
-            ProductsWidgetView(title: "Wishlist", products: entry.snapshot.wishlist, empty: "Tap a heart in FakeShoppe to save something.", showsHearts: true)
+            ProductsWidgetView(title: String(localized: "Wishlist"), products: entry.snapshot.wishlist, empty: String(localized: "Tap a heart in FakeShoppe to save something."), showsHearts: true)
                 .containerBackground(Color.ground, for: .widget)
         }
         .configurationDisplayName("Wishlist")

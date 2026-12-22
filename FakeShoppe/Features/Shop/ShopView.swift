@@ -28,7 +28,7 @@ struct ShopView: View {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 band
 
-                SectionHeader(title: "Categories") {}
+                SectionHeader(title: String(localized: "Categories")) {}
                 CategoryRail()
 
                 rail("new-in")
@@ -46,7 +46,7 @@ struct ShopView: View {
 
                 rail("trending")
 
-                SectionHeader(title: "Picked for You")
+                SectionHeader(title: String(localized: "Picked for You"))
                 ProductScroller(id: "picked", items: pickedForYou)
 
                 rail("most-popular")
@@ -58,7 +58,7 @@ struct ShopView: View {
                 }
 
                 if !shop.recentlyViewedItems.isEmpty {
-                    SectionHeader(title: "Recently Viewed") {
+                    SectionHeader(title: String(localized: "Recently Viewed")) {
                         Button("Clear") { withMotion(.standard) { shop.clearRecentlyViewed() } }
                             .font(.subheadline.weight(.semibold))
                             .buttonStyle(.link)
@@ -128,8 +128,8 @@ struct ShopView: View {
     @ViewBuilder
     private func rail(_ slug: String) -> some View {
         if let collection = model.collection(slug) {
-            SectionHeader(title: collection.title) {
-                SeeAllButton(title: collection.title) {
+            SectionHeader(title: collection.title.localizedTerm) {
+                SeeAllButton(title: collection.title.localizedTerm) {
                     router.push(.products(.collection(slug: slug, title: collection.title)))
                 }
             }

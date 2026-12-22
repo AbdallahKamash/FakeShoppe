@@ -17,9 +17,9 @@ nonisolated enum DeliveryOption: String, CaseIterable, Codable, Hashable, Identi
 
     var title: String {
         switch self {
-        case .standard: "Standard"
-        case .express: "Express"
-        case .pickup: "Pickup"
+        case .standard: String(localized: "Standard")
+        case .express: String(localized: "Express")
+        case .pickup: String(localized: "Pickup")
         }
     }
 
@@ -62,11 +62,19 @@ nonisolated enum DeliveryOption: String, CaseIterable, Codable, Hashable, Identi
         return adding(workingDays.0)...adding(workingDays.1)
     }
 
+    /// "Arrives Fri, 25 Dec – Tue, 29 Dec", or "Ready …" for a pickup.
+    func arrivalText(from date: Date = .now) -> String {
+        let days = estimateText(from: date)
+        return self == .pickup ? String(localized: "Ready \(days)", comment: "When an order can be picked up. The placeholder is a day or a range of days.")
+            : String(localized: "Arrives \(days)", comment: "When an order arrives. The placeholder is a day or a range of days.")
+    }
+
     /// "Fri, 25 Dec – Tue, 29 Dec", in the shopper's language.
     func estimateText(from date: Date = .now) -> String {
         let range = estimate(from: date)
         let style = Date.FormatStyle.dateTime.weekday(.abbreviated).day().month(.abbreviated)
         let first = range.lowerBound.formatted(style)
-        return range.lowerBound == range.upperBound ? first : "\(first) – \(range.upperBound.formatted(style))"
+        return range.lowerBound == range.upperBound ? first
+            : String(localized: "\(first) – \(range.upperBound.formatted(style))", comment: "A range of days, the earlier one first.")
     }
 }

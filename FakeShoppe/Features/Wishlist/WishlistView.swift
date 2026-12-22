@@ -29,7 +29,7 @@ struct WishlistView: View {
 
     /// The list as a message: a name, price and link per line.
     static func shareText(_ items: [Item], sale: FlashSale) -> String {
-        (["My FakeShoppe wishlist"] + items.map {
+        ([String(localized: "My FakeShoppe wishlist")] + items.map {
             "\($0.name), \(Money.text(sale.currentPriceCents(for: $0))): \(ProductLink.url(for: $0)?.absoluteString ?? "")"
         }).joined(separator: "\n")
     }
@@ -38,10 +38,10 @@ struct WishlistView: View {
         Group {
             if shop.wishlistItems.isEmpty {
                 EmptyStateView(
-                    title: "No saved items yet",
+                    title: String(localized: "No saved items yet"),
                     systemImage: "heart",
-                    message: "Tap the heart on a product to save it here.",
-                    actionTitle: "Browse Products"
+                    message: String(localized: "Tap the heart on a product to save it here."),
+                    actionTitle: String(localized: "Browse Products")
                 ) { router.showTab(.shop) }
             } else {
                 ScrollView {
@@ -63,7 +63,7 @@ struct WishlistView: View {
                         ShareLink(item: Self.shareText(items, sale: flashSale), subject: Text("My FakeShoppe wishlist"))
                         Menu("Sort", systemImage: "arrow.up.arrow.down") {
                             Picker("Sort", selection: $order) {
-                                ForEach(Order.allCases) { Text($0.rawValue).tag($0) }
+                                ForEach(Order.allCases) { Text($0.rawValue.localizedTerm).tag($0) }
                             }
                         }
                     }

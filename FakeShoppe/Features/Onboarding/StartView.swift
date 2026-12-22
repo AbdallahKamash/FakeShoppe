@@ -88,7 +88,7 @@ struct StartView: View {
             .padding(.top, Spacing.xxl)
         }
         .overlay {
-            Sticker(text: "New in")
+            Sticker(text: String(localized: "New in"))
                 .scaleEffect(1.6)
                 .rotationEffect(.degrees(-8))
                 .offset(x: 6, y: 18)

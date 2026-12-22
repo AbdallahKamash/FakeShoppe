@@ -26,7 +26,7 @@ struct ProductRow: View {
                 Text(item.name)
                     .font(.callout.weight(.semibold))
                     .foregroundStyle(Color.textPrimary)
-                Text(detail ?? item.category)
+                Text(detail ?? item.category.localizedTerm)
                     .font(.footnote)
                     .foregroundStyle(Color.textSecondary)
             }

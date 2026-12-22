@@ -7,8 +7,8 @@ import Foundation
 
 /// Input rules shared by the auth screens, kept free of UI so they can be unit tested.
 nonisolated enum Validation {
-    static let weakPasswordMessage = "Your password needs 8+ characters, upper and lower case, a number and a symbol."
-    static let invalidEmailMessage = "Enter a full email, like name@example.com."
+    static let weakPasswordMessage = String(localized: "Your password needs 8+ characters, upper and lower case, a number and a symbol.")
+    static let invalidEmailMessage = String(localized: "Enter a full email, like name@example.com.")
 
     // Computed: Regex isn't Sendable, and a literal is built at compile time anyway.
     private static var emailRegex: Regex<Substring> { #/[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/# }
@@ -21,10 +21,10 @@ nonisolated enum Validation {
         /// Short, for the checklist under the field.
         var label: String {
             switch self {
-            case .length: "8+ characters"
-            case .mixedCase: "Upper and lower case"
-            case .digit: "A number"
-            case .symbol: "A symbol"
+            case .length: String(localized: "8+ characters")
+            case .mixedCase: String(localized: "Upper and lower case")
+            case .digit: String(localized: "A number")
+            case .symbol: String(localized: "A symbol")
             }
         }
 

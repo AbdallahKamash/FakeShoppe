@@ -20,7 +20,7 @@ final class ForgotPasswordModel {
     private(set) var formError: String?
     private(set) var isLoading = false
 
-    static let sentMessage = "If an account exists for that email, we've sent a reset link."
+    static let sentMessage = String(localized: "If an account exists for that email, we've sent a reset link.")
 
     /// - Returns: whether the email was sent.
     func send(using session: SessionStore) async -> Bool {
@@ -28,7 +28,7 @@ final class ForgotPasswordModel {
         formError = nil
         let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
         guard Validation.isValidEmail(email) else {
-            emailError = email.isEmpty ? "Enter your email." : Validation.invalidEmailMessage
+            emailError = email.isEmpty ? String(localized: "Enter your email.") : Validation.invalidEmailMessage
             return false
         }
         isLoading = true
@@ -47,7 +47,7 @@ final class ForgotPasswordModel {
     static func message(for error: AppError) -> String {
         switch error {
         case .auth(.tooManyRequests), .offline, .timedOut: error.message
-        default: "We couldn't send the email just now. Try again in a moment."
+        default: String(localized: "We couldn't send the email just now. Try again in a moment.")
         }
     }
 }

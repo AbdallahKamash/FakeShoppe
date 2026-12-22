@@ -16,8 +16,8 @@ struct AnnouncementCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(announcement.title).font(.hero)
-                Text(announcement.message).font(.subheadline)
+                Text(announcement.title.localizedTerm).font(.hero)
+                Text(announcement.message.localizedTerm).font(.subheadline)
             }
             .fixedSize(horizontal: false, vertical: true)
             .padding(Spacing.lg)
@@ -26,7 +26,7 @@ struct AnnouncementCard: View {
                     router.open(link) { shop.catalog.contains($0) }
                 } label: {
                     HStack {
-                        Text(announcement.actionTitle)
+                        Text(announcement.actionTitle.localizedTerm)
                         Spacer()
                         Image(systemName: "arrow.forward").accessibilityHidden(true)
                     }

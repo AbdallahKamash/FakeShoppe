@@ -15,8 +15,8 @@ struct OrderSummaryCard: View {
     var showsFreeShippingBar = true
 
     private var freeShippingText: String {
-        guard let missing = totals.centsToFreeShipping else { return "You've got free standard delivery" }
-        return "You're \(Money.text(missing)) away from free delivery"
+        guard let missing = totals.centsToFreeShipping else { return String(localized: "You've got free standard delivery") }
+        return String(localized: "You're \(Money.text(missing)) away from free delivery")
     }
 
     var body: some View {
@@ -34,15 +34,15 @@ struct OrderSummaryCard: View {
                 Divider()
             }
             VStack(spacing: Spacing.sm) {
-                row("Subtotal", Money.text(totals.subtotalCents))
+                row(String(localized: "Subtotal"), Money.text(totals.subtotalCents))
                 if let promo, totals.discountCents > 0 {
-                    row("Code \(promo.code)", "−" + Money.text(totals.discountCents), color: .success)
+                    row(String(localized: "Code \(promo.code)"), "−" + Money.text(totals.discountCents), color: .success)
                 }
-                row("\(delivery.title) delivery", totals.shippingCents == 0 ? "Free" : Money.text(totals.shippingCents))
-                row("Total", Money.text(agreedTotalCents ?? totals.totalCents), font: .section)
+                row(String(localized: "\(delivery.title) delivery"), totals.shippingCents == 0 ? String(localized: "Free") : Money.text(totals.shippingCents))
+                row(String(localized: "Total"), Money.text(agreedTotalCents ?? totals.totalCents), font: .section)
                     .padding(.top, Spacing.xs)
                 if totals.saleSavingsCents + totals.discountCents > 0 {
-                    row("You save", Money.text(totals.saleSavingsCents + totals.discountCents), font: .footnote, color: .success)
+                    row(String(localized: "You save"), Money.text(totals.saleSavingsCents + totals.discountCents), font: .footnote, color: .success)
                 }
             }
             // VoiceOver hears the amounts as one sentence.
@@ -70,10 +70,11 @@ struct OrderSummaryCard: View {
     }
 
     private var spokenTotals: String {
-        var parts = ["Subtotal \(Money.text(totals.subtotalCents))"]
-        if totals.discountCents > 0 { parts.append("discount \(Money.text(totals.discountCents))") }
-        parts.append("\(delivery.title) delivery \(totals.shippingCents == 0 ? "free" : Money.text(totals.shippingCents))")
-        parts.append("total \(Money.text(agreedTotalCents ?? totals.totalCents))")
+        var parts = [String(localized: "Subtotal \(Money.text(totals.subtotalCents))")]
+        if totals.discountCents > 0 { parts.append(String(localized: "discount \(Money.text(totals.discountCents))")) }
+        let shipping = totals.shippingCents == 0 ? String(localized: "Free") : Money.text(totals.shippingCents)
+        parts.append(String(localized: "\(delivery.title) delivery \(shipping)", comment: "Spoken. The delivery option, then its price or Free."))
+        parts.append(String(localized: "total \(Money.text(agreedTotalCents ?? totals.totalCents))"))
         return parts.joined(separator: ", ")
     }
 }

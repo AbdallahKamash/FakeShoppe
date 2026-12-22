@@ -70,10 +70,10 @@ struct CartView: View {
 
     private var empty: some View {
         EmptyStateView(
-            title: "Your bag is empty",
+            title: String(localized: "Your bag is empty"),
             systemImage: "bag",
-            message: "Items you add to your bag will show up here.",
-            actionTitle: "Start Shopping"
+            message: String(localized: "Items you add to your bag will show up here."),
+            actionTitle: String(localized: "Start Shopping")
         ) { router.showTab(.shop) }
     }
 
@@ -92,7 +92,7 @@ struct CartView: View {
         Section {
             if let promo = shop.promo {
                 HStack {
-                    Label("\(promo.code), \(promo.percentOff)% off", systemImage: "tag.fill")
+                    Label(String(localized: "\(promo.code), \(promo.percentOff)% off"), systemImage: "tag.fill")
                         .foregroundStyle(Color.success)
                     Spacer()
                     Button("Remove") { withMotion(.standard) { shop.promo = nil } }

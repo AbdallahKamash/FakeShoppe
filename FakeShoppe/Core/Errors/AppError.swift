@@ -50,17 +50,17 @@ nonisolated enum AppError: Error, Equatable, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .auth(let failure): failure.errorDescription
-        case .offline: "You're offline."
-        case .timedOut: "That took too long."
-        case .unexpected: "Something went wrong on our end."
+        case .offline: String(localized: "You're offline.")
+        case .timedOut: String(localized: "That took too long.")
+        case .unexpected: String(localized: "Something went wrong on our end.")
         }
     }
 
     var recoverySuggestion: String? {
         switch self {
         case .auth: nil
-        case .offline, .timedOut: "Check your connection and try again."
-        case .unexpected: "Please try again in a moment."
+        case .offline, .timedOut: String(localized: "Check your connection and try again.")
+        case .unexpected: String(localized: "Please try again in a moment.")
         }
     }
 

@@ -64,6 +64,11 @@ struct SnapshotTests {
             ("help", AnyView(NavigationStack { HelpView() }), tall * 0.8),
             ("notifications", AnyView(NavigationStack { NotificationSettingsView() }), tall * 0.6),
             ("addresses", AnyView(NavigationStack { AddressesView() }), 700),
+            ("bag", AnyView(NavigationStack { CartView() }), tall),
+            ("account", AnyView(NavigationStack { ProfileView() }), tall),
+            ("signIn", AnyView(NavigationStack { SignInView() }), tall * 0.6),
+            ("createAccount", AnyView(NavigationStack { CreateAccountView() }), tall * 0.6),
+            ("start", AnyView(StartView()), 812),
         ]
         for (name, page, height) in pages {
             let image = await draw(page, height: height, style, loadsPhotos: true, settle: .seconds(1))
@@ -110,7 +115,7 @@ struct SnapshotTests {
             .environment(environment.makeServices()).environment(environment.makeFlashSaleStore()).environment(environment.makeOrderStore())
             .environment(\.loadsPhotos, loadsPhotos)
             // Twelve-hour times, whatever this simulator is set to.
-            .environment(\.locale, Locale(identifier: "en_US"))
+            .environment(\.locale, loadsPhotos ? .current : Locale(identifier: "en_US"))
             .environment(\.timeZone, .gmt)
             .dynamicTypeSize(style == .ax5 ? .accessibility5 : .large)
             .tint(Color.brand)

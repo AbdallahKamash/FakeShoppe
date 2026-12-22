@@ -36,9 +36,9 @@ struct NotificationSettingsView: View {
                 }
                 if let value = preferences.value {
                     Section {
-                        toggle("Order Updates", \.orderUpdates, in: value)
-                        toggle("Sale Alerts", \.saleAlerts, in: value)
-                        toggle("Back in Stock", \.backInStock, in: value)
+                        toggle(String(localized: "Order Updates"), \.orderUpdates, in: value)
+                        toggle(String(localized: "Sale Alerts"), \.saleAlerts, in: value)
+                        toggle(String(localized: "Back in Stock"), \.backInStock, in: value)
                     } footer: {
                         ListNote("Sale alerts and back-in-stock news are off until you ask for them.")
                     }

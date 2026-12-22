@@ -37,12 +37,12 @@ final class ResetPasswordModel {
         formError = nil
         fieldToFix = nil
         if newPassword.isEmpty || !Validation.isStrongPassword(newPassword) {
-            passwordError = newPassword.isEmpty ? "Choose a password." : Validation.weakPasswordMessage
+            passwordError = newPassword.isEmpty ? String(localized: "Choose a password.") : Validation.weakPasswordMessage
             fieldToFix = .password
             return nil
         }
         guard passwordsMatch else {
-            repeatError = repeatPassword.isEmpty ? "Type the password again." : "These passwords don't match."
+            repeatError = repeatPassword.isEmpty ? String(localized: "Type the password again.") : String(localized: "These passwords don't match.")
             fieldToFix = .repeatPassword
             return nil
         }

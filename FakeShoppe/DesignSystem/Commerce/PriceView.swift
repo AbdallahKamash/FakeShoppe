@@ -104,7 +104,7 @@ struct PriceView: View {
     private var accessibilityText: String {
         let now = (salePrice ?? price).formatted(Self.currency)
         guard salePrice != nil, let percentOff else { return now }
-        return "\(now), was \(price.formatted(Self.currency)), \(percentOff)% off"
+        return String(localized: "\(now), was \(price.formatted(Self.currency)), \(percentOff)% off")
     }
 }
 

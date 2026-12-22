@@ -54,22 +54,22 @@ struct FilterSheet: View {
                         Divider()
                         Toggle("In stock", isOn: $query.inStock).frame(minHeight: 44)
                     }
-                    group("Price") {
+                    group(String(localized: "Price")) {
                         ForEach(Self.prices, id: \.self) { price in
-                            CategoryChip(title: "Under \(Money.text(price).replacing(/[.,]00/, with: ""))", isOn: query.maxPriceCents == price) {
+                            CategoryChip(title: String(localized: "Under \(Money.text(price).replacing(/[.,]00/, with: ""))"), isOn: query.maxPriceCents == price) {
                                 query.maxPriceCents = query.maxPriceCents == price ? nil : price
                             }
                         }
                     }
-                    group("Colour") {
+                    group(String(localized: "Colour")) {
                         ForEach(ColorFamily.allCases) { family in
-                            CategoryChip(title: family.rawValue, isOn: query.colors.contains(family), swatch: family.swatch) {
+                            CategoryChip(title: family.rawValue.localizedTerm, isOn: query.colors.contains(family), swatch: family.swatch) {
                                 toggle(family, in: &query.colors)
                             }
                         }
                     }
-                    group("Clothing size") { sizeChips(Self.clothingSizes) }
-                    group("Shoe size (EU)") { sizeChips(Self.shoeSizes) }
+                    group(String(localized: "Clothing size")) { sizeChips(Self.clothingSizes) }
+                    group(String(localized: "Shoe size (EU)")) { sizeChips(Self.shoeSizes) }
                 }
                 .padding(Spacing.lg)
             }
@@ -82,7 +82,7 @@ struct FilterSheet: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                Button("Show \(total) \(total == 1 ? "item" : "items")") { dismiss() }
+                Button("Show \(total) items") { dismiss() }
                     .buttonStyle(.primary)
                     .padding(Spacing.lg)
                     .background(.bar)
@@ -117,14 +117,14 @@ struct ActiveFilterChips: View {
     var body: some View {
         ScrollView(.horizontal) {
             HStack(spacing: Spacing.sm) {
-                if query.onSale { chip("On sale") { query.onSale = false } }
-                if query.inStock { chip("In stock") { query.inStock = false } }
-                if let price = query.maxPriceCents { chip("Under \(Money.text(price))") { query.maxPriceCents = nil } }
+                if query.onSale { chip(String(localized: "On sale")) { query.onSale = false } }
+                if query.inStock { chip(String(localized: "In stock")) { query.inStock = false } }
+                if let price = query.maxPriceCents { chip(String(localized: "Under \(Money.text(price))")) { query.maxPriceCents = nil } }
                 ForEach(query.colors.sorted { $0.rawValue < $1.rawValue }) { color in
-                    chip(color.rawValue) { query.colors.remove(color) }
+                    chip(color.rawValue.localizedTerm) { query.colors.remove(color) }
                 }
                 ForEach(query.sizes.sorted(), id: \.self) { size in
-                    chip("Size \(size)") { query.sizes.remove(size) }
+                    chip(String(localized: "Size \(size)")) { query.sizes.remove(size) }
                 }
                 Button("Clear all") { withMotion(.standard) { query.clearFilters() } }
                     .font(.subheadline.weight(.semibold))

@@ -24,10 +24,10 @@ struct EditProfileView: View {
                     .frame(maxWidth: .infinity)
 
                 VStack(alignment: .leading, spacing: Spacing.md) {
-                    FormField(label: "Name", text: $model.name, kind: .name, error: $model.nameError, focus: $focus, field: .name)
+                    FormField(label: String(localized: "Name"), text: $model.name, kind: .name, error: $model.nameError, focus: $focus, field: .name)
                     Button("Save Name") {
                         focus = nil
-                        Task { if await model.saveName(in: profiles) { toast("Name saved.", type: .success) } }
+                        Task { if await model.saveName(in: profiles) { toast(String(localized: "Name saved."), type: .success) } }
                     }
                     .buttonStyle(.secondary)
                     .isLoading(model.saving == .name)
@@ -35,14 +35,14 @@ struct EditProfileView: View {
                 }
 
                 VStack(alignment: .leading, spacing: Spacing.md) {
-                    FormField(label: "Email", text: $model.email, kind: .email,
-                              helper: "We'll send a link to the new address. Your email changes when you open it.",
+                    FormField(label: String(localized: "Email"), text: $model.email, kind: .email,
+                              helper: String(localized: "We'll send a link to the new address. Your email changes when you open it."),
                               error: $model.emailError, focus: $focus, field: .email)
                     Button("Change Email") {
                         focus = nil
                         Task {
                             if await model.saveEmail(session: session, current: profiles.profile.email) {
-                                toast("Check \(model.email) for a link to confirm the change.", type: .success)
+                                toast(String(localized: "Check \(model.email) for a link to confirm the change."), type: .success)
                             }
                         }
                     }
@@ -52,15 +52,15 @@ struct EditProfileView: View {
                 }
 
                 VStack(alignment: .leading, spacing: Spacing.md) {
-                    FormField(label: "Current password", text: $model.currentPassword, kind: .password(validatesStrength: false),
+                    FormField(label: String(localized: "Current password"), text: $model.currentPassword, kind: .password(validatesStrength: false),
                               error: $model.currentPasswordError, focus: $focus, field: .currentPassword)
-                    FormField(label: "New password", text: $model.newPassword, kind: .password(validatesStrength: true),
+                    FormField(label: String(localized: "New password"), text: $model.newPassword, kind: .password(validatesStrength: true),
                               error: $model.newPasswordError, focus: $focus, field: .newPassword)
                     Button("Change Password") {
                         focus = nil
                         Task {
                             if await model.savePassword(session: session) {
-                                toast("Password changed.", type: .success)
+                                toast(String(localized: "Password changed."), type: .success)
                             } else {
                                 focus = model.currentPasswordError.isEmpty ? .newPassword : .currentPassword
                             }
@@ -98,10 +98,10 @@ struct EditProfileView: View {
             do {
                 if let jpeg = AvatarImage.jpegData(from: newPhoto) {
                     try await profiles.setPhoto(jpeg)
-                    toast("Photo saved.", type: .success)
+                    toast(String(localized: "Photo saved."), type: .success)
                 } else {
                     try await profiles.removePhoto()
-                    toast("Photo removed.", type: .success)
+                    toast(String(localized: "Photo removed."), type: .success)
                 }
             } catch {
                 toast(AppError(error, log: .profile).message, type: .error)

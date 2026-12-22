@@ -21,13 +21,13 @@ private struct AddressList: View {
     var body: some View {
         Group {
             if let message = model.state.errorMessage {
-                ErrorStateView(title: "Couldn't load your addresses", message: message) { await model.load() }
+                ErrorStateView(title: String(localized: "Couldn't load your addresses"), message: message) { await model.load() }
             } else if model.state.value == nil {
                 ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if model.addresses.isEmpty {
-                EmptyStateView(title: "No addresses yet", systemImage: "house",
-                               message: "Save one, and checkout fills it in for you.",
-                               actionTitle: "Add Address", action: add)
+                EmptyStateView(title: String(localized: "No addresses yet"), systemImage: "house",
+                               message: String(localized: "Save one, and checkout fills it in for you."),
+                               actionTitle: String(localized: "Add Address"), action: add)
             } else {
                 List {
                     ForEach(model.addresses) { address in
@@ -95,7 +95,7 @@ private struct AddressList: View {
     private func delete(_ address: SavedAddress) {
         run {
             try await model.delete(address)
-            toast("Address deleted.", action: ToastAction(title: "Undo") { run { try await model.save(address) } })
+            toast(String(localized: "Address deleted."), action: ToastAction(title: String(localized: "Undo")) { run { try await model.save(address) } })
         }
     }
 

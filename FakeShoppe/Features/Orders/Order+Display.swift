@@ -12,9 +12,9 @@ extension Order {
     var statusDetail: String {
         let changed = statusChangedAt.formatted(date: .abbreviated, time: .omitted)
         switch status {
-        case .delivered: return "\(isPickup ? "Picked up" : "Delivered") \(changed)"
-        case .cancelled: return "Cancelled \(changed)"
-        default: return "\(isPickup ? "Ready" : "Arrives") \((delivery ?? .standard).estimateText(from: placedAt))"
+        case .delivered: return isPickup ? String(localized: "Picked up \(changed)") : String(localized: "Delivered \(changed)")
+        case .cancelled: return String(localized: "Cancelled \(changed)")
+        default: return (delivery ?? .standard).arrivalText(from: placedAt)
         }
     }
 

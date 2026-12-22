@@ -37,12 +37,12 @@ nonisolated struct DemoCard: Hashable, Sendable {
 
     /// What is wrong with the number, or nil when it can be used.
     var problem: String? {
-        if digits.isEmpty { return "Enter a test card number, or use the demo card." }
-        if !Self.passesLuhn(digits) { return "That number isn't complete. Try \(Self.example)." }
-        if !Self.testNumbers.contains(digits) { return "Only test cards work here. Please don't enter a real card; try \(Self.example)." }
+        if digits.isEmpty { return String(localized: "Enter a test card number, or use the demo card.") }
+        if !Self.passesLuhn(digits) { return String(localized: "That number isn't complete. Try \(Self.example).") }
+        if !Self.testNumbers.contains(digits) { return String(localized: "Only test cards work here. Please don't enter a real card; try \(Self.example).") }
         return nil
     }
 
     /// What the order remembers: "Demo card 4242".
-    var label: String { "Demo card \(digits.suffix(4))" }
+    var label: String { String(localized: "Demo card \(digits.suffix(4))") }
 }

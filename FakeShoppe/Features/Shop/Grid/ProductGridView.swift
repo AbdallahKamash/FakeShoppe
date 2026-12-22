@@ -44,7 +44,7 @@ struct ProductResults: View {
             } else if model.items.isEmpty {
                 empty
             } else {
-                Text("\(model.total) \(model.total == 1 ? "item" : "items")")
+                Text("\(model.total) items")
                     .font(.footnote)
                     .foregroundStyle(Color.textSecondary)
                     .contentTransition(reduceMotion ? .identity : .numericText())
@@ -69,7 +69,7 @@ struct ProductResults: View {
         // Loading ends together with the new items, also when their number stays the same.
         .animation(Motion.standard, value: model.isLoading)
         .onChange(of: model.total) { _, total in
-            AccessibilityNotification.Announcement(total == 1 ? "1 item" : "\(total) items").post()
+            AccessibilityNotification.Announcement(String(localized: "\(total) items")).post()
         }
     }
 
@@ -77,14 +77,14 @@ struct ProductResults: View {
     private var empty: some View {
         let text = model.query.trimmedText
         if model.query.filterCount > 0 {
-            EmptyStateView(title: "Nothing matches your filters", systemImage: "line.3.horizontal.decrease.circle",
-                           message: "Try removing a filter or two.", actionTitle: "Clear Filters") {
+            EmptyStateView(title: String(localized: "Nothing matches your filters"), systemImage: "line.3.horizontal.decrease.circle",
+                           message: String(localized: "Try removing a filter or two."), actionTitle: String(localized: "Clear Filters")) {
                 model.query.clearFilters()
             }
             .padding(.top, Spacing.xxl)
         } else if text.isEmpty {
-            EmptyStateView(title: "Nothing here right now", systemImage: "shippingbox",
-                           message: "Check back soon.")
+            EmptyStateView(title: String(localized: "Nothing here right now"), systemImage: "shippingbox",
+                           message: String(localized: "Check back soon."))
                 .padding(.top, Spacing.xxl)
         } else {
             VStack(spacing: Spacing.md) {

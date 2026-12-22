@@ -30,15 +30,15 @@ struct ProfileView: View {
                 if !isGuest {
                     ordersSection
                     Section(heading: "Account") {
-                        row("Addresses", "house", .addresses)
-                        row("Payment", "creditcard", .payment)
-                        row("Notifications", "bell", .notifications)
-                        row("Privacy & Data", "hand.raised", .settings)
+                        row(String(localized: "Addresses"), "house", .addresses)
+                        row(String(localized: "Payment"), "creditcard", .payment)
+                        row(String(localized: "Notifications"), "bell", .notifications)
+                        row(String(localized: "Privacy & Data"), "hand.raised", .settings)
                     }
                 }
                 Section(heading: "App") {
-                    row("Appearance", "circle.lefthalf.filled", .appearance)
-                    row("Help & About", "questionmark.circle", .help)
+                    row(String(localized: "Appearance"), "circle.lefthalf.filled", .appearance)
+                    row(String(localized: "Help & About"), "questionmark.circle", .help)
                 }
                 if !isGuest { signOutSection }
             }
@@ -83,7 +83,7 @@ struct ProfileView: View {
                         .accessibilityHidden(true)
                         .overlay { Circle().strokeBorder(Color.onBrand, lineWidth: 3) }
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(profiles.profile.name.isEmpty ? "Your account" : profiles.profile.name).font(.hero)
+                        Text(profiles.profile.name.isEmpty ? String(localized: "Your account") : profiles.profile.name).font(.hero)
                         Text(profiles.profile.email).font(.footnote).foregroundStyle(Color.onBrandSecondary)
                         Text("Edit profile").font(.footnote.weight(.semibold)).underline()
                     }
@@ -99,13 +99,13 @@ struct ProfileView: View {
     private var ordersSection: some View {
         Section(heading: "Orders") {
             AdaptiveGrid(spacing: Spacing.sm, rowSpacing: Spacing.sm) {
-                shortcut("Preparing", "shippingbox", orders.count(.placed, .packed), .orders)
-                shortcut("On the Way", "truck.box", orders.count(.shipped, .outForDelivery), .orders)
-                shortcut("Delivered", "checkmark.circle", orders.count(.delivered), .orders)
-                shortcut("To Review", "star", orders.toReview.count, .toReview)
+                shortcut(String(localized: "Preparing"), "shippingbox", orders.count(.placed, .packed), .orders)
+                shortcut(String(localized: "On the Way"), "truck.box", orders.count(.shipped, .outForDelivery), .orders)
+                shortcut(String(localized: "Delivered"), "checkmark.circle", orders.count(.delivered), .orders)
+                shortcut(String(localized: "To Review"), "star", orders.toReview.count, .toReview)
             }
             .padding(.vertical, Spacing.xs)
-            row("All Orders", "list.bullet", .orders)
+            row(String(localized: "All Orders"), "list.bullet", .orders)
         }
     }
 
@@ -126,7 +126,7 @@ struct ProfileView: View {
         .buttonStyle(.borderless)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
-        .accessibilityValue(count == 1 ? "1 order" : "\(count) \(route == .toReview ? "items" : "orders")")
+        .accessibilityValue(route == .toReview ? Text("\(count) items") : Text("\(count) orders"))
         .accessibilityAddTraits(.isButton)
     }
 

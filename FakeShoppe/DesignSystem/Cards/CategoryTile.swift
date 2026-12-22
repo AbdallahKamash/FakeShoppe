@@ -29,7 +29,7 @@ struct CategoryTile: View {
             }
             .overlay(alignment: .bottomLeading) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(name)
+                    Text(name.localizedTerm)
                         .font(.hero)
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
@@ -42,7 +42,7 @@ struct CategoryTile: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.card)
-        .accessibilityLabel("\(name), \(itemCount) items")
+        .accessibilityLabel("\(name.localizedTerm), \(String(localized: "\(itemCount) items"))")
     }
 }
 

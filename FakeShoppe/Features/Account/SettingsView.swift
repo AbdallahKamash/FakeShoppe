@@ -56,11 +56,11 @@ struct SettingsView: View {
                         .disabled(export.isLoading)
                     }
                 } footer: {
-                    Text(export.errorMessage ?? "A JSON file with your profile, orders, addresses, reviews, bag and wishlist.")
+                    Text(export.errorMessage ?? String(localized: "A JSON file with your profile, orders, addresses, reviews, bag and wishlist."))
                         .foregroundStyle(export.errorMessage == nil ? Color.textSecondary : Color.danger)
                         .onChange(of: export.isLoading) { _, isLoading in
                             guard !isLoading else { return }
-                            AccessibilityNotification.Announcement(export.errorMessage ?? "Your data is ready to save or share.").post()
+                            AccessibilityNotification.Announcement(export.errorMessage ?? String(localized: "Your data is ready to save or share.")).post()
                         }
                 }
 
@@ -91,7 +91,7 @@ struct SettingsView: View {
                 export = .loaded(try await AccountExport.make(profile: profiles.profile, shop: shop, services: services).write())
             } catch {
                 Logger.profile.error("Preparing the data export failed: \(String(describing: error), privacy: .public)")
-                export = .failed("We couldn't gather all of your data. Check your connection and try again.")
+                export = .failed(String(localized: "We couldn't gather all of your data. Check your connection and try again."))
             }
         }
     }

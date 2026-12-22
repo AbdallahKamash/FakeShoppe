@@ -22,16 +22,16 @@ struct OrderDetailView: View {
             if let order = store.order(id: orderID) {
                 content(order)
                     .userActivity(ShopUserActivity.viewOrder) { activity in
-                        ShopUserActivity.fill(activity, title: "Order \(order.number)", link: ShopLink.order(order.id), isPublicProduct: false)
+                        ShopUserActivity.fill(activity, title: String(localized: "Order \(order.number)"), link: ShopLink.order(order.id), isPublicProduct: false)
                     }
             } else if store.state.isLoading || store.state == .idle {
                 ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let message = store.state.errorMessage {
-                ErrorStateView(title: "Couldn't load this order", message: message) { await store.load() }
+                ErrorStateView(title: String(localized: "Couldn't load this order"), message: message) { await store.load() }
             } else {
-                EmptyStateView(title: "Order not found", systemImage: "shippingbox",
-                               message: "It isn't in the account you're signed in to.",
-                               actionTitle: "See Your Orders") {
+                EmptyStateView(title: String(localized: "Order not found"), systemImage: "shippingbox",
+                               message: String(localized: "It isn't in the account you're signed in to."),
+                               actionTitle: String(localized: "See Your Orders")) {
                     router.showTab(.profile)
                     router.push(.orders)
                 }
@@ -60,7 +60,7 @@ struct OrderDetailView: View {
                     Text(order.statusDetail).foregroundStyle(Color.textSecondary)
                 }
                 OrderTimeline(order: order, events: events)
-                card("Items") {
+                card(String(localized: "Items")) {
                     ForEach(order.items ?? [], id: \.line) { line in
                         if let item = line.productId.flatMap(Catalog.item(id:)) {
                             Button { router.push(.product(id: item.id)) } label: {
@@ -75,17 +75,17 @@ struct OrderDetailView: View {
                     }
                 }
                 if let address = order.address {
-                    card(order.isPickup ? "Pickup" : "Delivery") {
+                    card(order.isPickup ? String(localized: "Pickup") : String(localized: "Delivery")) {
                         Text(address.name).font(.callout.weight(.semibold))
                         Text(address.oneLine)
                     }
                 }
-                card("Payment") {
+                card(String(localized: "Payment")) {
                     if let label = order.paymentLabel { Text(label) }
-                    row("Subtotal", order.subtotalCents)
-                    if order.discountCents > 0 { row("Code \(order.promoCode ?? "")", -order.discountCents) }
-                    row("Delivery", order.shippingCents)
-                    row("Total", order.totalCents).font(.headline)
+                    row(String(localized: "Subtotal"), order.subtotalCents)
+                    if order.discountCents > 0 { row(String(localized: "Code \(order.promoCode ?? "")"), -order.discountCents) }
+                    row(String(localized: "Delivery"), order.shippingCents)
+                    row(String(localized: "Total"), order.totalCents).font(.headline)
                 }
                 VStack(spacing: Spacing.sm) {
                     Button("Buy Again") { buyAgain(order) }.buttonStyle(.primary)
@@ -103,11 +103,11 @@ struct OrderDetailView: View {
     }
 
     private func detail(_ line: OrderItem) -> String {
-        [line.variant?.label, "Qty \(line.quantity)"].compactMap(\.self).joined(separator: " · ")
+        [line.variant?.label, String(localized: "Qty \(line.quantity)")].compactMap(\.self).joined(separator: " · ")
     }
 
     private func row(_ title: String, _ cents: Int) -> some View {
-        LabeledContent(title) { Text(cents < 0 ? "−" + Money.text(-cents) : cents == 0 ? "Free" : Money.text(cents)).monospacedDigit() }
+        LabeledContent(title) { Text(cents < 0 ? "−" + Money.text(-cents) : cents == 0 ? String(localized: "Free") : Money.text(cents)).monospacedDigit() }
             .foregroundStyle(Color.textPrimary)
     }
 
@@ -126,17 +126,17 @@ struct OrderDetailView: View {
     private func buyAgain(_ order: Order) {
         let added = shop.addAgain(order.items ?? [])
         guard added > 0 else {
-            toast("These items are no longer sold.", type: .error)
+            toast(String(localized: "These items are no longer sold."), type: .error)
             return
         }
-        toast(added == order.unitCount ? "Added to your bag." : "Added what we still have to your bag.", type: .success,
-              action: ToastAction(title: "View Bag") { router.showTab(.cart) })
+        toast(added == order.unitCount ? String(localized: "Added to your bag.") : String(localized: "Added what we still have to your bag."), type: .success,
+              action: ToastAction(title: String(localized: "View Bag")) { router.showTab(.cart) })
     }
 
     private func getHelp(_ order: Order) {
         guard let url = Support.mailURL(subject: "Help with order \(order.number)") else { return }
         openURL(url) { accepted in
-            if !accepted { toast("Set up Mail to write to us at \(Support.email).") }
+            if !accepted { toast(String(localized: "Set up Mail to write to us at \(Support.email).")) }
         }
     }
 }

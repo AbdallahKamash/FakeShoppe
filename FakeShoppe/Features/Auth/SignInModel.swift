@@ -37,12 +37,12 @@ final class SignInModel {
         fieldToFix = nil
         let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
         if !Validation.isValidEmail(email) {
-            emailError = email.isEmpty ? "Enter your email." : Validation.invalidEmailMessage
+            emailError = email.isEmpty ? String(localized: "Enter your email.") : Validation.invalidEmailMessage
             fieldToFix = .email
             return nil
         }
         if password.isEmpty {
-            passwordError = "Enter your password."
+            passwordError = String(localized: "Enter your password.")
             fieldToFix = .password
             return nil
         }

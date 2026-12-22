@@ -16,12 +16,12 @@ struct FlashSaleCountdown: View {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 let left = Self.remaining(until: end, from: context.date)
                 HStack(alignment: .top, spacing: Spacing.sm) {
-                    digits(left.hours, "hours")
-                    digits(left.minutes, "min")
-                    digits(left.seconds, "sec")
+                    digits(left.hours, String(localized: "hours", comment: "Under the hours of a countdown"))
+                    digits(left.minutes, String(localized: "min", comment: "Under the minutes of a countdown"))
+                    digits(left.seconds, String(localized: "sec", comment: "Under the seconds of a countdown"))
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Sale ends in \(left.hours) hours, \(left.minutes) minutes")
+                .accessibilityLabel("Sale ends in \(Duration.seconds(left.hours * 3600 + left.minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .wide)))")
             }
         }
     }

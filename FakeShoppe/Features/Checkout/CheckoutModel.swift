@@ -16,9 +16,9 @@ final class CheckoutModel {
 
         var title: String {
             switch self {
-            case .delivery: "Delivery"
-            case .payment: "Payment"
-            case .review: "Review"
+            case .delivery: String(localized: "Delivery")
+            case .payment: String(localized: "Payment")
+            case .review: String(localized: "Review")
             }
         }
     }

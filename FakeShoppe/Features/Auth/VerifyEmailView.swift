@@ -25,7 +25,7 @@ struct VerifyEmailView: View {
     private static let resendWait: TimeInterval = 60
 
     var body: some View {
-        AuthScaffold(title: "Check your email", subtitle: subtitle) {
+        AuthScaffold(title: String(localized: "Check your email"), subtitle: subtitle) {
             VStack(spacing: Spacing.lg) {
                 OneTimeCodeField(code: $model.code, length: VerifyEmailModel.codeLength,
                                  hasError: model.confirmation.errorMessage != nil, focus: $codeFocused)
@@ -75,7 +75,7 @@ struct VerifyEmailView: View {
 
     private var subtitle: String {
         let email = profiles.profile.email
-        return email.isEmpty ? "We sent you a 6-digit code." : "We sent a 6-digit code to \(email)."
+        return email.isEmpty ? String(localized: "We sent you a 6-digit code.") : String(localized: "We sent a 6-digit code to \(email).")
     }
 
     @ViewBuilder
@@ -109,7 +109,7 @@ struct VerifyEmailView: View {
     private func resendCode() {
         Task {
             if await model.resendCode(using: auth) {
-                toast("New code sent. Use the latest email.", type: .info)
+                toast(String(localized: "New code sent. Use the latest email."), type: .info)
                 resendDeadline = .now + Self.resendWait
                 codeFocused = true
             } else {
@@ -121,7 +121,7 @@ struct VerifyEmailView: View {
     private func openMail() {
         guard let url = URL(string: "message://") else { return }
         openURL(url) { opened in
-            if !opened { toast("Couldn't open Mail on this device.", type: .info) }
+            if !opened { toast(String(localized: "Couldn't open Mail on this device."), type: .info) }
         }
     }
 

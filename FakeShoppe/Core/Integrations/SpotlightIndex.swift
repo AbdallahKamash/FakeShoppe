@@ -23,7 +23,7 @@ enum SpotlightIndex {
 
     static func item(for order: Order) -> CSSearchableItem {
         let details = CSSearchableItemAttributeSet(contentType: .content)
-        details.title = "Order \(order.number)"
+        details.title = String(localized: "Order \(order.number)")
         details.contentDescription = "\(order.status.title) · \(order.statusDetail)"
         details.keywords = ["order", "delivery", "FakeShoppe"]
         return CSSearchableItem(uniqueIdentifier: ShopLink.order(order.id).absoluteString, domainIdentifier: orders, attributeSet: details)

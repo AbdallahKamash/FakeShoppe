@@ -22,13 +22,13 @@ struct MoveToBagButton<Label: View>: View {
         .accessibilityLabel("Move \(item.name) to Bag")
         .accessibilityInputLabels(["Move to Bag", "Move \(item.name) to Bag"])
         .sheet(isPresented: $isChoosing) {
-            VariantSheet(item: item, actionTitle: "Move to Bag") { move($0) }
+            VariantSheet(item: item, actionTitle: String(localized: "Move to Bag")) { move($0) }
         }
     }
 
     private func move(_ variant: ItemVariant?) {
         withMotion(.quick) { shop.moveToCart(item.id, variant: variant) }
-        toast("Moved \(item.name) to your bag.", type: .success,
-              action: router.selectedTab == .cart ? nil : ToastAction(title: "View Bag") { router.showTab(.cart) })
+        toast(String(localized: "Moved \(item.name) to your bag."), type: .success,
+              action: router.selectedTab == .cart ? nil : ToastAction(title: String(localized: "View Bag")) { router.showTab(.cart) })
     }
 }

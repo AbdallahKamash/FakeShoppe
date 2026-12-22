@@ -15,20 +15,20 @@ struct CreateAccountView: View {
     @FocusState private var focus: CreateAccountViewModel.Field?
 
     var body: some View {
-        AuthScaffold(title: "Create your account",
-                     subtitle: "Takes a minute. Your bag follows you to any device.") {
+        AuthScaffold(title: String(localized: "Create your account"),
+                     subtitle: String(localized: "Takes a minute. Your bag follows you to any device.")) {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                FormField(label: "Name", text: $model.name, kind: .name, characterLimit: 50,
+                FormField(label: String(localized: "Name"), text: $model.name, kind: .name, characterLimit: 50,
                           error: $model.nameError, focus: $focus, field: .name)
                     .submitLabel(.next)
                     .onSubmit { focus = .email }
 
-                FormField(label: "Email", text: $model.email, kind: .email,
+                FormField(label: String(localized: "Email"), text: $model.email, kind: .email,
                           error: $model.emailError, focus: $focus, field: .email)
                     .submitLabel(.next)
                     .onSubmit { focus = .password }
 
-                FormField(label: "Password", text: $model.password, kind: .password(validatesStrength: true),
+                FormField(label: String(localized: "Password"), text: $model.password, kind: .password(validatesStrength: true),
                           error: $model.passwordError, focus: $focus, field: .password)
                     .submitLabel(.join)
                     .onSubmit(submit)

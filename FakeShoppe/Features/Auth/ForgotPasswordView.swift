@@ -23,9 +23,9 @@ struct ForgotPasswordView: View {
     private static let resendWait: TimeInterval = 60
 
     var body: some View {
-        AuthScaffold(title: "Reset your password", subtitle: "We'll email you a link to choose a new one.") {
+        AuthScaffold(title: String(localized: "Reset your password"), subtitle: String(localized: "We'll email you a link to choose a new one.")) {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                FormField(label: "Email", text: $model.email, kind: .email,
+                FormField(label: String(localized: "Email"), text: $model.email, kind: .email,
                           error: $model.emailError, focus: $emailFocus, field: true)
                     .submitLabel(.send)
                     .onSubmit(send)
@@ -96,7 +96,7 @@ struct ForgotPasswordView: View {
             let resending = model.sentTo != nil
             if await model.send(using: session) {
                 resendDeadline = .now + Self.resendWait
-                if resending { toast("Sent again. Use the newest email.", type: .info) }
+                if resending { toast(String(localized: "Sent again. Use the newest email."), type: .info) }
                 AccessibilityNotification.Announcement(ForgotPasswordModel.sentMessage).post()
             } else if !model.emailError.isEmpty {
                 emailFocus = true
@@ -107,7 +107,7 @@ struct ForgotPasswordView: View {
     private func openMail() {
         guard let url = URL(string: "message://") else { return }
         openURL(url) { opened in
-            if !opened { toast("Couldn't open Mail on this device.", type: .info) }
+            if !opened { toast(String(localized: "Couldn't open Mail on this device."), type: .info) }
         }
     }
 

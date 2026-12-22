@@ -47,13 +47,13 @@ final class ProductModel {
     static func care(for category: String) -> String {
         switch category {
         case "Shirts", "Pants", "Hoodies":
-            "Machine wash cold with similar colours, inside out. Tumble dry low or hang to dry. Don't bleach."
+            String(localized: "Machine wash cold with similar colours, inside out. Tumble dry low or hang to dry. Don't bleach.")
         case "Shoes":
-            "Wipe with a damp cloth and let them dry away from heat. Keep them out of the washing machine."
+            String(localized: "Wipe with a damp cloth and let them dry away from heat. Keep them out of the washing machine.")
         case "Watches":
-            "Wipe with a soft, dry cloth. Splash resistant; take it off before swimming."
+            String(localized: "Wipe with a soft, dry cloth. Splash resistant; take it off before swimming.")
         default:
-            "Spot clean with a damp cloth and mild soap. Store dry and out of direct sun."
+            String(localized: "Spot clean with a damp cloth and mild soap. Store dry and out of direct sun.")
         }
     }
 }

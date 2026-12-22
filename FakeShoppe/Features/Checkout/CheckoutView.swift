@@ -150,11 +150,11 @@ private struct DeliveryStep: View {
             VStack(alignment: .leading, spacing: Spacing.md) {
                 Text("Where to?").font(.section).accessibilityAddTraits(.isHeader)
                 ForEach(model.savedAddresses) { saved in
-                    ChoiceRow(title: saved.address.name, detail: saved.address.oneLine, value: saved.isDefault ? "Default" : nil,
+                    ChoiceRow(title: saved.address.name, detail: saved.address.oneLine, value: saved.isDefault ? String(localized: "Default") : nil,
                               isOn: model.selectedAddressID == saved.id) { model.selectedAddressID = saved.id }
                 }
                 if !model.savedAddresses.isEmpty {
-                    ChoiceRow(title: "New address", detail: "Send this order somewhere else",
+                    ChoiceRow(title: String(localized: "New address"), detail: String(localized: "Send this order somewhere else"),
                               isOn: model.selectedAddressID == nil) { model.selectedAddressID = nil }
                 }
                 if model.selectedAddressID == nil {
@@ -168,8 +168,8 @@ private struct DeliveryStep: View {
                 ForEach(DeliveryOption.allCases) { option in
                     let cost = shop.totals(delivery: option).shippingCents
                     ChoiceRow(title: option.title,
-                              detail: "\(option == .pickup ? "Ready" : "Arrives") \(option.estimateText())",
-                              value: cost == 0 ? "Free" : Money.text(cost), symbolName: option.symbolName,
+                              detail: option.arrivalText(),
+                              value: cost == 0 ? String(localized: "Free") : Money.text(cost), symbolName: option.symbolName,
                               isOn: model.delivery == option) { model.delivery = option }
                 }
             }
@@ -200,8 +200,8 @@ private struct PaymentStep: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color.brandSoft, in: RoundedRectangle(Radius.lg))
 
-            FormField(label: "Demo card number", text: $model.card.number, prompt: DemoCard.example,
-                      helper: "Any published test number works.", keyboard: .numberPad,
+            FormField(label: String(localized: "Demo card number"), text: $model.card.number, prompt: DemoCard.example,
+                      helper: String(localized: "Any published test number works."), keyboard: .numberPad,
                       error: $model.cardError, focus: $focus, field: true)
                 .onChange(of: model.card.number) { _, text in
                     let formatted = DemoCard.formatted(text)
@@ -239,11 +239,12 @@ private struct ReviewStep: View {
         switch model.failure {
         case nil: nil
         case .priceChanged(let total?):
-            "Your bag was updated: a price changed while you were checking out. The total was \(Money.text(model.previousTotalCents ?? 0)) and is now \(Money.text(total))."
+            String(localized: "Your bag was updated: a price changed while you were checking out. The total was \(Money.text(model.previousTotalCents ?? 0)) and is now \(Money.text(total)).")
         case .outOfStock(let id):
-            "\(shop.catalog.item(id: id)?.name ?? "Something in your bag") just sold out in your size. Change your bag to continue."
+            shop.catalog.item(id: id).map { String(localized: "\($0.name) just sold out in your size. Change your bag to continue.") }
+                ?? String(localized: "Something in your bag just sold out in your size. Change your bag to continue.")
         case .invalidPromoCode, .expiredPromoCode:
-            "Your promo code no longer works, so it was removed. Check the new total."
+            String(localized: "Your promo code no longer works, so it was removed. Check the new total.")
         case let failure?: failure.message
         }
     }
@@ -266,16 +267,16 @@ private struct ReviewStep: View {
                 }
                 .font(.callout)
             }
-            section("Deliver to", step: .delivery) {
+            section(String(localized: "Deliver to"), step: .delivery) {
                 Text(model.address.name).font(.callout.weight(.semibold))
                 Text(model.address.oneLine)
                 Text("\(model.delivery.title) · \(model.delivery.estimateText())").foregroundStyle(Color.textSecondary)
             }
-            section("Pay with", step: .payment) { Text(model.card.label) }
-            section("Items", step: nil) {
+            section(String(localized: "Pay with"), step: .payment) { Text(model.card.label) }
+            section(String(localized: "Items"), step: nil) {
                 ForEach(shop.cart) { line in
                     if let item = shop.catalog.item(id: line.itemID) {
-                        ProductRow(item: item, detail: [line.variant?.label, "Qty \(line.quantity)"].compactMap(\.self).joined(separator: " · "),
+                        ProductRow(item: item, detail: [line.variant?.label, String(localized: "Qty \(line.quantity)")].compactMap(\.self).joined(separator: " · "),
                                    price: Money.text(flashSale.currentPriceCents(for: item) * line.quantity))
                     }
                 }

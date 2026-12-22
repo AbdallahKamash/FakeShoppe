@@ -40,11 +40,11 @@ final class CreateAccountViewModel {
 
     /// Puts each field's problem under it. Returns the first field to fix, or nil if the form is fine.
     func checkFields() -> Field? {
-        nameError = name.trimmingCharacters(in: .whitespaces).isEmpty ? "Enter your name." : ""
+        nameError = name.trimmingCharacters(in: .whitespaces).isEmpty ? String(localized: "Enter your name.") : ""
         let trimmedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
-        emailError = trimmedEmail.isEmpty ? "Enter your email."
+        emailError = trimmedEmail.isEmpty ? String(localized: "Enter your email.")
             : Validation.isValidEmail(trimmedEmail) ? "" : Validation.invalidEmailMessage
-        passwordError = password.isEmpty ? "Choose a password."
+        passwordError = password.isEmpty ? String(localized: "Choose a password.")
             : Validation.isStrongPassword(password) ? "" : Validation.weakPasswordMessage
         if !nameError.isEmpty { return .name }
         if !emailError.isEmpty { return .email }

@@ -20,7 +20,7 @@ struct SignInView: View {
     private var returning: ProfileStore.LastAccount? { profiles.lastAccount }
 
     var body: some View {
-        AuthScaffold(title: title, subtitle: "Sign in to see your bag.") {
+        AuthScaffold(title: title, subtitle: String(localized: "Sign in to see your bag.")) {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 if let returning {
                     ReturningAccountCard(account: returning, photo: profiles.lastAccountPhoto) {
@@ -33,13 +33,13 @@ struct SignInView: View {
                     }
                 }
 
-                FormField(label: "Email", text: $model.email, kind: .email,
+                FormField(label: String(localized: "Email"), text: $model.email, kind: .email,
                           error: $model.emailError, focus: $focus, field: .email)
                     .submitLabel(.next)
                     .onSubmit { focus = .password }
 
                 VStack(alignment: .trailing, spacing: Spacing.sm) {
-                    FormField(label: "Password", text: $model.password, kind: .password(validatesStrength: false),
+                    FormField(label: String(localized: "Password"), text: $model.password, kind: .password(validatesStrength: false),
                               error: $model.passwordError, focus: $focus, field: .password)
                         .submitLabel(.go)
                         .onSubmit(signIn)
@@ -78,7 +78,7 @@ struct SignInView: View {
     }
 
     private var title: String {
-        returning.map { "Welcome back, \($0.firstName)" } ?? "Welcome back"
+        returning.map { String(localized: "Welcome back, \($0.firstName)") } ?? String(localized: "Welcome back")
     }
 
     private func signIn() {
@@ -89,7 +89,7 @@ struct SignInView: View {
                 router.replaceWith(firstTime ? .welcome : .homepage)
             case .mustConfirmEmail:
                 focus = nil
-                toast("We've sent you a new code.", type: .info)
+                toast(String(localized: "We've sent you a new code."), type: .info)
                 router.showOnTopOfRoot(.verifyEmail)
             case nil:
                 focus = model.fieldToFix

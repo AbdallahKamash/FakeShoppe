@@ -42,7 +42,7 @@ struct ReviewsSection: View {
             Text(summary.average, format: .number.precision(.fractionLength(1)))
                 .font(.hero)
             StarRating(rating: summary.average)
-            Text("\(summary.count) \(summary.count == 1 ? "review" : "reviews")")
+            Text("\(summary.count) reviews")
                 .font(.footnote)
                 .foregroundStyle(Color.textSecondary)
         }

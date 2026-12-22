@@ -52,14 +52,14 @@ struct HeroCarousel: View {
     }
 
     private func card(_ collection: ShopCollection, position: Int) -> some View {
-        PromoCard(headline: collection.title, message: collection.subtitle,
-                  sticker: position == 0 ? "Just landed" : nil,
+        PromoCard(headline: collection.title.localizedTerm, message: collection.subtitle.localizedTerm,
+                  sticker: position == 0 ? String(localized: "Just landed") : nil,
                   imageURL: cover(of: collection)?.imageUrl,
                   fallbackSymbol: cover(of: collection)?.symbolName ?? "tshirt",
-                  minHeight: Self.height, actionTitle: "Shop the edit") { open(collection) }
+                  minHeight: Self.height, actionTitle: String(localized: "Shop the edit")) { open(collection) }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Collection \(position + 1) of \(collections.count): \(collection.title). \(collection.subtitle)")
-            .accessibilityInputLabels(["Shop the edit", collection.title])
+            .accessibilityLabel("Collection \(position + 1) of \(collections.count): \(collection.title.localizedTerm). \(collection.subtitle.localizedTerm)")
+            .accessibilityInputLabels([String(localized: "Shop the edit"), collection.title.localizedTerm])
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { open(collection) }
     }
