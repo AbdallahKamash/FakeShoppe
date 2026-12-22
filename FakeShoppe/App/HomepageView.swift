@@ -23,8 +23,11 @@ struct HomepageView: View {
                 stack(for: .wishlist) { WishlistView() }
             }
 
-            Tab("Bag", systemImage: "bag", value: HomeTab.cart) {
+            Tab(value: HomeTab.cart) {
                 stack(for: .cart) { CartView() }
+            } label: {
+                // The signature of the shop: the bag fills up as you do.
+                Label { Text("Bag") } icon: { BagIcon.image(count: shop.cartCount) }
             }
             // Shows the number of units in the cart; a zero badge is hidden.
             .badge(shop.cartCount)
