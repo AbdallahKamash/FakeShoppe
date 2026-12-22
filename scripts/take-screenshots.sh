@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Takes the same pictures as docs/redesign/before: 15 screens, light and dark, normal and largest text.
+# Takes the same pictures as docs/redesign/before: 14 screens, light and dark, normal and largest text.
 #
 #   ./scripts/take-screenshots.sh <simulator udid> <device name in the file> [folder]
 #
