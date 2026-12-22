@@ -100,6 +100,13 @@ struct OrderDetailView: View {
             await store.load()
             await loadEvents()
         }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ShareLink(item: Receipt(order: order), preview: SharePreview(String(localized: "Receipt \(order.number)"))) {
+                    Label("Share Receipt", systemImage: "square.and.arrow.up")
+                }
+            }
+        }
     }
 
     private func detail(_ line: OrderItem) -> String {

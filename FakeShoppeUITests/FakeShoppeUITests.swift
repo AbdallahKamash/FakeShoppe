@@ -287,6 +287,7 @@ final class FakeShoppeUITests: XCTestCase {
         let steps = app.staticTexts
         XCTAssertEqual(steps.matching(NSPredicate(format: "label BEGINSWITH 'Placed' AND value == 'Done'")).count, 1, "Placed is not done")
         XCTAssertEqual(steps.matching(NSPredicate(format: "label BEGINSWITH 'Shipped' AND value == 'Not yet'")).count, 1, "Shipped is not waiting")
+        XCTAssertTrue(app.buttons["Share Receipt"].exists, "The order has no receipt to share")
     }
 
     /// In Arabic the app is translated and runs from right to left.

@@ -515,6 +515,9 @@
         }
       }
     },
+    "%lld × %@" : {
+      "shouldTranslate" : false
+    },
     "%lld/%lld" : {
       "localizations" : {
         "ar" : {
@@ -2084,6 +2087,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "FakeShoppe تطبيق تجريبي. تستخدم عند إتمام الطلب بطاقة اختبار مثل %@. لا يُخصم أي مبلغ ولا تُحفظ أرقام البطاقات أبدًا."
+          }
+        }
+      }
+    },
+    "FakeShoppe is a demo. Nothing was charged and nothing is shipped, so this is not a tax document." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FakeShoppe تطبيق تجريبي. لم يُحصَّل أي مبلغ ولن يُشحن أي شيء، لذا فهذه ليست وثيقة ضريبية."
           }
         }
       }
@@ -4023,6 +4036,26 @@
         }
       }
     },
+    "Receipt" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيصال"
+          }
+        }
+      }
+    },
+    "Receipt %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيصال %@"
+          }
+        }
+      }
+    },
     "Recent" : {
       "localizations" : {
         "ar" : {
@@ -4725,6 +4758,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "مشاركة أعداد مجهولة الهوية"
+          }
+        }
+      }
+    },
+    "Share Receipt" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاركة الإيصال"
           }
         }
       }
