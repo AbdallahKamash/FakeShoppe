@@ -36,6 +36,7 @@ struct ReviewsSection: View {
                     HStack(alignment: .center, spacing: Spacing.xl) { average(summary); bars(summary) }
                     VStack(alignment: .leading, spacing: Spacing.md) { average(summary); bars(summary) }
                 }
+                if ReviewDigest.isAvailable { ReviewDigestCard(reviews: reviews) }
                 if matching.isEmpty {
                     Text("No reviews with this rating.")
                         .font(.callout)
